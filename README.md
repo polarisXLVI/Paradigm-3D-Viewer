@@ -25,7 +25,7 @@ Older versions are never deleted or overwritten. See [CHANGELOG.md](CHANGELOG.md
 
 ## Run it
 
-- Locally: open `versions/v2.00/index.html` in a browser. It loads three.js from the jsDelivr CDN, so it needs an internet connection.
+- Locally: open `versions/v2.01/index.html` in a browser. It loads three.js from the jsDelivr CDN, so it needs an internet connection.
 - On GitHub Pages: Settings, Pages, deploy from branch `main`, folder `/ (root)`. The landing page `index.html` links every version.
 
 Note: the "Save image" button uses a claude.ai-only download feature. Anywhere else (including GitHub Pages) it falls back to showing the full-size image to press and hold, or right-click, to save.
