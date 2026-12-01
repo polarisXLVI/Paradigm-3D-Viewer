@@ -1,4 +1,8 @@
-# Features (v3.01)
+# Features (v3.02)
+
+## New in v3.02
+- Materials list in the Textures tab. Hover a material to highlight its parts on the model, including hidden and animated parts. Click or tap to choose it as the texture target.
+- "Highlight on hover" switch, remembered on this device.
 
 ## New in v3.01
 - Every industry-standard texture channel: base color, normal (OpenGL or DirectX), roughness, glossiness, metalness, ambient occlusion, packed ORM/ARM, opacity (blend or cutout), emission/luminance, height (bump or displacement) and specular.
