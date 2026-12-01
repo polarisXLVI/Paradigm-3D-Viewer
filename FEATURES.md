@@ -1,4 +1,14 @@
-# Features (v1.02)
+# Features (v2.00)
+
+## New in v2.00
+- Home screen with a library carousel of previously opened models (kept in this browser), plus drag and drop.
+- Icon tab panel: one group of controls at a time, with hover descriptions.
+- Animation speed 0.1x to 4x and frame rate up to 240 fps.
+- Batch export of seven standard views as a zip, with configurable resolution, shape and quality.
+- Red night theme and color-vision correction for protanopia, deuteranopia and tritanopia.
+- Focal length changes no longer move the camera.
+
+Everything below is carried over from v1.02.
 
 ## Loading
 - File picker and drag and drop for GLB, GLTF, FBX, OBJ, STL, PLY. Drop a model and its texture images together.

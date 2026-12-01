@@ -2,6 +2,23 @@
 
 Format: newest first. Version rules are in the README.
 
+## v2.00 - 2026-12-01 (design update)
+
+### Added
+- Home screen with a carousel library: thumbnails of models you opened before, kept in this browser (IndexedDB). Reopen it with the library button in the top bar. Drag and drop works anywhere.
+- Animation speed control (0.1x to 4x) and a frame-rate selector up to 240 fps.
+- Batch export: Front, Back, Left, Right, Top, Bottom and Iso in one go, saved as a zip. Configurable resolution (up to 4K), shape, PNG or JPEG, JPEG quality and transparency.
+- Red night theme for working in the dark.
+- Color-vision correction (protanopia, deuteranopia, tritanopia) for the 3D view.
+- Hover descriptions on icon buttons.
+
+### Changed
+- The side panel is now icon tabs (Display, Textures, Camera, Lighting, Tools, Animation, Appearance, Batch export, Model) showing one group at a time instead of one long scrolling menu.
+- Theme moved to the Appearance tab. The dock uses short view labels on phones.
+
+### Fixed
+- Changing focal length no longer moves the camera. An optional "Dolly to keep subject size" setting restores the old behavior.
+
 ## v1.02 - 2026-12-01
 
 ### Added

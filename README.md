@@ -2,7 +2,7 @@
 
 A web-based universal 3D viewer for desktop, iPhone and Android. Each version is a single HTML file with no build step.
 
-**Latest: v1.02** | [Open v1.02](versions/v1.02/) | [Open v1.01](versions/v1.01/)
+**Latest: v2.00** | [Open v2.00](versions/v2.00/) | [Open v1.02](versions/v1.02/) | [Open v1.01](versions/v1.01/)
 
 Supported formats: GLB, GLTF, FBX, OBJ, STL, PLY.
 
@@ -10,7 +10,8 @@ Supported formats: GLB, GLTF, FBX, OBJ, STL, PLY.
 
 | Version | Folder | Live on claude.ai |
 |---|---|---|
-| v1.02 (latest) | `versions/v1.02/` | https://claude.ai/artifact/265japVnDRcZ5PHB74Bxd3 |
+| v2.00 (latest) | `versions/v2.00/` | https://claude.ai/artifact/METGXiWxyCUoyccBqbr5HR |
+| v1.02 | `versions/v1.02/` | https://claude.ai/artifact/265japVnDRcZ5PHB74Bxd3 |
 | v1.01 | `versions/v1.01/` | https://claude.ai/artifact/LckkR8ii8zcsrbhYijSbFU |
 
 Older versions are never deleted or overwritten. See [CHANGELOG.md](CHANGELOG.md), [FEATURES.md](FEATURES.md) and [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
@@ -22,7 +23,7 @@ Older versions are never deleted or overwritten. See [CHANGELOG.md](CHANGELOG.md
 
 ## Run it
 
-- Locally: open `versions/v1.02/index.html` in a browser. It loads three.js from the jsDelivr CDN, so it needs an internet connection.
+- Locally: open `versions/v2.00/index.html` in a browser. It loads three.js from the jsDelivr CDN, so it needs an internet connection.
 - On GitHub Pages: Settings, Pages, deploy from branch `main`, folder `/ (root)`. The landing page `index.html` links every version.
 
 Note: the "Save image" button uses a claude.ai-only download feature. Anywhere else (including GitHub Pages) it falls back to showing the full-size image to press and hold, or right-click, to save.

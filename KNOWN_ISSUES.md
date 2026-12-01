@@ -1,12 +1,17 @@
 # Known issues and limitations
 
-Status as of v1.02. No confirmed bugs have been reported. Everything below is a limitation found by reading the code, or something not yet verified.
+Status as of v2.00. No confirmed bugs have been reported. Everything below is a limitation found by reading the code, or something not yet verified.
 
 ## Not yet verified
+- v2.00 was syntax-checked but has not been run in a browser or on devices by its author. Check the library, batch export, red night theme, color-vision correction and animation frame rate first.
 - Not yet tested on real iPhone and Android devices.
 - Not yet tested with a wide range of real-world FBX, GLB and UDIM texture sets.
 
 ## Limitations
+- Library: stores the model file only (not separately added texture images), up to 200 MB per model, and is limited by the browser's storage quota. Sample cards have no preview image.
+- Batch export needs the claude.ai download feature; elsewhere use the single image export.
+- Frame rate sets animation sampling up to 240 fps, but a screen shows at most its own refresh rate.
+- Red night and color-vision correction change the on-screen view only. Exported images are unaffected.
 - Draco and KTX2 compressed glTF files are not supported (those loaders are not included).
 - Multi-file `.gltf` models that reference external `.bin` or texture files are not supported. Use `.glb` or a self-contained `.gltf`.
 - FBX: external texture files are not read. Embedded textures may not display in every hosting environment (unverified).
