@@ -2,6 +2,17 @@
 
 Format: newest first. Version rules are in the README.
 
+## v3.02 - 2026-12-01
+
+### Added
+- [#30](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/30) Material highlighter. The Textures tab now lists every material in the model, with its colour, how many parts use it, and how many maps it has.
+  - Hover a material to see where it is: its parts pulse in the theme's accent colour, and a faint copy shows through other geometry so hidden parts can be found too.
+  - Click or tap a material to make it the "Apply to" target. Its parts flash briefly.
+  - Picking a material in the "Apply to" dropdown also flashes its parts, which helps on phones and tablets.
+  - Works on separate meshes, single meshes with several materials, and rigged (skinned) and morphing meshes, following them as they animate.
+  - "Highlight on hover" switch, remembered on this device.
+- The highlight never appears in exported images, batch exports or library thumbnails.
+
 ## v3.01 - 2026-12-01
 
 ### Added

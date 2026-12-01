@@ -1,6 +1,6 @@
 # Known issues and limitations
 
-Status as of v3.01. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
+Status as of v3.02. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
 
 ## Not yet verified
 - v2.00 has been tried by the maintainer. Wider testing on more iPhone and Android devices is still welcome.
@@ -21,7 +21,8 @@ Status as of v3.01. Limitations are listed here. Bugs and their fixes are logged
 - Displacement moves the mesh's vertices, so it needs a densely subdivided mesh to show detail. On low-poly meshes, use Height as Bump.
 - Normal, emission and roughness channels have no effect on unlit (Basic) materials.
 - Glossiness is converted to roughness by inverting it. If both a roughness map and a gloss map are given for the same material, the one added last is used.
-- Vertices and edges are not drawn on rigged (skinned) meshes.
+- Vertices and edges are not drawn on rigged (skinned) meshes. The material highlighter does work on them.
+- Phones and tablets have no hover. Tap a material in the list, or choose it in "Apply to", to flash its parts instead.
 - Edge counts are estimated (shown with `~`) above about 600,000 triangles.
 - Vertex dots keep a fixed pixel size, so they look smaller in 4K exports.
 - Image export is scaled down when it exceeds the device's graphics limits (about 16.7 megapixels).
