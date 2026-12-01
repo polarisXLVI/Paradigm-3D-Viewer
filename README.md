@@ -12,7 +12,8 @@ Supported formats: GLB, GLTF, FBX, OBJ, STL, PLY.
 
 | Version | Folder | Live on claude.ai |
 |---|---|---|
-| v2.00 (latest) | `versions/v2.00/` | https://claude.ai/artifact/METGXiWxyCUoyccBqbr5HR |
+| v2.01 (latest) | `versions/v2.01/` | (not on claude.ai) |
+| v2.00 | `versions/v2.00/` | https://claude.ai/artifact/METGXiWxyCUoyccBqbr5HR |
 | v1.02 | `versions/v1.02/` | https://claude.ai/artifact/265japVnDRcZ5PHB74Bxd3 |
 | v1.01 | `versions/v1.01/` | https://claude.ai/artifact/LckkR8ii8zcsrbhYijSbFU |
 
