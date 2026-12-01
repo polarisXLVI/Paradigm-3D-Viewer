@@ -351,7 +351,7 @@ function tgtOf(fname){const v=E.sTgt.value;if(v!='auto')return v;const n=nm2(fna
 function patch(m){m.userData.UD=m.userData.UD||{value:new THREE.Vector2(1,1)};if(m.userData.ud)return;m.userData.ud=1;
  m.onBeforeCompile=sh=>{sh.uniforms.uUdim=m.userData.UD;
   sh.fragmentShader='uniform vec2 uUdim;\nvec2 udimUv(vec2 uv){if(uUdim.x*uUdim.y<1.5)return uv;vec2 g=floor(uv),f=clamp(fract(uv),.0005,.9995);return(g+f)/uUdim;}\n'+sh.fragmentShader.replace('void main() {','void main() {vec2 aUv=udimUv(vUv);');
-  m.userData.us.split(',').forEach(s=>sh.fragmentShader=sh.fragmentShader.replace('#include <'+CH[s]+'>',THREE.ShaderChunk[CH[s]].replace(/vUv/g,'aUv')))};
+  (m.userData.us||'').split(',').filter(s=>CH[s]).forEach(s=>sh.fragmentShader=sh.fragmentShader.replace('#include <'+CH[s]+'>',THREE.ShaderChunk[CH[s]].replace(/vUv/g,'aUv')))};
  m.customProgramCacheKey=()=>'ud'+m.userData.us}
 async function addTex(files,quiet){try{if(!holder.children.length)return say('Open a model first.');let bad=0;
  for(const f of files){let im;try{im=await dec(f)}catch(e){bad++;continue}const[u,v]=tileOf(f.name),s=E.sTex.value||slotOf(f.name),g=tgtOf(f.name);((tex[g]=tex[g]||{})[s]=tex[g][s]||{})[u+','+v]=im}
