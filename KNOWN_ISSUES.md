@@ -1,6 +1,6 @@
 # Known issues and limitations
 
-Status as of v2.01. Everything below is a limitation found by reading the code, or something not yet verified.
+Status as of v2.01. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
 
 ## Not yet verified
 - v2.00 has been tried by the maintainer. Wider testing on more iPhone and Android devices is still welcome.
@@ -26,4 +26,5 @@ Status as of v2.01. Everything below is a limitation found by reading the code, 
 - Uses three.js r128 from the jsDelivr CDN, so an internet connection is required.
 
 ## Fixed in v2.01
-- "Clear" in the Textures panel broke the 3D view in v1.01 to v2.00. Fixed in v2.01; older version folders are kept unchanged.
+- [#22](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/22) "Clear" in the Textures panel broke the 3D view in v1.01 to v2.00. Older version folders are kept unchanged.
+- [#21](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/21) Models with several texture files can now be fully textured.

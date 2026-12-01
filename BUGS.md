@@ -1,0 +1,120 @@
+# Bug log
+
+Every bug found during development, with its cause and fix. Newest first. Each bug also has a GitHub issue with the `bug` label.
+
+Status values:
+- **Fixed**: the fix is in a released version.
+- **Fixed before release**: found and fixed during development, never in a public release.
+- **Open**: not fixed yet.
+
+When a bug is fixed, older version folders in `versions/` are left unchanged, so the bug may still be present there.
+
+## Summary
+
+| Issue | Bug | Affected | Fixed in | Status |
+|---|---|---|---|---|
+| [#21](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/21) | Models with several texture files can't be fully textured | v1.01 to v2.00 | v2.01 | Fixed |
+| [#22](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/22) | Clear in the Textures panel breaks the 3D view | v1.01 to v2.00 | v2.01 | Fixed |
+| [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
+| [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
+| [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #21: Models with several texture files can't be fully textured
+
+- **Affected:** v1.01, v1.02, v2.00
+- **Fixed in:** v2.01 (commits `183e0c2`, `678a00d`)
+- **Reported by:** maintainer
+
+**Symptom.** Models whose parts use separate texture images, such as a body, a face and clothing in different files, showed up untextured or with one texture on every part:
+- OBJ ignored its `.mtl` file, so every part was plain grey.
+- glTF with an external `.bin` failed to open.
+- FBX could not find external textures.
+- "Add textures" put the same image on every part.
+
+**Cause.** Only the model file was handed to the loaders, so they had no way to reach the files the model refers to. The texture tool also built a single texture set shared by all materials.
+
+**Fix.**
+- Files dropped or selected with the model (or a whole dropped folder) are matched by file name to the paths the model asks for. Windows paths, subfolders and spaces in names all work.
+- OBJ reads its `.mtl` file. glTF reads external `.bin` and images. FBX reads external textures, including `.tga`.
+- A message names any texture the model needs that wasn't included.
+- New "Apply to" setting in the Textures panel: match by file name (default), all materials, or one material. Each material keeps its own UDIM layout.
+- The library stores the linked files, so reopening a model keeps its textures.
+
+**Verified.** Browser tests with generated models covered:
+- OBJ + MTL with two textures, including a Windows-style `textures\` path
+- a texture added to one part by name, and to all parts
+- a missing-texture report
+- a multi-file glTF with a texture in a subfolder and a file name with a space
+- reopening the model from the library
+
+---
+
+## #22: Clear in the Textures panel breaks the 3D view
+
+- **Affected:** v1.01, v1.02, v2.00
+- **Fixed in:** v2.01 (commit `378e2aa`)
+- **Found by:** browser testing during v2.01 development
+
+**Symptom.** After adding textures, pressing Clear left the old textures on screen. The console showed `TypeError: Cannot read properties of undefined (reading 'replace')` on every frame.
+
+**Cause.** Clear set the material's texture list to an empty string. The shader patch split that into `['']` and looked up a shader chunk with an empty name, which threw during shader compilation.
+
+**Fix.** The shader patch now skips empty and unknown entries, and Clear rebuilds the textures properly for every material.
+
+**Verified.** In the browser, adding a texture and pressing Clear brought back the original texture, with no console errors.
+
+---
+
+## #23: OBJ + MTL fails with `setMaterialOptions is not a function`
+
+- **Affected:** v2.01 development build only (commit `183e0c2`), never released
+- **Fixed in:** v2.01 (commit `678a00d`)
+- **Found by:** browser testing before release
+
+**Symptom.** Opening an OBJ with its `.mtl` file showed "Could not read that file: mc.setMaterialOptions is not a function".
+
+**Cause.** In three.js r128, `setMaterialOptions` belongs to `MTLLoader`, not to the object returned by `parse()`.
+
+**Fix.** The option is now set on the loader before parsing.
+
+---
+
+## #24: Viewer fails to start because `mk` is declared twice
+
+- **Affected:** v2.00 development build only, never released
+- **Fixed in:** v2.00, before publishing
+- **Found by:** syntax check (`node --check`) before release
+
+**Symptom.** `SyntaxError: Identifier 'mk' has already been declared`, which would have stopped the whole viewer from starting.
+
+**Cause.** The new library card helper reused the name `mk`, which already held the measuring markers.
+
+**Fix.** The helper was renamed to `libCard`.
+
+---
+
+## #11: Camera moves when changing focal length
+
+- **Affected:** v1.02
+- **Fixed in:** v2.00
+- **Reported by:** maintainer (issue #11, with a screen recording)
+
+**Symptom.** Moving the focal length slider or pressing a lens preset moved the camera, which disrupted the framing you had set.
+
+**Cause.** To keep the model the same size on screen, each lens change also moved the camera closer or further away (a "dolly").
+
+**Fix.** Changing the lens now only changes the field of view, and the camera stays where you put it. The old behavior is still available as the "Dolly to keep subject size" option in the Camera tab.
+
+---
+
+## Reporting a bug
+
+Open an issue with the `bug` label. Include:
+- the version, shown under the Paradigm logo
+- your device and browser
+- the steps to reproduce
+- the model format
+
+A screenshot or screen recording helps a lot.

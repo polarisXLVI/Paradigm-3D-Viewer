@@ -17,7 +17,7 @@ Supported formats: GLB, GLTF, FBX, OBJ, STL, PLY.
 | v1.02 | `versions/v1.02/` | https://claude.ai/artifact/265japVnDRcZ5PHB74Bxd3 |
 | v1.01 | `versions/v1.01/` | https://claude.ai/artifact/LckkR8ii8zcsrbhYijSbFU |
 
-Older versions are never deleted or overwritten. See [CHANGELOG.md](CHANGELOG.md), [FEATURES.md](FEATURES.md) and [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
+Older versions are never deleted or overwritten. See [CHANGELOG.md](CHANGELOG.md), [FEATURES.md](FEATURES.md), [KNOWN_ISSUES.md](KNOWN_ISSUES.md) and [BUGS.md](BUGS.md) (every bug found, its cause and its fix).
 
 ## Versioning rules
 
@@ -41,5 +41,5 @@ Note: the "Save image" button uses a claude.ai-only download feature. Anywhere e
 
 1. Copy the latest folder, for example `versions/v1.02/` to `versions/v1.03/`.
 2. Edit the copy, and update the version label and the previous-version link inside it.
-3. Add the entry to `CHANGELOG.md`, `FEATURES.md` and `KNOWN_ISSUES.md`, and add a row to the table above.
+3. Add the entry to `CHANGELOG.md`, `FEATURES.md` and `KNOWN_ISSUES.md`, and add a row to the table above. Log every bug found, including ones caught before release, in `BUGS.md` and as a GitHub issue with the `bug` label.
 4. Add the link to `index.html`, then commit and push.

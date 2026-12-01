@@ -16,7 +16,9 @@ Format: newest first. Version rules are in the README.
 - The library now keeps a model's linked textures, MTL and BIN files, so reopening it brings the textures back.
 
 ### Fixed
-- "Clear" in the Textures panel no longer breaks the 3D view. This bug was present since v1.01.
+- [#21](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/21) Models with several texture files can now be fully textured.
+- [#22](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/22) "Clear" in the Textures panel no longer breaks the 3D view. This bug was present since v1.01.
+- [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) Caught before release: OBJ + MTL failed to open in an early v2.01 build.
 
 ## v2.00 - 2026-12-01 (design update)
 
@@ -33,7 +35,7 @@ Format: newest first. Version rules are in the README.
 - Theme moved to the Appearance tab. The dock uses short view labels on phones.
 
 ### Fixed
-- Changing focal length no longer moves the camera. An optional "Dolly to keep subject size" setting restores the old behavior.
+- [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) Changing focal length no longer moves the camera. An optional "Dolly to keep subject size" setting restores the old behavior.
 
 ## v1.02 - 2026-12-01
 
