@@ -13,11 +13,28 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#33](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/33) | Black screen when the browser drops the 3D view | v1.01 to v3.02 | v3.03 | Fixed |
 | [#21](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/21) | Models with several texture files can't be fully textured | v1.01 to v2.00 | v2.01 | Fixed |
 | [#22](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/22) | Clear in the Textures panel breaks the 3D view | v1.01 to v2.00 | v2.01 | Fixed |
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #33: Black screen when the browser drops the 3D view
+
+- **Affected:** v1.01 to v3.02
+- **Fixed in:** v3.03
+- **Found by:** code review while planning the v3.03 safeguards. Simulated in Chrome; not yet reproduced on a real iPhone.
+
+**Symptom.** After a WebGL context loss (iPhones and iPads cause one when you switch apps or run low on graphics memory; desktop browsers after a GPU driver reset), the 3D view stayed black with no explanation until the page was reloaded.
+
+**Cause.** Paradigm did not handle the `webglcontextlost` and `webglcontextrestored` events. three.js re-uploads geometry and textures on restore, but the reflection environment is a rendered texture whose content is lost, and nothing told the user what was happening.
+
+**Fix.** Paradigm accepts the context loss so the browser can restore the view, and shows a message while it waits. On restore it rebuilds the reflection environment and refreshes every material. If the view isn't back within 6 seconds, a Reload button appears, and the library is kept.
+
+**Verified.** In headless Chrome with `WEBGL_lose_context`, the pixels after a lose-and-restore matched those before it exactly. Losing the context without restoring it showed the Reload banner after 6 seconds.
 
 ---
 

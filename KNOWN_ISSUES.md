@@ -1,6 +1,6 @@
 # Known issues and limitations
 
-Status as of v3.02. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
+Status as of v3.03. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
 
 ## Not yet verified
 - v2.00 has been tried by the maintainer. Wider testing on more iPhone and Android devices is still welcome.
@@ -27,7 +27,7 @@ Status as of v3.02. Limitations are listed here. Bugs and their fixes are logged
 - Vertex dots keep a fixed pixel size, so they look smaller in 4K exports.
 - Image export is scaled down when it exceeds the device's graphics limits (about 16.7 megapixels).
 - "Save image" works as a direct download only on claude.ai. Elsewhere it shows the full image to press and hold or right-click.
-- Uses three.js r128 from the jsDelivr CDN, so an internet connection is required.
+- From v3.03, libraries are served from the repository, so no internet connection is needed once the page is open. v3.02 and earlier still load three.js from the jsDelivr CDN.
 
 ## Fixed in v2.01
 - [#22](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/22) "Clear" in the Textures panel broke the 3D view in v1.01 to v2.00. Older version folders are kept unchanged.
