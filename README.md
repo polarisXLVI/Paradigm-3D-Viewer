@@ -1,0 +1,35 @@
+# Paradigm 3D Viewer
+
+A web-based universal 3D viewer for desktop, iPhone and Android. Each version is a single HTML file with no build step.
+
+**Latest: v1.02** | [Open v1.02](versions/v1.02/) | [Open v1.01](versions/v1.01/)
+
+Supported formats: GLB, GLTF, FBX, OBJ, STL, PLY.
+
+## Versions
+
+| Version | Folder | Live on claude.ai |
+|---|---|---|
+| v1.02 (latest) | `versions/v1.02/` | https://claude.ai/artifact/265japVnDRcZ5PHB74Bxd3 |
+| v1.01 | `versions/v1.01/` | https://claude.ai/artifact/LckkR8ii8zcsrbhYijSbFU |
+
+Older versions are never deleted or overwritten. See [CHANGELOG.md](CHANGELOG.md), [FEATURES.md](FEATURES.md) and [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
+
+## Versioning rules
+
+- Every change: copy the previous version to its own folder first, then bump by 0.01 (v1.02 to v1.03).
+- Every design update: bump the whole number (v1.03 to v2.00).
+
+## Run it
+
+- Locally: open `versions/v1.02/index.html` in a browser. It loads three.js from the jsDelivr CDN, so it needs an internet connection.
+- On GitHub Pages: Settings, Pages, deploy from branch `main`, folder `/ (root)`. The landing page `index.html` links every version.
+
+Note: the "Save image" button uses a claude.ai-only download feature. Anywhere else (including GitHub Pages) it falls back to showing the full-size image to press and hold, or right-click, to save.
+
+## Adding a new version
+
+1. Copy the latest folder, for example `versions/v1.02/` to `versions/v1.03/`.
+2. Edit the copy, and update the version label and the previous-version link inside it.
+3. Add the entry to `CHANGELOG.md`, `FEATURES.md` and `KNOWN_ISSUES.md`, and add a row to the table above.
+4. Add the link to `index.html`, then commit and push.

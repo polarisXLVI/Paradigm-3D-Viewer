@@ -1,0 +1,39 @@
+# Features (v1.02)
+
+## Loading
+- File picker and drag and drop for GLB, GLTF, FBX, OBJ, STL, PLY. Drop a model and its texture images together.
+- Built-in torus knot and animated samples, so it works with no files.
+
+## Viewing
+- Orbit, pinch or scroll zoom, two-finger or right-drag pan.
+- Perspective and orthographic cameras.
+- Focal length 12 to 200 mm with presets.
+- Front, Back, Left, Right, Top, Bottom and Iso views.
+- Auto-rotate with speed control. Grid, axes and bounding box toggles.
+- Full screen where the browser supports it.
+
+## Shading and geometry
+- Solid, Wire, X-ray and Normals modes.
+- Faces, Vertices and Edges toggles with face, vertex and unique-edge counts.
+- Round vertices with adjustable size. Vertex and edge colour pickers.
+
+## Textures
+- Add textures by picker or drop. Map type is detected from the file name, or chosen manually.
+- UDIM tile sets named like `name.1001.png` or `name_u1_v1.png` are placed automatically.
+- Base color, normal, roughness and metalness maps. glTF orientation (flip V) option. Clear restores the original materials.
+
+## Tools
+- Measure distance between two tapped points.
+- Cross-section along X, Y or Z.
+- Animation playback with clip picker and pause.
+- Light intensity and background presets, including green screen.
+- Model info: file size, vertices, triangles, size, materials, animations.
+
+## Export
+- Image export up to 4K or manual width and height.
+- Aspect presets: 1:1, 4:5, 9:16, 16:9, 4:3, 3:4, 3:2, 2:3, 21:9, 1.91:1, match view or free.
+- PNG or JPEG with quality, transparent background, optional grid and guides, custom file name.
+
+## Interface
+- Works on desktop, iPhone and Android. Light, dark or system theme.
+- Keyboard shortcuts: R reset, W shading, G grid, A rotate, M measure, O ortho, 1 to 4 views, Space play or pause.
