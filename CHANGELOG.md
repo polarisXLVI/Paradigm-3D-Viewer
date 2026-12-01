@@ -2,6 +2,19 @@
 
 Format: newest first. Version rules are in the README.
 
+## v3.03 - 2026-12-01
+
+![If the browser cannot restore the 3D view, Paradigm offers a reload instead of a black screen](docs/screenshots/v3.03-view-recovery.png)
+
+### Security
+- [#32](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/32) three.js and JSZip are served from the repository ([`vendor/`](vendor/README.md)) instead of public CDNs, with recorded sources and SHA-256 checksums. Each file matches the CDN copy byte for byte, so behaviour is unchanged. Paradigm now also works fully offline.
+- [#32](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/32) Content Security Policy: only Paradigm's own code can run, with the main script pinned to its exact hash. Outside scripts and injected inline scripts are blocked.
+- [#32](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/32) The Model info panel is built from plain text instead of HTML, so nothing in a model file can inject code. No other place inserts file or material names as HTML.
+- New [SECURITY.md](SECURITY.md): how to report a vulnerability privately, and how Paradigm protects you.
+
+### Fixed
+- [#33](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/33) Black screen when the browser drops the 3D view, which happens on iPhones when switching apps. Paradigm now restores the view automatically, including reflections, and shows a message while it does. If the browser never gives the view back, a Reload button appears.
+
 ## v3.02 - 2026-12-01
 
 ![Hovering a material in the Textures tab highlights its parts on the model](docs/screenshots/v3.02-material-highlighter.png)

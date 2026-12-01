@@ -1,4 +1,9 @@
-# Features (v3.02)
+# Features (v3.03)
+
+## New in v3.03
+- Libraries are served from the repository, not from CDNs, so Paradigm works offline and cannot be changed by a third party.
+- Content Security Policy that blocks outside and injected scripts.
+- Automatic recovery when the browser drops the 3D view, with a Reload button if recovery fails.
 
 ## New in v3.02
 - Materials list in the Textures tab. Hover a material to highlight its parts on the model, including hidden and animated parts. Click or tap to choose it as the texture target.
