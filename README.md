@@ -46,5 +46,5 @@ Note: the "Save image" button uses a claude.ai-only download feature. Anywhere e
 
 1. Copy the latest folder, for example `versions/v1.02/` to `versions/v1.03/`.
 2. Edit the copy, and update the version label and the previous-version link inside it.
-3. Add the entry to `CHANGELOG.md`, `FEATURES.md` and `KNOWN_ISSUES.md`, and add a row to the table above. Log every bug found, including ones caught before release, in `BUGS.md` and as a GitHub issue with the `bug` label.
+3. Add a screenshot of the change to `docs/screenshots/` (named like `v3.02-material-highlighter.png`) and show it in the changelog entry, the release notes and the issue note. Add the entry to `CHANGELOG.md`, `FEATURES.md` and `KNOWN_ISSUES.md`, and add a row to the table above. Log every bug found, including ones caught before release, in `BUGS.md` and as a GitHub issue with the `bug` label.
 4. Add the link to `index.html`, then commit and push.

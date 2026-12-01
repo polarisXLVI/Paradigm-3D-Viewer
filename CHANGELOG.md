@@ -4,6 +4,8 @@ Format: newest first. Version rules are in the README.
 
 ## v3.02 - 2026-12-01
 
+![Hovering a material in the Textures tab highlights its parts on the model](docs/screenshots/v3.02-material-highlighter.png)
+
 ### Added
 - [#30](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/30) Material highlighter. The Textures tab now lists every material in the model, with its colour, how many parts use it, and how many maps it has.
   - Hover a material to see where it is: its parts pulse in the theme's accent colour, and a faint copy shows through other geometry so hidden parts can be found too.
