@@ -1,6 +1,6 @@
 # Known issues and limitations
 
-Status as of v3.04. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
+Status as of v3.05. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
 
 ## Not yet verified
 - v2.00 has been tried by the maintainer. Wider testing on more iPhone and Android devices is still welcome.
@@ -9,7 +9,6 @@ Status as of v3.04. Limitations are listed here. Bugs and their fixes are logged
 
 ## Limitations
 - Library: stores the model and the files dropped with it, but not images added later with "Add textures". Limit 200 MB per model in total, and is limited by the browser's storage quota. Sample cards have no preview image.
-- Batch export needs the claude.ai download feature; elsewhere use the single image export.
 - Frame rate sets animation sampling up to 240 fps, but a screen shows at most its own refresh rate.
 - Red night and color-vision correction change the on-screen view only. Exported images are unaffected.
 - Compressed models (Draco, KTX2) only open when Paradigm is opened from a web address such as the GitHub Pages site. Opened straight from a file on disk, browsers block the decoders; Paradigm says so. Meshopt-only models are not affected.
@@ -29,7 +28,11 @@ Status as of v3.04. Limitations are listed here. Bugs and their fixes are logged
 - Edge counts are estimated (shown with `~`) above about 600,000 triangles.
 - Vertex dots keep a fixed pixel size, so they look smaller in 4K exports.
 - Image export is scaled down when it exceeds the device's graphics limits (about 16.7 megapixels).
-- "Save image" works as a direct download only on claude.ai. Elsewhere it shows the full image to press and hold or right-click.
+- v3.04 and earlier: "Save image" and batch export download directly only on claude.ai. From v3.05 they download everywhere. On iPhone and iPad, downloads go to the Files app, in Downloads.
+- Time estimates are predictions. They start from typical speeds and learn from your device's real exports, so the first few may be off. Model-opening estimates only appear once a step has run long enough to measure.
+- Some steps can't report progress from inside, such as the browser parsing a big OBJ, FBX, STL or PLY, or uploading textures to the GPU. For those the card shows a moving bar and says the view will pause, instead of a percentage.
+- The 3D view is not redrawn while the progress card covers it. It updates as soon as the task finishes.
+- Performance stats: graphics memory is an estimate from the sizes of geometry, textures and the screen, not a reading from the graphics card. JavaScript memory shows only in Chrome and Edge. Frame rates drop when the tab or app is in the background, because the browser slows it down.
 - From v3.03, libraries are served from the repository, so no internet connection is needed once the page is open. v3.02 and earlier still load three.js from the jsDelivr CDN.
 
 ## Fixed in v2.01
