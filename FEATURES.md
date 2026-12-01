@@ -1,4 +1,11 @@
-# Features (v3.04)
+# Features (v3.05)
+
+## New in v3.05
+- Progress card with step, bar, percentage, details and time estimate when opening large models, adding textures and exporting. The view blurs behind it, and it appears before any moment when the page has to pause.
+- Export time estimates that learn from your device, and clear "download started" messages.
+- Batch export and "Save image" download directly everywhere, not only on claude.ai.
+- Performance stats overlay (P): FPS, frame times, draw calls, triangles and estimated memory.
+- Faster edge counting that no longer blocks the page.
 
 ## New in v3.04
 - Opens compressed glTF and GLB models: Draco and Meshopt geometry, quantized meshes and KTX2 / Basis Universal textures.

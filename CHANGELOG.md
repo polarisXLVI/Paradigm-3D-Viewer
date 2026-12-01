@@ -2,6 +2,32 @@
 
 Format: newest first. Version rules are in the README.
 
+## v3.05 - 2026-12-01
+
+![Opening a large model: the view blurs behind a progress card with the current step and percentage](docs/screenshots/v3.05-progress.png)
+
+### Added
+- [#37](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/37) **Progress you can always see.** Opening a large model, adding textures or exporting now shows a card over a softly blurred view with:
+  - the current step, such as "Decoding geometry and textures", "Building texture atlases", "Uploading textures to the GPU" or "Counting edges"
+  - a smooth progress bar and percentage, which only ever moves forward
+  - details such as "7 of 10", the file size or the image being processed
+  - a time estimate ("about 4 s left") once a step has run long enough to predict
+- [#37](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/37) When a step has to hold the page for a moment (parsing a big OBJ, FBX, STL or PLY, or uploading large textures), the card appears *before* the pause and says so, so the page never just looks frozen.
+- [#37](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/37) **Export time estimates.** Image export shows the size and an estimated time for large renders, for example "Rendering 3840 × 2160 (8.3 MP) · about 3 s", with a progress bar, then "Encoding PNG…". Estimates learn from your device's real export speed and are remembered on it.
+- [#37](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/37) **Clear download messages.** When a file is saved you see "Download started: name (size). Check your Downloads folder", or on iPhone and iPad where to find it in the Files app.
+- [#37](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/37) **Performance stats** (Settings, or press **P**): frames per second, frame time, worst frame, draw time, draw calls, triangles, an estimate of graphics memory (geometry, textures and screen), JavaScript memory and canvas size. Remembered on this device.
+
+### Changed
+- Batch export no longer needs claude.ai. It works everywhere, including GitHub Pages, with per-view progress, a time estimate, a zip progress step and a normal download.
+- "Save image" downloads directly everywhere, not just on claude.ai.
+- Edge counting no longer blocks the page: it runs in small steps, and the Edges counter shows "…" until it is done. It is also much faster, using compact number tables instead of text keys.
+- Building UDIM texture atlases runs in steps too, with progress per tile.
+- While the progress card covers the view, Paradigm pauses drawing the 3D view so all the device's power goes to the task. The first draw of a new model or new textures (when the graphics card receives them) now happens behind the card, so that pause is covered too.
+- Animations are smooth and use the graphics compositor; they are reduced when your device asks for reduced motion.
+
+### Fixed
+- [#38](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/38) The Faces, Vertices and Edges counters showed double the real numbers for most models, because hidden wireframe copies were counted too.
+
 ## v3.04 - 2026-12-01
 
 ![A Meshopt and KTX2 compressed model, with its compression shown in the Model panel](docs/screenshots/v3.04-compressed-models.png)

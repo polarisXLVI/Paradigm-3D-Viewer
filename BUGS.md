@@ -13,12 +13,29 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#38](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/38) | Face, vertex and edge counters show double the real numbers | v3.03, v3.04 (earlier very likely) | v3.05 | Fixed |
 | [#33](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/33) | Black screen when the browser drops the 3D view | v1.01 to v3.02 | v3.03 | Fixed |
 | [#21](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/21) | Models with several texture files can't be fully textured | v1.01 to v2.00 | v2.01 | Fixed |
 | [#22](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/22) | Clear in the Textures panel breaks the 3D view | v1.01 to v2.00 | v2.01 | Fixed |
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #38: Face, vertex and edge counters show double the real numbers
+
+- **Affected:** v3.03 and v3.04 confirmed. v3.02 and earlier load three.js from a CDN, which the test machine can't reach, but they use the same code, so they are very likely affected too.
+- **Fixed in:** v3.05
+- **Found by:** checking the counters against a 405,000-triangle test terrain while building the v3.05 progress tests.
+
+**Symptom.** The Faces, Vertices and Edges counters at the top left showed twice the real numbers. A single-triangle OBJ showed 2 faces, 6 vertices and 6 edges. The Model panel showed the right triangle count, so the two disagreed. Rigged (skinned) meshes were not affected.
+
+**Cause.** To draw the Vertices and Edges overlays, every mesh gets a hidden wireframe copy that shares its geometry. The counters walked the whole model, copies included, so each mesh was counted twice. Edges were also computed twice, doubling the counting time on large models.
+
+**Fix.** The counters skip the overlay copies.
+
+**Verified.** Single triangle: 1 face, 3 vertices, 3 edges. Terrain (a 450 × 450 grid): 405,000 faces and 608,400 edges, matching the formula for that grid.
 
 ---
 
