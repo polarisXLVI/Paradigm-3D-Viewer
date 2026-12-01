@@ -1,4 +1,11 @@
-# Features (v3.00)
+# Features (v3.01)
+
+## New in v3.01
+- Every industry-standard texture channel: base color, normal (OpenGL or DirectX), roughness, glossiness, metalness, ambient occlusion, packed ORM/ARM, opacity (blend or cutout), emission/luminance, height (bump or displacement) and specular.
+- Automatic channel detection from common file names, including single-letter suffixes.
+- Strength controls for normal, emission, occlusion and height. Each appears only when that channel is used.
+- UDIM tile sets on every channel.
+- Non-PBR materials are upgraded to PBR when needed, and Clear restores them.
 
 ## New in v3.00
 - App icon for the browser tab and the iPhone and Android home screens, plus a logo in the top bar.

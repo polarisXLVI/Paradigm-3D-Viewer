@@ -2,6 +2,34 @@
 
 Format: newest first. Version rules are in the README.
 
+## v3.01 - 2026-12-01
+
+### Added
+- [#28](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/28) All industry-standard texture channels:
+  - Base color / albedo / diffuse
+  - Normal, in OpenGL or DirectX format
+  - Roughness, and Glossiness (inverted into roughness)
+  - Metalness
+  - Ambient occlusion
+  - Packed ORM / ARM maps (occlusion, roughness and metalness in one image, as used by Unreal, Substance and glTF)
+  - Opacity / alpha
+  - Emission / luminance / self-illumination
+  - Height, as bump or as true displacement
+  - Specular
+- [#28](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/28) Each channel is detected from common file-name conventions. Whole words work (`_BaseColor`, `_Albedo`, `_Normal`, `_Roughness`, `_Glossiness`, `_Metallic`, `_AO`, `_ORM`, `_Opacity`, `_Alpha`, `_Mask`, `_Emissive`, `_Luminance`, `_Height`, `_Displacement`, `_Specular`), and so do single-letter suffixes such as `_N`, `_R`, `_M`, `_E`, `_H`, `_S`. Or pick the channel by hand.
+- New controls appear only when the matching channel is in use:
+  - Normal format and strength
+  - Opacity mode (Blend or Cutout)
+  - Emission strength
+  - Occlusion strength
+  - Height as Bump or Displacement, with strength
+- DirectX normal maps are detected from names like `_DX` and switch the normal format automatically.
+- Every channel supports UDIM tile sets.
+- Non-PBR materials (common in OBJ and FBX files) are upgraded to PBR while roughness, metalness or ORM maps are in use, so those maps take effect. Clear restores the original material.
+
+### Changed
+- The Textures panel lists the channels applied to each material.
+
 ## v3.00 - 2026-12-01 (design update)
 
 ### Added
