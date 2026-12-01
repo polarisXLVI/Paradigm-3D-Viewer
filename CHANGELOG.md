@@ -2,6 +2,25 @@
 
 Format: newest first. Version rules are in the README.
 
+## v3.04 - 2026-12-01
+
+![A Meshopt and KTX2 compressed model, with its compression shown in the Model panel](docs/screenshots/v3.04-compressed-models.png)
+
+### Added
+- [#35](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/35) Compressed glTF models now open:
+  - **Draco** geometry (`KHR_draco_mesh_compression`)
+  - **Meshopt** geometry (`EXT_meshopt_compression`), including quantized models (`KHR_mesh_quantization`)
+  - **KTX2 / Basis Universal** textures (`KHR_texture_basisu`)
+- [#35](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/35) Standalone Draco **.drc** files open too: meshes, and point clouds shown as points.
+- The Model panel shows a model's compression, for example "Meshopt, KTX2 textures, quantized".
+- If a model needs a glTF extension Paradigm doesn't support, the message names it instead of showing a generic error.
+
+### Changed
+- Decoders are loaded only when a model needs them, so ordinary models open as fast as before. They are served from [`vendor/`](vendor/README.md), not CDNs.
+- The Content Security Policy now allows WebAssembly (`wasm-unsafe-eval`), which the decoders need. JavaScript `eval` is still blocked on the page.
+- If WebAssembly is blocked, Draco falls back to its plain-JavaScript decoder. Meshopt and KTX2 models explain that they need WebAssembly.
+- Opened straight from a file on disk, browsers block the decoders, so compressed models now explain that Paradigm needs to be opened from a web address instead of hanging.
+
 ## v3.03 - 2026-12-01
 
 ![If the browser cannot restore the 3D view, Paradigm offers a reload instead of a black screen](docs/screenshots/v3.03-view-recovery.png)

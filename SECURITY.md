@@ -13,7 +13,7 @@ Paradigm runs entirely in your browser:
 
 From **v3.03**:
 - **No third-party code at runtime.** three.js and JSZip are served from this repository ([`vendor/`](vendor/README.md)), with recorded sources and checksums, not from public CDNs.
-- **Content Security Policy.** Only Paradigm's own scripts can run, and the main script is allowed only by its exact SHA-256 hash. Scripts from other sites and injected inline scripts are blocked. Network access is limited to Paradigm's own site and the files you open (`blob:`/`data:` URLs). Plugins (`object-src`), `<base>` changes and form submissions are disabled.
+- **Content Security Policy.** Only Paradigm's own scripts can run, and the main script is allowed only by its exact SHA-256 hash. From v3.04, WebAssembly is allowed (`wasm-unsafe-eval`) for the compressed-model decoders; JavaScript `eval` stays blocked on the page. The Basis (KTX2) transcoder runs in a worker served from `vendor/`, which does not inherit the page's policy because its compiled code needs `new Function`. It only processes texture data and has no access to the page. Scripts from other sites and injected inline scripts are blocked. Network access is limited to Paradigm's own site and the files you open (`blob:`/`data:` URLs). Plugins (`object-src`), `<base>` changes and form submissions are disabled.
 - **No HTML from your files.** File names, material names and model data are always inserted as plain text, so a crafted file cannot inject code into the page.
 
 ## Supported versions
