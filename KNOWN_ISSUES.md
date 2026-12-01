@@ -4,7 +4,7 @@ Status as of v3.03. Limitations are listed here. Bugs and their fixes are logged
 
 ## Not yet verified
 - v2.00 has been tried by the maintainer. Wider testing on more iPhone and Android devices is still welcome.
-- Not yet tested on real iPhone and Android devices.
+- Tested on a real iPhone in Safari (v3.03): loads, renders and survives app switching and locking. Not yet tested on Android devices.
 - Not yet tested with a wide range of real-world FBX, GLB and UDIM texture sets.
 
 ## Limitations

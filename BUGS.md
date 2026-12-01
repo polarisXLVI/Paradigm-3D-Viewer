@@ -34,7 +34,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 **Fix.** Paradigm accepts the context loss so the browser can restore the view, and shows a message while it waits. On restore it rebuilds the reflection environment and refreshes every material. If the view isn't back within 6 seconds, a Reload button appears, and the library is kept.
 
-**Verified.** In headless Chrome with `WEBGL_lose_context`, the pixels after a lose-and-restore matched those before it exactly. Losing the context without restoring it showed the Reload banner after 6 seconds.
+**Verified.** In headless Chrome with `WEBGL_lose_context`, the pixels after a lose-and-restore matched those before it exactly. Losing the context without restoring it showed the Reload banner after 6 seconds. On a real iPhone (Safari), v3.03 loaded and kept working after switching apps and locking the phone. iOS did not drop the view in that test, so the recovery path itself is verified by simulation only.
 
 ---
 
