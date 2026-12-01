@@ -4,7 +4,7 @@ A web-based universal 3D viewer for desktop, iPhone and Android. Each version is
 
 **Try it now: https://polarisxlvi.github.io/Paradigm-3D-Viewer/**
 
-**Latest: v2.00** | [Open v2.00](versions/v2.00/) | [Open v1.02](versions/v1.02/) | [Open v1.01](versions/v1.01/)
+**Latest: v2.01** | [Open v2.01](versions/v2.01/) | [Open v2.00](versions/v2.00/) | [Open v1.02](versions/v1.02/) | [Open v1.01](versions/v1.01/)
 
 Supported formats: GLB, GLTF, FBX, OBJ, STL, PLY.
 
