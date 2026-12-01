@@ -1,6 +1,6 @@
 # Known issues and limitations
 
-Status as of v2.00. No confirmed bugs have been reported. Everything below is a limitation found by reading the code, or something not yet verified.
+Status as of v2.01. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
 
 ## Not yet verified
 - v2.00 has been tried by the maintainer. Wider testing on more iPhone and Android devices is still welcome.
@@ -8,13 +8,14 @@ Status as of v2.00. No confirmed bugs have been reported. Everything below is a 
 - Not yet tested with a wide range of real-world FBX, GLB and UDIM texture sets.
 
 ## Limitations
-- Library: stores the model file only (not separately added texture images), up to 200 MB per model, and is limited by the browser's storage quota. Sample cards have no preview image.
+- Library: stores the model and the files dropped with it, but not images added later with "Add textures". Limit 200 MB per model in total, and is limited by the browser's storage quota. Sample cards have no preview image.
 - Batch export needs the claude.ai download feature; elsewhere use the single image export.
 - Frame rate sets animation sampling up to 240 fps, but a screen shows at most its own refresh rate.
 - Red night and color-vision correction change the on-screen view only. Exported images are unaffected.
 - Draco and KTX2 compressed glTF files are not supported (those loaders are not included).
-- Multi-file `.gltf` models that reference external `.bin` or texture files are not supported. Use `.glb` or a self-contained `.gltf`.
-- FBX: external texture files are not read. Embedded textures may not display in every hosting environment (unverified).
+- Linked textures are found by file name only. Two different textures with the same file name in different folders cannot both be used.
+- FBX embedded textures may not display in every hosting environment (unverified).
+- "Match by name" needs the image file name to contain the material name (at least 3 letters). Otherwise the image goes to all materials; pick the material in "Apply to" instead.
 - Textures: PNG, JPG and WebP only. Each UDIM tile is capped at 2048 px and by the device's maximum texture size.
 - Roughness and metalness maps have no effect on materials that don't support them (for example the Phong materials FBX files usually use).
 - Vertices and edges are not drawn on rigged (skinned) meshes.
@@ -23,3 +24,7 @@ Status as of v2.00. No confirmed bugs have been reported. Everything below is a 
 - Image export is scaled down when it exceeds the device's graphics limits (about 16.7 megapixels).
 - "Save image" works as a direct download only on claude.ai. Elsewhere it shows the full image to press and hold or right-click.
 - Uses three.js r128 from the jsDelivr CDN, so an internet connection is required.
+
+## Fixed in v2.01
+- [#22](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/22) "Clear" in the Textures panel broke the 3D view in v1.01 to v2.00. Older version folders are kept unchanged.
+- [#21](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/21) Models with several texture files can now be fully textured.

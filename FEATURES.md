@@ -1,4 +1,10 @@
-# Features (v2.00)
+# Features (v2.01)
+
+## New in v2.01
+- Multi-texture models: drop or select the model with its texture images, `.mtl` and `.bin` files, or a whole folder. OBJ+MTL, multi-file glTF and FBX with external textures (including TGA) all load with each part textured.
+- Missing linked textures are named in a message.
+- Textures panel "Apply to": match images to materials by file name, apply to all materials, or pick one material.
+- The library remembers a model's linked files.
 
 ## New in v2.00
 - Home screen with a library carousel of previously opened models (kept in this browser), plus drag and drop.
@@ -8,7 +14,7 @@
 - Red night theme and color-vision correction for protanopia, deuteranopia and tritanopia.
 - Focal length changes no longer move the camera.
 
-Everything below is carried over from v1.02.
+Everything below is carried over from earlier versions.
 
 ## Loading
 - File picker and drag and drop for GLB, GLTF, FBX, OBJ, STL, PLY. Drop a model and its texture images together.

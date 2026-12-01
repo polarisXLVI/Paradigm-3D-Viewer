@@ -2,6 +2,24 @@
 
 Format: newest first. Version rules are in the README.
 
+## v2.01 - 2026-12-01
+
+### Added
+- Models with several texture images now load fully. Select or drop the model together with its textures (and its `.mtl` or `.bin` files), or drop the whole folder, and each part gets its own texture.
+  - OBJ: reads the `.mtl` file, so every material gets its own texture.
+  - Multi-file glTF: external `.bin` and texture files now load.
+  - FBX: external texture files load, including `.tga`.
+  - Texture paths from other computers (for example `C:\textures\body.png` or `textures/body.png`) are matched by file name.
+- If a texture the model refers to is missing, a message names it so you know what to add.
+- Textures panel: new "Apply to" setting. "Match by name" (the default) puts an image named after a material, such as `Face_basecolor.png`, on that part only. You can also pick "All materials" or one specific material.
+- Each material keeps its own UDIM layout.
+- The library now keeps a model's linked textures, MTL and BIN files, so reopening it brings the textures back.
+
+### Fixed
+- [#21](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/21) Models with several texture files can now be fully textured.
+- [#22](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/22) "Clear" in the Textures panel no longer breaks the 3D view. This bug was present since v1.01.
+- [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) Caught before release: OBJ + MTL failed to open in an early v2.01 build.
+
 ## v2.00 - 2026-12-01 (design update)
 
 ### Added
@@ -17,7 +35,7 @@ Format: newest first. Version rules are in the README.
 - Theme moved to the Appearance tab. The dock uses short view labels on phones.
 
 ### Fixed
-- Changing focal length no longer moves the camera. An optional "Dolly to keep subject size" setting restores the old behavior.
+- [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) Changing focal length no longer moves the camera. An optional "Dolly to keep subject size" setting restores the old behavior.
 
 ## v1.02 - 2026-12-01
 

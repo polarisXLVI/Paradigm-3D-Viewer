@@ -4,7 +4,7 @@ A web-based universal 3D viewer for desktop, iPhone and Android. Each version is
 
 **Try it now: https://polarisxlvi.github.io/Paradigm-3D-Viewer/**
 
-**Latest: v2.00** | [Open v2.00](versions/v2.00/) | [Open v1.02](versions/v1.02/) | [Open v1.01](versions/v1.01/)
+**Latest: v2.01** | [Open v2.01](versions/v2.01/) | [Open v2.00](versions/v2.00/) | [Open v1.02](versions/v1.02/) | [Open v1.01](versions/v1.01/)
 
 Supported formats: GLB, GLTF, FBX, OBJ, STL, PLY.
 
@@ -12,11 +12,12 @@ Supported formats: GLB, GLTF, FBX, OBJ, STL, PLY.
 
 | Version | Folder | Live on claude.ai |
 |---|---|---|
-| v2.00 (latest) | `versions/v2.00/` | https://claude.ai/artifact/METGXiWxyCUoyccBqbr5HR |
+| v2.01 (latest) | `versions/v2.01/` | (not on claude.ai) |
+| v2.00 | `versions/v2.00/` | https://claude.ai/artifact/METGXiWxyCUoyccBqbr5HR |
 | v1.02 | `versions/v1.02/` | https://claude.ai/artifact/265japVnDRcZ5PHB74Bxd3 |
 | v1.01 | `versions/v1.01/` | https://claude.ai/artifact/LckkR8ii8zcsrbhYijSbFU |
 
-Older versions are never deleted or overwritten. See [CHANGELOG.md](CHANGELOG.md), [FEATURES.md](FEATURES.md) and [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
+Older versions are never deleted or overwritten. See [CHANGELOG.md](CHANGELOG.md), [FEATURES.md](FEATURES.md), [KNOWN_ISSUES.md](KNOWN_ISSUES.md) and [BUGS.md](BUGS.md) (every bug found, its cause and its fix).
 
 ## Versioning rules
 
@@ -25,7 +26,7 @@ Older versions are never deleted or overwritten. See [CHANGELOG.md](CHANGELOG.md
 
 ## Run it
 
-- Locally: open `versions/v2.00/index.html` in a browser. It loads three.js from the jsDelivr CDN, so it needs an internet connection.
+- Locally: open `versions/v2.01/index.html` in a browser. It loads three.js from the jsDelivr CDN, so it needs an internet connection.
 - On GitHub Pages: Settings, Pages, deploy from branch `main`, folder `/ (root)`. The landing page `index.html` links every version.
 
 Note: the "Save image" button uses a claude.ai-only download feature. Anywhere else (including GitHub Pages) it falls back to showing the full-size image to press and hold, or right-click, to save.
@@ -40,5 +41,5 @@ Note: the "Save image" button uses a claude.ai-only download feature. Anywhere e
 
 1. Copy the latest folder, for example `versions/v1.02/` to `versions/v1.03/`.
 2. Edit the copy, and update the version label and the previous-version link inside it.
-3. Add the entry to `CHANGELOG.md`, `FEATURES.md` and `KNOWN_ISSUES.md`, and add a row to the table above.
+3. Add the entry to `CHANGELOG.md`, `FEATURES.md` and `KNOWN_ISSUES.md`, and add a row to the table above. Log every bug found, including ones caught before release, in `BUGS.md` and as a GitHub issue with the `bug` label.
 4. Add the link to `index.html`, then commit and push.
