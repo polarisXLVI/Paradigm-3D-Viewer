@@ -1,6 +1,6 @@
 # Known issues and limitations
 
-Status as of v3.00. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
+Status as of v3.01. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
 
 ## Not yet verified
 - v2.00 has been tried by the maintainer. Wider testing on more iPhone and Android devices is still welcome.
@@ -17,7 +17,10 @@ Status as of v3.00. Limitations are listed here. Bugs and their fixes are logged
 - FBX embedded textures may not display in every hosting environment (unverified).
 - "Match by name" needs the image file name to contain the material name (at least 3 letters). Otherwise the image goes to all materials; pick the material in "Apply to" instead.
 - Textures: PNG, JPG and WebP only. Each UDIM tile is capped at 2048 px and by the device's maximum texture size.
-- Roughness and metalness maps have no effect on materials that don't support them (for example the Phong materials FBX files usually use).
+- Specular maps only affect non-PBR (Phong) materials. On PBR materials, use Roughness or Glossiness instead. Once roughness, metalness or ORM maps upgrade a material to PBR, its specular map is no longer used.
+- Displacement moves the mesh's vertices, so it needs a densely subdivided mesh to show detail. On low-poly meshes, use Height as Bump.
+- Normal, emission and roughness channels have no effect on unlit (Basic) materials.
+- Glossiness is converted to roughness by inverting it. If both a roughness map and a gloss map are given for the same material, the one added last is used.
 - Vertices and edges are not drawn on rigged (skinned) meshes.
 - Edge counts are estimated (shown with `~`) above about 600,000 triangles.
 - Vertex dots keep a fixed pixel size, so they look smaller in 4K exports.
