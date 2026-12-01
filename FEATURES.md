@@ -1,4 +1,9 @@
-# Features (v3.03)
+# Features (v3.04)
+
+## New in v3.04
+- Opens compressed glTF and GLB models: Draco and Meshopt geometry, quantized meshes and KTX2 / Basis Universal textures.
+- Opens standalone Draco .drc files.
+- Shows a model's compression in the Model panel.
 
 ## New in v3.03
 - Libraries are served from the repository, not from CDNs, so Paradigm works offline and cannot be changed by a third party.

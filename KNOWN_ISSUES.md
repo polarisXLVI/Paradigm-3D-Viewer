@@ -1,6 +1,6 @@
 # Known issues and limitations
 
-Status as of v3.03. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
+Status as of v3.04. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
 
 ## Not yet verified
 - v2.00 has been tried by the maintainer. Wider testing on more iPhone and Android devices is still welcome.
@@ -12,7 +12,10 @@ Status as of v3.03. Limitations are listed here. Bugs and their fixes are logged
 - Batch export needs the claude.ai download feature; elsewhere use the single image export.
 - Frame rate sets animation sampling up to 240 fps, but a screen shows at most its own refresh rate.
 - Red night and color-vision correction change the on-screen view only. Exported images are unaffected.
-- Draco and KTX2 compressed glTF files are not supported (those loaders are not included).
+- Compressed models (Draco, KTX2) only open when Paradigm is opened from a web address such as the GitHub Pages site. Opened straight from a file on disk, browsers block the decoders; Paradigm says so. Meshopt-only models are not affected.
+- Meshopt and KTX2 need WebAssembly. Draco falls back to JavaScript where WebAssembly is blocked.
+- KTX2 only supports 2D textures, as in three.js r128: no cube maps or texture arrays.
+- Large KTX2 models take longer to open on devices without GPU texture compression support, because textures are converted on the device.
 - Linked textures are found by file name only. Two different textures with the same file name in different folders cannot both be used.
 - FBX embedded textures may not display in every hosting environment (unverified).
 - "Match by name" needs the image file name to contain the material name (at least 3 letters). Otherwise the image goes to all materials; pick the material in "Apply to" instead.
