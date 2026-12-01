@@ -1,4 +1,9 @@
-# Features (v2.01)
+# Features (v3.00)
+
+## New in v3.00
+- App icon for the browser tab and the iPhone and Android home screens, plus a logo in the top bar.
+- One consistent single-colour icon set throughout the interface. It follows every colour theme, including Red night.
+- The browser address-bar colour matches the theme.
 
 ## New in v2.01
 - Multi-texture models: drop or select the model with its texture images, `.mtl` and `.bin` files, or a whole folder. OBJ+MTL, multi-file glTF and FBX with external textures (including TGA) all load with each part textured.

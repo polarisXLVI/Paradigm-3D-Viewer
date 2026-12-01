@@ -2,6 +2,25 @@
 
 Format: newest first. Version rules are in the README.
 
+## v3.00 - 2026-12-01 (design update)
+
+### Added
+- [#26](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/26) Paradigm app icon: an isometric cube with a highlighted vertex.
+  - It appears as the browser tab icon, as the home-screen icon when the site is added to an iPhone or Android home screen, and as the logo in the top bar.
+  - Source files are in [`brand/`](brand/).
+- [#26](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/26) A new single-colour icon set replaces every emoji and symbol in the interface:
+  - top bar buttons
+  - settings tabs
+  - library cards
+  - play and pause
+  - close, previous and next
+  - checkbox ticks
+- The browser's address-bar colour follows the chosen theme, including Red night.
+
+### Changed
+- All icons follow one set of design rules: 24 px grid, 1.75 px round strokes, outline only, with small filled "vertex dots" as the one accent. They draw in the current theme's text colour, so they match Light, Dark, Red night and system themes everywhere. The rules are documented in [`brand/README.md`](brand/README.md).
+- The Open button now has an icon.
+
 ## v2.01 - 2026-12-01
 
 ### Added
