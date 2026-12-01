@@ -3,7 +3,7 @@
 Status as of v2.00. No confirmed bugs have been reported. Everything below is a limitation found by reading the code, or something not yet verified.
 
 ## Not yet verified
-- v2.00 was syntax-checked but has not been run in a browser or on devices by its author. Check the library, batch export, red night theme, color-vision correction and animation frame rate first.
+- v2.00 has been tried by the maintainer. Wider testing on more iPhone and Android devices is still welcome.
 - Not yet tested on real iPhone and Android devices.
 - Not yet tested with a wide range of real-world FBX, GLB and UDIM texture sets.
 

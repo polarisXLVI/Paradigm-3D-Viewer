@@ -2,6 +2,8 @@
 
 A web-based universal 3D viewer for desktop, iPhone and Android. Each version is a single HTML file with no build step.
 
+**Try it now: https://polarisxlvi.github.io/Paradigm-3D-Viewer/**
+
 **Latest: v2.00** | [Open v2.00](versions/v2.00/) | [Open v1.02](versions/v1.02/) | [Open v1.01](versions/v1.01/)
 
 Supported formats: GLB, GLTF, FBX, OBJ, STL, PLY.
@@ -27,6 +29,12 @@ Older versions are never deleted or overwritten. See [CHANGELOG.md](CHANGELOG.md
 - On GitHub Pages: Settings, Pages, deploy from branch `main`, folder `/ (root)`. The landing page `index.html` links every version.
 
 Note: the "Save image" button uses a claude.ai-only download feature. Anywhere else (including GitHub Pages) it falls back to showing the full-size image to press and hold, or right-click, to save.
+
+## Branches and releases
+
+- `main`: public releases only. GitHub Pages serves this branch.
+- `dev`: development. New work lands here first and is merged into `main` when it is ready.
+- Releases: each public version is tagged (for example `v2.00`) with its changelog and a downloadable copy.
 
 ## Adding a new version
 
