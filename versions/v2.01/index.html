@@ -282,7 +282,7 @@ function mgrFor(side){urls.forEach(u=>URL.revokeObjectURL(u));urls=[];const map=
 async function open(f,nk,side=[]){try{const e=ext(f.name),b=await f.arrayBuffer(),T=()=>new TextDecoder().decode(b),L=mgrFor(side);let o,an=[];
  if(e=='glb'||e=='gltf'){const g=await new Promise((ok,no)=>new THREE.GLTFLoader(L.m).parse(e=='gltf'?T():b,'',ok,no));o=g.scene;an=g.animations}
  else if(e=='obj'){const src=T(),ld=new THREE.OBJLoader(L.m),lib=(src.match(/^mtllib\s+(.+)$/m)||[])[1],mf=side.find(x=>ext(x.name)=='mtl'&&(!lib||base(x.name)==base(lib.trim())))||side.find(x=>ext(x.name)=='mtl');
-  if(mf){const mc=new THREE.MTLLoader(L.m).parse(await mf.text(),'');mc.setMaterialOptions({side:THREE.DoubleSide});mc.preload();ld.setMaterials(mc);L.used.add(base(mf.name))}
+  if(mf){const ml=new THREE.MTLLoader(L.m);ml.setMaterialOptions({side:THREE.DoubleSide});const mc=ml.parse(await mf.text(),'');mc.preload();ld.setMaterials(mc);L.used.add(base(mf.name))}
   o=ld.parse(src);o.traverse(x=>{if(x.isMesh){x.geometry.attributes.normal||x.geometry.computeVertexNormals();if(!mf)x.material=std()}})}
  else if(e=='fbx'){o=new THREE.FBXLoader(L.m).parse(b,'');an=o.animations||[]}
  else if(e=='stl'||e=='ply'){const g=e=='stl'?new THREE.STLLoader().parse(b):new THREE.PLYLoader().parse(b);g.attributes.normal||g.computeVertexNormals();o=new THREE.Mesh(g,std(g.attributes.color))}
