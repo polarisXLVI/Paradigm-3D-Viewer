@@ -2,6 +2,20 @@
 
 Format: newest first. Version rules are in the README.
 
+## v4.05 - 2026-12-02
+
+![Install instructions in the Open menu on iPhone](docs/screenshots/v4.05-install.png)
+
+### Added
+- [#56](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/56) **Installable app.** Paradigm installs to the home screen on iPhone, iPad and Android, and as an app on desktop Chrome and Edge. It opens full-screen without browser bars and **works offline**.
+  - **Always the latest version:** the app lives at [`app/`](app/), which always holds the newest release, so an installed Paradigm updates itself.
+  - **How to install:** "Install Paradigm as an app" in the Open menu. On iPhone and iPad the menu explains Share, then Add to Home Screen. Version pages link to the app, and the home page has an "Open the app" button.
+  - **Offline:** a service worker keeps the app and its libraries on the device. It fetches the newest page first when online, and caches the compressed-model decoders the first time they're used.
+
+### Changed
+- [#56](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/56) **Draws only when something changes.** The 3D view is no longer redrawn 60 times a second while nothing moves. It redraws instantly on any input, camera movement, animation, auto-rotate, highlight or newly loaded texture, and once a second otherwise. In a 5-second idle test the graphics card was asked to draw **5 frames instead of about 130**, which saves battery and heat on phones and laptops. With Performance stats on, Paradigm keeps drawing every frame so the numbers stay accurate.
+- `tools/make_app.py` builds `app/` from the latest version, and `tools/verify.py` now checks that `app/` matches it.
+
 ## v4.04 - 2026-12-02
 
 ![The new Privacy settings: stop saving models to the Library, and Clear Library](docs/screenshots/v4.04-privacy.png)

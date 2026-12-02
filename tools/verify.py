@@ -71,6 +71,23 @@ def check_page(rel):
             problems.append(f'{rel}: {url} needs crossorigin="anonymous" for its integrity check')
 
 
+def check_app(pages):
+    """app/ must be the newest version, built by tools/make_app.py."""
+    if not os.path.exists(os.path.join(ROOT, 'app', 'index.html')):
+        return
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    import make_app
+    newest = sorted((p.split(os.sep)[1] for p in pages), key=lambda v: tuple(int(x) for x in v[1:].split('.')))[-1]
+    app = open(os.path.join(ROOT, 'app', 'index.html'), encoding='utf-8').read()
+    if app != make_app.build(newest):
+        problems.append(f'app/index.html is not the latest version ({newest}); run: python3 tools/make_app.py {newest}')
+    sw = open(os.path.join(ROOT, 'app', 'sw.js'), encoding='utf-8').read()
+    if f"const VERSION = '{newest}';" not in sw:
+        problems.append(f'app/sw.js is not stamped with {newest}; run: python3 tools/make_app.py {newest}')
+    check_page(os.path.join('app', 'index.html'))
+    notes.append('app/ matches ' + newest)
+
+
 def main():
     check_vendor()
     pages = sorted(os.path.join('versions', v, 'index.html') for v in os.listdir(os.path.join(ROOT, 'versions'))
@@ -78,6 +95,7 @@ def main():
     for p in pages:
         check_page(p)
     notes.append(f'{len(pages)} versions checked')
+    check_app(pages)
     print('Paradigm security checks: ' + ', '.join(notes))
     if problems:
         print(f'\n{len(problems)} problem(s):')

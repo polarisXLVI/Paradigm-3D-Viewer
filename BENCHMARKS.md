@@ -11,6 +11,17 @@ Real-device results, kept so each version can be compared with the last. Newest 
 
 A frame rate of 60 (or 120 on fast screens) usually means the screen's refresh rate is the limit, not the device. From v4.03, the **GPU time** row shows how long the graphics card itself takes per frame, where the browser allows it, and **GPU limit** estimates how fast it could go.
 
+## v4.05: drawing on demand
+
+Torus knot, 900 × 600 view, headless Chrome with a software renderer, nothing moving for 5 seconds. Counted with the browser's own draw calls.
+
+| Version | Draw calls in 5 s idle | Frames |
+|---|---|---|
+| v4.04 | 266 | about 133 (every screen refresh) |
+| v4.05 | 10 | 5 (one per second) |
+
+When you drag, rotate, animate or hover a material, v4.05 draws every frame as before (32 draw calls in 0.6 s while dragging; 110 in 2 s with auto-rotate on).
+
 ## v4.02: Extreme tree (20,000,004 triangles)
 
 Default camera. Reported by the maintainer on 2 December 2026.

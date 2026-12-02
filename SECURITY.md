@@ -22,6 +22,9 @@ From **v4.04**:
 - **Library privacy.** In Settings, Privacy, you can stop saving opened models to the Library and clear the Library from this device.
 - **Automatic checks.** [`tools/verify.py`](tools/verify.py) runs on every push and pull request (GitHub Actions). It checks every vendored library against its recorded SHA-256, every version's inline script against the hash in its policy, and every script loaded from another site against its integrity hash.
 
+From **v4.05**:
+- **Service worker (installable app only).** The app at `app/` registers a service worker that caches Paradigm's own page, libraries and icons so the app opens offline. It only handles requests to Paradigm's own site, never other sites, and never stores your models; the Library stays in IndexedDB as before. The numbered version folders do not register one.
+
 ## Supported versions
 
 Security fixes go into the latest version. Older versions in `versions/` are otherwise kept unchanged for reference, with one exception: in v4.04, **v1.01 to v3.02** received a security patch (#49). They still load three.js and JSZip from public CDNs, but now:
