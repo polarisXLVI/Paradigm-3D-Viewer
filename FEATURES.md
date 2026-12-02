@@ -1,4 +1,8 @@
-# Features (v5.08)
+# Features (v5.09)
+
+## New in v5.09
+- A logo intro covers loading and fades out when the app is ready.
+
 
 ## New in v5.07
 - Turning the phone: the 3D view blurs while the interface slides out and back in around it.
