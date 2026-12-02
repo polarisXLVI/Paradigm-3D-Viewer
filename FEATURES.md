@@ -1,4 +1,8 @@
-# Features (v5.09)
+# Features (v5.10)
+
+## New in v5.10
+- Triceratops sample (animated); Ortho views lock rotation until tapped again.
+
 
 ## New in v5.09
 - A logo intro covers loading and fades out when the app is ready.

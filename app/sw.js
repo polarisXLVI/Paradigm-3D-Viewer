@@ -1,7 +1,7 @@
 // Paradigm service worker: lets the installed app open offline.
 // The page is fetched from the network first, so a new release shows as soon as you're online;
 // library files never change for a given path, so they are served from the cache.
-const VERSION = 'v5.09';
+const VERSION = 'v5.10';
 const CACHE = 'paradigm-' + VERSION;
 const CORE = [
   './', './index.html', './manifest.webmanifest',
@@ -37,9 +37,9 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;
-  const fixed = /\/(vendor|brand)\//.test(url.pathname);
+  const fixed = /\/(vendor|brand|samples)\//.test(url.pathname);
   if (fixed) {
-    // Libraries and icons: cache first. Decoders (Draco, Meshopt, KTX2) are cached the first time they are used.
+    // Libraries, icons and sample models: cache first. Decoders (Draco, Meshopt, KTX2) are cached the first time they are used.
     e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
       return res;
