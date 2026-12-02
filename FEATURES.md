@@ -1,4 +1,9 @@
-# Features (v5.13)
+# Features (v5.14)
+
+## New in v5.14
+- Turntable: spin the model or orbit the camera, anticlockwise or clockwise, at a constant speed (2 to 120 s per turn), with smooth start and stop and a pause while you drag.
+- Turntable video export, up to 4K at 240 fps, rendered frame by frame into a seamless loop: MP4 (H.264, HEVC, AV1), MOV (H.264, HEVC), WebM (VP9, AV1), MKV (H.264, HEVC), or PNG frames in a ZIP with transparency.
+
 
 ## New in v5.13
 - Mosasaurus sample (animated) and Fallen curved tree sample (2.7 million triangles, a real dense foliage model), with download progress and their creators credited.
