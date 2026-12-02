@@ -8,7 +8,7 @@ A web-based universal 3D viewer for desktop, iPhone and Android. Each version is
 
 **Install it: https://polarisxlvi.github.io/Paradigm-3D-Viewer/app/** (always the latest version; works offline)
 
-**Latest: v5.03** | [Open v5.03](versions/v5.03/) | [Open v5.02](versions/v5.03/) | [Open v5.01](versions/v5.03/) | [Open v5.00](versions/v5.00/) | [Open v4.05](versions/v4.05/) | [Open v4.04](versions/v4.04/) | [Open v4.03](versions/v4.03/) | [Open v4.02](versions/v4.02/) | [Open v4.01](versions/v4.01/) | [Open v4.00](versions/v4.00/) | [Open v3.05](versions/v3.05/) | [Open v3.04](versions/v3.04/) | [Open v3.03](versions/v3.03/) | [Open v3.02](versions/v3.02/) | [Open v3.01](versions/v3.01/) | [Open v3.00](versions/v3.00/) | [Open v2.01](versions/v2.01/) | [Open v2.00](versions/v2.00/) | [Open v1.02](versions/v1.02/) | [Open v1.01](versions/v1.01/)
+**Latest: v5.04** | [Open v5.04](versions/v5.04/) | [Open v5.03](versions/v5.04/) | [Open v5.02](versions/v5.04/) | [Open v5.01](versions/v5.04/) | [Open v5.00](versions/v5.00/) | [Open v4.05](versions/v4.05/) | [Open v4.04](versions/v4.04/) | [Open v4.03](versions/v4.03/) | [Open v4.02](versions/v4.02/) | [Open v4.01](versions/v4.01/) | [Open v4.00](versions/v4.00/) | [Open v3.05](versions/v3.05/) | [Open v3.04](versions/v3.04/) | [Open v3.03](versions/v3.03/) | [Open v3.02](versions/v3.02/) | [Open v3.01](versions/v3.01/) | [Open v3.00](versions/v3.00/) | [Open v2.01](versions/v2.01/) | [Open v2.00](versions/v2.00/) | [Open v1.02](versions/v1.02/) | [Open v1.01](versions/v1.01/)
 
 Supported formats: GLB, GLTF (including Draco, Meshopt and KTX2 compressed), FBX, OBJ, STL, PLY and Draco DRC.
 
@@ -16,7 +16,8 @@ Supported formats: GLB, GLTF (including Draco, Meshopt and KTX2 compressed), FBX
 
 | Version | Folder | Live on claude.ai |
 |---|---|---|
-| v5.03 (latest) | `versions/v5.03/` | (not on claude.ai) |
+| v5.04 (latest) | `versions/v5.04/` | (not on claude.ai) |
+| v5.03 | `versions/v5.03/` | (not on claude.ai) |
 | v5.02 | `versions/v5.02/` | (not on claude.ai) |
 | v5.01 | `versions/v5.01/` | (not on claude.ai) |
 | v5.00 | `versions/v5.00/` | (not on claude.ai) |
@@ -58,7 +59,7 @@ Older versions are never deleted or overwritten. The one exception was a securit
 
 ## Run it
 
-- Locally: from v5.00, serve the repository folder (for example `python3 -m http.server`, then open http://localhost:8000/versions/v5.03/), because browsers block ES modules from files on disk. v4.05 and earlier open straight from disk. From v3.03 the libraries come from the repo's `vendor/` folder, so no internet connection is needed. Security: see [SECURITY.md](SECURITY.md).
+- Locally: from v5.00, serve the repository folder (for example `python3 -m http.server`, then open http://localhost:8000/versions/v5.04/), because browsers block ES modules from files on disk. v4.05 and earlier open straight from disk. From v3.03 the libraries come from the repo's `vendor/` folder, so no internet connection is needed. Security: see [SECURITY.md](SECURITY.md).
 - On GitHub Pages: Settings, Pages, deploy from branch `main`, folder `/ (root)`. The landing page `index.html` links every version.
 
 Note: from v3.05, "Save image" and batch export download directly everywhere, including GitHub Pages. In v3.04 and earlier they used a claude.ai-only download feature; elsewhere "Save image" showed the full-size image to press and hold, or right-click, to save.

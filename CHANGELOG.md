@@ -2,6 +2,18 @@
 
 Format: newest first. Version rules are in the README.
 
+## v5.04 - 2026-12-02
+
+![Top: vertex dots in v4.05 and v5.04. Bottom: landscape phone with the stats in the side rail](docs/screenshots/v5.04-vertices-rail.png)
+
+### Fixed
+- [#72](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/72) **Vertices show everywhere again, as round dots.** From v5.00, whole areas of a model could lose their vertex dots, and the rest looked square. In three.js r151 and later, a point on a model with texture coordinates samples the dot image at the model's texture coordinate, not across the point. The vertex overlay now has its own geometry holding only the positions. It also draws each vertex once instead of once per triangle corner: about **6 times fewer points** to draw with Vertices on.
+
+### Changed
+- [#73](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/73) **Stats in the side rail on landscape phones.** The performance readout now sits stacked in the rail's free space, between the camera button and Settings, instead of over the model. On short screens (under 380 px tall) it shows frame rate and frame time only.
+- [#73](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/73) **Smooth rotation.** When a phone or tablet rotates, or a foldable opens or closes, the app fades out instantly and back in once the new layout has drawn. You no longer see the stretched view and the jumping layout in between. With reduced motion turned on in your device settings it switches without the fade.
+- [#73](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/73) **Display modes switch without a stutter.** After a model opens, Paradigm compiles the shaders for X-ray and Normals in the background (in parallel where the browser allows), so the first switch doesn't pause while the graphics card prepares them.
+
 ## v5.03 - 2026-12-02
 
 ![Landscape with the cut-out on the right, and portrait as an installed iPhone app](docs/screenshots/v5.03-safe-zones.png)

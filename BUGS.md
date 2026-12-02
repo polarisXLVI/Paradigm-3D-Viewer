@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#72](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/72) | Vertices missing on parts of models, drawn as squares | v5.00 to v5.03 | v5.04 | Fixed |
 | [#69](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/69) | iPhone: bottom bar cut off in portrait; name clipped by the screen corner in landscape | v5.02 (installed app on iPhone) | v5.03 | Fixed |
 | [#67](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/67) | Phones: empty strips around the 3D view in the installed app | v4.00 to v5.01 on iPhone (installed app) | v5.02 | Fixed |
 | [#63](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/63) | GPU memory shows NaN; phone header shows v4.05 | v5.00 dev build | v5.00 | Fixed before release |
@@ -29,6 +30,15 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #72: Vertices missing on parts of models, drawn as squares
+- **Found:** by the maintainer on iPhone with v5.03 (screenshots); reproduced in Chrome.
+- **Symptoms:** with Vertices on, whole areas of a model showed no dots (one tube of the torus knot, patches of the tree), and the dots that did show were square or ragged.
+- **Cause:** from three.js r151, when a points object's geometry has texture coordinates, each point samples its image at that coordinate instead of across the point. The vertex overlay shared the model's geometry, texture coordinates included, so most points sampled outside the round dot and were discarded by the alpha test. Missed when porting to r187 (#59): the pixel comparison used models without vertex dots on.
+- **Fix:** the vertex overlay gets its own geometry with only the positions, drawn without the index, so each vertex is one round dot (about 6 times fewer points than before).
+- **Verified:** the torus knot shows a dot at every vertex, matching v4.05; feature and compressed-model suites pass.
 
 ---
 
