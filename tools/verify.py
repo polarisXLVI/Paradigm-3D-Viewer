@@ -8,6 +8,9 @@ Fails (exit code 1) if:
      Content Security Policy (v3.03 and later, and the patched v1.01 to v3.02)
   3. a version loads a script from another site without a valid integrity hash,
      or has no Content Security Policy at all
+  4. an integrity hash written inside a page's script (v4.05 and later pin every
+     library and decoder file this way) doesn't match the vendored file
+  5. app/ is not the latest version, built by tools/make_app.py
 Uses only the Python standard library, so it runs anywhere, including GitHub Actions.
 """
 import base64, hashlib, os, re, sys
@@ -19,6 +22,7 @@ CDN = {
     'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/': 'vendor/jszip-3.10.1/',
 }
 problems, notes = [], []
+pinned_count = [0]
 
 
 def b64(algo, data):
@@ -57,6 +61,16 @@ def check_page(rel):
         h = b64('sha256', body.encode('utf-8'))
         if h not in pinned:
             problems.append(f'{rel}: inline script hash sha256-{h} is not in its policy (update the CSP after editing the script)')
+    # integrity hashes written inside the page's scripts (v4.05 and later): each must match its vendored file
+    for script in re.findall(r'<script>(.*?)</script>', t, re.S):
+        for f, h in re.findall(r"['\"]((?:three-r128|jszip-[0-9.]+)/[^'\"]+|(?:examples|classic|build)/[^'\"]+)['\"]\s*[:,]\s*['\"]sha384-([A-Za-z0-9+/=]+)['\"]", script):
+            local = 'vendor/' + (f if f.startswith(('three-r128/', 'jszip-')) else 'three-r128/' + f)
+            if not os.path.exists(os.path.join(ROOT, local)):
+                problems.append(f'{rel}: pins {f}, but {local} does not exist')
+            elif b64('sha384', open(os.path.join(ROOT, local), 'rb').read()) != h:
+                problems.append(f'{rel}: integrity hash for {f} does not match {local}')
+            else:
+                pinned_count[0] += 1
     for tag in re.findall(r'<script\b[^>]*\bsrc="https?://[^"]+"[^>]*>', t):
         url = re.search(r'src="([^"]+)"', tag).group(1)
         integ = re.search(r'integrity="sha384-([^"]+)"', tag)
@@ -95,6 +109,7 @@ def main():
     for p in pages:
         check_page(p)
     notes.append(f'{len(pages)} versions checked')
+    notes.append(f'{pinned_count[0]} in-page integrity hashes checked')
     check_app(pages)
     print('Paradigm security checks: ' + ', '.join(notes))
     if problems:

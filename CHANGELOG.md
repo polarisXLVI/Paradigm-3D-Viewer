@@ -16,6 +16,12 @@ Format: newest first. Version rules are in the README.
 - [#56](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/56) **Draws only when something changes.** The 3D view is no longer redrawn 60 times a second while nothing moves. It redraws instantly on any input, camera movement, animation, auto-rotate, highlight or newly loaded texture, and once a second otherwise. In a 5-second idle test the graphics card was asked to draw **5 frames instead of about 130**, which saves battery and heat on phones and laptops. With Performance stats on, Paradigm keeps drawing every frame so the numbers stay accurate.
 - `tools/make_app.py` builds `app/` from the latest version, and `tools/verify.py` now checks that `app/` matches it.
 
+### Security
+- [#58](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/58) **Every library file is pinned.** The page now pins all 28 library and decoder files it loads: three.js, the loaders, JSZip, and the Draco, Meshopt and KTX2/Basis decoders, including their WebAssembly and worker files. It uses Subresource Integrity hashes in its own locked-down script. A changed file is refused, and Paradigm says a library file failed its integrity check instead of running it. Opened straight from disk, where browsers can't check integrity, the files still load as before.
+- [#58](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/58) **Checked against the official releases.** A new check downloads three.js r128 and JSZip 3.10.1 from their official GitHub repositories at pinned commits, and fails if any vendored file differs. 24 of 28 files are byte-for-byte identical; the 4 deliberately changed `classic/` builds are flagged for review. Because this anchor lives outside Paradigm's repository, swapping a file and its checksum together no longer passes. It runs on every push, every pull request and weekly.
+- [#58](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/58) **Live-site monitor.** Daily, after deployments and on demand, every library, page and app file on GitHub Pages is compared with `main`. This catches tampering in the deployment step.
+- [#58](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/58) The GitHub Action used by the checks is pinned to an exact commit, not a movable tag.
+
 ## v4.04 - 2026-12-02
 
 ![The new Privacy settings: stop saving models to the Library, and Clear Library](docs/screenshots/v4.04-privacy.png)

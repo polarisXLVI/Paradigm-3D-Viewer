@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Compare Paradigm's vendored libraries with the official upstream sources.
+
+Run from the repository root:  python3 tools/verify_upstream.py
+
+tools/verify.py checks the vendored files against checksums kept in this repository.
+That can't catch someone who can change the repository itself: they could swap a file
+and update its checksum together. This check uses an anchor outside the repository,
+the libraries' own GitHub repositories at pinned commits. It downloads the official
+files with git and fails if any vendored file is not byte-for-byte identical.
+
+The four files in vendor/three-r128/classic/ are deliberately changed builds (see
+vendor/README.md), so they can't match upstream. For those it checks that the upstream
+files they were made from still match, and lists them so a reviewer knows they need
+reading rather than a byte comparison.
+Needs git and network access (GitHub Actions has both). Uses only the standard library.
+"""
+import hashlib, os, subprocess, sys, tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Official sources, pinned to the exact commit each release tag pointed to when vendored.
+SOURCES = {
+    'three-r128': ('https://github.com/mrdoob/three.js.git', 'r128', 'd4aa9e00ea29808534a3e082f602c544e5f2419c', ''),
+    'jszip-3.10.1': ('https://github.com/Stuk/jszip.git', 'v3.10.1', '0f2f1e4d0509514417db83fe5b86bde90e0ffe8d', 'dist/'),
+}
+# Changed builds and the upstream files they were made from.
+DERIVED = {
+    'three-r128/classic/KTX2Loader.js': ['examples/jsm/loaders/KTX2Loader.js'],
+    'three-r128/classic/ktx-parse.js': ['examples/jsm/libs/ktx-parse.module.js'],
+    'three-r128/classic/zstddec.js': ['examples/jsm/libs/zstddec.module.js'],
+    'three-r128/classic/basis_worker.js': ['examples/js/loaders/BasisTextureLoader.js', 'examples/js/libs/basis/basis_transcoder.js'],
+}
+
+
+def git(*args, cwd=None):
+    return subprocess.run(['git', *args], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
+
+
+def fetch(url, commit, paths, into):
+    git('init', '-q', into)
+    git('remote', 'add', 'origin', url, cwd=into)
+    git('sparse-checkout', 'set', '--no-cone', *['/' + p for p in paths], cwd=into)
+    git('fetch', '-q', '--depth', '1', '--filter=blob:none', 'origin', commit, cwd=into)
+    git('-c', 'advice.detachedHead=false', 'checkout', '-q', 'FETCH_HEAD', cwd=into)
+    return git('rev-parse', 'HEAD', cwd=into)
+
+
+def sha(path):
+    return hashlib.sha256(open(path, 'rb').read()).hexdigest()
+
+
+def main():
+    problems, ok, derived_seen = [], 0, 0
+    for lib, (url, tag, commit, prefix) in SOURCES.items():
+        base = os.path.join(ROOT, 'vendor', lib)
+        files = sorted(os.path.relpath(os.path.join(d, f), base).replace(os.sep, '/')
+                       for d, _, fs in os.walk(base) for f in fs if f.endswith(('.js', '.wasm')))
+        direct = [f for f in files if f'{lib}/{f}' not in DERIVED]
+        sources = sorted({s for k, v in DERIVED.items() if k.startswith(lib + '/') for s in v})
+        with tempfile.TemporaryDirectory() as tmp:
+            head = fetch(url, commit, [prefix + f for f in direct] + sources, tmp)
+            if head != commit:
+                problems.append(f'{lib}: fetched {head}, expected pinned commit {commit}')
+            try:
+                tagged = git('ls-remote', url, f'refs/tags/{tag}^{{}}') or git('ls-remote', url, f'refs/tags/{tag}')
+                if tagged and not tagged.startswith(commit):
+                    print(f'note: upstream tag {tag} now points to {tagged.split()[0]}; checked against the pinned commit {commit}')
+            except subprocess.CalledProcessError:
+                pass
+            for f in direct:
+                up = os.path.join(tmp, prefix + f)
+                if not os.path.exists(up):
+                    problems.append(f'vendor/{lib}/{f}: not found upstream at {prefix + f} ({tag})')
+                elif sha(up) != sha(os.path.join(base, f)):
+                    problems.append(f'vendor/{lib}/{f}: differs from the official {tag} file')
+                else:
+                    ok += 1
+            for s in sources:
+                if not os.path.exists(os.path.join(tmp, s)):
+                    problems.append(f'{lib}: upstream source {s} for a changed build is missing')
+            derived_seen += sum(1 for k in DERIVED if k.startswith(lib + '/') and os.path.exists(os.path.join(ROOT, 'vendor', k)))
+    print(f'Upstream check: {ok} vendored files identical to the official releases.')
+    print(f'{derived_seen} changed builds (vendor/three-r128/classic/) are not byte-comparable; review them by reading vendor/README.md.')
+    if problems:
+        print(f'\n{len(problems)} problem(s):')
+        for p in problems:
+            print(' - ' + p)
+        sys.exit(1)
+    print('All upstream checks passed.')
+
+
+if __name__ == '__main__':
+    main()

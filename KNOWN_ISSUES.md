@@ -9,6 +9,9 @@ Status as of v4.05. Limitations are listed here. Bugs and their fixes are logged
 - Not yet tested with a wide range of real-world FBX, GLB and UDIM texture sets.
 
 ## Limitations
+- Integrity pinning applies when Paradigm is opened from a web address, including the installed app. Opened straight from a file on disk, browsers can't check integrity, so the library files load unchecked; they are your own copies there.
+- Versions v3.03 to v4.04 load the same vendored files without integrity hashes in the page. The upstream and live-site checks still cover the files themselves.
+- three.js is r128 (March 2021); the current release is r186 or later. Upgrading is tracked in [#59](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/59).
 - Installing: only the app at `app/` can be installed, not the numbered version folders. Firefox on desktop can't install web apps. On iPhone and iPad installing is manual (Share, then Add to Home Screen), because Apple offers no install button to websites.
 - Offline: the compressed-model decoders (Draco, Meshopt, KTX2) are only available offline after they've been used once while online.
 - Drawing on demand: if something changes in the view without any input or texture load, it can take up to a second to appear. Turning on Performance stats keeps the view drawing every frame.

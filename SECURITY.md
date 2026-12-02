@@ -25,6 +25,15 @@ From **v4.04**:
 From **v4.05**:
 - **Service worker (installable app only).** The app at `app/` registers a service worker that caches Paradigm's own page, libraries and icons so the app opens offline. It only handles requests to Paradigm's own site, never other sites, and never stores your models; the Library stays in IndexedDB as before. The numbered version folders do not register one.
 
+- **Dependency integrity.** Every library and decoder file is pinned in the page with a Subresource Integrity hash, so a changed file is refused. The vendored files are compared with the official three.js and JSZip repositories at pinned commits on every change and weekly (`tools/verify_upstream.py`). The live site is compared with `main` daily and after deployments (`tools/verify_live.py`). See [vendor/README.md](vendor/README.md).
+
+### What this protects against, and what it doesn't
+
+- **Protected:** a library file swapped on its own, whether in the repository, in the deployment, or by anything between GitHub Pages and you. The browser refuses it, and the checks fail.
+- **Protected:** a file and its checksum changed together in this repository. The upstream check compares with the official sources, which live outside it.
+- **Made visible, not prevented:** someone with full write access to this repository changing a page, its pinned hashes and the checks all at once. Branch protection with required checks, and two-factor authentication on accounts with write access, are the defence there. The live-site check and the pull-request history make such a change visible.
+- The service worker script (`app/sw.js`) can't carry an integrity hash, because browsers fetch it themselves. It only caches Paradigm's own files.
+
 ## Supported versions
 
 Security fixes go into the latest version. Older versions in `versions/` are otherwise kept unchanged for reference, with one exception: in v4.04, **v1.01 to v3.02** received a security patch (#49). They still load three.js and JSZip from public CDNs, but now:

@@ -1,21 +1,56 @@
 name: Security checks
 
-# Verifies vendored library checksums, each version's script fingerprint in its
-# Content Security Policy, and integrity hashes on scripts loaded from other sites.
+# verify    every push and pull request: vendored checksums, each page's script fingerprints,
+#           every integrity hash, and app/ being the latest version
+# upstream  every push and pull request, and weekly: vendored libraries are byte-for-byte the
+#           official three.js and JSZip releases (an anchor outside this repository)
+# live      after each GitHub Pages deployment, daily, and on demand: the live site serves
+#           exactly what is in main (catches tampering in the deployment step)
 on:
   push:
     branches: [main, dev]
   pull_request:
+  schedule:
+    - cron: '17 3 * * *'
+  deployment_status:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   verify:
+    if: github.event_name == 'push' || github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0, pinned to its exact commit
         with:
           persist-credentials: false
       - name: Run tools/verify.py
         run: python3 tools/verify.py
+
+  upstream:
+    if: github.event_name != 'deployment_status'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0, pinned to its exact commit
+        with:
+          persist-credentials: false
+      - name: Compare vendored libraries with the official releases
+        run: python3 tools/verify_upstream.py
+
+  live:
+    if: >-
+      github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'deployment_status' && github.event.deployment_status.state == 'success')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0, pinned to its exact commit
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Wait for the site's cache to refresh
+        if: github.event_name == 'deployment_status'
+        run: sleep 120
+      - name: Compare the live site with main
+        run: python3 tools/verify_live.py

@@ -44,6 +44,14 @@ Older versions are never deleted or overwritten. The one exception was a securit
 
 `app/` is the installable copy of the latest version, with a web app manifest and a service worker for offline use. After adding a new version folder, rebuild it with `python3 tools/make_app.py vX.XX`; `tools/verify.py` (run on every push) fails if `app/` is out of date.
 
+## Checks
+
+| Script | What it checks | When it runs |
+|---|---|---|
+| `tools/verify.py` | Vendored checksums, every page's script fingerprints and integrity hashes, `app/` up to date | Every push and pull request |
+| `tools/verify_upstream.py` | Vendored libraries are byte-for-byte the official three.js and JSZip releases | Every push and pull request, and weekly |
+| `tools/verify_live.py` | The live site serves exactly what is in `main` | After deployments, daily, and on demand |
+
 ## Run it
 
 - Locally: open `versions/v4.05/index.html` in a browser. From v3.03 the libraries come from the repo's `vendor/` folder, so it works offline. Security: see [SECURITY.md](SECURITY.md).
