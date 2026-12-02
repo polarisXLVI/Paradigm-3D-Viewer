@@ -2,6 +2,18 @@
 
 Format: newest first. Version rules are in the README.
 
+## v5.13 - 2026-12-02
+
+![The two new samples, rendered in Paradigm: the Mosasaurus by DailyArt and the Fallen Curved Tree by saeed khalili](docs/screenshots/v5.13-samples.png)
+
+### Added
+- [#86](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/86) **Mosasaurus sample.** A fully animated mosasaurus by DailyArt (CC BY-NC 4.0) swims into the samples menu and the library. Textures re-encoded as JPEG: 18.7 MB down to 8.3 MB, same look.
+- [#92](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/92) **Fallen Curved Tree sample: a real 2.7-million-triangle foliage model.** By saeed khalili (CC BY 4.0), with 36 meshes and alpha-blended leaves. It's the perfect real-world stress test for detail levels.
+  - **Shrunk to fit:** the original is 133.7 MB, over GitHub's file limit. It's repacked to **54.8 MB** with no change to its shape or textures: tangents removed (normal maps still work, computed while drawing), positions, normals and texture coordinates stored as compact integers (KHR_mesh_quantization), and 16-bit triangle lists.
+  - Samples over 4 MB now show **download progress**.
+- [#92](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/92) **Credits, built in.** Every sample names its creator and licence when it opens. The **Info panel** now shows **Title, Author, Licence and Source** for any model whose file includes them, which every Sketchfab download does. Addresses become links that open in a new tab; everything else is shown as plain text.
+- Full credits, licence links and the changes made to each sample are in [samples/README.md](samples/README.md).
+
 ## v5.12 - 2026-12-02
 
 ![A 1.5-million-triangle terrain test seen from close to the ground: detail levels off (left, 1,539,400 triangles drawn) and v5.12 clusters (right, 512,074), looking the same](docs/screenshots/v5.12-detail-clusters.png)
