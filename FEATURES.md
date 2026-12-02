@@ -1,4 +1,7 @@
-# Features (v5.00)
+# Features (v5.01)
+
+## New in v5.01
+- Accurate colours: three.js colour management, so material, sample and picked colours show as designed.
 
 ## New in v5.00
 - three.js r187, the current release (from r128): every loader and decoder is the 2026 version, loaded as ES modules and pinned by integrity.
