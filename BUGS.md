@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#67](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/67) | Phones: empty strips around the 3D view in the installed app | v4.00 to v5.01 on iPhone (installed app) | v5.02 | Fixed |
 | [#63](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/63) | GPU memory shows NaN; phone header shows v4.05 | v5.00 dev build | v5.00 | Fixed before release |
 | [#62](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/62) | Lighting and shading differ from v4.05 after the three.js r187 port | v5.00 dev build | v5.00 | Fixed before release |
 | [#61](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/61) | Draco and KTX2 decoders fail after the three.js r187 port | v5.00 dev build | v5.00 | Fixed before release |
@@ -27,6 +28,15 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #67: Phones: empty strips around the 3D view in the installed app
+- **Found:** by the maintainer on an iPhone 17 Pro Max, installed app, v5.01, in both landscape orientations and in portrait.
+- **Symptoms:** a black strip down the right edge and along the bottom in landscape, a wide band before the button rail, and a tall black strip at the bottom in portrait.
+- **Cause:** the layout padded the whole page by the safe areas (the screen's rounded corners, cut-out and home indicator), so the 3D view stopped short of the edges. iPhones report the same safe area on both sides in landscape, so the side without a cut-out was padded too. Installed on iPhone, iOS can also give the page a smaller area than the screen.
+- **Fix:** the 3D view runs to the screen edges and only the controls keep clear of the safe areas. In landscape the rail moves to the cut-out's side (from the safe areas on Android, from the rotation on iPhone), and the other side runs edge to edge. Installed on iPhone, the app sizes itself to the screen when iOS reports a smaller area.
+- **Verified:** in Chrome with simulated iPhone safe areas, in both landscape orientations and portrait. The landscape view is about 10% wider. To confirm on a real iPhone after release.
 
 ---
 

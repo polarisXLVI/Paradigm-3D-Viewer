@@ -2,6 +2,17 @@
 
 Format: newest first. Version rules are in the README.
 
+## v5.02 - 2026-12-02
+
+![Landscape with the camera cut-out on the left and on the right, and portrait: the 3D view now reaches the screen edges](docs/screenshots/v5.02-edge-to-edge.png)
+
+### Changed
+- [#67](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/67) **Edge-to-edge 3D view on phones.** The view now runs under the home indicator and to the screen edges. Only the buttons stay clear of them. In landscape the view is about 10% wider than before.
+- [#67](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/67) **The button rail follows the camera cut-out.** In landscape, Paradigm detects which side the cut-out (notch or Dynamic Island) is on and puts the rail there, where the space can't show the 3D view anyway. The other side runs edge to edge. Rotate the phone and the rail moves with it. On Android the cut-out side comes from the screen's safe area; on iPhone, which reports both sides the same, it comes from the rotation.
+
+### Fixed
+- [#67](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/67) Installed on iPhone, black strips could remain at the bottom (portrait) or on the right and bottom (landscape). Where iOS gives the app a smaller area than the screen, Paradigm now sizes itself to the full screen.
+
 ## v5.01 - 2026-12-02
 
 ![v5.00 (left) and v5.01 (right): sample colours as designed, glTF models unchanged](docs/screenshots/v5.01-colour.png)
