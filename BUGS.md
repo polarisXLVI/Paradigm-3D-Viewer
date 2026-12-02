@@ -13,6 +13,9 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#63](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/63) | GPU memory shows NaN; phone header shows v4.05 | v5.00 dev build | v5.00 | Fixed before release |
+| [#62](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/62) | Lighting and shading differ from v4.05 after the three.js r187 port | v5.00 dev build | v5.00 | Fixed before release |
+| [#61](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/61) | Draco and KTX2 decoders fail after the three.js r187 port | v5.00 dev build | v5.00 | Fixed before release |
 | [#49](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/49) | Old versions load CDN scripts with no integrity check and no script lockdown | v1.01 to v3.02 | v4.04 (patched in place) | Fixed |
 | [#46](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/46) | Phone: stats readout covers the vertex and edge settings | v4.00 to v4.02 on touch screens | v4.03 | Fixed |
 | [#43](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/43) | iPhone landscape: double gap on the left of the button rail | v4.00 on iPhone (Chrome) | v4.01 | Fixed |
@@ -24,6 +27,28 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #63: GPU memory shows NaN; phone header shows v4.05
+- **Found:** testing v5.00 before release.
+- **Symptoms:** Performance stats showed "GPU mem ≈ NaN KB". On phones, the header under the model name said "Paradigm v4.05".
+- **Cause:** in three.js r187 the size of a render-target texture (the environment map) is in `texture.source.data`, not `texture.image`. The compact header has a second version label that the port missed.
+- **Fix:** read the size from either place; updated the label.
+
+## #62: Lighting and shading differ from v4.05 after the three.js r187 port
+- **Found:** comparing v5.00 with v4.05 pixel by pixel, before release.
+- **Symptoms:** scenes got darker once Brightness was touched. OBJ and FBX models were lit by the environment (r128 never did that) and still glowed with Brightness at 0. Warnings: `'skinning' is not a property of THREE.MeshBasicMaterial`.
+- **Cause:** r155 moved to physical light units; the light constructors were scaled by π, but the Brightness control still set the old values. In recent three.js the scene environment also lights Phong and Lambert materials, and its strength is set per scene, overriding each material's own. The `skinning` and `morphTargets` material flags were removed in r129.
+- **Fix:** Brightness scales by π too. Environment strength is set per draw: PBR materials follow Brightness, non-PBR ones get none, as in v4.05. Removed the obsolete flags.
+- **Verified:** the feature suites' pixel readings match v4.05 to within 1 to 3 levels.
+
+## #61: Draco and KTX2 decoders fail after the three.js r187 port
+- **Found:** running the compressed-model tests on the first v5.00 build.
+- **Symptoms:** Draco models: "the file examples/jsm/libs/draco/gltf/../../vendor/… is not on the list of verified files". Meshopt + KTX2 models: a Content Security Policy violation (`unsafe-eval`), and textures didn't transcode.
+- **Cause:** r187's DRACOLoader passes the full decoder URL to `_loadLibrary`, where r128 passed only the file name. r187's KTX2Loader starts its transcoder from a `blob:` worker, which inherits the page's strict policy, and the transcoder evaluates code.
+- **Fix:** the Draco loader accepts both forms. The KTX2 worker is generated ahead of time (`tools/make_basis_worker.mjs`), pinned by integrity, and rebuilt and compared byte for byte by the upstream check.
+- **Verified:** Duck, CesiumMan, LittlestTokyo, bunny.drc, facecap and coffeemat open with no policy violations; tampering with any decoder file is refused with a message.
 
 ---
 

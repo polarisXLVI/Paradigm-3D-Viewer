@@ -2,6 +2,34 @@
 
 Format: newest first. Version rules are in the README.
 
+## v5.00 - 2026-12-02
+
+![Paradigm v5.00 running three.js r187: LittlestTokyo, a Draco-compressed animated glTF](docs/screenshots/v5.00-three-r187.png)
+
+A new engine. Paradigm now runs on **three.js r187**, the current release, up from r128 (March 2021): more than five years of rendering, loader and security work. Models look the same as in v4.05; underneath, almost everything is new.
+
+### Changed
+- [#59](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/59) **three.js r128 to r187.** Every loader (glTF, FBX, OBJ, MTL, STL, PLY, TGA), the camera controls and the Draco, Meshopt and KTX2/Basis decoders are the r187 versions.
+  - **Same look:** lighting was converted to r187's physical light units, and colours are used exactly as before, so models render as in v4.05. Measured pixel by pixel across the test suites, readings match v4.05 to within 1 to 3 levels out of 255.
+  - **Loaded as modules:** three.js arrives as ES modules through an import map, the modern way it is published. Each file loads once, in parallel, and the decoders only when a model needs them.
+  - **Timer** replaces the old Clock, so animations don't jump after the tab was in the background.
+- **More glTF features open:** models that need clearcoat, sheen, iridescence, transmission, volume, IOR, specular, anisotropy, dispersion, emissive strength, KHR animation pointers, GPU instancing, bump maps, AVIF textures or the new KHR Meshopt compression now open with those features.
+- **Ambient occlusion maps on OBJ and FBX models now darken as they should.** r128 needed a second UV set for them; r187 uses the model's UVs.
+- **Rigged models are framed correctly:** the bounding box now follows the posed skeleton, so a model whose bones move it away from its mesh is centred.
+
+### Removed
+- **Opening a version straight from a file on disk.** Browsers block ES modules on `file://`, so v5.00 explains this and links to the website. To use Paradigm offline, install the app. Older versions still open from disk.
+- glTF models that *require* `KHR_materials_pbrSpecularGlossiness` (an archived extension that three.js dropped in r147) are refused with a message. Models that only *use* it open with standard materials.
+
+### Security
+- [#59](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/59) Every three.js module is pinned by an integrity hash in the page's import map, and the import map itself is pinned by the Content Security Policy. The decoder files (WebAssembly and the KTX2 worker) are pinned in the page's script as before. In total 31 files are pinned.
+- If a library file fails its integrity check, Paradigm now stops with a clear full-screen message instead of a broken page.
+- The upstream check now also downloads three.js r187 at its release commit and compares all 30 vendored r187 files byte for byte. The KTX2 worker, the one generated file, is rebuilt from the official files by [`tools/make_basis_worker.mjs`](tools/make_basis_worker.mjs) and compared byte for byte too. Unlike the four r128 `classic/` builds, nothing in r187 needs reading by hand.
+- [`tools/verify.py`](tools/verify.py) checks import maps: every module must be pinned, and every hash must match. New [`tools/csp.py`](tools/csp.py) re-pins a page's inline scripts.
+
+### Fixed before release
+- [#61](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/61) Draco and KTX2 decoders failed in the first port. [#62](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/62) Lighting and shading differed from v4.05. [#63](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/63) GPU memory showed NaN; the phone header showed v4.05. See [BUGS.md](BUGS.md).
+
 ## v4.05 - 2026-12-02
 
 ![Install instructions in the Open menu on iPhone](docs/screenshots/v4.05-install.png)
