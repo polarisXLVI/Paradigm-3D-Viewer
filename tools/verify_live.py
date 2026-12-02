@@ -16,10 +16,10 @@ BASE = (sys.argv[1] if len(sys.argv) > 1 else 'https://polarisxlvi.github.io/Par
 
 def files():
     out = ['index.html']
-    for top in ('vendor', 'versions', 'app', 'brand'):
+    for top in ('vendor', 'versions', 'app', 'brand', 'samples'):
         for d, _, fs in os.walk(os.path.join(ROOT, top)):
             for f in fs:
-                if f.endswith(('.js', '.wasm', '.html', '.webmanifest', '.svg', '.png')):
+                if f.endswith(('.js', '.wasm', '.html', '.webmanifest', '.svg', '.png', '.glb', '.jpg')):
                     out.append(os.path.relpath(os.path.join(d, f), ROOT).replace(os.sep, '/'))
     return sorted(out)
 

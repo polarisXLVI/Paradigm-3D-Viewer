@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#85](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/85) | Samples menu cut off on phones; Android repaints the colours | v4.00 to v5.09 | v5.10 | Fixed |
 | [#82](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/82) | Rotation sometimes stutters; Extreme tree warning is an unreadable oval | v5.04 to v5.07 (stutter), v4.02 to v5.07 (warning) | v5.08 | Fixed |
 | [#77](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/77) | Landscape, rail on the right: stats stretch across the pills; slide animations look like glitches | v5.05 | v5.06 | Fixed |
 | [#72](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/72) | Vertices missing on parts of models, drawn as squares | v5.00 to v5.03 | v5.04 | Fixed |
@@ -41,6 +42,15 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 - **Cause:** a v5.03 rule (#69) pinned the stats 30 px from the left on that side to clear the rounded corner. v5.05 added a right-hand position but the older, later rule still set the left one, so the bar spanned both. The slides started after the blur had cleared, so the layout seemed to move by itself.
 - **Fix:** the old rule now applies only to the vertex settings card. With Settings open, the stats drop below the pills. The slide-in animations are removed; only the blur remains.
 - **Verified:** in Chrome with simulated iPhone safe areas, both landscape sides, with Settings open and closed: the stats sit right of the pills and never overlap them.
+
+---
+
+## #85: Samples menu cut off on phones; Android repaints the colours
+- **Found:** by the maintainer on an iPhone (Safari) and an Android phone (Chrome), landscape.
+- **Symptoms:** the menu next to Open ran past the bottom of the screen, cutting off its text and the install button. On Android the pills turned navy and the buttons grey.
+- **Cause:** the menu had no height limit or scrolling. The page declared only a light colour scheme, so Chrome's automatic dark mode for websites repainted its light theme.
+- **Fix:** the menu is limited to the screen and scrolls; the page declares `color-scheme: light dark`.
+- **Verified:** on a 932 × 340 landscape screen the menu ends 10 px above the bottom and scrolls (467 px of content in 318 px).
 
 ---
 

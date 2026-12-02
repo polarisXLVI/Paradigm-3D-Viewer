@@ -2,6 +2,20 @@
 
 Format: newest first. Version rules are in the README.
 
+## v5.10 - 2026-12-02
+
+![The triceratops sample; Ortho with Front locked (a drag pans); Ortho free (a drag rotates)](docs/screenshots/v5.10-ortho-triceratops.png)
+
+### Added
+- [#86](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/86) **Triceratops sample.** An animated triceratops skeleton with six animations (idle, rise, roar, roar to walk, walk, fall) by Zacxophone (CC0), in the menu next to Open and in the library. Samples load on demand from the new `samples/` folder, are never saved to your library, and are cached by the installed app. Credits are in [samples/README.md](samples/README.md).
+
+### Changed
+- [#86](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/86) **Orthographic views hold still.** In Ortho, choosing Front, Back, Left, Right, Top or Bottom locks that view: the button lights up, dragging pans and pinching or scrolling zooms, and nothing rotates. Tap the lit view again, choose Iso or Persp, or reset to rotate freely. Ortho with no view selected rotates as before, and views in Persp never lock. Keys 1 to 3 lock in Ortho as well.
+
+### Fixed
+- [#85](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/85) **The samples menu no longer runs off the screen** on phones (iPhone and Android). It's limited to the screen and scrolls.
+- [#85](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/85) **Android no longer repaints Paradigm's colours.** The page now declares its own light and dark themes, so Chrome's automatic dark mode for websites leaves it alone.
+
 ## v5.09 - 2026-12-02
 
 ![The logo intro while Paradigm loads, then the app, in dark and light mode](docs/screenshots/v5.09-intro.png)
