@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#90](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/90) | Detail levels stay on the graphics card after opening another model | v5.11 | v5.12 | Fixed (v5.12 in testing) |
 | [#85](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/85) | Samples menu cut off on phones; Android repaints the colours | v4.00 to v5.09 | v5.10 | Fixed |
 | [#82](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/82) | Rotation sometimes stutters; Extreme tree warning is an unreadable oval | v5.04 to v5.07 (stutter), v4.02 to v5.07 (warning) | v5.08 | Fixed |
 | [#77](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/77) | Landscape, rail on the right: stats stretch across the pills; slide animations look like glitches | v5.05 | v5.06 | Fixed |
@@ -42,6 +43,15 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 - **Cause:** a v5.03 rule (#69) pinned the stats 30 px from the left on that side to clear the rounded corner. v5.05 added a right-hand position but the older, later rule still set the left one, so the bar spanned both. The slides started after the blur had cleared, so the layout seemed to move by itself.
 - **Fix:** the old rule now applies only to the vertex settings card. With Settings open, the stats drop below the pills. The slide-in animations are removed; only the blur remains.
 - **Verified:** in Chrome with simulated iPhone safe areas, both landscape sides, with Settings open and closed: the stats sit right of the pills and never overlap them.
+
+---
+
+## #90: Detail levels stay on the graphics card after opening another model
+- **Found:** while building detail clusters (#57 stage 2), by reading how three.js frees a geometry.
+- **Symptoms:** none visible. After opening another model, the old model's simplified versions kept their triangle lists in graphics memory until the browser's garbage collector got round to them. Opening several dense models in a row held memory that should already have been free; on phones that memory is shared with everything else.
+- **Cause:** `lodReset()` detached each level's index buffer (`index=null`) before `dispose()`. three.js deletes the GPU buffers of whatever is still attached when `dispose()` runs, so the levels' own triangle lists were never deleted.
+- **Fix:** only the shared vertex attributes (which belong to the full-detail mesh) are detached before `dispose()`, so each level's triangle list is deleted. The new cluster geometry is released the same way.
+- **Verified:** the full-detail mesh still draws after its levels are released, and opening another model leaves no levels behind (regression check in the v5.12 tests).
 
 ---
 

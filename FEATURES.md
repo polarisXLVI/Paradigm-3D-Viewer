@@ -1,7 +1,7 @@
 # Features (v5.11)
 
 ## New in v5.11
-- Automatic detail levels: dense models draw simplified versions of distant parts (Settings → Automatic detail levels).
+- Automatic detail levels: dense models draw simplified versions of distant parts, and huge meshes are split into clusters so close-ups only draw full detail where it's needed, with nothing behind the camera drawn (Settings → Automatic detail levels).
 
 
 ## New in v5.10

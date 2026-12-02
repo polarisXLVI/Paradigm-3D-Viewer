@@ -11,6 +11,22 @@ Real-device results, kept so each version can be compared with the last. Newest 
 
 A frame rate of 60 (or 120 on fast screens) usually means the screen's refresh rate is the limit, not the device. From v4.03, the **GPU time** row shows how long the graphics card itself takes per frame, where the browser allows it, and **GPU limit** estimates how fast it could go.
 
+## v5.12: detail clusters (stage 2)
+
+Test meshes built in the page, headless Chrome with a software renderer, 900 × 581 canvas. Triangles drawn in one frame:
+
+| Scene and view | Levels only (v5.11) | Levels and clusters (v5.12) |
+|---|---|---|
+| Terrain (1,036,800 triangles, rough surface) and sphere (502,600), low view over the terrain | 1,044,652 | 570,768 (1.8× fewer) |
+| Same, from near the ground | 1,044,652 (1,539,400 with levels off) | 512,074 (2.0× fewer; 3.0× fewer than levels off) |
+| Same, close to the sphere | 1,044,652 | 250,837 (4.2× fewer) |
+| Light tree merged into one mesh (456,240 leaf triangles plus bark), from inside the crown | 500,004 | 197,148 (2.5× fewer) |
+| Light tree as shipped (chunks under 128,000 triangles), any view | unchanged | unchanged |
+
+Draw calls rise only a little: 3 to 16–22 for the terrain views, 3 to 10 inside the merged tree.
+
+Building the clusters took about 1.9 s for the 1.5-million-triangle terrain scene (192 clusters) in headless Chrome. They are built in the background after the whole-mesh levels. Real devices are still to be measured.
+
 ## v5.11: automatic detail levels (stage 1)
 
 Light tree (500,004 triangles), default camera, headless Chrome with a software renderer, 900 × 581 canvas.
@@ -96,6 +112,7 @@ Laptop: Intel Core i7-11850H, 32 GB RAM, NVIDIA T1200 Laptop GPU (4 GB).
 
 ## Still to measure
 
+- v5.12 detail clusters on the laptop and the iPhone, with a single-mesh foliage export (for example a Nanite tree exported from Unreal Engine) and a photogrammetry scan, close-up and far away.
 - v5.00 (three.js r187) on the laptop and the iPhone, Light, Dense and Extreme trees, to compare with v4.02.
 
 - The same devices on v4.03, with Vertices and Edges on (sampled overlays) and with GPU time.
