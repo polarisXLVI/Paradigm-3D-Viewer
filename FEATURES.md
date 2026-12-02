@@ -1,4 +1,4 @@
-# Features (v5.07)
+# Features (v5.08)
 
 ## New in v5.07
 - Turning the phone: the 3D view blurs while the interface slides out and back in around it.

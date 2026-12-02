@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#82](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/82) | Rotation sometimes stutters; Extreme tree warning is an unreadable oval | v5.04 to v5.07 (stutter), v4.02 to v5.07 (warning) | v5.08 | Fixed |
 | [#77](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/77) | Landscape, rail on the right: stats stretch across the pills; slide animations look like glitches | v5.05 | v5.06 | Fixed |
 | [#72](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/72) | Vertices missing on parts of models, drawn as squares | v5.00 to v5.03 | v5.04 | Fixed |
 | [#69](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/69) | iPhone: bottom bar cut off in portrait; name clipped by the screen corner in landscape | v5.02 (installed app on iPhone) | v5.03 | Fixed |
@@ -40,6 +41,15 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 - **Cause:** a v5.03 rule (#69) pinned the stats 30 px from the left on that side to clear the rounded corner. v5.05 added a right-hand position but the older, later rule still set the left one, so the bar spanned both. The slides started after the blur had cleared, so the layout seemed to move by itself.
 - **Fix:** the old rule now applies only to the vertex settings card. With Settings open, the stats drop below the pills. The slide-in animations are removed; only the blur remains.
 - **Verified:** in Chrome with simulated iPhone safe areas, both landscape sides, with Settings open and closed: the stats sit right of the pills and never overlap them.
+
+---
+
+## #82: Rotation sometimes stutters; Extreme tree warning is an unreadable oval
+- **Found:** by the maintainer on iPhone with v5.07 (screen recording and screenshot).
+- **Symptoms:** the rotation animation was often smooth but sometimes stuttered. On a phone, choosing the Extreme tree showed its memory warning as a large oval of text over the model.
+- **Cause:** during the turn the 3D view kept redrawing every frame (always with Performance stats on) under an animated blur, and the renderer resized on every intermediate size iOS reports; each redraw re-applied the blur, competing with the sliding interface. The warning reused the one-line hint pill, whose fully rounded corners turn a paragraph into an oval.
+- **Fix:** drawing pauses while the screen turns; the view is resized and drawn once at its new size, and drawing resumes after the interface has slid in. The warning is now a card with Cancel and Build anyway.
+- **Verified:** in a simulated turn (Chrome, phone viewport, with an extra intermediate resize) the 3D view drew 0 frames while turning, 1 at the new size, then resumed; the canvas matched the new size. The card appears for Extreme on a phone and Cancel closes it. To confirm on the iPhone.
 
 ---
 

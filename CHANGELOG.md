@@ -2,6 +2,14 @@
 
 Format: newest first. Version rules are in the README.
 
+## v5.08 - 2026-12-02
+
+![The Extreme tree warning as a card with Cancel and Build anyway](docs/screenshots/v5.08-tree-warning.png)
+
+### Fixed
+- [#82](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/82) **Turning no longer stutters.** The 3D view kept redrawing every frame while blurred (always with Performance stats on), and the renderer resized on every intermediate size iOS reports. Each redraw re-applied the blur and competed with the sliding interface for the same frames. Now drawing pauses while the screen turns. The view is resized and drawn once in its new size, and drawing resumes only after the interface has slid back in and the blur has cleared, so the animation gets every frame. In a simulated turn the 3D view drew 0 frames while turning, 1 at the new size, then resumed.
+- [#82](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/82) **The Extreme tree warning is a proper card.** It used to be a paragraph squeezed into the round hint pill, which became a large oval over the model. It now asks "Build the Extreme tree?" with **Cancel** and **Build anyway** buttons.
+
 ## v5.07 - 2026-12-02
 
 ![Landscape after turning: rail, pills, stats and bottom bar back in place, stats on the pills' row](docs/screenshots/v5.07-rotation.png)
