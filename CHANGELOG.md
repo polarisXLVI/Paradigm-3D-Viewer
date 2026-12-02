@@ -2,6 +2,25 @@
 
 Format: newest first. Version rules are in the README.
 
+## v5.12 - 2026-12-02
+
+![A 1.5-million-triangle terrain test seen from close to the ground: detail levels off (left, 1,539,400 triangles drawn) and v5.12 clusters (right, 512,074), looking the same](docs/screenshots/v5.12-detail-clusters.png)
+
+### Added
+- [#57](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/57) **Detail clusters (detail levels, stage 2).** Huge single meshes, like a photogrammetry scan or one tree exported from Unreal Engine, now stay fast in close-ups too, not just from a distance.
+  - **The problem:** stage 1 simplifies a mesh as one piece. Up close, part of it needs full detail, so the whole mesh was drawn at full detail, including the parts far away and behind the camera.
+  - **Clusters:** each mesh of 128,000 triangles or more is split into compact clusters of nearby triangles, and each cluster gets its own simplified versions. Every frame, clusters outside the view are skipped, and each visible one picks the coarsest version that stays under about 1.5 screen points of error at its own distance. Far away, the whole-mesh levels from stage 1 take over again.
+  - **No cracks:** vertices a cluster shares with its neighbours are locked while simplifying (matched by position, so split normals and UV seams count too), so neighbours always meet exactly, whatever versions they draw. A simpler version that would lose one of those vertices is thrown away. Small separate parts, like leaves, stay whole inside one cluster, so a simpler version can drop a whole leaf but never half of one. Tested: 149,062 shared border vertices checked across every version, none missing.
+  - **Few extra draws:** all clusters' versions sit in one triangle list ordered by version, so neighbouring clusters drawing the same version merge into one draw.
+  - **Measured** on test meshes (software renderer), triangles drawn:
+    - 1-million-triangle terrain plus a 500,000-triangle sphere, from near the ground: **3.0× fewer** (512,074 instead of 1,539,400). It looks the same: 0.1% of pixels differ slightly.
+    - Close to the sphere: **4.2× fewer** (250,837 instead of 1,044,652).
+    - A light tree merged into one mesh, from inside the crown: **2.5× fewer** (197,148 instead of 500,004).
+  - **Unaffected:** counts, the Vertices and Edges overlays, picking, measuring, image export and every view mode work as before. **Settings → Automatic detail levels** turns clusters off along with the levels.
+
+### Fixed
+- [#90](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/90) **Graphics memory is freed when you open another model.** v5.11 left the old model's simplified versions in graphics memory until the browser cleaned up; they are now deleted straight away.
+
 ## v5.11 - 2026-12-02
 
 ![Light tree with detail levels off (left, 500,004 triangles drawn) and on (right, 116,776)](docs/screenshots/v5.11-detail-levels.png)
