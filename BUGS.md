@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#77](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/77) | Landscape, rail on the right: stats stretch across the pills; slide animations look like glitches | v5.05 | v5.06 | Fixed |
 | [#72](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/72) | Vertices missing on parts of models, drawn as squares | v5.00 to v5.03 | v5.04 | Fixed |
 | [#69](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/69) | iPhone: bottom bar cut off in portrait; name clipped by the screen corner in landscape | v5.02 (installed app on iPhone) | v5.03 | Fixed |
 | [#67](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/67) | Phones: empty strips around the 3D view in the installed app | v4.00 to v5.01 on iPhone (installed app) | v5.02 | Fixed |
@@ -30,6 +31,15 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #77: Landscape, rail on the right: stats stretch across the pills; slide animations look like glitches
+- **Found:** by the maintainer on iPhone with v5.05 (screen recording and screenshot).
+- **Symptoms:** with the camera cut-out and rail on the right, the stats bar stretched across the top of the view and covered the faces, vertices and edges pills. After the rotation blur, the pieces sliding in looked like a glitch.
+- **Cause:** a v5.03 rule (#69) pinned the stats 30 px from the left on that side to clear the rounded corner. v5.05 added a right-hand position but the older, later rule still set the left one, so the bar spanned both. The slides started after the blur had cleared, so the layout seemed to move by itself.
+- **Fix:** the old rule now applies only to the vertex settings card. With Settings open, the stats drop below the pills. The slide-in animations are removed; only the blur remains.
+- **Verified:** in Chrome with simulated iPhone safe areas, both landscape sides, with Settings open and closed: the stats sit right of the pills and never overlap them.
 
 ---
 

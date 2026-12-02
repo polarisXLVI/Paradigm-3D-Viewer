@@ -1,7 +1,14 @@
-# Features (v5.05)
+# Features (v5.07)
+
+## New in v5.07
+- Turning the phone: the 3D view blurs while the interface slides out and back in around it.
+
+
+## New in v5.06
+- Rotation blurs while the phone turns and comes back into focus on the new layout.
 
 ## New in v5.05
-- Rotation blurs, then the rail, pills, stats and bottom bar slide back into place; landscape stats on the pills' row.
+- Landscape stats on the pills' row.
 
 
 ## New in v5.04
