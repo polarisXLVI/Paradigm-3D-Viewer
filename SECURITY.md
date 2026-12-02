@@ -16,11 +16,22 @@ From **v3.03**:
 - **Content Security Policy.** Only Paradigm's own scripts can run, and the main script is allowed only by its exact SHA-256 hash. From v3.04, WebAssembly is allowed (`wasm-unsafe-eval`) for the compressed-model decoders; JavaScript `eval` stays blocked on the page. The Basis (KTX2) transcoder runs in a worker served from `vendor/`, which does not inherit the page's policy because its compiled code needs `new Function`. It only processes texture data and has no access to the page. Scripts from other sites and injected inline scripts are blocked. Network access is limited to Paradigm's own site and the files you open (`blob:`/`data:` URLs). Plugins (`object-src`), `<base>` changes and form submissions are disabled.
 - **No HTML from your files.** File names, material names and model data are always inserted as plain text, so a crafted file cannot inject code into the page.
 
+From **v4.04**:
+- **No framing by other sites.** Paradigm refuses to run inside another website's frame and shows a link to open it directly. This stands in for `frame-ancestors`, which GitHub Pages can't send.
+- **File size limit.** Files too large to open safely (800 MB on phones, 2 GB elsewhere) are refused with a message, and running out of memory while opening is explained instead of failing silently.
+- **Library privacy.** In Settings, Privacy, you can stop saving opened models to the Library and clear the Library from this device.
+- **Automatic checks.** [`tools/verify.py`](tools/verify.py) runs on every push and pull request (GitHub Actions). It checks every vendored library against its recorded SHA-256, every version's inline script against the hash in its policy, and every script loaded from another site against its integrity hash.
+
 ## Supported versions
 
-Security fixes go into the latest version. Older versions in `versions/` are kept unchanged for reference. Versions before v3.03 load libraries from public CDNs and have no Content Security Policy.
+Security fixes go into the latest version. Older versions in `versions/` are otherwise kept unchanged for reference, with one exception: in v4.04, **v1.01 to v3.02** received a security patch (#49). They still load three.js and JSZip from public CDNs, but now:
+- each CDN script carries a Subresource Integrity hash (`sha384`) matching the copy verified byte for byte in `vendor/`, so a changed file is refused
+- a Content Security Policy allows only those CDN paths and the page's own script (pinned by hash), and blocks injected scripts and inline event handlers
+
+Their features are unchanged.
 
 ## Known limits
 
-- A malformed or extremely large model can still make the tab slow or crash it, because files are parsed in the page. It cannot read your other data or reach other sites.
-- GitHub Pages cannot send security headers, so the policy is set with a `<meta>` tag. This covers everything above except `frame-ancestors` (blocking the page from being embedded in other sites).
+- A malformed model can still make the tab slow or crash it, because files are parsed in the page. It cannot read your other data or reach other sites. Parsing in background workers is planned.
+- GitHub Pages cannot send security headers, so the policy is set with a `<meta>` tag. Framing is blocked by a script check instead of `frame-ancestors`.
+- The Library is stored unencrypted in your browser's storage. Anyone with access to your browser profile on that device can open it. Every version of Paradigm on this site shares the same Library.

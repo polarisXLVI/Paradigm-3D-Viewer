@@ -1,6 +1,6 @@
 # Known issues and limitations
 
-Status as of v4.03. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
+Status as of v4.04. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
 
 ## Not yet verified
 - The v4.00 layouts were tested in Chrome with emulated phone, foldable and tablet screens, not yet on real devices. The maintainer has checked Android and iPhone (Safari and Chrome) with v4.01. Foldables and iPad are still to be tried on real devices.
@@ -9,12 +9,13 @@ Status as of v4.03. Limitations are listed here. Bugs and their fixes are logged
 - Not yet tested with a wide range of real-world FBX, GLB and UDIM texture sets.
 
 ## Limitations
+- File size: files over 800 MB (phones) or 2 GB (elsewhere) are refused. A smaller file can still use more memory than the device has once it is decompressed. Paradigm then explains the error, but the tab may need reloading.
 - Sampled overlays: on models with more than 500,000 vertices or faces, Vertices and Edges show a sample, not every one. Turn on Show all to see them all, which can be slow. The sample is sized to the view on screen, so image exports at a higher resolution show the same number of points and lines, spread more thinly.
 - GPU time needs the browser's GPU timer. It is offered by Chrome and Edge on most desktops, but not by Safari or most phone browsers; there the stats say "not available".
 - Tree sample: Extreme (20 million triangles) needs close to 1 GB of memory in total and can run out on phones. Timings so far are from a software renderer (no graphics card), where drawing Dense takes several seconds per frame; real graphics cards are far faster but not yet measured.
 - Layouts are chosen from the screen's size, shape and touch input. A touchscreen laptop used with a mouse gets the desktop layout. A desktop browser window made very small (under 500 px on its short side) gets the phone layout.
 - A foldable counts as unfolded when its screen is close to square (width-to-height between 3:4 and 4:3). Unusual screen shapes may get the tablet layout instead.
-- Library: stores the model and the files dropped with it, but not images added later with "Add textures". Limit 200 MB per model in total, and is limited by the browser's storage quota. Sample cards have no preview image.
+- Library: can be turned off, and cleared, in Settings, Privacy. Stores the model and the files dropped with it, but not images added later with "Add textures". Limit 200 MB per model in total, and is limited by the browser's storage quota. Sample cards have no preview image.
 - Frame rate sets animation sampling up to 240 fps, but a screen shows at most its own refresh rate.
 - Red night and color-vision correction change the on-screen view only. Exported images are unaffected.
 - Compressed models (Draco, KTX2) only open when Paradigm is opened from a web address such as the GitHub Pages site. Opened straight from a file on disk, browsers block the decoders; Paradigm says so. Meshopt-only models are not affected.

@@ -27,9 +27,10 @@ ICONS={
  'torus':    '<ellipse cx="12" cy="12" rx="9" ry="5.5"/><path d="M8 11.75c1.25 1.5 6.75 1.5 8 0M9.25 12.6c1.3-.9 4.2-.9 5.5 0"/>',
  'orbit':    f'<circle cx="12" cy="12" r="3.25"/><ellipse cx="12" cy="12" rx="9.25" ry="4" transform="rotate(-25 12 12)"/><circle cx="19.6" cy="8.2" r="1.5" {D}/>',
  'tree':     '<path d="M8 15.25a4.25 4.25 0 0 1-1.9-8.05 5.75 5.75 0 0 1 11.3 1.05 3.6 3.6 0 0 1-.9 7z"/><path d="M12 21.25v-6M12 18l-2.5-2M12 17.25l2.25-1.75"/>',
+ 'shield':   '<path d="M12 3.25 19 6v5.25c0 4.5-2.9 8.1-7 9.5-4.1-1.4-7-5-7-9.5V6z"/><circle cx="12" cy="11.75" r="1.6" fill="currentColor" stroke="none"/>',
  'open':     '<path d="M12 15.5V4M7.5 8.5 12 4l4.5 4.5M4 14.5v3.5a2.5 2.5 0 0 0 2.5 2.5h11a2.5 2.5 0 0 0 2.5-2.5v-3.5"/>',
 }
-NAMES={'logo':'Paradigm mark','library':'Library','camera':'Export image','expand':'Full screen','sliders':'Settings','chev-down':'Menu','chev-left':'Previous','chev-right':'Next','close':'Close','play':'Play','pause':'Pause','swap':'Swap','eye':'Display','texture':'Textures','lens':'Camera','light':'Lighting','ruler':'Tools','keyframe':'Animation','contrast':'Appearance','stack':'Batch export','info':'Model','torus':'Torus sample','orbit':'Animated sample','tree':'Tree sample','open':'Open'}
+NAMES={'logo':'Paradigm mark','library':'Library','camera':'Export image','expand':'Full screen','sliders':'Settings','chev-down':'Menu','chev-left':'Previous','chev-right':'Next','close':'Close','play':'Play','pause':'Pause','swap':'Swap','eye':'Display','texture':'Textures','lens':'Camera','light':'Lighting','ruler':'Tools','keyframe':'Animation','contrast':'Appearance','stack':'Batch export','info':'Model','torus':'Torus sample','orbit':'Animated sample','tree':'Tree sample','shield':'Privacy','open':'Open'}
 SVG_ATTR='fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"'
 def sprite():
     return '<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">'+''.join(f'<symbol id="i-{k}" viewBox="0 0 24 24">{v}</symbol>' for k,v in ICONS.items())+'</svg>'

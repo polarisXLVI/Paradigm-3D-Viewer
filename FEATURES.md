@@ -1,4 +1,8 @@
-# Features (v4.03)
+# Features (v4.04)
+
+## New in v4.04
+- Privacy settings: stop saving models to the Library, and Clear Library.
+- Security hardening: frame protection, file size limits, patched old versions, automatic security checks.
 
 ## New in v4.03
 - Vertices and Edges stay readable and fast on dense models: an even sample sized to the screen, growing as you zoom in, with a Show all switch.
