@@ -13,7 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
-| [#41](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/41) | Mobile layout: top bar wraps, controls too large, overlays collide, views bar cut off | v3.05 on phones (earlier versions similar) | not yet | Open |
+| [#41](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/41) | Mobile layout: top bar wraps, controls too large, overlays collide, views bar cut off | v3.05 on phones (earlier versions similar) | v4.00 | Fixed |
 | [#38](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/38) | Face, vertex and edge counters show double the real numbers | v3.03, v3.04 (earlier very likely) | v3.05 | Fixed |
 | [#33](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/33) | Black screen when the browser drops the 3D view | v1.01 to v3.02 | v3.03 | Fixed |
 | [#21](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/21) | Models with several texture files can't be fully textured | v1.01 to v2.00 | v2.01 | Fixed |
@@ -27,7 +27,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 ## #41: Mobile layout: top bar wraps, controls too large, overlays collide, views bar cut off
 
 - **Affected:** v3.05 on phones. Earlier versions have the same layout.
-- **Status:** Open. Planned as a design update (v4.00).
+- **Fixed in:** v4.00 (design update)
 - **Reported by:** maintainer, on an iPhone in Chrome.
 
 ![v3.05 on iPhone](docs/screenshots/bugs/v3.05-iphone-layout.png)
@@ -40,16 +40,27 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 **Cause.** The layout was designed for desktop and only shrinks on narrow screens. It wraps instead of reorganising for phones.
 
-**Planned fix.** A phone layout chosen by screen size and touch input:
-- one compact top bar
-- counts as one line over the view
-- settings as a bottom sheet
-- a compact performance readout
-- a scrolling views bar
-- safe-area support
-- a side rail in landscape
+**Fix.** v4.00 adds layouts for phones, foldables and tablets, picked from the screen's size, shape and touch input rather than the device name:
+- one slim top bar, with icons that look smaller but keep a 44-point touch area
+- counts as small chips over the model
+- display modes and camera views in a dock at thumb reach, with a scrolling, faded views bar
+- settings as a resizable bottom sheet, with labelled tabs and switches
+- a one-line performance readout that never covers the settings
+- a left rail in landscape
+- docked settings on unfolded foldables and tablets in landscape
 
-The desktop layout stays unchanged. Full plan in the issue.
+Desktop is unchanged: screenshots of v3.05 and v4.00 at three desktop sizes, in light and dark themes, match pixel for pixel except the version number.
+
+**Found while fixing.** Shrinking the page from a tablet size to a phone size (for example, folding a foldable) could keep the tablet layout. The wider tablet header made the phone browser zoom out, so the page still looked wide. Layout decisions now use the size CSS sees, so this can't happen.
+
+**Verified.** In Chrome with touch emulation at 390 × 844 (phone), 844 × 390 (phone landscape), 712 × 820 (foldable), 820 × 1180 and 1180 × 820 (tablet):
+- no sideways scrolling
+- the sheet opens, resizes, goes full height and closes by dragging
+- the More tab shows its sections
+- switching sizes live moves the controls to the right places
+- the export dialog, samples menu, library and textures tab all work on a phone
+
+The security, file-open and compressed-model test suites pass. Not yet tested on real devices.
 
 ---
 

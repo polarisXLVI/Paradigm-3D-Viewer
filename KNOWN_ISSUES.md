@@ -1,13 +1,16 @@
 # Known issues and limitations
 
-Status as of v3.05. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
+Status as of v4.00. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
 
 ## Not yet verified
+- The v4.00 layouts were tested in Chrome with emulated phone, foldable and tablet screens, not yet on real devices. Testing on a real iPhone, Android phone, foldable and iPad is welcome.
 - v2.00 has been tried by the maintainer. Wider testing on more iPhone and Android devices is still welcome.
 - Tested on a real iPhone in Safari (v3.03): loads, renders and survives app switching and locking. Not yet tested on Android devices.
 - Not yet tested with a wide range of real-world FBX, GLB and UDIM texture sets.
 
 ## Limitations
+- Layouts are chosen from the screen's size, shape and touch input. A touchscreen laptop used with a mouse gets the desktop layout. A desktop browser window made very small (under 500 px on its short side) gets the phone layout.
+- A foldable counts as unfolded when its screen is close to square (width-to-height between 3:4 and 4:3). Unusual screen shapes may get the tablet layout instead.
 - Library: stores the model and the files dropped with it, but not images added later with "Add textures". Limit 200 MB per model in total, and is limited by the browser's storage quota. Sample cards have no preview image.
 - Frame rate sets animation sampling up to 240 fps, but a screen shows at most its own refresh rate.
 - Red night and color-vision correction change the on-screen view only. Exported images are unaffected.
