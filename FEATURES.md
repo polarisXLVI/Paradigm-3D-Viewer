@@ -1,4 +1,7 @@
-# Features (v4.01)
+# Features (v4.02)
+
+## New in v4.02
+- Dense tree sample in three sizes (0.5, 5 and 20 million triangles), grown in code from a fixed seed, for stress tests and fair performance comparisons.
 
 ## New in v4.00 (design update)
 - Layouts for phones (portrait and landscape), unfolded foldables and tablets, picked from the screen's size, shape and touch input. They switch live when you rotate, fold or unfold. Desktop is unchanged.

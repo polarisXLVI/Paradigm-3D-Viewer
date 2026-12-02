@@ -2,6 +2,27 @@
 
 Format: newest first. Version rules are in the README.
 
+## v4.02 - 2026-12-02
+
+![The Light tree sample, with the Light, Dense and Extreme choices in the Open menu](docs/screenshots/v4.02-tree-sample.png)
+
+### Added
+- [#40](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/40) **Dense tree sample**, for stress-testing very dense models. Open the menu next to Open and choose a size, or pick "Dense tree" in the library (Light):
+
+  | Size | Triangles | Leaves |
+  |---|---|---|
+  | Light | 0.5 million | 38,020 |
+  | Dense | 5 million | 404,510 |
+  | Extreme | 20 million | 1,637,491 |
+
+  - **The same tree every time.** It is grown in code from a fixed seed, so every device and every version builds the identical tree, which makes before-and-after performance comparisons fair. No file is downloaded.
+  - **Detail:** one branch structure (603 branches) for all three sizes. Denser trees get finer, grooved bark and more, smaller leaves, so the shape stays the same. Every leaf is real geometry (12 triangles), not a flat cutout, and most triangles are in the leaves: the hard case for the planned detail levels.
+  - **Works with the existing tools:** two materials, Bark and Leaves, which work with the texture tools and the material highlighter. Leaves have their own UVs for leaf textures.
+  - **Progress:** the progress card shows each step ("Growing branches", "Placing leaves" with a count and a memory estimate, "Counting edges").
+  - **Memory:** geometry is stored compactly (8-bit normals and colours, 16-bit leaf UVs and indices), so Extreme needs about 520 MB of geometry instead of over 1 GB.
+  - **Warning on small devices:** on phones, or devices reporting 4 GB of memory or less, Extreme first warns that it may run out of memory, and builds only when chosen again. If memory runs out, Paradigm says so instead of failing silently.
+- New tree icon in the icon set.
+
 ## v4.01 - 2026-12-02
 
 ![Before and after: the button rail in landscape on iPhone](docs/screenshots/v4.01-iphone-landscape.png)

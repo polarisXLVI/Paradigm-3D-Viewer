@@ -1,14 +1,15 @@
 # Known issues and limitations
 
-Status as of v4.01. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
+Status as of v4.02. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
 
 ## Not yet verified
-- The v4.00 layouts were tested in Chrome with emulated phone, foldable and tablet screens, not yet on real devices. The maintainer has checked Android (good) and iPhone in Chrome (landscape gap fixed in v4.01). iPhone Safari, foldables and iPad are still to be tried on real devices.
+- The v4.00 layouts were tested in Chrome with emulated phone, foldable and tablet screens, not yet on real devices. The maintainer has checked Android and iPhone (Safari and Chrome) with v4.01. Foldables and iPad are still to be tried on real devices.
 - v2.00 has been tried by the maintainer. Wider testing on more iPhone and Android devices is still welcome.
 - Tested on a real iPhone in Safari (v3.03): loads, renders and survives app switching and locking. Not yet tested on Android devices.
 - Not yet tested with a wide range of real-world FBX, GLB and UDIM texture sets.
 
 ## Limitations
+- Tree sample: Extreme (20 million triangles) needs close to 1 GB of memory in total and can run out on phones. Turning on Vertices on the Dense or Extreme tree draws millions of points and can be very slow. Timings so far are from a software renderer (no graphics card), where drawing Dense takes several seconds per frame; real graphics cards are far faster but not yet measured.
 - Layouts are chosen from the screen's size, shape and touch input. A touchscreen laptop used with a mouse gets the desktop layout. A desktop browser window made very small (under 500 px on its short side) gets the phone layout.
 - A foldable counts as unfolded when its screen is close to square (width-to-height between 3:4 and 4:3). Unusual screen shapes may get the tablet layout instead.
 - Library: stores the model and the files dropped with it, but not images added later with "Add textures". Limit 200 MB per model in total, and is limited by the browser's storage quota. Sample cards have no preview image.
