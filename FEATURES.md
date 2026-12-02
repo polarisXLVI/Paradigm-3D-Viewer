@@ -1,4 +1,10 @@
-# Features (v3.05)
+# Features (v4.00)
+
+## New in v4.00 (design update)
+- Layouts for phones (portrait and landscape), unfolded foldables and tablets, picked from the screen's size, shape and touch input. They switch live when you rotate, fold or unfold. Desktop is unchanged.
+- Settings as a resizable bottom sheet on phones, a docked pane on foldables and tablets in landscape, and a floating card on tablets in portrait.
+- Labelled settings tabs with a More tab, switches for on/off settings, and touch-sized controls.
+- One-line performance stats on touch screens.
 
 ## New in v3.05
 - Progress card with step, bar, percentage, details and time estimate when opening large models, adding textures and exporting. The view blurs behind it, and it appears before any moment when the page has to pause.

@@ -2,6 +2,33 @@
 
 Format: newest first. Version rules are in the README.
 
+## v4.00 - 2026-12-02
+
+![v4.00 on a phone, with the settings sheet open, and on an unfolded foldable with settings docked beside the model](docs/screenshots/v4.00-phone-and-foldable.png)
+
+Design update: Paradigm now rearranges itself for phones, foldables and tablets. Desktop looks exactly as before.
+
+### Added
+- [#41](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/41) **Layouts for every screen.** Paradigm picks a layout from the screen's size, shape and touch input, not the device's name, and switches live when you rotate, fold or unfold:
+  - **Phone, portrait:**
+    - one slim top bar with the file name, Open, Library, Export and Settings
+    - Faces, Vertices and Edges as small chips over the model
+    - display modes and camera views in a dock at thumb reach
+  - **Phone, landscape:** buttons move to a rail on the left that clears the notch, and the modes and views share one floating bar.
+  - **Foldable, unfolded:** settings docks beside the model as its own pane, split along the fold, so you can change settings while watching the model.
+  - **Tablet:** close to desktop, with touch-sized controls. Settings floats as a card in portrait and docks as a sidebar in landscape.
+- [#41](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/41) **Settings as a bottom sheet on phones.** Drag the handle to resize it, tap the handle to switch between half and full height, or drag it down to close.
+- [#41](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/41) **Settings tabs with labels on touch screens:** Display, Textures, Camera, Light and More. More holds Tools, Animation, Appearance, Batch export and Model. On/off settings become switches.
+- [#41](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/41) **One-line performance stats on touch screens** (frames per second, frame time, triangles, memory), placed so they never cover the settings.
+
+### Changed
+- On touch screens, icons look smaller but keep a finger-sized touch area (44 points, Apple's minimum).
+- The camera views bar scrolls, with faded edges that show there's more.
+- When the view changes shape on a phone, foldable or tablet (rotating, or opening docked settings), the model stays framed instead of being cut off.
+
+### Fixed
+- [#41](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/41) On phones the top bar wrapped onto two rows, the controls were oversized, the performance stats covered the settings, and the views bar was cut off.
+
 ## v3.05 - 2026-12-01
 
 ![Opening a large model: the view blurs behind a progress card with the current step and percentage](docs/screenshots/v3.05-progress.png)
