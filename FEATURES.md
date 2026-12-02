@@ -1,4 +1,8 @@
-# Features (v4.04)
+# Features (v4.05)
+
+## New in v4.05
+- Installable app at `app/`: home screen on iPhone, iPad and Android, desktop app in Chrome and Edge, works offline, always the latest version.
+- Draws only when something changes, which saves battery and heat.
 
 ## New in v4.04
 - Privacy settings: stop saving models to the Library, and Clear Library.

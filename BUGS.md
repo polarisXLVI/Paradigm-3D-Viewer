@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#49](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/49) | Old versions load CDN scripts with no integrity check and no script lockdown | v1.01 to v3.02 | v4.04 (patched in place) | Fixed |
 | [#46](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/46) | Phone: stats readout covers the vertex and edge settings | v4.00 to v4.02 on touch screens | v4.03 | Fixed |
 | [#43](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/43) | iPhone landscape: double gap on the left of the button rail | v4.00 on iPhone (Chrome) | v4.01 | Fixed |
 | [#41](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/41) | Mobile layout: top bar wraps, controls too large, overlays collide, views bar cut off | v3.05 on phones (earlier versions similar) | v4.00 | Fixed |
@@ -23,6 +24,29 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #49: Old versions load CDN scripts with no integrity check and no script lockdown
+
+- **Affected:** v1.01 to v3.02, which are still served live
+- **Fixed in:** v4.04, by patching those version folders in place. This is an approved exception to the rule that old versions never change; their features are unchanged.
+- **Found by:** security review after v4.03
+
+**Problem.** These versions load 10 to 13 scripts from jsDelivr and cdnjs with no integrity check, and have no Content Security Policy. They share the current version's web address, and so its Library of saved models. A tampered CDN file could have run code on the site and read that Library.
+
+The review first suspected the Model info panel too, which builds HTML. Testing showed it only ever inserts numbers, so a crafted model could not inject code through it.
+
+**Fix.**
+- A `sha384` integrity hash and `crossorigin="anonymous"` on every CDN script, computed from the copies in `vendor/` that were checked byte for byte against the CDN.
+- A Content Security Policy allowing only those CDN paths and the page's own inline script, pinned by its hash.
+
+**Verified.**
+- With the CDN files served from the verified copies, all seven versions load and open a model.
+- A modified copy of a CDN file is refused.
+- A script from another site, an inline script and an injected `onerror` handler are all blocked.
+- Live on GitHub Pages, v1.01, v2.00 and v3.02 load the real CDN files, which pass the integrity checks.
+- `tools/verify.py` now checks these hashes on every change.
 
 ---
 

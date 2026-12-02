@@ -1,6 +1,6 @@
 # Known issues and limitations
 
-Status as of v4.04. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
+Status as of v4.05. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
 
 ## Not yet verified
 - The v4.00 layouts were tested in Chrome with emulated phone, foldable and tablet screens, not yet on real devices. The maintainer has checked Android and iPhone (Safari and Chrome) with v4.01. Foldables and iPad are still to be tried on real devices.
@@ -9,6 +9,12 @@ Status as of v4.04. Limitations are listed here. Bugs and their fixes are logged
 - Not yet tested with a wide range of real-world FBX, GLB and UDIM texture sets.
 
 ## Limitations
+- Integrity pinning applies when Paradigm is opened from a web address, including the installed app. Opened straight from a file on disk, browsers can't check integrity, so the library files load unchecked; they are your own copies there.
+- Versions v3.03 to v4.04 load the same vendored files without integrity hashes in the page. The upstream and live-site checks still cover the files themselves.
+- three.js is r128 (March 2021); the current release is r186 or later. Upgrading is tracked in [#59](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/59).
+- Installing: only the app at `app/` can be installed, not the numbered version folders. Firefox on desktop can't install web apps. On iPhone and iPad installing is manual (Share, then Add to Home Screen), because Apple offers no install button to websites.
+- Offline: the compressed-model decoders (Draco, Meshopt, KTX2) are only available offline after they've been used once while online.
+- Drawing on demand: if something changes in the view without any input or texture load, it can take up to a second to appear. Turning on Performance stats keeps the view drawing every frame.
 - File size: files over 800 MB (phones) or 2 GB (elsewhere) are refused. A smaller file can still use more memory than the device has once it is decompressed. Paradigm then explains the error, but the tab may need reloading.
 - Sampled overlays: on models with more than 500,000 vertices or faces, Vertices and Edges show a sample, not every one. Turn on Show all to see them all, which can be slow. The sample is sized to the view on screen, so image exports at a higher resolution show the same number of points and lines, spread more thinly.
 - GPU time needs the browser's GPU timer. It is offered by Chrome and Edge on most desktops, but not by Safari or most phone browsers; there the stats say "not available".

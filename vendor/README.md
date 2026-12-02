@@ -40,6 +40,16 @@ In r128, three.js publishes the KTX2 loader and its helpers only as ES modules. 
 | `classic/basis_worker.js` | Generated | The Basis transcoder worker, built exactly as `BasisTextureLoader._initTranscoder()` builds it at runtime (its constants, `basis_transcoder.js` and its worker function). Saved as a file so the worker is served from `vendor/` instead of a `blob:` URL. The Basis transcoder uses `new Function` internally; a `blob:` worker would inherit the page's strict policy and be blocked, while a worker file does not inherit it. |
 
 
+## How these files are protected (from v4.05)
+
+- **Pinned in the page.** From v4.05, every page pins each file it loads, all 28 scripts and decoder files, with a Subresource Integrity hash (sha384) written in the page's own script, which the Content Security Policy pins in turn. If a file here changes, the browser refuses it, and Paradigm says a library file failed its integrity check. Opened straight from disk, browsers can't check integrity, so the files load without it there.
+- **Checked against the official sources.** [`tools/verify_upstream.py`](../tools/verify_upstream.py) downloads the official files with git and compares them byte for byte, from:
+  - three.js, tag `r128`, commit `d4aa9e00ea29808534a3e082f602c544e5f2419c`
+  - JSZip, tag `v3.10.1`, commit `0f2f1e4d0509514417db83fe5b86bde90e0ffe8d`
+
+  This anchor sits outside this repository, so changing a file here and its checksum below together still fails. The 4 `classic/` files are changed builds, so they're checked by reading, as described above. The check runs on every push, every pull request and weekly.
+- **Live site compared with the repository.** [`tools/verify_live.py`](../tools/verify_live.py) downloads every file from GitHub Pages daily and after deployments, and compares it with `main`.
+
 ## SHA-256 checksums
 
 | File | SHA-256 |
