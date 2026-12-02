@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#41](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/41) | Mobile layout: top bar wraps, controls too large, overlays collide, views bar cut off | v3.05 on phones (earlier versions similar) | not yet | Open |
 | [#38](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/38) | Face, vertex and edge counters show double the real numbers | v3.03, v3.04 (earlier very likely) | v3.05 | Fixed |
 | [#33](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/33) | Black screen when the browser drops the 3D view | v1.01 to v3.02 | v3.03 | Fixed |
 | [#21](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/21) | Models with several texture files can't be fully textured | v1.01 to v2.00 | v2.01 | Fixed |
@@ -20,6 +21,35 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #41: Mobile layout: top bar wraps, controls too large, overlays collide, views bar cut off
+
+- **Affected:** v3.05 on phones. Earlier versions have the same layout.
+- **Status:** Open. Planned as a design update (v4.00).
+- **Reported by:** maintainer, on an iPhone in Chrome.
+
+![v3.05 on iPhone](docs/screenshots/bugs/v3.05-iphone-layout.png)
+
+**Symptom.** In portrait on a phone:
+- the top bar wraps onto two rows
+- the buttons, the display-mode bar and the count pills are oversized, so the interface takes about 40% of the screen
+- the performance stats panel covers the settings panel's controls
+- the camera views bar is cut off at the right ("Isc")
+
+**Cause.** The layout was designed for desktop and only shrinks on narrow screens. It wraps instead of reorganising for phones.
+
+**Planned fix.** A phone layout chosen by screen size and touch input:
+- one compact top bar
+- counts as one line over the view
+- settings as a bottom sheet
+- a compact performance readout
+- a scrolling views bar
+- safe-area support
+- a side rail in landscape
+
+The desktop layout stays unchanged. Full plan in the issue.
 
 ---
 
