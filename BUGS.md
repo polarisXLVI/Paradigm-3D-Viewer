@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#43](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/43) | iPhone landscape: double gap on the left of the button rail | v4.00 on iPhone (Chrome) | v4.01 | Fixed |
 | [#41](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/41) | Mobile layout: top bar wraps, controls too large, overlays collide, views bar cut off | v3.05 on phones (earlier versions similar) | v4.00 | Fixed |
 | [#38](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/38) | Face, vertex and edge counters show double the real numbers | v3.03, v3.04 (earlier very likely) | v3.05 | Fixed |
 | [#33](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/33) | Black screen when the browser drops the 3D view | v1.01 to v3.02 | v3.03 | Fixed |
@@ -21,6 +22,24 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #43: iPhone landscape: double gap on the left of the button rail
+
+- **Affected:** v4.00 on iPhone in landscape, seen in Chrome. Android was fine.
+- **Fixed in:** v4.01
+- **Reported by:** maintainer, with a screenshot
+
+![v4.00 on iPhone in landscape](docs/screenshots/bugs/v4.00-iphone-landscape.jpg)
+
+**Symptom.** The button rail on the left was about twice as wide as it should be, with a large empty band before the buttons that pushed the model view to the right.
+
+**Cause.** In landscape, iPhones report a "safe area" at the sides, to keep content clear of the notch and the rounded corners, and v4.00 padded the rail by that amount. Chrome on iPhone already keeps the page clear of the notch itself, but still reports the safe area to the page, so the gap was added twice. In Safari the page reaches the screen edges, so there the padding is needed.
+
+**Fix.** In landscape, if the page is narrower than the screen, the browser has already made room, so Paradigm adds no notch padding of its own. Otherwise (Safari) it keeps it.
+
+**Verified.** Emulated in Chrome at the size Chrome on iPhone gives the page (742 × 321, on an 859-point-wide screen): no extra padding. At full screen width (as in Safari): the safe-area padding is used. Real-device check on iPhone pending.
 
 ---
 

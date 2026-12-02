@@ -6,7 +6,7 @@ A web-based universal 3D viewer for desktop, iPhone and Android. Each version is
 
 **Try it now: https://polarisxlvi.github.io/Paradigm-3D-Viewer/**
 
-**Latest: v4.00** | [Open v4.00](versions/v4.00/) | [Open v3.05](versions/v3.05/) | [Open v3.04](versions/v3.04/) | [Open v3.03](versions/v3.03/) | [Open v3.02](versions/v3.02/) | [Open v3.01](versions/v3.01/) | [Open v3.00](versions/v3.00/) | [Open v2.01](versions/v2.01/) | [Open v2.00](versions/v2.00/) | [Open v1.02](versions/v1.02/) | [Open v1.01](versions/v1.01/)
+**Latest: v4.01** | [Open v4.01](versions/v4.01/) | [Open v4.00](versions/v4.00/) | [Open v3.05](versions/v3.05/) | [Open v3.04](versions/v3.04/) | [Open v3.03](versions/v3.03/) | [Open v3.02](versions/v3.02/) | [Open v3.01](versions/v3.01/) | [Open v3.00](versions/v3.00/) | [Open v2.01](versions/v2.01/) | [Open v2.00](versions/v2.00/) | [Open v1.02](versions/v1.02/) | [Open v1.01](versions/v1.01/)
 
 Supported formats: GLB, GLTF (including Draco, Meshopt and KTX2 compressed), FBX, OBJ, STL, PLY and Draco DRC.
 
@@ -14,7 +14,8 @@ Supported formats: GLB, GLTF (including Draco, Meshopt and KTX2 compressed), FBX
 
 | Version | Folder | Live on claude.ai |
 |---|---|---|
-| v4.00 (latest) | `versions/v4.00/` | (not on claude.ai) |
+| v4.01 (latest) | `versions/v4.01/` | (not on claude.ai) |
+| v4.00 | `versions/v4.00/` | (not on claude.ai) |
 | v3.05 | `versions/v3.05/` | (not on claude.ai) |
 | v3.04 | `versions/v3.04/` | (not on claude.ai) |
 | v3.03 | `versions/v3.03/` | (not on claude.ai) |
@@ -35,7 +36,7 @@ Older versions are never deleted or overwritten. App icon and icon design rules:
 
 ## Run it
 
-- Locally: open `versions/v4.00/index.html` in a browser. From v3.03 the libraries come from the repo's `vendor/` folder, so it works offline. Security: see [SECURITY.md](SECURITY.md).
+- Locally: open `versions/v4.01/index.html` in a browser. From v3.03 the libraries come from the repo's `vendor/` folder, so it works offline. Security: see [SECURITY.md](SECURITY.md).
 - On GitHub Pages: Settings, Pages, deploy from branch `main`, folder `/ (root)`. The landing page `index.html` links every version.
 
 Note: from v3.05, "Save image" and batch export download directly everywhere, including GitHub Pages. In v3.04 and earlier they used a claude.ai-only download feature; elsewhere "Save image" showed the full-size image to press and hold, or right-click, to save.
