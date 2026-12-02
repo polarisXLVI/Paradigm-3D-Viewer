@@ -11,6 +11,19 @@ Real-device results, kept so each version can be compared with the last. Newest 
 
 A frame rate of 60 (or 120 on fast screens) usually means the screen's refresh rate is the limit, not the device. From v4.03, the **GPU time** row shows how long the graphics card itself takes per frame, where the browser allows it, and **GPU limit** estimates how fast it could go.
 
+## v5.11: automatic detail levels (stage 1)
+
+Light tree (500,004 triangles), default camera, headless Chrome with a software renderer, 900 × 581 canvas.
+
+| | Detail levels off | Detail levels on |
+|---|---|---|
+| Triangles drawn | 500,004 | 116,776 (4.3× fewer) |
+| GPU time per frame | 1,099 ms | 413 ms (2.6× less) |
+| Draw calls | 9 | 9 |
+| Time to build the levels | | 5.9 s (in the background) |
+
+Still to measure: the Dense and Extreme trees on the laptop and iPhone (Settings → Automatic detail levels, on and off).
+
 ## v5.00: three.js r187 compared with r128 (v4.05)
 
 Headless Chrome with a software renderer (no graphics card), 1000 × 661 canvas, default camera. These show relative cost only; real graphics cards are many times faster.

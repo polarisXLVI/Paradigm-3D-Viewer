@@ -1,4 +1,8 @@
-# Features (v5.10)
+# Features (v5.11)
+
+## New in v5.11
+- Automatic detail levels: dense models draw simplified versions of distant parts (Settings → Automatic detail levels).
+
 
 ## New in v5.10
 - Triceratops sample (animated); Ortho views lock rotation until tapped again.

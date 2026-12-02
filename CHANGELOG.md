@@ -2,6 +2,19 @@
 
 Format: newest first. Version rules are in the README.
 
+## v5.11 - 2026-12-02
+
+![Light tree with detail levels off (left, 500,004 triangles drawn) and on (right, 116,776)](docs/screenshots/v5.11-detail-levels.png)
+
+### Added
+- [#57](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/57) **Automatic detail levels, stage 1.** After a dense model opens (300,000 triangles or more), Paradigm builds simplified versions of each large static mesh in the background, using meshoptimizer's simplifier.
+  - **Cheap to store:** each version reuses the mesh's own vertex data, so only a new triangle list is kept.
+  - **Picked per draw:** every frame, each mesh (or each chunk of the tree) uses the coarsest version whose simplification error stays under about 1.5 screen points at its distance. Close-ups keep full detail; distant parts draw far fewer triangles.
+  - **Measured on the Light tree** at the default view, software renderer: **4.3 times fewer triangles drawn** (116,776 instead of 500,004) and **2.6 times less GPU time per frame** (413 ms instead of 1,099 ms in software; real graphics cards are many times faster). It looks almost the same.
+  - **Unaffected:** counts, the Vertices and Edges overlays, picking, measuring and the highlighter always use the full-detail mesh. Rigged, morphing and multi-material meshes draw normally.
+  - **Settings → Automatic detail levels** turns it off, for comparing.
+- **Simplifier:** meshoptimizer v1.3 (MIT) is vendored in `vendor/meshoptimizer-1.3/`, pinned by integrity in the import map and checked byte for byte against the official release by the upstream check.
+
 ## v5.10 - 2026-12-02
 
 ![The triceratops sample; Ortho with Front locked (a drag pans); Ortho free (a drag rotates)](docs/screenshots/v5.10-ortho-triceratops.png)

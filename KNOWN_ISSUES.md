@@ -1,6 +1,6 @@
 # Known issues and limitations
 
-Status as of v5.10. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
+Status as of v5.11. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
 
 ## Not yet verified
 - The v4.00 layouts were tested in Chrome with emulated phone, foldable and tablet screens, not yet on real devices. The maintainer has checked Android and iPhone (Safari and Chrome) with v4.01. Foldables and iPad are still to be tried on real devices.
@@ -23,6 +23,8 @@ Status as of v5.10. Limitations are listed here. Bugs and their fixes are logged
 - Tree sample: Extreme (20 million triangles) needs close to 1 GB of memory in total and can run out on phones. Timings so far are from a software renderer (no graphics card), where drawing Dense takes several seconds per frame; real graphics cards are far faster but not yet measured.
 - Installed on iPhone in portrait, iOS can leave a dark band below the app (about the height of the status bar), which the page can't draw into. It is iOS's area, not part of Paradigm's page.
 - Display-mode shaders are prepared in the background for the first 48 materials of a model; very large multi-material models may still pause briefly the first time X-ray or Normals is chosen.
+- Detail levels (stage 1) work per mesh. A mesh that spans the whole model (like the tree's chunks, which are spread through the whole crown) switches as a whole, so close-ups of one part keep the whole mesh at full detail. Stage 2 (clusters) will fix this.
+- Building detail levels takes time on very dense models (several seconds for the Light tree on a laptop; longer for Extreme on a phone). The model shows at full detail until they're ready.
 - iPhone cut-out side: iPhones report the same safe area on both sides in landscape, so Paradigm uses the rotation to find the camera cut-out. If the browser doesn't say which way the phone is turned, the rail stays on the left with room on both sides, as in v5.01.
 - Layouts are chosen from the screen's size, shape and touch input. A touchscreen laptop used with a mouse gets the desktop layout. A desktop browser window made very small (under 500 px on its short side) gets the phone layout.
 - A foldable counts as unfolded when its screen is close to square (width-to-height between 3:4 and 4:3). Unusual screen shapes may get the tablet layout instead.

@@ -25,6 +25,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCES = {
     'three-r128': ('https://github.com/mrdoob/three.js.git', 'r128', 'd4aa9e00ea29808534a3e082f602c544e5f2419c', ''),
     'three-r187': ('https://github.com/mrdoob/three.js.git', 'r187', '7e89746a687bb88271253698fa108b1dd59825d0', ''),
+    'meshoptimizer-1.3': ('https://github.com/zeux/meshoptimizer.git', 'v1.3', '9e1f07b159d3cb777f1c67ed31fc11fd117986f4', 'js/'),
     'jszip-3.10.1': ('https://github.com/Stuk/jszip.git', 'v3.10.1', '0f2f1e4d0509514417db83fe5b86bde90e0ffe8d', 'dist/'),
 }
 # Changed builds and the upstream files they were made from.

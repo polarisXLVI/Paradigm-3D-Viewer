@@ -13,6 +13,7 @@ Earlier versions in `versions/` still load these libraries from CDNs and are kep
 |---|---|---|---|
 | three.js | r128 (npm `three@0.128.0`) | https://github.com/mrdoob/three.js, tag `r128` | MIT ([`three-r128/LICENSE`](three-r128/LICENSE)) |
 | three.js | r187 (used from v5.00) | https://github.com/mrdoob/three.js, tag `r187` | MIT ([`three-r187/LICENSE`](three-r187/LICENSE)) |
+| meshoptimizer | 1.3 (simplifier, used from v5.11) | https://github.com/zeux/meshoptimizer, tag `v1.3` (commit `9e1f07b159d3cb777f1c67ed31fc11fd117986f4`) | MIT ([`meshoptimizer-1.3/LICENSE.md`](meshoptimizer-1.3/LICENSE.md)) |
 | JSZip | 3.10.1 | https://github.com/Stuk/jszip, tag `v3.10.1` | MIT or GPLv3, used under MIT ([`jszip-3.10.1/LICENSE.markdown`](jszip-3.10.1/LICENSE.markdown)) |
 
 Each file was taken from the tag above. The 13 files that v3.02 and earlier loaded from CDNs (`cdn.jsdelivr.net/npm/three@0.128.0` and `cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1`) were checked byte for byte against those CDN copies, and all are identical.
@@ -68,6 +69,7 @@ In r128, three.js publishes the KTX2 loader and its helpers only as ES modules. 
 | File | SHA-256 |
 |---|---|
 | `jszip-3.10.1/jszip.min.js` | `acc7e41455a80765b5fd9c7ee1b8078a6d160bbbca455aeae854de65c947d59e` |
+| `meshoptimizer-1.3/meshopt_simplifier.js` | `c3098ee4cb4fc242b84f064c88898e76e44bf58b0e1f693507f323c08cdbb5ed` |
 | `three-r128/build/three.min.js` | `9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2` |
 | `three-r128/classic/KTX2Loader.js` | `5d526452d0644f2d8504925032ab19b58aa2bf6ed211803870fab9deef8a957d` |
 | `three-r128/classic/basis_worker.js` | `6bdeda1afcdf6abde3399329c15a52d5b9d8374ee615aa90447860a524020e97` |

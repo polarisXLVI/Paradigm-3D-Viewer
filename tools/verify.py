@@ -91,10 +91,12 @@ def check_page(rel):
         libs = set()
         for spec, url in imap.get('imports', {}).items():
             target = posixpath.normpath(posixpath.join(here, url))
-            if not target.startswith('vendor/three-r'):
+            if not target.startswith('vendor/'):
                 problems.append(f'{rel}: import map entry {spec} points outside vendor/')
-            else:
+            elif target.startswith('vendor/three-r'):
                 libs.add(target.split('/')[1])
+            elif posixpath.relpath(target, here) not in pins and posixpath.normpath(posixpath.join(here, url)) not in {posixpath.normpath(posixpath.join(here, u)) for u in pins}:
+                problems.append(f'{rel}: the module {target} is not pinned in the import map')
         pinned_local = {posixpath.normpath(posixpath.join(here, u)) for u in pins}
         for lib in sorted(libs):
             for d, _, fs in os.walk(os.path.join(ROOT, 'vendor', lib)):
