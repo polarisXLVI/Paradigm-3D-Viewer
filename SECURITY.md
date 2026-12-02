@@ -27,11 +27,17 @@ From **v4.05**:
 
 - **Dependency integrity.** Every library and decoder file is pinned in the page with a Subresource Integrity hash, so a changed file is refused. The vendored files are compared with the official three.js and JSZip repositories at pinned commits on every change and weekly (`tools/verify_upstream.py`). The live site is compared with `main` daily and after deployments (`tools/verify_live.py`). See [vendor/README.md](vendor/README.md).
 
+From **v5.00**:
+- **three.js r187, pinned as modules.** three.js and its loaders load as ES modules through an import map. The import map lists an integrity hash for each of the 22 modules, and the import map itself is pinned by its SHA-256 in the Content Security Policy, so neither a module nor the map can change unnoticed. The 8 decoder files and JSZip are pinned as before: 31 files in all. If any fails its check, Paradigm stops with a message.
+- **The KTX2 worker is generated reproducibly.** three.js builds the Basis transcoder worker at runtime as a `blob:` URL, which the page's policy (rightly) blocks. Paradigm serves the identical text as `vendor/three-r187/generated/basis_worker.js`, made by [`tools/make_basis_worker.mjs`](tools/make_basis_worker.mjs). The upstream check rebuilds it from the official r187 files and compares it byte for byte, so every r187 file, generated or not, is anchored outside this repository.
+- **Fewer hand-made files.** v4.05 depended on four hand-converted `classic/` files that could only be reviewed by reading. v5.00 uses none.
+
 ### What this protects against, and what it doesn't
 
 - **Protected:** a library file swapped on its own, whether in the repository, in the deployment, or by anything between GitHub Pages and you. The browser refuses it, and the checks fail.
 - **Protected:** a file and its checksum changed together in this repository. The upstream check compares with the official sources, which live outside it.
 - **Made visible, not prevented:** someone with full write access to this repository changing a page, its pinned hashes and the checks all at once. Branch protection with required checks, and two-factor authentication on accounts with write access, are the defence there. The live-site check and the pull-request history make such a change visible.
+- Import-map integrity is enforced by Chrome and Edge 127+, Safari 18+ and Firefox 138+; older browsers ignore it for the three.js modules (the decoder files are still checked).
 - The service worker script (`app/sw.js`) can't carry an integrity hash, because browsers fetch it themselves. It only caches Paradigm's own files.
 
 ## Supported versions

@@ -1,4 +1,9 @@
-# Features (v4.05)
+# Features (v5.00)
+
+## New in v5.00
+- three.js r187, the current release (from r128): every loader and decoder is the 2026 version, loaded as ES modules and pinned by integrity.
+- More glTF material and scene features: clearcoat, sheen, iridescence, transmission, volume, IOR, specular, anisotropy, dispersion, emissive strength, animation pointers, GPU instancing, AVIF textures and KHR Meshopt compression.
+- Ambient occlusion maps work on OBJ and FBX models; rigged models are framed around their posed skeleton.
 
 ## New in v4.05
 - Installable app at `app/`: home screen on iPhone, iPad and Android, desktop app in Chrome and Edge, works offline, always the latest version.

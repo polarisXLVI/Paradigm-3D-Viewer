@@ -1,6 +1,6 @@
 # Known issues and limitations
 
-Status as of v4.05. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
+Status as of v5.00. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
 
 ## Not yet verified
 - The v4.00 layouts were tested in Chrome with emulated phone, foldable and tablet screens, not yet on real devices. The maintainer has checked Android and iPhone (Safari and Chrome) with v4.01. Foldables and iPad are still to be tried on real devices.
@@ -9,9 +9,11 @@ Status as of v4.05. Limitations are listed here. Bugs and their fixes are logged
 - Not yet tested with a wide range of real-world FBX, GLB and UDIM texture sets.
 
 ## Limitations
-- Integrity pinning applies when Paradigm is opened from a web address, including the installed app. Opened straight from a file on disk, browsers can't check integrity, so the library files load unchecked; they are your own copies there.
+- From v5.00, Paradigm can't be opened straight from a file on disk (`file://`), because browsers block ES modules there; it says so and links to the website. Use the installed app offline, or serve the folder locally (for example `python3 -m http.server`). v4.05 and earlier still open from disk, where their libraries load without integrity checks.
+- Import-map integrity is enforced by Chrome and Edge 127+, Safari 18+ and Firefox 138+. Older browsers still run v5.00 but don't check the three.js modules' hashes; the decoder files are checked everywhere.
+- The KTX2 worker file is checked when Paradigm fetches it, then started by the browser with a second request from the same place (or the app's cache), which isn't hash-checked itself. The same applied in v4.05.
 - Versions v3.03 to v4.04 load the same vendored files without integrity hashes in the page. The upstream and live-site checks still cover the files themselves.
-- three.js is r128 (March 2021); the current release is r186 or later. Upgrading is tracked in [#59](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/59).
+- In software rendering (no graphics card), r187's more detailed lighting model takes about 15% longer per frame than r128. Not yet measured on real graphics cards.
 - Installing: only the app at `app/` can be installed, not the numbered version folders. Firefox on desktop can't install web apps. On iPhone and iPad installing is manual (Share, then Add to Home Screen), because Apple offers no install button to websites.
 - Offline: the compressed-model decoders (Draco, Meshopt, KTX2) are only available offline after they've been used once while online.
 - Drawing on demand: if something changes in the view without any input or texture load, it can take up to a second to appear. Turning on Performance stats keeps the view drawing every frame.
@@ -24,9 +26,10 @@ Status as of v4.05. Limitations are listed here. Bugs and their fixes are logged
 - Library: can be turned off, and cleared, in Settings, Privacy. Stores the model and the files dropped with it, but not images added later with "Add textures". Limit 200 MB per model in total, and is limited by the browser's storage quota. Sample cards have no preview image.
 - Frame rate sets animation sampling up to 240 fps, but a screen shows at most its own refresh rate.
 - Red night and color-vision correction change the on-screen view only. Exported images are unaffected.
-- Compressed models (Draco, KTX2) only open when Paradigm is opened from a web address such as the GitHub Pages site. Opened straight from a file on disk, browsers block the decoders; Paradigm says so. Meshopt-only models are not affected.
+- v4.05 and earlier: compressed models (Draco, KTX2) only open when Paradigm is opened from a web address. Opened straight from a file on disk, browsers block the decoders.
+- glTF models that require `KHR_materials_pbrSpecularGlossiness` are refused from v5.00 (three.js dropped the extension in r147).
 - Meshopt and KTX2 need WebAssembly. Draco falls back to JavaScript where WebAssembly is blocked.
-- KTX2 only supports 2D textures, as in three.js r128: no cube maps or texture arrays.
+- KTX2 cube maps and texture arrays are supported by three.js r187 but not yet tested in Paradigm.
 - Large KTX2 models take longer to open on devices without GPU texture compression support, because textures are converted on the device.
 - Linked textures are found by file name only. Two different textures with the same file name in different folders cannot both be used.
 - FBX embedded textures may not display in every hosting environment (unverified).

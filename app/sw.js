@@ -1,23 +1,26 @@
 // Paradigm service worker: lets the installed app open offline.
 // The page is fetched from the network first, so a new release shows as soon as you're online;
 // library files never change for a given path, so they are served from the cache.
-const VERSION = 'v4.05';
+const VERSION = 'v5.00';
 const CACHE = 'paradigm-' + VERSION;
 const CORE = [
   './', './index.html', './manifest.webmanifest',
   '../brand/app-icon-192.png', '../brand/app-icon-512.png', '../brand/app-icon-rounded.svg',
-  '../vendor/three-r128/build/three.min.js',
-  '../vendor/three-r128/examples/js/controls/OrbitControls.js',
-  '../vendor/three-r128/examples/js/libs/fflate.min.js',
-  '../vendor/three-r128/examples/js/curves/NURBSUtils.js',
-  '../vendor/three-r128/examples/js/curves/NURBSCurve.js',
-  '../vendor/three-r128/examples/js/loaders/GLTFLoader.js',
-  '../vendor/three-r128/examples/js/loaders/OBJLoader.js',
-  '../vendor/three-r128/examples/js/loaders/MTLLoader.js',
-  '../vendor/three-r128/examples/js/loaders/FBXLoader.js',
-  '../vendor/three-r128/examples/js/loaders/STLLoader.js',
-  '../vendor/three-r128/examples/js/loaders/PLYLoader.js',
-  '../vendor/three-r128/examples/js/loaders/TGALoader.js',
+  '../vendor/three-r187/build/three.module.js',
+  '../vendor/three-r187/build/three.core.js',
+  '../vendor/three-r187/examples/jsm/controls/OrbitControls.js',
+  '../vendor/three-r187/examples/jsm/loaders/GLTFLoader.js',
+  '../vendor/three-r187/examples/jsm/utils/BufferGeometryUtils.js',
+  '../vendor/three-r187/examples/jsm/utils/SkeletonUtils.js',
+  '../vendor/three-r187/examples/jsm/loaders/OBJLoader.js',
+  '../vendor/three-r187/examples/jsm/loaders/MTLLoader.js',
+  '../vendor/three-r187/examples/jsm/loaders/FBXLoader.js',
+  '../vendor/three-r187/examples/jsm/libs/fflate.module.js',
+  '../vendor/three-r187/examples/jsm/curves/NURBSCurve.js',
+  '../vendor/three-r187/examples/jsm/curves/NURBSUtils.js',
+  '../vendor/three-r187/examples/jsm/loaders/STLLoader.js',
+  '../vendor/three-r187/examples/jsm/loaders/PLYLoader.js',
+  '../vendor/three-r187/examples/jsm/loaders/TGALoader.js',
   '../vendor/jszip-3.10.1/jszip.min.js',
 ];
 

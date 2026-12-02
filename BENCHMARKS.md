@@ -11,6 +11,26 @@ Real-device results, kept so each version can be compared with the last. Newest 
 
 A frame rate of 60 (or 120 on fast screens) usually means the screen's refresh rate is the limit, not the device. From v4.03, the **GPU time** row shows how long the graphics card itself takes per frame, where the browser allows it, and **GPU limit** estimates how fast it could go.
 
+## v5.00: three.js r187 compared with r128 (v4.05)
+
+Headless Chrome with a software renderer (no graphics card), 1000 × 661 canvas, default camera. These show relative cost only; real graphics cards are many times faster.
+
+| Test | v4.05 (r128) | v5.00 (r187) |
+|---|---|---|
+| Light tree: GPU time per frame | 944 ms | 1,073 ms (+14%) |
+| Dense tree: GPU time per frame | 4,551 ms | 5,386 ms (+18%) |
+| Light tree: CPU time to issue a frame | 0.40 ms | 0.30 ms |
+| Dense tree: CPU time to issue a frame | 1.00 ms | 1.10 ms |
+| Draw calls (Light / Dense) | 9 / 70 | 9 / 70 |
+| coffeemat.glb (Meshopt + KTX2, 4.8 MB): open to ready | 21.5 s | 21.7 s |
+| LittlestTokyo.glb (Draco, 4 MB): open to ready | 5.8 s | 4.9 s |
+| Draw calls in 5 s idle | 10 | 10 |
+
+### What these showed
+- **CPU cost is the same.** Issuing a frame takes the same time, so phones won't feel slower to orbit from JavaScript work.
+- **Per-pixel shading costs a little more.** r187's lighting model (multiple scattering, a lookup texture) is more detailed, and a software renderer pays for every pixel. On real graphics cards this is usually far smaller; please measure on the laptop and the iPhone with the steps above.
+- **Opening models is unchanged**, and Draco models open slightly faster.
+
 ## v4.05: drawing on demand
 
 Torus knot, 900 × 600 view, headless Chrome with a software renderer, nothing moving for 5 seconds. Counted with the browser's own draw calls.
@@ -47,6 +67,8 @@ Laptop: Intel Core i7-11850H, 32 GB RAM, NVIDIA T1200 Laptop GPU (4 GB).
 - **The memory estimate held:** 543 to 548 MB, as predicted from the geometry (523 MB) plus the screen.
 
 ## Still to measure
+
+- v5.00 (three.js r187) on the laptop and the iPhone, Light, Dense and Extreme trees, to compare with v4.02.
 
 - The same devices on v4.03, with Vertices and Edges on (sampled overlays) and with GPU time.
 - Light and Dense trees on the iPhone.

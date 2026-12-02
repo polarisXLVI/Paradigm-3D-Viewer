@@ -12,11 +12,22 @@ Earlier versions in `versions/` still load these libraries from CDNs and are kep
 | Library | Version | Source | License |
 |---|---|---|---|
 | three.js | r128 (npm `three@0.128.0`) | https://github.com/mrdoob/three.js, tag `r128` | MIT ([`three-r128/LICENSE`](three-r128/LICENSE)) |
+| three.js | r187 (used from v5.00) | https://github.com/mrdoob/three.js, tag `r187` | MIT ([`three-r187/LICENSE`](three-r187/LICENSE)) |
 | JSZip | 3.10.1 | https://github.com/Stuk/jszip, tag `v3.10.1` | MIT or GPLv3, used under MIT ([`jszip-3.10.1/LICENSE.markdown`](jszip-3.10.1/LICENSE.markdown)) |
 
 Each file was taken from the tag above. The 13 files that v3.02 and earlier loaded from CDNs (`cdn.jsdelivr.net/npm/three@0.128.0` and `cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1`) were checked byte for byte against those CDN copies, and all are identical.
 
-## Decoders for compressed models (added in v3.04)
+## three.js r187 (from v5.00)
+
+`three-r187/` holds the 30 files v5.00 uses, unchanged from tag `r187` (commit `7e89746a687bb88271253698fa108b1dd59825d0`), plus one generated file:
+- `build/three.module.js` and `build/three.core.js`. The repository publishes these unminified; GitHub Pages compresses them in transit.
+- From `examples/jsm/`: OrbitControls, the GLTF, OBJ, MTL, FBX, STL, PLY, TGA, Draco and KTX2 loaders, and everything they import (BufferGeometryUtils, SkeletonUtils, WorkerPool, NURBS curves, ColorSpaces, fflate, ktx-parse, zstddec, the Meshopt decoder).
+- The Draco decoders (`libs/draco/`, full and glTF-only, WebAssembly and JavaScript) and the Basis transcoder (`libs/basis/`).
+- `generated/basis_worker.js`: the KTX2 transcoder worker, built by [`tools/make_basis_worker.mjs`](../tools/make_basis_worker.mjs) exactly as KTX2Loader builds it at runtime. It is a file instead of a `blob:` URL so the page's strict policy stays in force (the transcoder evaluates code, which a `blob:` worker would inherit the policy against). The upstream check rebuilds it from the official files and compares it byte for byte.
+
+Only the files reachable from what Paradigm imports are included. `three-r128/` stays for v3.03 to v4.05.
+
+## Decoders for compressed models (added in v3.04, three.js r128)
 
 Loaded only when a model needs them:
 - **Draco:** `examples/js/loaders/DRACOLoader.js`, plus decoders in `examples/js/libs/draco/`.
@@ -43,8 +54,10 @@ In r128, three.js publishes the KTX2 loader and its helpers only as ES modules. 
 ## How these files are protected (from v4.05)
 
 - **Pinned in the page.** From v4.05, every page pins each file it loads, all 28 scripts and decoder files, with a Subresource Integrity hash (sha384) written in the page's own script, which the Content Security Policy pins in turn. If a file here changes, the browser refuses it, and Paradigm says a library file failed its integrity check. Opened straight from disk, browsers can't check integrity, so the files load without it there.
+- **Pinned in the import map (from v5.00).** v5.00 pins each three.js r187 module with an integrity hash in its import map, and its decoder files in its script.
 - **Checked against the official sources.** [`tools/verify_upstream.py`](../tools/verify_upstream.py) downloads the official files with git and compares them byte for byte, from:
   - three.js, tag `r128`, commit `d4aa9e00ea29808534a3e082f602c544e5f2419c`
+  - three.js, tag `r187`, commit `7e89746a687bb88271253698fa108b1dd59825d0`
   - JSZip, tag `v3.10.1`, commit `0f2f1e4d0509514417db83fe5b86bde90e0ffe8d`
 
   This anchor sits outside this repository, so changing a file here and its checksum below together still fails. The 4 `classic/` files are changed builds, so they're checked by reading, as described above. The check runs on every push, every pull request and weekly.
@@ -82,6 +95,37 @@ In r128, three.js publishes the KTX2 loader and its helpers only as ES modules. 
 | `three-r128/examples/js/loaders/PLYLoader.js` | `0a75d83753f655fb8c1ab50ef2eacb1e31cd685aadfce31a9c5f6dc60a275961` |
 | `three-r128/examples/js/loaders/STLLoader.js` | `c392b93d1331e64082cbd76deb850fe5de11385472a3f4c5b7fe82ba216cb49e` |
 | `three-r128/examples/js/loaders/TGALoader.js` | `919899fb923e9c2f09e0bada9a5d9d0de1f4fffdedd91ca3d981abfeeaab1d1c` |
+| `three-r187/build/three.core.js` | `613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578` |
+| `three-r187/build/three.module.js` | `104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341` |
+| `three-r187/examples/jsm/controls/OrbitControls.js` | `e7fca2fe9e7670a828af9b28084669a5909445b7f36f1f26cee9bf8f2961c32c` |
+| `three-r187/examples/jsm/curves/NURBSCurve.js` | `f5aaeff3ed9b659c3d9c599878ede3106d93665e3243e502a09375f2edaed7fa` |
+| `three-r187/examples/jsm/curves/NURBSUtils.js` | `c6bd7c4137d585098923f189687898ea3e8762ea3ecbe255d749a56353894379` |
+| `three-r187/examples/jsm/libs/basis/basis_transcoder.js` | `8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1` |
+| `three-r187/examples/jsm/libs/basis/basis_transcoder.wasm` | `6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a` |
+| `three-r187/examples/jsm/libs/draco/draco_decoder.js` | `30e4d486fa020737af10e3c56197693e5b904bdc05b8bfa5d7b06751dec6da04` |
+| `three-r187/examples/jsm/libs/draco/draco_decoder.wasm` | `c55a594e8ffd18426d36b27fea9618af3df5e173640a3e56d46f09d76f0574f2` |
+| `three-r187/examples/jsm/libs/draco/draco_wasm_wrapper.js` | `e8049906ef3f8f75d3456c22a3f31bfdfe5b5b5bd09ccdec613b9e9a49d554d8` |
+| `three-r187/examples/jsm/libs/draco/gltf/draco_decoder.js` | `8625489da79a805f4f2a7d511c3e52d8b4085608a9d2a4d5f4f9de5db0aea04f` |
+| `three-r187/examples/jsm/libs/draco/gltf/draco_decoder.wasm` | `a680d927bed9cb864ddbd63521868891af2bfbe755092761b4837487618df8ac` |
+| `three-r187/examples/jsm/libs/draco/gltf/draco_wasm_wrapper.js` | `8bb2952d2ba7d67e1414f8df819410cb0434a666be53f671fff75f68843d76f6` |
+| `three-r187/examples/jsm/libs/fflate.module.js` | `4ab9828cf361a8009b71094ea251e076168de20f72eaa1e745da8aba88c725ac` |
+| `three-r187/examples/jsm/libs/ktx-parse.module.js` | `f40c491f6c44dde511268121f778a0050e73b1a15fd844c1ae2c78c73213eafc` |
+| `three-r187/examples/jsm/libs/meshopt_decoder.module.js` | `d428e73a000057c6c94bfcedc3412d0c2dc14ca8800e88553aab05113ad2bf19` |
+| `three-r187/examples/jsm/libs/zstddec.module.js` | `5cbf818e842628a4464e748594a6deae18ceddda3c2f541e7b3a0ff5fc7611e2` |
+| `three-r187/examples/jsm/loaders/DRACOLoader.js` | `344684542690b7381d86970bbc428a87c89293730f9e9ec8be592b9e5b3263a9` |
+| `three-r187/examples/jsm/loaders/FBXLoader.js` | `04daa9a7054f17838b78a114e7d400c05d08d72afa7b62f2fc1d508909a6df3c` |
+| `three-r187/examples/jsm/loaders/GLTFLoader.js` | `532ac726e120039acbcd6cf54328c57acbf7b438176afaa6951257126d11bff1` |
+| `three-r187/examples/jsm/loaders/KTX2Loader.js` | `468143c5e5e6a3103eb262963c80a19c0e1a6490df4b6cdf383420b59c450942` |
+| `three-r187/examples/jsm/loaders/MTLLoader.js` | `19ea5563d215d4b2bb4ac2f8d84a6f2cb208d0ef560c7c4946e09ac6c29a919e` |
+| `three-r187/examples/jsm/loaders/OBJLoader.js` | `355484026ac163fdeceececaa943b0473a2e169444015cd2209cc7d27b5b894d` |
+| `three-r187/examples/jsm/loaders/PLYLoader.js` | `751ff866f793ba1fc9181425748d88b7f9234c6e9983386fdaf2e664221340f2` |
+| `three-r187/examples/jsm/loaders/STLLoader.js` | `a07441b8cd812faf8049741fe5e95373b19547e4038694753dfec26fe230a7eb` |
+| `three-r187/examples/jsm/loaders/TGALoader.js` | `034c95f0a27380ec2ce14aa0a5eb2a937444fd90ccc95f6be58c4cf3c283a2b4` |
+| `three-r187/examples/jsm/math/ColorSpaces.js` | `cc35c01c793cd17ccded7bc8142abffd3ce0d60dd6de8d5d216983bd05aee262` |
+| `three-r187/examples/jsm/utils/BufferGeometryUtils.js` | `7bda2a8ba836b2bcf67cb938d4b9e1bb5d1b1bc616817103ed858c0b58296ce7` |
+| `three-r187/examples/jsm/utils/SkeletonUtils.js` | `b1632a703206c3d830de9fcbe515696770d04b71a15ee6b50afa6d2c3298c86f` |
+| `three-r187/examples/jsm/utils/WorkerPool.js` | `5ac7095fd566bc9ae48376055fd66edf27cb9ebbf9e1269dc206bfd4933ae9eb` |
+| `three-r187/generated/basis_worker.js` | `a28fb722d2673693c04edc96ca252ee4056e01836e851f2927c578a671ceec66` |
 
 Check them with `sha256sum` (run inside `vendor/`).
 

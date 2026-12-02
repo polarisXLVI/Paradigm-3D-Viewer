@@ -8,12 +8,14 @@ Fails (exit code 1) if:
      Content Security Policy (v3.03 and later, and the patched v1.01 to v3.02)
   3. a version loads a script from another site without a valid integrity hash,
      or has no Content Security Policy at all
-  4. an integrity hash written inside a page's script (v4.05 and later pin every
-     library and decoder file this way) doesn't match the vendored file
+  4. an integrity hash written inside a page doesn't match the vendored file: in its
+     script (v4.05 and later pin every decoder file this way), in its import map
+     (v5.00 and later pin every three.js module there), or on a script tag; or a page
+     with an import map leaves one of the vendored three.js modules unpinned
   5. app/ is not the latest version, built by tools/make_app.py
 Uses only the Python standard library, so it runs anywhere, including GitHub Actions.
 """
-import base64, hashlib, os, re, sys
+import base64, hashlib, json, os, posixpath, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Remote script prefixes allowed in old versions, and where the verified copy of each lives
@@ -49,6 +51,16 @@ def check_vendor():
     notes.append(f'{len(recorded)} vendored files checked')
 
 
+def pin_ok(rel, f, local, h):
+    """One integrity hash pinned by a page: the vendored file it names must exist and match."""
+    if not os.path.exists(os.path.join(ROOT, local)):
+        problems.append(f'{rel}: pins {f}, but {local} does not exist')
+    elif b64('sha384', open(os.path.join(ROOT, local), 'rb').read()) != h:
+        problems.append(f'{rel}: integrity hash for {f} does not match {local}')
+    else:
+        pinned_count[0] += 1
+
+
 def check_page(rel):
     t = open(os.path.join(ROOT, rel), encoding='utf-8').read()
     m = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]*)"', t)
@@ -57,20 +69,47 @@ def check_page(rel):
         return
     csp = m.group(1)
     pinned = set(re.findall(r"'sha256-([A-Za-z0-9+/=]+)'", csp))
-    for body in re.findall(r'<script>(.*?)</script>', t, re.S):
+    # every inline script, the import map included, must be pinned by the policy
+    for body in re.findall(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>', t, re.S):
         h = b64('sha256', body.encode('utf-8'))
         if h not in pinned:
-            problems.append(f'{rel}: inline script hash sha256-{h} is not in its policy (update the CSP after editing the script)')
-    # integrity hashes written inside the page's scripts (v4.05 and later): each must match its vendored file
+            problems.append(f'{rel}: inline script hash sha256-{h} is not in its policy (run: python3 tools/csp.py {rel})')
+    here = posixpath.dirname(rel.replace(os.sep, '/'))
+    # integrity hashes written inside the page's scripts (v4.05 and later): each must match its vendored file.
+    # Short paths are relative to the three.js folder the script names (three-r128 before v5.00).
     for script in re.findall(r'<script>(.*?)</script>', t, re.S):
-        for f, h in re.findall(r"['\"]((?:three-r128|jszip-[0-9.]+)/[^'\"]+|(?:examples|classic|build)/[^'\"]+)['\"]\s*[:,]\s*['\"]sha384-([A-Za-z0-9+/=]+)['\"]", script):
-            local = 'vendor/' + (f if f.startswith(('three-r128/', 'jszip-')) else 'three-r128/' + f)
-            if not os.path.exists(os.path.join(ROOT, local)):
-                problems.append(f'{rel}: pins {f}, but {local} does not exist')
-            elif b64('sha384', open(os.path.join(ROOT, local), 'rb').read()) != h:
-                problems.append(f'{rel}: integrity hash for {f} does not match {local}')
+        named = re.search(r'vendor/(three-r\d+)/', script)
+        lib = named.group(1) if named else 'three-r128'
+        for f, h in re.findall(r"['\"]((?:three-r\d+|jszip-[0-9.]+)/[^'\"]+|(?:examples|classic|build|generated)/[^'\"]+)['\"]\s*[:,]\s*['\"]sha384-([A-Za-z0-9+/=]+)['\"]", script):
+            pin_ok(rel, f, 'vendor/' + (f if f.startswith(('three-r', 'jszip-')) else lib + '/' + f), h)
+    # import maps (v5.00 and later): every module they pin must match, and every vendored module must be pinned
+    for body in re.findall(r'<script type="importmap">(.*?)</script>', t, re.S):
+        imap = json.loads(body)
+        pins = imap.get('integrity', {})
+        for url, h in pins.items():
+            pin_ok(rel, url, posixpath.normpath(posixpath.join(here, url)), h[len('sha384-'):] if h.startswith('sha384-') else h)
+        libs = set()
+        for spec, url in imap.get('imports', {}).items():
+            target = posixpath.normpath(posixpath.join(here, url))
+            if not target.startswith('vendor/three-r'):
+                problems.append(f'{rel}: import map entry {spec} points outside vendor/')
             else:
-                pinned_count[0] += 1
+                libs.add(target.split('/')[1])
+        pinned_local = {posixpath.normpath(posixpath.join(here, u)) for u in pins}
+        for lib in sorted(libs):
+            for d, _, fs in os.walk(os.path.join(ROOT, 'vendor', lib)):
+                for f in fs:
+                    p = os.path.relpath(os.path.join(d, f), ROOT).replace(os.sep, '/')
+                    # decoder files and the generated KTX2 worker are not modules; the page's script pins those
+                    if f.endswith('.js') and not re.search(r'/(libs/draco|libs/basis|generated)/', p) and p not in pinned_local:
+                        problems.append(f'{rel}: the module {p} is not pinned in the import map')
+    # local script tags with an integrity hash (JSZip from v5.00)
+    for tag in re.findall(r'<script\b[^>]*\bsrc="(?!https?://)[^"]+"[^>]*>', t):
+        url = re.search(r'src="([^"]+)"', tag).group(1)
+        integ = re.search(r'integrity="sha384-([^"]+)"', tag)
+        if integ:
+            pin_ok(rel, url, posixpath.normpath(posixpath.join(here, url)), integ.group(1))
+    # scripts from other sites (versions before v3.03)
     for tag in re.findall(r'<script\b[^>]*\bsrc="https?://[^"]+"[^>]*>', t):
         url = re.search(r'src="([^"]+)"', tag).group(1)
         integ = re.search(r'integrity="sha384-([^"]+)"', tag)

@@ -9,6 +9,9 @@ and update its checksum together. This check uses an anchor outside the reposito
 the libraries' own GitHub repositories at pinned commits. It downloads the official
 files with git and fails if any vendored file is not byte-for-byte identical.
 
+Every three.js r187 file (vendor/three-r187/, used from v5.00) is an unchanged official file,
+except generated/basis_worker.js, which is rebuilt here from the official files with
+tools/make_basis_worker.mjs and compared byte for byte.
 The four files in vendor/three-r128/classic/ are deliberately changed builds (see
 vendor/README.md), so they can't match upstream. For those it checks that the upstream
 files they were made from still match, and lists them so a reviewer knows they need
@@ -21,6 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Official sources, pinned to the exact commit each release tag pointed to when vendored.
 SOURCES = {
     'three-r128': ('https://github.com/mrdoob/three.js.git', 'r128', 'd4aa9e00ea29808534a3e082f602c544e5f2419c', ''),
+    'three-r187': ('https://github.com/mrdoob/three.js.git', 'r187', '7e89746a687bb88271253698fa108b1dd59825d0', ''),
     'jszip-3.10.1': ('https://github.com/Stuk/jszip.git', 'v3.10.1', '0f2f1e4d0509514417db83fe5b86bde90e0ffe8d', 'dist/'),
 }
 # Changed builds and the upstream files they were made from.
@@ -29,6 +33,11 @@ DERIVED = {
     'three-r128/classic/ktx-parse.js': ['examples/jsm/libs/ktx-parse.module.js'],
     'three-r128/classic/zstddec.js': ['examples/jsm/libs/zstddec.module.js'],
     'three-r128/classic/basis_worker.js': ['examples/js/loaders/BasisTextureLoader.js', 'examples/js/libs/basis/basis_transcoder.js'],
+}
+# Files generated from upstream files by a script in tools/: rebuilt from the official files and
+# compared byte for byte (needs Node.js, which GitHub Actions has).
+GENERATED = {
+    'three-r187/generated/basis_worker.js': ['node', 'tools/make_basis_worker.mjs'],
 }
 
 
@@ -55,7 +64,7 @@ def main():
         base = os.path.join(ROOT, 'vendor', lib)
         files = sorted(os.path.relpath(os.path.join(d, f), base).replace(os.sep, '/')
                        for d, _, fs in os.walk(base) for f in fs if f.endswith(('.js', '.wasm')))
-        direct = [f for f in files if f'{lib}/{f}' not in DERIVED]
+        direct = [f for f in files if f'{lib}/{f}' not in DERIVED and f'{lib}/{f}' not in GENERATED]
         sources = sorted({s for k, v in DERIVED.items() if k.startswith(lib + '/') for s in v})
         with tempfile.TemporaryDirectory() as tmp:
             head = fetch(url, commit, [prefix + f for f in direct] + sources, tmp)
@@ -73,6 +82,19 @@ def main():
                     problems.append(f'vendor/{lib}/{f}: not found upstream at {prefix + f} ({tag})')
                 elif sha(up) != sha(os.path.join(base, f)):
                     problems.append(f'vendor/{lib}/{f}: differs from the official {tag} file')
+                else:
+                    ok += 1
+            for g, cmd in GENERATED.items():
+                if not g.startswith(lib + '/'):
+                    continue
+                built = os.path.join(tmp, '_generated.js')
+                try:
+                    subprocess.run(cmd + [tmp, built], cwd=ROOT, check=True, capture_output=True, text=True)
+                except (OSError, subprocess.CalledProcessError) as e:
+                    problems.append(f'vendor/{g}: could not rebuild it from the official files ({e})')
+                    continue
+                if sha(built) != sha(os.path.join(ROOT, 'vendor', g)):
+                    problems.append(f'vendor/{g}: differs from the file rebuilt from the official {tag} files')
                 else:
                     ok += 1
             for s in sources:
