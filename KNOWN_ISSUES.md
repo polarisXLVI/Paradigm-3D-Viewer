@@ -60,3 +60,5 @@ Status as of v5.11. Limitations are listed here. Bugs and their fixes are logged
 ## Fixed in v2.01
 - [#22](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/22) "Clear" in the Textures panel broke the 3D view in v1.01 to v2.00. Older version folders are kept unchanged.
 - [#21](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/21) Models with several texture files can now be fully textured.
+- Fallen tree sample: a 54.8 MB download, so it takes a while on a phone connection (the installed app keeps it after the first time). Its 36 meshes are each under 128,000 triangles, so it gets whole-mesh detail levels but not clusters.
+- The mosasaurus sample is licensed for non-commercial use only (CC BY-NC 4.0). Paradigm is free; if that changes, the sample has to be removed or licensed from its creator.

@@ -1,7 +1,16 @@
-# Features (v5.11)
+# Features (v5.13)
+
+## New in v5.13
+- Mosasaurus sample (animated) and Fallen curved tree sample (2.7 million triangles, a real dense foliage model), with download progress and their creators credited.
+- The Info panel shows a model's title, author, licence and source link when the file includes them (as Sketchfab downloads do).
+
+
+## New in v5.12
+- Detail clusters: huge meshes are split into clusters, so close-ups draw full detail only where it's needed and skip what's behind the camera.
+
 
 ## New in v5.11
-- Automatic detail levels: dense models draw simplified versions of distant parts, and huge meshes are split into clusters so close-ups only draw full detail where it's needed, with nothing behind the camera drawn (Settings → Automatic detail levels).
+- Automatic detail levels: dense models draw simplified versions of distant parts (Settings → Automatic detail levels).
 
 
 ## New in v5.10
