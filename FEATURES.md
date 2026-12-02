@@ -1,4 +1,9 @@
-# Features (v5.03)
+# Features (v5.04)
+
+## New in v5.04
+- Stats in the side rail on landscape phones; smooth rotation and folding; display modes switch without a stutter.
+- Vertex dots round and complete again, and 6 times cheaper to draw.
+
 
 ## New in v5.02
 - Edge-to-edge 3D view on phones; in landscape the button rail moves to the camera cut-out's side.
