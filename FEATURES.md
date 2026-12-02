@@ -1,4 +1,7 @@
-# Features (v5.01)
+# Features (v5.02)
+
+## New in v5.02
+- Edge-to-edge 3D view on phones; in landscape the button rail moves to the camera cut-out's side.
 
 ## New in v5.01
 - Accurate colours: three.js colour management, so material, sample and picked colours show as designed.
