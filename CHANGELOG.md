@@ -2,6 +2,15 @@
 
 Format: newest first. Version rules are in the README.
 
+## v5.09 - 2026-12-02
+
+![The logo intro while Paradigm loads, then the app, in dark and light mode](docs/screenshots/v5.09-intro.png)
+
+### Added
+- [#84](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/84) **Logo intro.** Paradigm opens on its logo and name, in the device's light or dark theme, while the libraries load and the first 3D frame is drawn. The logo turns gently into place and the name rises in. When the app is ready (and the intro has shown for at least 0.8 seconds), the intro fades away and you see the finished app instead of it loading.
+  - **It never gets in the way:** it is painted with the page's very first frame and ignores taps. If something goes wrong, it fades on its own after 8 seconds, and error messages always appear above it.
+  - With reduced motion on, the logo and name appear without moving.
+
 ## v5.08 - 2026-12-02
 
 ![The Extreme tree warning as a card with Cancel and Build anyway](docs/screenshots/v5.08-tree-warning.png)
