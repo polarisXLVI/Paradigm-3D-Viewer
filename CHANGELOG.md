@@ -2,6 +2,16 @@
 
 Format: newest first. Version rules are in the README.
 
+## v5.07 - 2026-12-02
+
+![Landscape after turning: rail, pills, stats and bottom bar back in place, stats on the pills' row](docs/screenshots/v5.07-rotation.png)
+
+### Changed
+- [#80](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/80) **Turning: the interface steps aside.** When the phone starts to turn, only the 3D view blurs. The rail or top bar, the pills, the stats and the bottom bar slide out of view around it. Once the turn is complete, they slide back in from the new layout's edges and the view comes back into focus. Where the browser reports the new size before the turn starts (Android, foldables), the interface leaves at once and only slides back in. With reduced motion on, nothing slides or blurs.
+
+### Fixed
+- [#80](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/80) In landscape, opening the vertex and edge settings no longer pushes the stats down off the pills' row.
+
 ## v5.06 - 2026-12-02
 
 ![Landscape with the rail on the right: the stats sit at the top right beside the pills](docs/screenshots/v5.06-stats-right.png)
