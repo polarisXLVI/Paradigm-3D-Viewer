@@ -29,7 +29,15 @@ Dense tree (5,000,000 triangles) on the maintainer's laptop (NVIDIA T1200), live
 | Triangles drawn | 5,000,000 | 1,222,274 (4.1× fewer) |
 | Time to build the levels | | 1.9 s for 69 meshes (in the background) |
 
-Still to measure: the Extreme tree on the iPhone (Settings → Automatic detail levels, on and off).
+iPhone 17 Pro Max, installed app, reported by the maintainer on 2 December 2026 (screenshots):
+
+| | Detail levels off | Detail levels on |
+|---|---|---|
+| Dense tree (5M), landscape, default camera | 51 fps, 19.5 ms, 5.0M triangles drawn | **60 fps** (screen cap), 16.7 ms, 1.2M triangles drawn |
+| Extreme tree (20M), portrait, default camera | 26 fps (v4.02) | **49 fps**, 20.2 ms, 1.2M triangles drawn |
+| Extreme tree (20M), landscape, close-up | 22 fps, 44.8 ms, 20.0M triangles drawn | |
+
+The Extreme tree went from 26 to 49 fps on the iPhone at the default view, drawing 1.2 million of its 20 million triangles. In close-ups the tree's chunks (each spread through the whole crown) stay at full detail; stage 2 (clusters) addresses that.
 
 ## v5.00: three.js r187 compared with r128 (v4.05)
 
