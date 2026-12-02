@@ -22,7 +22,14 @@ Light tree (500,004 triangles), default camera, headless Chrome with a software 
 | Draw calls | 9 | 9 |
 | Time to build the levels | | 5.9 s (in the background) |
 
-Still to measure: the Dense and Extreme trees on the laptop and iPhone (Settings → Automatic detail levels, on and off).
+Dense tree (5,000,000 triangles) on the maintainer's laptop (NVIDIA T1200), live site, default camera, in the Claude app's browser pane (capped at 30 fps there, so frame rates aren't comparable):
+
+| | Detail levels off | Detail levels on |
+|---|---|---|
+| Triangles drawn | 5,000,000 | 1,222,274 (4.1× fewer) |
+| Time to build the levels | | 1.9 s for 69 meshes (in the background) |
+
+Still to measure: the Extreme tree on the iPhone (Settings → Automatic detail levels, on and off).
 
 ## v5.00: three.js r187 compared with r128 (v4.05)
 
