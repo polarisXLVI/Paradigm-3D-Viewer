@@ -2,6 +2,14 @@
 
 Format: newest first. Version rules are in the README.
 
+## v5.06 - 2026-12-02
+
+![Landscape with the rail on the right: the stats sit at the top right beside the pills](docs/screenshots/v5.06-stats-right.png)
+
+### Fixed
+- [#77](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/77) **Stats no longer cover the pills** in landscape when the rail is on the right. An older corner-margin rule still pinned the stats to the left edge, so the bar stretched across the whole top of the view. With Settings open, the stats now drop just below the pills instead of sliding over them.
+- [#77](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/77) **Rotation is blur only.** The screen blurs while it turns and comes back into focus on the finished layout. The slide-in animations added in v5.05 looked like a glitch, so they're gone.
+
 ## v5.05 - 2026-12-02
 
 ![Turning to landscape: the screen blurs, then settles with the rail, pills, stats and bottom bar in place](docs/screenshots/v5.05-rotation.png)
