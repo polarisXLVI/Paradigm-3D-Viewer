@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#69](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/69) | iPhone: bottom bar cut off in portrait; name clipped by the screen corner in landscape | v5.02 (installed app on iPhone) | v5.03 | Fixed |
 | [#67](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/67) | Phones: empty strips around the 3D view in the installed app | v4.00 to v5.01 on iPhone (installed app) | v5.02 | Fixed |
 | [#63](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/63) | GPU memory shows NaN; phone header shows v4.05 | v5.00 dev build | v5.00 | Fixed before release |
 | [#62](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/62) | Lighting and shading differ from v4.05 after the three.js r187 port | v5.00 dev build | v5.00 | Fixed before release |
@@ -28,6 +29,15 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #69: iPhone: bottom bar cut off in portrait; name clipped by the screen corner in landscape
+- **Found:** by the maintainer testing v5.02 on an iPhone 17 Pro Max, installed app.
+- **Symptoms:** in portrait, the lower half of the bottom bar was hidden, with a black band below it. In landscape with the cut-out on the right, the model name was clipped by the rounded corner ("orus knot"), and the stats and bottom bar sat close to the corner.
+- **Cause:** iOS gives the installed app an area about 62 pt shorter than the screen and draws nothing below it. v5.02's fix for #67 sized the app to the whole screen, which pushed the bottom bar into that undrawn area. In landscape the overlays on the side without a cut-out were only 8 to 10 px from the edge, inside the rounded corners.
+- **Fix:** v5.03 stays inside the area iOS draws, and drops the home-indicator margin when that area already ends above the home indicator. On the side without a cut-out, the name, stats and bottom bar keep a 20 px corner margin.
+- **Verified:** in Chrome with simulated iPhone safe areas and a viewport 62 pt shorter than the screen: the bottom bar sits 10 px above the drawn area's bottom edge, and the overlays clear the corners. To confirm on the real iPhone.
 
 ---
 

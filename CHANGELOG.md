@@ -2,6 +2,14 @@
 
 Format: newest first. Version rules are in the README.
 
+## v5.03 - 2026-12-02
+
+![Landscape with the cut-out on the right, and portrait as an installed iPhone app](docs/screenshots/v5.03-safe-zones.png)
+
+### Fixed
+- [#69](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/69) **Portrait, installed on iPhone: the bottom bar is whole again.** iOS can give the installed app an area that ends above the home indicator, and draws nothing below it. v5.02 sized the app to the full screen there, which pushed the bottom bar into the undrawn part. v5.03 stays inside the area iOS draws and drops the extra home-indicator margin when that area already ends above it.
+- [#69](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/69) **Landscape: nothing is clipped by the screen's rounded corners.** On the side without the cut-out, the model name, stats and bottom bar keep a 20 px corner margin, while the 3D view itself still runs to the edge.
+
 ## v5.02 - 2026-12-02
 
 ![Landscape with the camera cut-out on the left and on the right, and portrait: the 3D view now reaches the screen edges](docs/screenshots/v5.02-edge-to-edge.png)

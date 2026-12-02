@@ -1,4 +1,4 @@
-# Features (v5.02)
+# Features (v5.03)
 
 ## New in v5.02
 - Edge-to-edge 3D view on phones; in landscape the button rail moves to the camera cut-out's side.
