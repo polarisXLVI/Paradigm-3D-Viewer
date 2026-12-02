@@ -2,6 +2,17 @@
 
 Format: newest first. Version rules are in the README.
 
+## v5.01 - 2026-12-02
+
+![v5.00 (left) and v5.01 (right): sample colours as designed, glTF models unchanged](docs/screenshots/v5.01-colour.png)
+
+### Changed
+- [#65](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/65) **Accurate colours.** three.js colour management is on. Colours are treated as sRGB, the way they are designed and picked, and converted correctly for lighting:
+  - the samples, and plain-coloured OBJ, MTL and FBX materials, show their real colours: deeper and more saturated, no longer washed out
+  - vertex and edge colours chosen in Settings appear on screen exactly as picked
+  - textured glTF models look the same as before (glTF was already colour-managed)
+- The tree's bark colour is no longer converted by hand, so it isn't converted twice. The tree looks the same.
+
 ## v5.00 - 2026-12-02
 
 ![Paradigm v5.00 running three.js r187: LittlestTokyo, a Draco-compressed animated glTF](docs/screenshots/v5.00-three-r187.png)
