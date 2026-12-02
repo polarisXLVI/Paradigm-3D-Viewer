@@ -2,6 +2,31 @@
 
 Format: newest first. Version rules are in the README.
 
+## v4.04 - 2026-12-02
+
+![The new Privacy settings: stop saving models to the Library, and Clear Library](docs/screenshots/v4.04-privacy.png)
+
+Security hardening, from a review of the whole app.
+
+### Security
+- [#49](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/49) **Old versions v1.01 to v3.02 patched** (an approved exception to "old versions never change"; their features are unchanged):
+  - each of their 10 to 13 CDN scripts now has an integrity hash, so a tampered CDN file is refused
+  - a Content Security Policy blocks scripts from anywhere else, injected scripts and inline event handlers
+
+  Verified: a modified copy of a CDN file was refused, and a script from another site, an inline script and an injected `onerror` handler were all blocked, while the patched pages still load and open models.
+- [#52](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/52) Paradigm refuses to run inside another website's frame and offers a link to open it directly.
+- [#50](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/50) Files too large to open safely are refused with a message: 800 MB on phones, 2 GB elsewhere. Running out of memory while opening a file is now explained.
+- [#53](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/53) [`tools/verify.py`](tools/verify.py) checks the vendored libraries, every version's script fingerprint and every integrity hash, and runs automatically on GitHub for every push and pull request.
+
+### Added
+- [#51](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/51) **Privacy settings** (Settings, Privacy; on phones under More):
+  - **Save opened models to the Library**, on by default and remembered on this device
+  - **Clear Library**: tap twice to delete every saved model on this device
+- New shield icon for the Privacy section.
+
+### Changed
+- [SECURITY.md](SECURITY.md) describes the new protections, the patched old versions and the Library's storage.
+
 ## v4.03 - 2026-12-02
 
 ![Vertices and edges on the Dense tree, shown as a readable sample, with the Show all switch](docs/screenshots/v4.03-smart-overlays.png)

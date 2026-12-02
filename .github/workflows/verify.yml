@@ -1,0 +1,21 @@
+name: Security checks
+
+# Verifies vendored library checksums, each version's script fingerprint in its
+# Content Security Policy, and integrity hashes on scripts loaded from other sites.
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run tools/verify.py
+        run: python3 tools/verify.py
