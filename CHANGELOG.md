@@ -2,6 +2,20 @@
 
 Format: newest first. Version rules are in the README.
 
+## v5.05 - 2026-12-02
+
+![Turning to landscape: the screen blurs, then settles with the rail, pills, stats and bottom bar in place](docs/screenshots/v5.05-rotation.png)
+
+### Changed
+- [#75](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/75) **A modular rotation.** v5.04's fade left the screen blank while the phone turned. Now the whole screen blurs as it turns, and once the new layout is ready it comes back into focus:
+  - the rail slides in from its side (from the right when the cut-out is on the right)
+  - the top bar drops in on portrait
+  - the pills and stats float down, and the bottom bar rises up
+  - the 3D view settles from a slight zoom
+
+  The same happens when a foldable opens or closes, or the phone is turned upside down in landscape and the rail swaps sides. With reduced motion on, it switches instantly.
+- [#75](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/75) **Landscape stats beside the pills.** The performance stats move from the rail to the top right, on the same row as the faces, vertices and edges pills. They step aside when Settings is open, and drop under the pills on narrow landscape screens.
+
 ## v5.04 - 2026-12-02
 
 ![Top: vertex dots in v4.05 and v5.04. Bottom: landscape phone with the stats in the side rail](docs/screenshots/v5.04-vertices-rail.png)

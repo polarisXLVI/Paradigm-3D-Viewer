@@ -1,4 +1,8 @@
-# Features (v5.04)
+# Features (v5.05)
+
+## New in v5.05
+- Rotation blurs, then the rail, pills, stats and bottom bar slide back into place; landscape stats on the pills' row.
+
 
 ## New in v5.04
 - Stats in the side rail on landscape phones; smooth rotation and folding; display modes switch without a stutter.
