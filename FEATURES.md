@@ -1,4 +1,9 @@
-# Features (v4.02)
+# Features (v4.03)
+
+## New in v4.03
+- Vertices and Edges stay readable and fast on dense models: an even sample sized to the screen, growing as you zoom in, with a Show all switch.
+- GPU time and an estimated GPU frame-rate limit in the performance stats, where the browser allows it.
+- [BENCHMARKS.md](BENCHMARKS.md) with real-device results.
 
 ## New in v4.02
 - Dense tree sample in three sizes (0.5, 5 and 20 million triangles), grown in code from a fixed seed, for stress tests and fair performance comparisons.
