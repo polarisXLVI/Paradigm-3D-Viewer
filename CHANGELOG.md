@@ -2,6 +2,23 @@
 
 Format: newest first. Version rules are in the README.
 
+## v4.03 - 2026-12-02
+
+![Vertices and edges on the Dense tree, shown as a readable sample, with the Show all switch](docs/screenshots/v4.03-smart-overlays.png)
+
+### Added
+- [#47](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/47) **Smart overlays for dense models.** On models with more than 500,000 vertices or faces, Vertices and Edges show an even sample, sized to how big the model is on screen, instead of millions of overlapping points and lines.
+  - The sample grows as you zoom in, so close-ups show more.
+  - A short note says how many are shown, for example "19k of 4.5M vertices".
+  - **Show all (slower)** draws every vertex and edge, as before.
+  - Samples share the model's vertex data, so they add only a small index, never a second copy of the model.
+  - Models below the threshold are unchanged.
+- [#47](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/47) **GPU time in the performance stats:** how long the graphics card itself takes per frame, where the browser offers a GPU timer (Chrome and Edge on most desktops), and **GPU limit ≈**, the frame rate the card could reach. This shows the headroom hidden behind a 60 fps screen. The one-line stats on touch screens include it too.
+- **[BENCHMARKS.md](BENCHMARKS.md)**, with the first real-device results (iPhone 17 Pro Max and a laptop with an NVIDIA T1200) and how to run a benchmark.
+
+### Fixed
+- [#46](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/46) On phones, the one-line stats covered the vertex and edge settings. They now sit below that box whenever it is showing.
+
 ## v4.02 - 2026-12-02
 
 ![The Light tree sample, with the Light, Dense and Extreme choices in the Open menu](docs/screenshots/v4.02-tree-sample.png)

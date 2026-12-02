@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#46](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/46) | Phone: stats readout covers the vertex and edge settings | v4.00 to v4.02 on touch screens | v4.03 | Fixed |
 | [#43](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/43) | iPhone landscape: double gap on the left of the button rail | v4.00 on iPhone (Chrome) | v4.01 | Fixed |
 | [#41](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/41) | Mobile layout: top bar wraps, controls too large, overlays collide, views bar cut off | v3.05 on phones (earlier versions similar) | v4.00 | Fixed |
 | [#38](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/38) | Face, vertex and edge counters show double the real numbers | v3.03, v3.04 (earlier very likely) | v3.05 | Fixed |
@@ -22,6 +23,24 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #46: Phone: stats readout covers the vertex and edge settings
+
+- **Affected:** v4.00 to v4.02, on phones, and on foldables and tablets when the view is narrow.
+- **Fixed in:** v4.03
+- **Reported by:** maintainer, on an iPhone 17 Pro Max, while benchmarking the Extreme tree
+
+![Stats over the vertex settings](docs/screenshots/bugs/v4.02-iphone-stats-overlap.jpg)
+
+**Symptom.** With Performance stats on and Vertices or Edges on, the one-line stats sat on top of the Vertex size / Vertex color / Edge color box and covered part of it, including the end of the Vertex size slider.
+
+**Cause.** Both were placed just below the count chips: the settings box on the left and the stats on the right. On a phone-width screen they overlap.
+
+**Fix.** On touch layouts, the stats move below the settings box whenever it is showing, and follow its height as it changes.
+
+**Verified.** At 390 × 844 with touch emulation, with the Dense tree and Vertices and Edges on, the stats start below the box (top 339 px, box bottom 331 px).
 
 ---
 
