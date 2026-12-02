@@ -1,4 +1,4 @@
-# Features (v4.00)
+# Features (v4.01)
 
 ## New in v4.00 (design update)
 - Layouts for phones (portrait and landscape), unfolded foldables and tablets, picked from the screen's size, shape and touch input. They switch live when you rotate, fold or unfold. Desktop is unchanged.

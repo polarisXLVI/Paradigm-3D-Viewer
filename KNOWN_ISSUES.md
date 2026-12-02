@@ -1,9 +1,9 @@
 # Known issues and limitations
 
-Status as of v4.00. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
+Status as of v4.01. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
 
 ## Not yet verified
-- The v4.00 layouts were tested in Chrome with emulated phone, foldable and tablet screens, not yet on real devices. Testing on a real iPhone, Android phone, foldable and iPad is welcome.
+- The v4.00 layouts were tested in Chrome with emulated phone, foldable and tablet screens, not yet on real devices. The maintainer has checked Android (good) and iPhone in Chrome (landscape gap fixed in v4.01). iPhone Safari, foldables and iPad are still to be tried on real devices.
 - v2.00 has been tried by the maintainer. Wider testing on more iPhone and Android devices is still welcome.
 - Tested on a real iPhone in Safari (v3.03): loads, renders and survives app switching and locking. Not yet tested on Android devices.
 - Not yet tested with a wide range of real-world FBX, GLB and UDIM texture sets.

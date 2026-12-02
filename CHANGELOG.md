@@ -2,6 +2,13 @@
 
 Format: newest first. Version rules are in the README.
 
+## v4.01 - 2026-12-02
+
+![Before and after: the button rail in landscape on iPhone](docs/screenshots/v4.01-iphone-landscape.png)
+
+### Fixed
+- [#43](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/43) On iPhone in landscape (in Chrome), the button rail had a large empty gap on its left. The notch gap was added twice, once by the browser and once by Paradigm. Paradigm now leaves it out when the browser has already made room, and keeps it in Safari, which needs it.
+
 ## v4.00 - 2026-12-02
 
 ![v4.00 on a phone, with the settings sheet open, and on an unfolded foldable with settings docked beside the model](docs/screenshots/v4.00-phone-and-foldable.png)
