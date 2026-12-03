@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#114](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/114) | Animated models show no vertices or edges | v4.03 to v6.03 | v6.04 | Fixed |
 | [#111](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/111) | Studio dock squeezed on landscape phones when the panel opens | v6.00 to v6.01 | v6.02 | Fixed |
 | [#108](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/108) | Old icon in the taskbar, and no icon on the browser tab | v6.00 | v6.01 | Fixed |
 | [#106](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/106) | Studio: performance stats cover the preset buttons on phones | v6.00 | v6.01 | Fixed |
@@ -48,6 +49,15 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 - **Cause:** a v5.03 rule (#69) pinned the stats 30 px from the left on that side to clear the rounded corner. v5.05 added a right-hand position but the older, later rule still set the left one, so the bar spanned both. The slides started after the blur had cleared, so the layout seemed to move by itself.
 - **Fix:** the old rule now applies only to the vertex settings card. With Settings open, the stats drop below the pills. The slide-in animations are removed; only the blur remains.
 - **Verified:** in Chrome with simulated iPhone safe areas, both landscape sides, with Settings open and closed: the stats sit right of the pills and never overlap them.
+
+---
+
+## #114: Animated models show no vertices or edges
+
+- **Reported:** by the maintainer: with Vertices and Edges on, the Mosasaurus and Triceratops samples showed neither, while the Torus knot did.
+- **Cause:** the vertex and edge overlays deliberately skipped skinned meshes. A plain wireframe or point cloud draws the mesh in its rest pose, so on an animated model it would have floated away from the moving surface; leaving them out avoided that but drew nothing at all. Both samples are skinned.
+- **Fix (v6.04):** skinned meshes get overlays bound to their own skeleton. The wireframe is a `SkinnedMesh` sharing the geometry; the dots and the sampled edges (for dense models) carry the mesh's bone weights and use the same bones, and the points shader is given three.js's standard skinning chunks (`skinning_pars_vertex`, `skinbase_vertex`, `skinning_vertex`).
+- **Verified:** headless Chrome, Mosasaurus and Triceratops samples playing their animations, Vertices and Edges on: both show, and two frames 1.3 s apart show the dots and lines following the pose. The Torus knot is unchanged.
 
 ---
 
