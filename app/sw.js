@@ -1,11 +1,12 @@
 // Paradigm service worker: lets the installed app open offline.
 // The page is fetched from the network first, so a new release shows as soon as you're online;
 // library files never change for a given path, so they are served from the cache.
-const VERSION = 'v5.17';
+const VERSION = 'v6.00';
 const CACHE = 'paradigm-' + VERSION;
 const CORE = [
   './', './index.html', './manifest.webmanifest',
-  '../brand/app-icon-192.png', '../brand/app-icon-512.png', '../brand/app-icon-rounded.svg',
+  '../brand/app-icon-192.png', '../brand/app-icon-512.png', '../brand/app-icon-maskable-512.png', '../brand/app-icon-rounded.svg',
+  '../vendor/inter-4/Inter-Regular.woff', '../vendor/inter-4/Inter-SemiBold.woff', '../vendor/inter-4/InterDisplay-SemiBold.woff',
   '../vendor/three-r187/build/three.module.js',
   '../vendor/three-r187/build/three.core.js',
   '../vendor/three-r187/examples/jsm/controls/OrbitControls.js',

@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#104](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/104) | Typing in a text box triggers keyboard shortcuts | v1.01 to v5.17 | v6.00 | Fixed |
 | [#95](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/95) | Export dialog's top cut off on iPhone | v5.02 | v5.15 | Fixed |
 | [#90](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/90) | Detail levels stay on the graphics card after opening another model | v5.11 | v5.12 | Fixed |
 | [#85](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/85) | Samples menu cut off on phones; Android repaints the colours | v4.00 to v5.09 | v5.10 | Fixed |
@@ -44,6 +45,16 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 - **Cause:** a v5.03 rule (#69) pinned the stats 30 px from the left on that side to clear the rounded corner. v5.05 added a right-hand position but the older, later rule still set the left one, so the bar spanned both. The slides started after the blur had cleared, so the layout seemed to move by itself.
 - **Fix:** the old rule now applies only to the vertex settings card. With Settings open, the stats drop below the pills. The slide-in animations are removed; only the blur remains.
 - **Verified:** in Chrome with simulated iPhone safe areas, both landscape sides, with Settings open and closed: the stats sit right of the pills and never overlap them.
+
+---
+
+## #104: Typing in a text box triggers keyboard shortcuts
+
+- **Affected:** v1.01 to v5.17 (shortcuts grew over time; the check was always the same).
+- **What happened:** typing in the export dialog's file name, width or height boxes also ran the shortcuts. Typing "grow" hid the grid, reset the view and changed the shading.
+- **Cause:** the shortcut handler skipped select menus, text areas and sliders, but not `input` boxes for text and numbers.
+- **Fix (v6.00):** shortcuts are skipped for every text-like input (anything but tick boxes, radio buttons and buttons), editable text, and when Alt is held. Tested by typing "grow" in the file name: the grid stays on and the view doesn't move.
+- **Verified:** headless Chrome, export dialog open: typed "grow" in the file name; the grid stayed on and the Studio stayed open.
 
 ---
 
