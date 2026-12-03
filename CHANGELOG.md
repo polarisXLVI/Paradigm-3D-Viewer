@@ -2,6 +2,30 @@
 
 Format: newest first. Version rules are in the README.
 
+## v6.03 - 2026-12-03
+
+![Time the page was frozen while big models open: v6.02 against v6.03](docs/screenshots/v6.03-responsive.png)
+
+**Big models no longer freeze Paradigm while they open.** The heavy lifting now happens in the background, so the view, the menus and the Studio keep responding.
+
+### Changed
+- [#112](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/112) **OBJ, STL and PLY files are read in a background worker**, using the same official three.js loaders. Reading an 11 MB OBJ used to freeze the page for about half a second (much longer on a phone); now the page doesn't stop at all. The progress card says "Reading the model in the background · you can keep using Paradigm".
+- [#112](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/112) **Automatic detail levels and detail clusters are built in the background too.** On the Dense tree sample the page used to stand still for 4.2 s while they were made; now it's 1.8 s, and the longest single freeze drops from 3.0 s to 1.8 s (measured with a software renderer; real graphics hardware is faster).
+- **Safer with broken files.** A file that crashes the reader, or runs it out of memory, now only stops the background worker, and Paradigm tells you what happened.
+- The worker's files are held to the same pinned hashes as everything else. Without workers, or when Paradigm is opened from a file on your computer, models are read on the page as before. FBX files are still read on the page.
+
+## v6.02 - 2026-12-03
+
+![Landscape phone with the Studio panel open: v6.01 (top) cuts off "Turntable video"; v6.02 (bottom) shortens the dock to fit](docs/screenshots/v6.02-dock.png)
+
+**Everything glides.** Pop-ups now open and close with motion instead of appearing out of nowhere.
+
+### Added
+- [#111](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/111) **Smooth pop-ups.** The menu under the down arrow next to Open drops from its button, the export dialog rises into place over a fading backdrop, and the **library slides down from the top**. Each one plays in reverse when it closes. With "reduce motion" turned on in your device settings, they appear instantly.
+
+### Fixed
+- [#111](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/111) **The Studio dock no longer gets squeezed on landscape phones.** Opening the Studio panel used to cut "Turntable video" off to "Turntable", and the dock jumped to its new width. Now it eases to the new width and shortens to Turntable · Shot · Video so everything fits.
+
 ## v6.01 - 2026-12-03 (stable)
 
 ![Phone in landscape, Studio with performance stats on: v6.00 (top) covers the presets; v6.01 (bottom) puts the stats on the row below](docs/screenshots/v6.01-stats.png)

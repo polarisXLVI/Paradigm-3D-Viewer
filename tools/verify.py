@@ -81,8 +81,8 @@ def check_page(rel):
     for script in re.findall(r'<script>(.*?)</script>', t, re.S):
         named = re.search(r'vendor/(three-r\d+)/', script)
         lib = named.group(1) if named else 'three-r128'
-        for f, h in re.findall(r"['\"]((?:three-r\d+|jszip-[0-9.]+)/[^'\"]+|(?:examples|classic|build|generated)/[^'\"]+)['\"]\s*[:,]\s*['\"]sha384-([A-Za-z0-9+/=]+)['\"]", script):
-            pin_ok(rel, f, 'vendor/' + (f if f.startswith(('three-r', 'jszip-')) else lib + '/' + f), h)
+        for f, h in re.findall(r"['\"]((?:three-r\d+|jszip-[0-9.]+|meshoptimizer-[0-9.]+)/[^'\"]+|(?:examples|classic|build|generated)/[^'\"]+)['\"]\s*[:,]\s*['\"]sha384-([A-Za-z0-9+/=]+)['\"]", script):
+            pin_ok(rel, f, 'vendor/' + (f if f.startswith(('three-r', 'jszip-', 'meshoptimizer-')) else lib + '/' + f), h)
     # import maps (v5.00 and later): every module they pin must match, and every vendored module must be pinned
     for body in re.findall(r'<script type="importmap">(.*?)</script>', t, re.S):
         imap = json.loads(body)

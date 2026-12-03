@@ -26,6 +26,7 @@ Each file was taken from the tag above. The 13 files that v3.02 and earlier load
 - From `examples/jsm/`: OrbitControls, the GLTF, OBJ, MTL, FBX, STL, PLY, TGA, Draco and KTX2 loaders, and everything they import (BufferGeometryUtils, SkeletonUtils, WorkerPool, NURBS curves, ColorSpaces, fflate, ktx-parse, zstddec, the Meshopt decoder).
 - The Draco decoders (`libs/draco/`, full and glTF-only, WebAssembly and JavaScript) and the Basis transcoder (`libs/basis/`).
 - `generated/basis_worker.js`: the KTX2 transcoder worker, built by [`tools/make_basis_worker.mjs`](../tools/make_basis_worker.mjs) exactly as KTX2Loader builds it at runtime. It is a file instead of a `blob:` URL so the page's strict policy stays in force (the transcoder evaluates code, which a `blob:` worker would inherit the policy against). The upstream check rebuilds it from the official files and compares it byte for byte.
+- `generated/worker/OBJLoader.js`, `STLLoader.js`, `PLYLoader.js` (from v6.03): the official r187 loaders with one line changed, the `import ... from 'three'` now pointing at `../../build/three.core.js`, because workers don't read import maps. Built by [`tools/make_worker_loader.py`](../tools/make_worker_loader.py); the upstream check rebuilds them from the official files and compares them byte for byte. Paradigm's background reader imports them, after the page has fetched each one against its pinned hash.
 
 Only the files reachable from what Paradigm imports are included. `three-r128/` stays for v3.03 to v4.05.
 
@@ -142,6 +143,9 @@ The three files add up to 80 KB. They load from this folder, never from a font s
 | `three-r187/examples/jsm/utils/SkeletonUtils.js` | `b1632a703206c3d830de9fcbe515696770d04b71a15ee6b50afa6d2c3298c86f` |
 | `three-r187/examples/jsm/utils/WorkerPool.js` | `5ac7095fd566bc9ae48376055fd66edf27cb9ebbf9e1269dc206bfd4933ae9eb` |
 | `three-r187/generated/basis_worker.js` | `a28fb722d2673693c04edc96ca252ee4056e01836e851f2927c578a671ceec66` |
+| `three-r187/generated/worker/OBJLoader.js` | `88433ff1741cb2983c35c736e6cba468c49dfabb8af2028980c3ab3c4bcf6753` |
+| `three-r187/generated/worker/PLYLoader.js` | `00b00b6f1bf744cb01354a3d5f163ad732d6a57862817c96d63732cfb5e337b6` |
+| `three-r187/generated/worker/STLLoader.js` | `af384017ad8ac98e60defdb3631ac96bb445e60f66da8b479fe295be8b74923a` |
 
 Check them with `sha256sum` (run inside `vendor/`).
 

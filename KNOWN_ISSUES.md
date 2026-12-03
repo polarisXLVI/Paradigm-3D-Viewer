@@ -52,7 +52,7 @@ Status as of v5.11. Limitations are listed here. Bugs and their fixes are logged
 - Image export is scaled down when it exceeds the device's graphics limits (about 16.7 megapixels).
 - v3.04 and earlier: "Save image" and batch export download directly only on claude.ai. From v3.05 they download everywhere. On iPhone and iPad, downloads go to the Files app, in Downloads.
 - Time estimates are predictions. They start from typical speeds and learn from your device's real exports, so the first few may be off. Model-opening estimates only appear once a step has run long enough to measure.
-- Some steps can't report progress from inside, such as the browser parsing a big OBJ, FBX, STL or PLY, or uploading textures to the GPU. For those the card shows a moving bar and says the view will pause, instead of a percentage.
+- Some steps can't report progress from inside, such as reading a big OBJ, FBX, STL or PLY, or uploading textures to the GPU. For those the card shows a moving bar instead of a percentage. From v6.03, OBJ, STL and PLY are read in the background, so the view keeps running; FBX files and uploading to the GPU still pause the view.
 - The 3D view is not redrawn while the progress card covers it. It updates as soon as the task finishes.
 - Performance stats: graphics memory is an estimate from the sizes of geometry, textures and the screen, not a reading from the graphics card. JavaScript memory shows only in Chrome and Edge. Frame rates drop when the tab or app is in the background, because the browser slows it down.
 - From v3.03, libraries are served from the repository, so no internet connection is needed once the page is open. v3.02 and earlier still load three.js from the jsDelivr CDN.

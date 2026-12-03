@@ -10,8 +10,8 @@ the libraries' own GitHub repositories at pinned commits. It downloads the offic
 files with git and fails if any vendored file is not byte-for-byte identical.
 
 Every three.js r187 file (vendor/three-r187/, used from v5.00) is an unchanged official file,
-except generated/basis_worker.js, which is rebuilt here from the official files with
-tools/make_basis_worker.mjs and compared byte for byte.
+except the files in generated/, which are rebuilt here from the official files (with
+tools/make_basis_worker.mjs and tools/make_worker_loader.py) and compared byte for byte.
 The four files in vendor/three-r128/classic/ are deliberately changed builds (see
 vendor/README.md), so they can't match upstream. For those it checks that the upstream
 files they were made from still match, and lists them so a reviewer knows they need
@@ -39,6 +39,9 @@ DERIVED = {
 # compared byte for byte (needs Node.js, which GitHub Actions has).
 GENERATED = {
     'three-r187/generated/basis_worker.js': ['node', 'tools/make_basis_worker.mjs'],
+    'three-r187/generated/worker/OBJLoader.js': ['python3', 'tools/make_worker_loader.py', 'OBJLoader'],
+    'three-r187/generated/worker/STLLoader.js': ['python3', 'tools/make_worker_loader.py', 'STLLoader'],
+    'three-r187/generated/worker/PLYLoader.js': ['python3', 'tools/make_worker_loader.py', 'PLYLoader'],
 }
 
 
