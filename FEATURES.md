@@ -1,4 +1,4 @@
-# Features (v6.00)
+# Features (v6.01)
 
 ## New in v6.00 (design update)
 - Studio workspace, opened with the Studio button in the top bar or S: key, fill and rim lights placed with a dial, each with brightness, colour temperature and on/off; lights follow the camera, the model or the world; ambient light.

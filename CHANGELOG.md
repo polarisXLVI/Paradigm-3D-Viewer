@@ -2,6 +2,18 @@
 
 Format: newest first. Version rules are in the README.
 
+## v6.01 - 2026-12-03 (stable)
+
+![Phone in landscape, Studio with performance stats on: v6.00 (top) covers the presets; v6.01 (bottom) puts the stats on the row below](docs/screenshots/v6.01-stats.png)
+
+**v6 is now the stable Paradigm.** This release brings together everything since v5.10: the Studio and the new look (v6.00), Turntable video export up to 4K at 240 fps (v5.14), resting when unused (v5.17), smarter detail levels for huge models (v5.11 and v5.12), the Mosasaurus and Fallen tree samples (v5.13) and a stack of phone fixes.
+
+### Fixed
+- [#106](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/106) **The performance stats no longer cover the Studio presets on phones.** In the Studio the presets fill the top row, so the stats now sit on the row below. In portrait, they also no longer drop far down the screen when vertex settings were open in View.
+
+### Changed
+- The Studio's "coming next" note no longer lists version numbers, since this fix took v6.01.
+
 ## v6.00 - 2026-12-03 (design update)
 
 ![v6.00: the Studio workspace with the Studio softbox preset on the Mosasaurus](docs/screenshots/v6.00-studio.png)
