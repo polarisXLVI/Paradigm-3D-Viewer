@@ -75,7 +75,7 @@ Note: from v3.05, "Save image" and batch export download directly everywhere, in
 
 - `main`: public releases only. GitHub Pages serves this branch.
 - `dev`: development. New work lands here first and is merged into `main` when it is ready.
-- Releases: GitHub Releases list **stable versions only**. When several versions in a row fix or polish the same work, they share one release that summarises them all (for example, v5.07 covers v5.00 to v5.07), and the interim releases are removed. Every interim version is still tagged, kept in `versions/` and on the site, and fully documented in the changelog and bug log.
+- Releases: GitHub Releases list **stable versions only**. When several versions in a row fix or polish the same work, they share one release that summarises them all (for example, v5.10 covers v5.00 to v5.10), and the interim releases are removed. Every interim version is still tagged, kept in `versions/` and on the site, and fully documented in the changelog and bug log. The home page labels stable releases (listed in `tools/stable.txt`) and shows each version's notes; after publishing a stable release, add it to that file and run `python3 tools/make_index.py`.
 
 ## Adding a new version
 

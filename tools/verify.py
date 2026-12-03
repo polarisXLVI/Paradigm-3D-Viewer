@@ -13,6 +13,7 @@ Fails (exit code 1) if:
      (v5.00 and later pin every three.js module there), or on a script tag; or a page
      with an import map leaves one of the vendored three.js modules unpinned
   5. app/ is not the latest version, built by tools/make_app.py
+  6. index.html (the home page) is not what tools/make_index.py builds, or its script isn't pinned
 Uses only the Python standard library, so it runs anywhere, including GitHub Actions.
 """
 import base64, hashlib, json, os, posixpath, re, sys
@@ -143,6 +144,16 @@ def check_app(pages):
     notes.append('app/ matches ' + newest)
 
 
+def check_index():
+    """The home page lists every version with its changelog: it must be rebuilt whenever a version, the changelog or tools/stable.txt changes."""
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    import make_index
+    if open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read() != make_index.build():
+        problems.append('index.html is out of date; run: python3 tools/make_index.py')
+    check_page('index.html')
+    notes.append('home page matches the changelog')
+
+
 def main():
     check_vendor()
     pages = sorted(os.path.join('versions', v, 'index.html') for v in os.listdir(os.path.join(ROOT, 'versions'))
@@ -152,6 +163,7 @@ def main():
     notes.append(f'{len(pages)} versions checked')
     notes.append(f'{pinned_count[0]} in-page integrity hashes checked')
     check_app(pages)
+    check_index()
     print('Paradigm security checks: ' + ', '.join(notes))
     if problems:
         print(f'\n{len(problems)} problem(s):')

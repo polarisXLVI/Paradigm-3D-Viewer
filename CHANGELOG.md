@@ -2,6 +2,18 @@
 
 Format: newest first. Version rules are in the README.
 
+## v5.16 - 2026-12-03
+
+![Settings sheet on a phone: v5.15 (left) has an empty band under the handle; v5.16 (right) puts the title right under it](docs/screenshots/v5.16-sheet-gap.png)
+
+### Fixed
+- [#97](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/97) **No more empty band at the top of Settings on phones.** The title now sits right under the drag handle, so the sheet shows about 36 px more of your settings. The cause was the touch-size rule for buttons (44 px) outranking the handle's own height.
+
+### Added
+- **The home page shows what's new.** Every version has a **What's new** button that opens its changelog, additions and bug fixes, with screenshots. **Stable** releases are labelled, and a stable release's notes include every testing build that led up to it. A **Stable releases only** switch hides the testing builds, and the page remembers your choice.
+
+![The home page: versions with stable labels and What's new buttons (left), and the v5.10 notes in the popup (right)](docs/screenshots/v5.16-home-whats-new.png)
+
 ## v5.15 - 2026-12-03
 
 ![Export dialog on an iPhone-sized screen: v5.14 (left) runs under the status bar; v5.15 (right) sits inside the safe area](docs/screenshots/v5.15-dialog-safe-area.png)
