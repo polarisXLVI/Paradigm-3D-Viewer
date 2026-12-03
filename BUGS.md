@@ -13,7 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
-| [#114](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/114) | Animated models show no vertices or edges | v4.03 to v6.03 | v6.04 | Fixed |
+| [#114](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/114) | Animated models show no vertices or edges | v1.01 to v6.03 | v6.04 | Fixed |
 | [#111](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/111) | Studio dock squeezed on landscape phones when the panel opens | v6.00 to v6.01 | v6.02 | Fixed |
 | [#108](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/108) | Old icon in the taskbar, and no icon on the browser tab | v6.00 | v6.01 | Fixed |
 | [#106](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/106) | Studio: performance stats cover the preset buttons on phones | v6.00 | v6.01 | Fixed |
