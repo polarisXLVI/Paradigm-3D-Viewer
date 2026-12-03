@@ -13,7 +13,8 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
-| [#90](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/90) | Detail levels stay on the graphics card after opening another model | v5.11 | v5.12 | Fixed (v5.12 in testing) |
+| [#95](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/95) | Export dialog's top cut off on iPhone | v5.02 | v5.15 | Fixed |
+| [#90](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/90) | Detail levels stay on the graphics card after opening another model | v5.11 | v5.12 | Fixed |
 | [#85](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/85) | Samples menu cut off on phones; Android repaints the colours | v4.00 to v5.09 | v5.10 | Fixed |
 | [#82](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/82) | Rotation sometimes stutters; Extreme tree warning is an unreadable oval | v5.04 to v5.07 (stutter), v4.02 to v5.07 (warning) | v5.08 | Fixed |
 | [#77](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/77) | Landscape, rail on the right: stats stretch across the pills; slide animations look like glitches | v5.05 | v5.06 | Fixed |
@@ -43,6 +44,14 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 - **Cause:** a v5.03 rule (#69) pinned the stats 30 px from the left on that side to clear the rounded corner. v5.05 added a right-hand position but the older, later rule still set the left one, so the bar spanned both. The slides started after the blur had cleared, so the layout seemed to move by itself.
 - **Fix:** the old rule now applies only to the vertex settings card. With Settings open, the stats drop below the pills. The slide-in animations are removed; only the blur remains.
 - **Verified:** in Chrome with simulated iPhone safe areas, both landscape sides, with Settings open and closed: the stats sit right of the pills and never overlap them.
+
+---
+
+## #95: Export dialog's top cut off on iPhone
+- **Reported:** by the maintainer, with a screenshot from the installed app on iPhone: the dialog's title and close button were behind the status bar.
+- **Cause:** two things together. Since v5.02 Paradigm draws edge to edge (`viewport-fit=cover`), but the dialog's backdrop kept a fixed 12 px margin, ignoring the safe area. And the card's `max-height:100%` was measured against a grid row that grows with its content, so a dialog taller than the screen (the v5.14 video tab especially) was centred and pushed partly off the top.
+- **Fix:** the backdrop's padding includes the safe-area insets on every side, and its grid row is limited to the space left (`grid-template: minmax(0,1fr) / minmax(0,1fr)`), so the card always fits and scrolls inside itself.
+- **Verified:** simulated iPhone screen (430 × 932, 59 px status bar, 34 px home indicator), both tabs, portrait and landscape. Before: card top at 12 px, under the status bar. After: card between 59 and 898 px, close button fully visible.
 
 ---
 
