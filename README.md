@@ -1,4 +1,4 @@
-<img src="brand/app-icon-rounded.svg" width="72" alt="Paradigm app icon">
+<img src="brand/mark.svg" width="72" alt="Paradigm app icon">
 
 # Paradigm 3D Viewer
 
