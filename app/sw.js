@@ -5,7 +5,7 @@ const VERSION = 'v6.01';
 const CACHE = 'paradigm-' + VERSION;
 const CORE = [
   './', './index.html', './manifest.webmanifest',
-  '../brand/app-icon-192.png', '../brand/app-icon-512.png', '../brand/app-icon-maskable-512.png', '../brand/app-icon-rounded.svg',
+  '../brand/app-icon-v6-192.png', '../brand/app-icon-v6-512.png', '../brand/app-icon-v6-maskable-512.png', '../brand/mark.svg',
   '../vendor/inter-4/Inter-Regular.woff', '../vendor/inter-4/Inter-SemiBold.woff', '../vendor/inter-4/InterDisplay-SemiBold.woff',
   '../vendor/three-r187/build/three.module.js',
   '../vendor/three-r187/build/three.core.js',

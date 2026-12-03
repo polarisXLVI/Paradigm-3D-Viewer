@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#108](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/108) | Old icon in the taskbar, and no icon on the browser tab | v6.00 | v6.01 | Fixed |
 | [#106](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/106) | Studio: performance stats cover the preset buttons on phones | v6.00 | v6.01 | Fixed |
 | [#104](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/104) | Typing in a text box triggers keyboard shortcuts | v1.01 to v5.17 | v6.00 | Fixed |
 | [#95](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/95) | Export dialog's top cut off on iPhone | v5.02 | v5.15 | Fixed |
@@ -46,6 +47,17 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 - **Cause:** a v5.03 rule (#69) pinned the stats 30 px from the left on that side to clear the rounded corner. v5.05 added a right-hand position but the older, later rule still set the left one, so the bar spanned both. The slides started after the blur had cleared, so the layout seemed to move by itself.
 - **Fix:** the old rule now applies only to the vertex settings card. With Settings open, the stats drop below the pills. The slide-in animations are removed; only the blur remains.
 - **Verified:** in Chrome with simulated iPhone safe areas, both landscape sides, with Settings open and closed: the stats sit right of the pills and never overlap them.
+
+---
+
+## #108: Old icon in the taskbar, and no icon on the browser tab
+
+- **Reported:** by the maintainer, with screenshots from Windows: the installed app's taskbar icon was still the old cube, and browser tabs showed no Paradigm icon.
+- **Cause, tab:** v6.00 put the new mark into the page as an SVG `data:` link, but encoded only `<` and `>`. Its quote marks ended the `href` attribute early (and its `#` colours would have cut the link short anyway), so browsers saw a broken icon link and showed none.
+- **Cause, taskbar:** the new icons replaced the old ones under the same file names (`app-icon-192.png`, `app-icon-512.png`). Installed apps keep the icon they were installed with and look for changes by comparing the manifest's icon list, which hadn't changed.
+- **Fix (v6.01, updated in place):** the SVG link is fully percent-encoded, with a 32 px PNG as a fallback. The installed-app icons are now `app-icon-v6-192.png`, `app-icon-v6-512.png` and `app-icon-v6-maskable-512.png`, and the manifest and offline cache point to them.
+- **Verified:** headless Chrome loads every tab icon link in v6.01 and the installed app (SVG and 32 px PNG); in v6.00 the SVG link fails to load. The mark reads clearly at 16, 24, 32 and 48 px.
+- **Note:** v6.01 was updated in place for this fix, once, at the maintainer's request, instead of making a new version.
 
 ---
 
