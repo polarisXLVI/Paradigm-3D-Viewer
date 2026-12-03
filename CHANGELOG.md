@@ -2,6 +2,34 @@
 
 Format: newest first. Version rules are in the README.
 
+## v6.00 - 2026-12-03 (design update)
+
+![v6.00: the Studio workspace with the Studio softbox preset on the Mosasaurus](docs/screenshots/v6.00-studio.png)
+
+**Paradigm v6 is here: a whole new look, and a second workspace built for making your models look their best.** This is the start of the biggest update yet. The Studio grows with every v6 release from here.
+
+### Added
+- [#6](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/6) **The Studio.** Press the new **Studio** button in the top bar (or **S**) and Paradigm turns from an inspection tool into a lighting stage. Press **View** to go back; your lighting comes with you.
+  - **Three real lights: key, fill and rim.** Each has its own **dial**: drag the dot around the model to place the light, closer to the centre to raise it. Set **brightness** and **colour temperature** from warm 2,000 K candlelight to cold 12,000 K blue sky. Turn each light on or off.
+  - **Lights follow the camera, the model or the world.** Camera keeps the model lit from the same side wherever you look. Model turns the lights with it, also on the turntable. World keeps them still while you walk around, like a real studio.
+  - **Six presets, one tap each:** Standard (exactly the v5 look), Studio softbox, Product white, Dramatic, Outdoor and Night. Change anything and it becomes your Custom setup.
+  - **Environment:** reflection strength, environment turn, and a background colour (studio grey, black, white, sky, green screen or any colour).
+  - **Render:** tone mapping (Neutral, AgX or ACES filmic) rolls bright highlights off softly like a camera, plus **exposure** in stops.
+  - **Present:** composition guides (rule of thirds, golden ratio, centre mark, safe areas) and a **frame** (1:1, 4:5, 9:16, 16:9, 4:3, 3:2, 21:9) that darkens everything outside it. **Shot** and **Turntable video** then capture exactly what's inside the frame. **Clean view** hides the whole interface for presenting; Esc brings it back.
+  - **Studio dock:** start or stop the turntable, take a shot, or record a turntable video, right under the model.
+  - Your Studio setup and workspace are remembered on this device.
+- [#103](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/103) **A new identity.** The mark is now a geodesic sphere, 80 lit triangles, with no tile behind it: in the top bar, the splash, the library, the browser tab and the app icon on your home screen.
+
+![Presets on the Mosasaurus: Studio softbox, Dramatic, Night and Outdoor](docs/screenshots/v6.00-presets.png)
+
+### Changed
+- [#103](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/103) **The v6 look.** Violet replaces blue as the one accent colour. The dark theme is deeper and quieter (ground #0B0D12, panels #12151C), so models stand out. The light theme gets the same violet. Type is now **Inter**, with **Inter Display** for the wordmark and headings, served from Paradigm itself (80 KB, no font service). Tick boxes keep the same rounded corners as everything else.
+
+![On a phone: View (left), the Studio panel (middle) and the Studio dock (right)](docs/screenshots/v6.00-phone.png)
+
+### Fixed
+- [#104](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/104) **Typing no longer triggers shortcuts.** Typing a file name in the export dialog used to run the keyboard shortcuts too: "g" hid the grid, "r" reset the view, "w" changed the shading. Shortcuts now pause while you type.
+
 ## v5.17 - 2026-12-03
 
 ![Settings → Display: the new Frame rate limit and Save power in the background options](docs/screenshots/v5.17-power.png)

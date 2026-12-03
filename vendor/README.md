@@ -15,6 +15,7 @@ Earlier versions in `versions/` still load these libraries from CDNs and are kep
 | three.js | r187 (used from v5.00) | https://github.com/mrdoob/three.js, tag `r187` | MIT ([`three-r187/LICENSE`](three-r187/LICENSE)) |
 | meshoptimizer | 1.3 (simplifier, used from v5.11) | https://github.com/zeux/meshoptimizer, tag `v1.3` (commit `9e1f07b159d3cb777f1c67ed31fc11fd117986f4`) | MIT ([`meshoptimizer-1.3/LICENSE.md`](meshoptimizer-1.3/LICENSE.md)) |
 | JSZip | 3.10.1 | https://github.com/Stuk/jszip, tag `v3.10.1` | MIT or GPLv3, used under MIT ([`jszip-3.10.1/LICENSE.markdown`](jszip-3.10.1/LICENSE.markdown)) |
+| Inter | 4.0 (fonts, used from v6.00) | https://github.com/rsms/inter, release `v4.0` (Debian package `fonts-inter`) | SIL Open Font License 1.1 ([`inter-4/OFL.txt`](inter-4/OFL.txt)) |
 
 Each file was taken from the tag above. The 13 files that v3.02 and earlier loaded from CDNs (`cdn.jsdelivr.net/npm/three@0.128.0` and `cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1`) were checked byte for byte against those CDN copies, and all are identical.
 
@@ -64,10 +65,23 @@ In r128, three.js publishes the KTX2 loader and its helpers only as ES modules. 
   This anchor sits outside this repository, so changing a file here and its checksum below together still fails. The 4 `classic/` files are changed builds, so they're checked by reading, as described above. The check runs on every push, every pull request and weekly.
 - **Live site compared with the repository.** [`tools/verify_live.py`](../tools/verify_live.py) downloads every file from GitHub Pages daily and after deployments, and compares it with `main`.
 
+## Inter fonts (from v6.00)
+
+`inter-4/` holds three fonts made from Inter 4.0: Regular and SemiBold for the interface, and Inter Display SemiBold for the wordmark and headings. Each is cut down to the characters Paradigm shows (Latin letters and accents, punctuation, arrows, °, ×, −, ✓) and saved as WOFF with `fontTools`:
+
+```
+python3 -m fontTools.subset Inter-Regular.otf --unicodes="U+0020-007E,U+00A0-00FF,U+2010-2027,U+2030-2044,U+20AC,U+2122,U+2190-2193,U+2212,U+2713" --layout-features="kern,tnum,calt,liga,case" --flavor=woff
+```
+
+The three files add up to 80 KB. They load from this folder, never from a font service, and the page shows the system font until they arrive.
+
 ## SHA-256 checksums
 
 | File | SHA-256 |
 |---|---|
+| `inter-4/Inter-Regular.woff` | `26720e5b42f0ae8b8428fd4caeef9d19777b26392436bb034bcf4afe9add49c2` |
+| `inter-4/Inter-SemiBold.woff` | `3377830ba06d14c9b3f6f1b654d6abe99466fb9c4b737c5a8a2a2a516fad8018` |
+| `inter-4/InterDisplay-SemiBold.woff` | `d832644238224e0952aee4c71172e38d6a0ea1fc372e82348433ebaf8cad807c` |
 | `jszip-3.10.1/jszip.min.js` | `acc7e41455a80765b5fd9c7ee1b8078a6d160bbbca455aeae854de65c947d59e` |
 | `meshoptimizer-1.3/meshopt_simplifier.js` | `c3098ee4cb4fc242b84f064c88898e76e44bf58b0e1f693507f323c08cdbb5ed` |
 | `three-r128/build/three.min.js` | `9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2` |

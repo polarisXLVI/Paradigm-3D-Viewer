@@ -3,7 +3,7 @@
 
 Fails (exit code 1) if:
   1. a file in vendor/ does not match the SHA-256 recorded in vendor/README.md,
-     or a vendored .js/.wasm file has no recorded checksum
+     or a vendored .js/.wasm/.woff file has no recorded checksum
   2. a version's inline script does not match the sha256 hash pinned in its
      Content Security Policy (v3.03 and later, and the patched v1.01 to v3.02)
   3. a version loads a script from another site without a valid integrity hash,
@@ -45,7 +45,7 @@ def check_vendor():
             problems.append(f'vendor/{rel}: SHA-256 is {got}, vendor/README.md records {want}')
     for d, _, files in os.walk(os.path.join(ROOT, 'vendor')):
         for f in files:
-            if f.endswith(('.js', '.wasm')):
+            if f.endswith(('.js', '.wasm', '.woff', '.woff2')):
                 rel = os.path.relpath(os.path.join(d, f), os.path.join(ROOT, 'vendor')).replace(os.sep, '/')
                 if rel not in recorded:
                     problems.append(f'vendor/{rel}: no checksum recorded in vendor/README.md')

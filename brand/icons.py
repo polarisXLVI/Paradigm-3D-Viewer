@@ -29,8 +29,12 @@ ICONS={
  'tree':     '<path d="M8 15.25a4.25 4.25 0 0 1-1.9-8.05 5.75 5.75 0 0 1 11.3 1.05 3.6 3.6 0 0 1-.9 7z"/><path d="M12 21.25v-6M12 18l-2.5-2M12 17.25l2.25-1.75"/>',
  'shield':   '<path d="M12 3.25 19 6v5.25c0 4.5-2.9 8.1-7 9.5-4.1-1.4-7-5-7-9.5V6z"/><circle cx="12" cy="11.75" r="1.6" fill="currentColor" stroke="none"/>',
  'open':     '<path d="M12 15.5V4M7.5 8.5 12 4l4.5 4.5M4 14.5v3.5a2.5 2.5 0 0 0 2.5 2.5h11a2.5 2.5 0 0 0 2.5-2.5v-3.5"/>',
+ 'studio':   '<path d="M4.25 9.25 13.5 4.5l2.25 5.75-9.25 4.75z"/><path d="M10.75 12.75 13 20.5M9 20.5h8M18.5 5.25l2.25-1M19.5 9l2.5.25M18.25 12.75l2 1.5"/>',
+ 'env':      '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c-2.5 2.4-3.6 5.2-3.6 8.5s1.1 6.1 3.6 8.5M12 3.5c2.5 2.4 3.6 5.2 3.6 8.5s-1.1 6.1-3.6 8.5"/>',
+ 'render':   '<path d="M12 3.5 13.9 9 19.5 11l-5.6 2L12 18.5 10.1 13 4.5 11l5.6-2z"/><path d="M18.5 16.5v4M16.5 18.5h4"/>',
+ 'present':  '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M9.25 5v14M14.75 5v14M3.5 9.75h17M3.5 14.25h17"/>',
 }
-NAMES={'logo':'Paradigm mark','library':'Library','camera':'Export image','expand':'Full screen','sliders':'Settings','chev-down':'Menu','chev-left':'Previous','chev-right':'Next','close':'Close','play':'Play','pause':'Pause','swap':'Swap','eye':'Display','texture':'Textures','lens':'Camera','light':'Lighting','ruler':'Tools','keyframe':'Animation','contrast':'Appearance','stack':'Batch export','info':'Model','torus':'Torus sample','orbit':'Animated sample','tree':'Tree sample','shield':'Privacy','open':'Open'}
+NAMES={'logo':'Paradigm mark','library':'Library','camera':'Export image','expand':'Full screen','sliders':'Settings','chev-down':'Menu','chev-left':'Previous','chev-right':'Next','close':'Close','play':'Play','pause':'Pause','swap':'Swap','eye':'Display','texture':'Textures','lens':'Camera','light':'Lighting','ruler':'Tools','keyframe':'Animation','contrast':'Appearance','stack':'Batch export','info':'Model','torus':'Torus sample','orbit':'Animated sample','tree':'Tree sample','shield':'Privacy','open':'Open','studio':'Studio','env':'Environment','render':'Render','present':'Present'}
 SVG_ATTR='fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"'
 def sprite():
     return '<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">'+''.join(f'<symbol id="i-{k}" viewBox="0 0 24 24">{v}</symbol>' for k,v in ICONS.items())+'</svg>'

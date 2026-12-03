@@ -1,4 +1,14 @@
-# Features (v5.17)
+# Features (v6.00)
+
+## New in v6.00 (design update)
+- Studio workspace, opened with the Studio button in the top bar or S: key, fill and rim lights placed with a dial, each with brightness, colour temperature and on/off; lights follow the camera, the model or the world; ambient light.
+- Six Studio presets (Standard, Studio softbox, Product white, Dramatic, Outdoor, Night), and your own setup remembered on this device.
+- Environment reflection strength and turn, and Studio background colours.
+- Tone mapping (Neutral, AgX, ACES filmic) and exposure.
+- Present: composition guides, a frame that exports capture exactly, and a clean view for presenting.
+- Studio dock: turntable on and off, Shot, Turntable video.
+- New look: geodesic sphere mark, violet accent, deeper dark theme, Inter type from Paradigm's own files.
+
 
 ## New in v5.17
 - Rests when unused: no drawing while the view is still or the app is hidden, at most 24 fps when the window is in the background, and a frame rate limit (screen's rate, 60 or 30 fps).
