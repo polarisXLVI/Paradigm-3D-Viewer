@@ -57,6 +57,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 - **Cause, taskbar:** the new icons replaced the old ones under the same file names (`app-icon-192.png`, `app-icon-512.png`). Installed apps keep the icon they were installed with and look for changes by comparing the manifest's icon list, which hadn't changed.
 - **Fix (v6.01, updated in place):** the SVG link is fully percent-encoded, with a 32 px PNG as a fallback. The installed-app icons are now `app-icon-v6-192.png`, `app-icon-v6-512.png` and `app-icon-v6-maskable-512.png`, and the manifest and offline cache point to them.
 - **Verified:** headless Chrome loads every tab icon link in v6.01 and the installed app (SVG and 32 px PNG); in v6.00 the SVG link fails to load. The mark reads clearly at 16, 24, 32 and 48 px.
+- **Follow-up:** the home page's tab still showed the cube, because its icon kept the old address (`app-icon-rounded.svg`) and browsers cache tab icons by address. The home page icons are now `favicon-v6.svg`, `favicon-v6-32.png` and `app-icon-v6-180.png`. Installed apps check for a new icon at most about once a day, so the taskbar can lag; reinstalling the app updates it at once.
 - **Note:** v6.01 was updated in place for this fix, once, at the maintainer's request, instead of making a new version.
 
 ---
