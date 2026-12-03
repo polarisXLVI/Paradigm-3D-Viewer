@@ -30,6 +30,9 @@ From **v4.05**:
 From **v5.00**:
 - **three.js r187, pinned as modules.** three.js and its loaders load as ES modules through an import map. The import map lists an integrity hash for each of the 22 modules, and the import map itself is pinned by its SHA-256 in the Content Security Policy, so neither a module nor the map can change unnoticed. The 8 decoder files and JSZip are pinned as before: 31 files in all. If any fails its check, Paradigm stops with a message.
 - **The KTX2 worker is generated reproducibly.** three.js builds the Basis transcoder worker at runtime as a `blob:` URL, which the page's policy (rightly) blocks. Paradigm serves the identical text as `vendor/three-r187/generated/basis_worker.js`, made by [`tools/make_basis_worker.mjs`](tools/make_basis_worker.mjs). The upstream check rebuilds it from the official r187 files and compares it byte for byte, so every r187 file, generated or not, is anchored outside this repository.
+From **v6.03**:
+- **A background reader, held to the same pins.** OBJ, STL and PLY files are read, and detail levels are built, in a worker, so a broken or hostile file can only stop the worker, not the page. The worker is started from a `blob:` URL (allowed by `worker-src`, inheriting the page's policy) and contains no string evaluation. It imports three.core.js, three loaders rebuilt for workers by [`tools/make_worker_loader.py`](tools/make_worker_loader.py) (checked byte for byte against the official r187 files on every push) and the meshoptimizer simplifier. Workers don't read import maps, so before the worker imports a file the page fetches it with its pinned SHA-384 hash, the same safeguard the KTX2 worker has: a changed file fails that check and Paradigm reads the model on the page instead.
+
 - **Fewer hand-made files.** v4.05 depended on four hand-converted `classic/` files that could only be reviewed by reading. v5.00 uses none.
 
 ### What this protects against, and what it doesn't

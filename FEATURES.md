@@ -1,4 +1,10 @@
-# Features (v6.01)
+# Features (v6.03)
+
+## New in v6.03
+- OBJ, STL and PLY files are read in a background worker, and automatic detail levels and clusters are built there too, so the page keeps responding while big models open.
+
+## New in v6.02
+- Smooth pop-ups: the Open menu drops from its button, the export dialog rises into place, and the library slides down from the top. Each one plays in reverse when it closes.
 
 ## New in v6.00 (design update)
 - Studio workspace, opened with the Studio button in the top bar or S: key, fill and rim lights placed with a dial, each with brightness, colour temperature and on/off; lights follow the camera, the model or the world; ambient light.

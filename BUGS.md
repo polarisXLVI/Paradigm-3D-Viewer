@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#111](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/111) | Studio dock squeezed on landscape phones when the panel opens | v6.00 to v6.01 | v6.02 | Fixed |
 | [#108](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/108) | Old icon in the taskbar, and no icon on the browser tab | v6.00 | v6.01 | Fixed |
 | [#106](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/106) | Studio: performance stats cover the preset buttons on phones | v6.00 | v6.01 | Fixed |
 | [#104](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/104) | Typing in a text box triggers keyboard shortcuts | v1.01 to v5.17 | v6.00 | Fixed |
@@ -47,6 +48,16 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 - **Cause:** a v5.03 rule (#69) pinned the stats 30 px from the left on that side to clear the rounded corner. v5.05 added a right-hand position but the older, later rule still set the left one, so the bar spanned both. The slides started after the blur had cleared, so the layout seemed to move by itself.
 - **Fix:** the old rule now applies only to the vertex settings card. With Settings open, the stats drop below the pills. The slide-in animations are removed; only the blur remains.
 - **Verified:** in Chrome with simulated iPhone safe areas, both landscape sides, with Settings open and closed: the stats sit right of the pills and never overlap them.
+
+---
+
+## #111: Studio dock squeezed on landscape phones when the panel opens
+
+- **Reported:** by the maintainer, in a screen recording from an iPhone in landscape.
+- **What happened:** opening the Studio panel cut the dock's "Turntable video" button off to "Turntable", and the dock jumped to its narrower width (and back when the panel closed).
+- **Cause:** in landscape the dock makes room for the panel by moving its right edge in by 336 px, instantly. The Studio dock (new in v6.00) keeps its full labels, "Turntable model · 12 s per turn", "Shot" and "Turntable video", which no longer fit the narrower dock.
+- **Fix (v6.02):** in landscape, while the panel is open, the dock drops the turntable details and says "Video" instead of "Turntable video". Its right edge now moves with a 0.3 s ease, in step with the panel.
+- **Verified:** headless Chrome at 932 × 430 (a large iPhone in landscape), Studio panel open. v6.01: the last button ends at 602 px, past the dock's edge at 596 px. v6.02: the buttons end at 404 px.
 
 ---
 
