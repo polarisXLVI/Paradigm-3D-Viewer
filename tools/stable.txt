@@ -1,0 +1,17 @@
+# Stable releases: versions with a GitHub release, newest first, one per line.
+# Add a version here when its stable release is published, then run: python3 tools/make_index.py
+v5.10
+v4.05
+v4.04
+v4.03
+v4.02
+v4.01
+v4.00
+v3.05
+v3.04
+v3.03
+v3.02
+v3.01
+v3.00
+v2.01
+v2.00
