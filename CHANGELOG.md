@@ -2,6 +2,15 @@
 
 Format: newest first. Version rules are in the README.
 
+## v6.04 - 2026-12-03
+
+![The Mosasaurus with Vertices and Edges on: v6.03 (left) shows neither; v6.04 (right) shows both, following the animation](docs/screenshots/v6.04-skinned-overlays.png)
+
+**Animated models get the full wireframe treatment.**
+
+### Fixed
+- [#114](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/114) **Vertices and edges now show on animated models**, like the Mosasaurus and Triceratops samples, and move with the animation. Before, Paradigm left animated (skinned) meshes out of the vertex and edge view because the dots and lines couldn't follow the bones, so turning them on did nothing even though the counts showed. Now the dots and lines are bound to the model's own skeleton.
+
 ## v6.03 - 2026-12-03
 
 ![Time the page was frozen while big models open: v6.02 against v6.03](docs/screenshots/v6.03-responsive.png)

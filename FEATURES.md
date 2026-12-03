@@ -1,4 +1,7 @@
-# Features (v6.03)
+# Features (v6.04)
+
+## New in v6.04
+- Vertices and edges on animated (skinned) models, following the animation.
 
 ## New in v6.03
 - OBJ, STL and PLY files are read in a background worker, and automatic detail levels and clusters are built there too, so the page keeps responding while big models open.
