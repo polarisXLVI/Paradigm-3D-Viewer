@@ -8,8 +8,9 @@ The mark is a geodesic sphere: an icosahedron split into 80 triangles, lit from 
 |---|---|
 | `mark.svg` | The mark (24 × 24 view box). Also inlined in the app as the `i-mark` symbol, and as the browser tab icon |
 | `app-icon.svg`, `app-icon-rounded.svg` | The same mark, kept under the names the app and home page already use |
-| `app-icon-512.png`, `app-icon-192.png`, `app-icon-32.png` | The mark on a transparent ground: Android, desktop installs, small favicon |
-| `app-icon-maskable-512.png` | Android adaptive icon: the mark at 62% on the dark ground `#0b0d12`, inside the safe circle |
+| `app-icon-v6-512.png`, `app-icon-v6-192.png` | The mark on a transparent ground, for installed apps (Windows, macOS, Android). The `v6` in the name makes installed apps pick up the new icon |
+| `app-icon-32.png` | The mark at 32 px, the browser tab icon fallback |
+| `app-icon-v6-maskable-512.png` | Android adaptive icon: the mark at 62% on the dark ground `#0b0d12`, inside the safe circle |
 | `app-icon-180.png` | iPhone and iPad home screen: the mark at 76% on `#0b0d12` (iOS needs an opaque icon) |
 | `icons-sprite.svg` | Every interface icon as an SVG sprite |
 | `cube/` | The v3.00 to v5.17 mark (an isometric wireframe cube on a blue tile), kept for reference |

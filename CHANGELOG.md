@@ -9,6 +9,7 @@ Format: newest first. Version rules are in the README.
 **v6 is now the stable Paradigm.** This release brings together everything since v5.10: the Studio and the new look (v6.00), Turntable video export up to 4K at 240 fps (v5.14), resting when unused (v5.17), smarter detail levels for huge models (v5.11 and v5.12), the Mosasaurus and Fallen tree samples (v5.13) and a stack of phone fixes.
 
 ### Fixed
+- [#108](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/108) **The new icon everywhere: browser tabs, the taskbar and the dock.** Browser tabs now show the geodesic mark (in v6.00 the tab icon link was broken, so tabs showed none). Installed apps on Windows, macOS and Android switch from the old cube to the new mark: the app icons have new file names, so the app notices the change the next time it opens online (your browser may ask you to confirm the new icon).
 - [#106](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/106) **The performance stats no longer cover the Studio presets on phones.** In the Studio the presets fill the top row, so the stats now sit on the row below. In portrait, they also no longer drop far down the screen when vertex settings were open in View.
 
 ### Changed
