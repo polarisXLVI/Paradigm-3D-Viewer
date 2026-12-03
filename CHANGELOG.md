@@ -2,6 +2,18 @@
 
 Format: newest first. Version rules are in the README.
 
+## v5.17 - 2026-12-03
+
+![Settings → Display: the new Frame rate limit and Save power in the background options](docs/screenshots/v5.17-power.png)
+
+### Changed
+- [#70](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/70) **Paradigm rests when you're not using it.** Easier on your battery, fans and phone temperature.
+  - **Still view: zero frames.** Before, the drawing loop woke 60 times a second and redrew once a second even when nothing moved. Now it stops completely 1.5 s after the last change, and any touch, click, load or animation starts it again instantly. A safety redraw every 5 s catches anything that changed quietly.
+  - **Hidden app: nothing at all.** In another tab, minimised or on the home screen, Paradigm draws nothing. After 10 s hidden it also gives back its screen-sized graphics buffers, and restores them the moment you return.
+  - **Window in the background: at most 24 fps.** On a computer, when another window is active, animations and the turntable keep moving but draw at most 24 times a second (**Save power in the background**, on by default).
+  - **Frame rate limit:** the screen's rate, 60 or 30 fps (**Settings → Display**). Animations and the turntable keep their real speed at any limit.
+  - Measured: 0 frames in 3 s while resting (was about 3), 0 while hidden, exactly 30 fps with the 30 fps limit, and 20 fps when the window isn't active.
+
 ## v5.16 - 2026-12-03
 
 ![Settings sheet on a phone: v5.15 (left) has an empty band under the handle; v5.16 (right) puts the title right under it](docs/screenshots/v5.16-sheet-gap.png)

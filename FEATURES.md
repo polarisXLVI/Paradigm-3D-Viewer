@@ -1,4 +1,8 @@
-# Features (v5.14)
+# Features (v5.17)
+
+## New in v5.17
+- Rests when unused: no drawing while the view is still or the app is hidden, at most 24 fps when the window is in the background, and a frame rate limit (screen's rate, 60 or 30 fps).
+
 
 ## New in v5.14
 - Turntable: spin the model or orbit the camera, anticlockwise or clockwise, at a constant speed (2 to 120 s per turn), with smooth start and stop and a pause while you drag.
