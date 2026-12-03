@@ -8,6 +8,7 @@ Format: newest first. Version rules are in the README.
 
 ### Fixed
 - [#95](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/95) **The export dialog's top is no longer cut off on iPhone.** The title and close button used to sit behind the status bar, worse with the taller video tab. The dialog now stays inside the safe area on every side (status bar, Dynamic Island, home indicator, camera cut-outs) and scrolls inside itself when it's taller than the screen.
+- **Video formats fit the menu on phones.** Names are now short ("MP4 · H.264", "WebM · VP9") instead of being cut off; each format's note ("plays everywhere", "for Apple apps and Final Cut") shows in the summary under the preview.
 
 ## v5.14 - 2026-12-03
 

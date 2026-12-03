@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' file: 'wasm-unsafe-eval' 'sha256-qQ7Q+rFXDXt5B7VZ9wxnuN8NFxXMmwMYTcJntL8P2y8=' 'sha256-FZwkVAbD+J0lbSYQCJCFn7u/aNiXo9T0WjkCsNpnWXA='; style-src 'self' 'unsafe-inline'; img-src 'self' file: data: blob:; connect-src 'self' file: data: blob:; media-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' file: 'wasm-unsafe-eval' 'sha256-qQ7Q+rFXDXt5B7VZ9wxnuN8NFxXMmwMYTcJntL8P2y8=' 'sha256-NTmfdvZbYam7U4N0YiVtWT2IV31ntJcMarYax19EuP0='; style-src 'self' 'unsafe-inline'; img-src 'self' file: data: blob:; connect-src 'self' file: data: blob:; media-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Paradigm v5.15 – 3D viewer</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20rx%3D%2222%22%20fill%3D%22%233b5bdb%22/%3E%3Cg%20transform%3D%22translate%2818%2018%29%20scale%282.5%29%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%202.75%2020.25%207.5v9L12%2021.25%203.75%2016.5v-9z%22/%3E%3Cpath%20d%3D%22M3.75%207.5%2012%2012.25l8.25-4.75M12%2012.25v9%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212.25%22%20r%3D%222.1%22%20fill%3D%22%23ffffff%22%20stroke%3D%22none%22/%3E%3C/g%3E%3C/svg%3E">
@@ -1243,9 +1243,10 @@ function ttTurn(a){if(E.sSpin.value=='m'){holder.rotation.y+=a;mk.rotation.y=hol
 // so the video is perfectly smooth and loops seamlessly, whatever this device can show live. WebCodecs (built into the browser)
 // compresses the frames; Paradigm's own writers below package them as MP4, MOV, WebM or MKV, with no extra libraries. PNG frames
 // in a ZIP keep every pixel, and transparency, for video editors.
-const VF={'mp4-avc':['MP4 · H.264 (plays everywhere)','mp4','avc'],'mp4-hevc':['MP4 · HEVC / H.265 (smaller)','mp4','hevc'],'mp4-av1':['MP4 · AV1 (smallest)','mp4','av1'],
- 'mov-avc':['MOV · H.264 (Apple, Final Cut)','mov','avc'],'mov-hevc':['MOV · HEVC / H.265 (Apple)','mov','hevc'],'webm-vp9':['WebM · VP9 (web)','webm','vp9'],'webm-av1':['WebM · AV1 (web)','webm','av1'],
- 'mkv-avc':['MKV · H.264','mkv','avc'],'mkv-hevc':['MKV · HEVC / H.265','mkv','hevc'],'png':['PNG frames in a ZIP (lossless, transparency)','zip','png']};
+// v5.15: short names fit the format menu on phones; each format's note shows in the summary under the preview instead
+const VF={'mp4-avc':['MP4 · H.264','mp4','avc','plays everywhere'],'mp4-hevc':['MP4 · HEVC','mp4','hevc','smaller files'],'mp4-av1':['MP4 · AV1','mp4','av1','smallest files, newer players'],
+ 'mov-avc':['MOV · H.264','mov','avc','for Apple apps and Final Cut'],'mov-hevc':['MOV · HEVC','mov','hevc','for Apple apps, smaller'],'webm-vp9':['WebM · VP9','webm','vp9','for the web'],'webm-av1':['WebM · AV1','webm','av1','for the web, smallest'],
+ 'mkv-avc':['MKV · H.264','mkv','avc','for video editors'],'mkv-hevc':['MKV · HEVC','mkv','hevc','for video editors, smaller'],'png':['PNG frames (ZIP)','zip','png','lossless, can be transparent']};
 E.sVFmt.replaceChildren(...Object.entries(VF).map(([k,v])=>Object.assign(document.createElement('option'),{value:k,textContent:v[0]})));
 E.sVSec.replaceChildren(...SPT.map((s,i)=>Object.assign(document.createElement('option'),{value:i,textContent:s+' s'})));E.sVSec.value=E.rSpd.value;
 E.sVSpin.onchange=()=>{E.sSpin.value=E.sVSpin.value;ttSync();vInfo()};E.sVDir.onchange=()=>{E.sDir.value=E.sVDir.value;ttSync();vInfo()};E.sVSec.onchange=()=>{E.rSpd.value=E.sVSec.value;ttSync();vInfo()};
@@ -1268,12 +1269,12 @@ const vLen=()=>{const fps=+E.sVFps.value,sec=ttSec()*(+E.sLen.value);return{fps,
 let vOk={},vChk=0;
 async function vCheck(){const n=++vChk,{W,H}=vSize(),fps=+E.sVFps.value,ok={};
  for(const [k,v] of Object.entries(VF)){if(v[2]=='png'){ok[k]=1;continue}try{ok[k]=window.VideoEncoder&&(await VideoEncoder.isConfigSupported(vConf(v[2],W,H,fps))).supported?1:0}catch(e){ok[k]=0}}
- if(n!=vChk)return;vOk=ok;[...E.sVFmt.options].forEach(o=>{o.disabled=!ok[o.value];o.textContent=VF[o.value][0]+(ok[o.value]?'':' · not available here')});
+ if(n!=vChk)return;vOk=ok;[...E.sVFmt.options].forEach(o=>{o.disabled=!ok[o.value];o.textContent=VF[o.value][0]+(ok[o.value]?'':' (not on this device)')});
  if(!ok[E.sVFmt.value])E.sVFmt.value=Object.keys(VF).find(k=>ok[k]);vInfo()}
 function vInfo(){if(E.vOpts.hidden||vBusy)return;const {W,H,ow,oh}=vSize(),{fps,sec,N}=vLen(),f=VF[E.sVFmt.value],png=f[2]=='png';
  E.cTr.disabled=!png;E.sVAn.parentElement.hidden=!mixer;
  const est=png?W*H*.9*N:vRate(f[2],W,H,fps)*sec/8,big=png&&est>3.8e9;
- E.shotInfo.textContent=W+' × '+H+' · '+fps+' fps · '+(sec<60?sec+' s':Math.floor(sec/60)+' min '+sec%60+' s')+' ('+N+' frames) · '+f[0].split(' (')[0]+' · about '+fmtMB(est)+
+ E.shotInfo.textContent=W+' × '+H+' · '+fps+' fps · '+(sec<60?sec+' s':Math.floor(sec/60)+' min '+sec%60+' s')+' ('+N+' frames) · '+f[0]+' ('+f[3]+') · about '+fmtMB(est)+
   (W!=ow||H!=oh?'. Reduced from '+ow+' × '+oh+' to fit this device.':'')+(big?'. Too large for one ZIP: choose a lower size, frame rate or length.':'')+(window.VideoEncoder||png?'':'. This browser cannot encode video; PNG frames still work.');
  E.bSave.disabled=big||!vOk[E.sVFmt.value]}
 
@@ -1367,7 +1368,7 @@ async function vRender(){
   if(enc){E.shotInfo.textContent='Finishing the video…';await enc.flush();if(err)throw err}
   vBlob=png?vZip(F):box=='mp4'||box=='mov'?vMP4(SM,cfg||{codec:vCodec(c,W,H,fps)},c,W,H,fps,box=='mov'):vMKV(SM,cfg||{codec:vCodec(c,W,H,fps)},c,W,H,fps,box=='webm');
   vName=base+'-turntable-'+W+'x'+H+'-'+fps+'fps.'+box;mbar(-1);
-  E.shotInfo.textContent=W+' × '+H+' · '+fps+' fps · '+N+' frames · '+label.split(' (')[0]+' · '+fmtMB(vBlob.size)+', rendered in '+fmtT(performance.now()-t0)+'.';E.bSave.textContent=png?'Save frames':'Save video'}
+  E.shotInfo.textContent=W+' × '+H+' · '+fps+' fps · '+N+' frames · '+label+' · '+fmtMB(vBlob.size)+', rendered in '+fmtT(performance.now()-t0)+'.';E.bSave.textContent=png?'Save frames':'Save video'}
  catch(e){vBlob=null;mbar(-1);E.shotInfo.textContent=e=='cancel'?'Cancelled.':'Could not make this video'+(e&&e.message?' ('+e.message+')':'')+'. Try another format, a lower size or frame rate.';E.bSave.textContent='Render video'}
  finally{try{enc&&enc.state!='closed'&&enc.close()}catch(e){}
   holder.rotation.y=a0;mk.rotation.y=a0;if(bh)bh.update();C.position.copy(p0);C.quaternion.copy(q0);C.fov=fov0;if(ob)[C.left,C.right,C.top,C.bottom]=ob;
