@@ -2,6 +2,38 @@
 
 Format: newest first. Version rules are in the README.
 
+## v5.14 - 2026-12-03
+
+![The turntable settings and the new Turntable video export: up to 4K at 240 fps, in MP4, MOV, WebM, MKV or PNG frames](docs/screenshots/v5.14-turntable.png)
+
+### Added
+- [#4](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/4) **A real turntable.** Auto-rotate grows up (**Settings → Display**):
+  - **Spin the model or orbit the camera.** Model spin turns it on its centre under fixed lights, like a product on a real turntable. Camera orbit walks around it.
+  - **Anticlockwise or clockwise.** Both name how the model appears to turn, seen from above, in both modes.
+  - **Constant-speed loop**, from 2 to 120 seconds per turn.
+  - **Smooth start and stop.** It eases in and out instead of jumping.
+  - **Pause while dragging.** Grab the model and it stops dead, then eases back in shortly after you let go.
+  - Measuring markers turn with the model.
+- [#4](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/4) **Turntable video export, up to 4K at 240 fps.** The export button now has a **Turntable video** tab next to Image.
+  - **Rendered frame by frame, not recorded live.** Every frame is drawn on its own at the chosen size and frame rate. The video is perfectly smooth, whatever your device manages live, and one turn **loops seamlessly**: the last frame flows into the first.
+  - **Sizes:** every image-export aspect ratio (16:9, 1:1, 9:16 Reels, 4:5 and more), from 720p up to **4K**.
+  - **Frame rates:** 24, 25, 30, 50, 60, 120, 144 and **240 fps**. Length is 1 to 6 turns; quality is Good, High or Best.
+  - **Formats:**
+    - **MP4** with H.264, HEVC or AV1
+    - **MOV** with H.264 or HEVC
+    - **WebM** with VP9 or AV1
+    - **MKV** with H.264 or HEVC
+    - **PNG frames in a ZIP**, lossless with **transparent background** for video editors
+  - Formats a device can't encode are greyed out. An estimated file size shows before you start, and a progress bar with time left during the render. You can cancel at any time.
+  - Animated models can keep playing while they turn.
+  - **No new libraries.** The browser's own encoders (WebCodecs) compress the frames, and Paradigm packages them with its own small MP4/MOV and WebM/MKV writers, with the index first so videos start straight away.
+  - **Tested:**
+    - Every format opens cleanly in ffmpeg, with every frame decoded and exact durations.
+    - Seeking works in all containers.
+    - 4K at 240 fps: 480 frames, 17.5 MB for a 2 s turn.
+    - 1080p at 60 fps: 2.5 MB.
+    - The loop's last-to-first step matches any other frame step.
+
 ## v5.13 - 2026-12-02
 
 ![The two new samples, rendered in Paradigm: the Mosasaurus by DailyArt and the Fallen Curved Tree by saeed khalili](docs/screenshots/v5.13-samples.png)
