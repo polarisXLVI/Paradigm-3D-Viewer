@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#106](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/106) | Studio: performance stats cover the preset buttons on phones | v6.00 | v6.01 | Fixed |
 | [#104](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/104) | Typing in a text box triggers keyboard shortcuts | v1.01 to v5.17 | v6.00 | Fixed |
 | [#95](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/95) | Export dialog's top cut off on iPhone | v5.02 | v5.15 | Fixed |
 | [#90](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/90) | Detail levels stay on the graphics card after opening another model | v5.11 | v5.12 | Fixed |
@@ -45,6 +46,15 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 - **Cause:** a v5.03 rule (#69) pinned the stats 30 px from the left on that side to clear the rounded corner. v5.05 added a right-hand position but the older, later rule still set the left one, so the bar spanned both. The slides started after the blur had cleared, so the layout seemed to move by itself.
 - **Fix:** the old rule now applies only to the vertex settings card. With Settings open, the stats drop below the pills. The slide-in animations are removed; only the blur remains.
 - **Verified:** in Chrome with simulated iPhone safe areas, both landscape sides, with Settings open and closed: the stats sit right of the pills and never overlap them.
+
+---
+
+## #106: Studio: performance stats cover the preset buttons on phones
+
+- **Reported:** by the maintainer, with a screenshot from a phone in landscape: the stats bar covered the Outdoor, Night and Custom presets.
+- **Cause:** in View the stats share the top row with the faces, vertices and edges pills (v5.05, #75). In the Studio, v6.00 replaced those pills with the presets, which fill the whole row, but the stats kept their place on it. In portrait, the vertex and edge settings box is hidden in the Studio but could still push the stats down by its height.
+- **Fix (v6.01):** in the Studio, on phones, foldables and tablets, the stats sit on the row below the presets (52 px from the top), whatever View's settings are.
+- **Verified:** headless Chrome, 844 × 390 landscape and 390 × 844 portrait, stats on. Landscape: v6.00 stats at 9 px, overlapping the presets; v6.01 at 52 px, below them (presets end at 38 px). Portrait with vertices on: v6.00 at 195 px, v6.01 at 109 px. Desktop is unchanged (stats at the bottom left).
 
 ---
 
