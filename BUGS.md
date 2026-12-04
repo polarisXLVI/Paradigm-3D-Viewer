@@ -13,7 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
-| [#118](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/118) | Library: storage errors are silent | v1.01 to v6.05 | v6.06 | Fixed |
+| [#118](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/118) | Library: storage errors are silent | v2.00 to v6.05 | v6.06 | Fixed |
 | [#117](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/117) | Library: two different models with the same name and size overwrite each other | v2.00 to v6.05 | v6.06 | Fixed |
 | [#114](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/114) | Animated models show no vertices or edges | v1.01 to v6.03 | v6.04 | Fixed |
 | [#111](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/111) | Studio dock squeezed on landscape phones when the panel opens | v6.00 to v6.01 | v6.02 | Fixed |
