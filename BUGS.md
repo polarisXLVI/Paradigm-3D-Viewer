@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#129](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/129) | Studio: a rectangle of the background colour below the desktop panel | v6.08 to v6.09 drafts | v6.08 | Fixed before release |
 | [#118](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/118) | Library: storage errors are silent | v2.00 to v6.05 | v6.06 | Fixed |
 | [#117](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/117) | Library: two different models with the same name and size overwrite each other | v2.00 to v6.05 | v6.06 | Fixed |
 | [#114](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/114) | Animated models show no vertices or edges | v1.01 to v6.03 | v6.04 | Fixed |
@@ -51,6 +52,15 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 - **Cause:** a v5.03 rule (#69) pinned the stats 30 px from the left on that side to clear the rounded corner. v5.05 added a right-hand position but the older, later rule still set the left one, so the bar spanned both. The slides started after the blur had cleared, so the layout seemed to move by itself.
 - **Fix:** the old rule now applies only to the vertex settings card. With Settings open, the stats drop below the pills. The slide-in animations are removed; only the blur remains.
 - **Verified:** in Chrome with simulated iPhone safe areas, both landscape sides, with Settings open and closed: the stats sit right of the pills and never overlap them.
+
+---
+
+## #129: Studio: a rectangle of the background colour below the desktop panel
+
+- **What happened:** on desktop, with the Studio panel open and an HDR background or a post-processing effect on, a rectangle of the stage's background colour showed just below the panel, about as wide as the panel and 60 px tall.
+- **Cause:** the panel is a scrolling box with an opaque background. Chrome treats the whole scrolling layer, including the part that overflows past the panel's visible edge, as an opaque cover and skips drawing the 3D view under it. Until v6.08 the view was transparent there and the stage colour behind it matched, so it never showed.
+- **Fix (v6.08, before release):** the panel and the export card use a background that is 99.5% opaque. It looks the same, and Chrome draws the view under it again.
+- **Verified:** headless Chrome (bundled Chromium and Google Chrome) with the Outdoor preset: the pixel below the panel is the stage colour before the fix and the 3D view after it. Making the panel `overflow: hidden` or hiding it also made it disappear, which confirmed the cause.
 
 ---
 

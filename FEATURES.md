@@ -1,4 +1,21 @@
-# Features (v6.06)
+# Features (v6.11)
+
+## New in v6.11
+- Ray-traced stills in the Studio: 64, 256 or 1,024 samples, with the Studio's lights, environment, background and ground; saved as PNG at screen size, cropped to the Present frame.
+
+## New in v6.10
+- Saved setups: name and save your own Studio look (lights, environment, ground and shadows, effects, tone mapping, guides, frame). They appear next to the presets, up to 24, kept on this device.
+- A Studio setup per model: a model you tick opens with its own look every time.
+
+## New in v6.09
+- Six free HDR environments (Ferndale studio, Monochrome studio, Venice sunset, Quarry midday, City overpass, Night golf course), downloaded on first use and checked against a pinned hash.
+- Show the environment as the background, with adjustable blur.
+
+## New in v6.08
+- Post-processing in the Studio, off by default: ambient occlusion, bloom, depth of field, vignette, contrast, saturation, warmth, sharpening, film grain and chromatic aberration. Included in shots, batch export and video; transparent PNGs stay transparent.
+
+## New in v6.07
+- Ground and shadows in the Studio: a contact shadow under the model and a real shadow from the key light, with strength, softness and quality. Kept in exports.
 
 ## New in v6.06
 - The Library tells you when it can't save a model, and never mixes up two models that share a name and size.

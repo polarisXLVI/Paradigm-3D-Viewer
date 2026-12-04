@@ -11,7 +11,8 @@ Fails (exit code 1) if:
   4. an integrity hash written inside a page doesn't match the vendored file: in its
      script (v4.05 and later pin every decoder file this way), in its import map
      (v5.00 and later pin every three.js module there), or on a script tag; or a page
-     with an import map leaves one of the vendored three.js modules unpinned
+     with an import map leaves one of the vendored three.js modules unpinned (or, from
+     v6.11, one of the three-mesh-bvh or three-gpu-pathtracer modules, when it maps them)
   5. app/ is not the latest version, built by tools/make_app.py
   6. index.html (the home page) is not what tools/make_index.py builds, or its script isn't pinned
 Uses only the Python standard library, so it runs anywhere, including GitHub Actions.
@@ -45,11 +46,30 @@ def check_vendor():
             problems.append(f'vendor/{rel}: SHA-256 is {got}, vendor/README.md records {want}')
     for d, _, files in os.walk(os.path.join(ROOT, 'vendor')):
         for f in files:
-            if f.endswith(('.js', '.wasm', '.woff', '.woff2')):
+            if f.endswith(('.js', '.wasm', '.woff', '.woff2', '.hdr')):
                 rel = os.path.relpath(os.path.join(d, f), os.path.join(ROOT, 'vendor')).replace(os.sep, '/')
                 if rel not in recorded:
                     problems.append(f'vendor/{rel}: no checksum recorded in vendor/README.md')
     notes.append(f'{len(recorded)} vendored files checked')
+
+
+# Modules added to vendor/ after a version was released. Released versions are never changed, so a page only has to pin
+# the vendored modules that existed when it was made: a module listed here is required from its version on.
+ADDED_IN = {
+    **{f'vendor/three-r187/examples/jsm/{m}.js': (6, 7) for m in (
+        'loaders/HDRLoader', 'math/SimplexNoise', 'postprocessing/BokehPass', 'postprocessing/EffectComposer',
+        'postprocessing/GTAOPass', 'postprocessing/MaskPass', 'postprocessing/OutputPass', 'postprocessing/Pass',
+        'postprocessing/RenderPass', 'postprocessing/ShaderPass', 'postprocessing/UnrealBloomPass', 'shaders/BokehShader',
+        'shaders/CopyShader', 'shaders/GTAOShader', 'shaders/LuminosityHighPassShader', 'shaders/OutputShader',
+        'shaders/PoissonDenoiseShader', 'shaders/HorizontalBlurShader', 'shaders/VerticalBlurShader')},
+}
+
+
+def too_new(p, rel):
+    """True when vendored module p was added after the version of page rel (app/ counts as the newest)."""
+    since = ADDED_IN.get(p)
+    m = re.match(r'versions/v(\d+)\.(\d+)/', rel)
+    return bool(since and m and (int(m.group(1)), int(m.group(2))) < since)
 
 
 def pin_ok(rel, f, local, h):
@@ -94,8 +114,8 @@ def check_page(rel):
             target = posixpath.normpath(posixpath.join(here, url))
             if not target.startswith('vendor/'):
                 problems.append(f'{rel}: import map entry {spec} points outside vendor/')
-            elif target.startswith('vendor/three-r'):
-                libs.add(target.split('/')[1])
+            elif re.match(r'vendor/(three-r\d+|three-mesh-bvh-|three-gpu-pathtracer-)', target):
+                libs.add(target.split('/')[1])  # module libraries: every module in them must be pinned
             elif posixpath.relpath(target, here) not in pins and posixpath.normpath(posixpath.join(here, url)) not in {posixpath.normpath(posixpath.join(here, u)) for u in pins}:
                 problems.append(f'{rel}: the module {target} is not pinned in the import map')
         pinned_local = {posixpath.normpath(posixpath.join(here, u)) for u in pins}
@@ -104,7 +124,8 @@ def check_page(rel):
                 for f in fs:
                     p = os.path.relpath(os.path.join(d, f), ROOT).replace(os.sep, '/')
                     # decoder files and the generated KTX2 worker are not modules; the page's script pins those
-                    if f.endswith('.js') and not re.search(r'/(libs/draco|libs/basis|generated)/', p) and p not in pinned_local:
+                    if f.endswith('.js') and not re.search(r'/(libs/draco|libs/basis|generated)/', p) and p not in pinned_local \
+                            and not too_new(p, rel):
                         problems.append(f'{rel}: the module {p} is not pinned in the import map')
     # local script tags with an integrity hash (JSZip from v5.00)
     for tag in re.findall(r'<script\b[^>]*\bsrc="(?!https?://)[^"]+"[^>]*>', t):

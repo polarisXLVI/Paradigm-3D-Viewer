@@ -33,6 +33,11 @@ From **v5.00**:
 From **v6.03**:
 - **A background reader, held to the same pins.** OBJ, STL and PLY files are read, and detail levels are built, in a worker, so a broken or hostile file can only stop the worker, not the page. The worker is started from a `blob:` URL (allowed by `worker-src`, inheriting the page's policy) and contains no string evaluation. It imports three.core.js, three loaders rebuilt for workers by [`tools/make_worker_loader.py`](tools/make_worker_loader.py) (checked byte for byte against the official r187 files on every push) and the meshoptimizer simplifier. Workers don't read import maps, so before the worker imports a file the page fetches it with its pinned SHA-384 hash, the same safeguard the KTX2 worker has: a changed file fails that check and Paradigm reads the model on the page instead.
 
+From **v6.07 to v6.11** (the Studio):
+- **Every new library file is vendored and pinned.** Shadows, post-processing and the HDR loader use unchanged three.js r187 files, pinned in the import map like the rest. Ray-traced stills (v6.11) use three-gpu-pathtracer 0.0.28 and three-mesh-bvh 0.9.18: all 127 of their modules are served from `vendor/` and pinned in the import map, and they're only loaded when you press Render a ray-traced still. The upstream check compares them with the official repositories at pinned commits, and rebuilds the 12 files three-mesh-bvh generates from templates (with [`tools/make_bvh_generated.py`](tools/make_bvh_generated.py)) and compares those byte for byte.
+- **HDR images are checked before use.** The six environments are fetched from Paradigm's own site with their SHA-384 hash pinned in the page's script, so a changed image is refused, and only then handed to the HDR reader.
+- **Saved setups are plain settings.** They're stored in this browser (`localStorage`) and checked when read back: anything that isn't a complete, well-formed setup is ignored, and names are always shown as text.
+
 - **Fewer hand-made files.** v4.05 depended on four hand-converted `classic/` files that could only be reviewed by reading. v5.00 uses none.
 
 ### What this protects against, and what it doesn't
