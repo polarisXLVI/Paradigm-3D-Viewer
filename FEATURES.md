@@ -1,4 +1,10 @@
-# Features (v6.04)
+# Features (v6.06)
+
+## New in v6.06
+- The Library tells you when it can't save a model, and never mixes up two models that share a name and size.
+
+## New in v6.05
+- On phones, Library sits in the Open menu so model names fit in the top bar.
 
 ## New in v6.04
 - Vertices and edges on animated (skinned) models, following the animation.

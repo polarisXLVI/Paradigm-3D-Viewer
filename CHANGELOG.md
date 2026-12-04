@@ -2,6 +2,26 @@
 
 Format: newest first. Version rules are in the README.
 
+## v6.06 - 2026-12-04
+
+![The Library telling you why a model couldn't be saved](docs/screenshots/v6.06-library-full.png)
+
+**Your Library is safer.**
+
+### Fixed
+- [#117](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/117) **Two different models with the same name and size no longer overwrite each other in the Library.** Each saved model is now identified by a fingerprint of its contents (SHA-256), not its file name and size. Opening the very same file again still updates its one entry, and models saved by earlier versions are tidied up the next time you open them.
+- [#118](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/118) **The Library now tells you when it can't save a model**, instead of failing silently: when the browser's storage for Paradigm is full (with what to do about it), when the browser won't let Paradigm store files (private browsing, or storage blocked), or for any other storage error. The model stays open either way.
+
+## v6.05 - 2026-12-04
+
+![Phone top bar: v6.04 (top left) cuts "Mosasaurus.glb" off; v6.05 (bottom left) shows it in full, with Library moved into the Open menu (right)](docs/screenshots/v6.05-phone-name.png)
+
+### Changed
+- [#127](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/127) **More room for the model's name on phones.** In portrait, Library moves from the top bar into the menu under the down arrow next to Open, so names like "Mosasaurus.glb" show in full instead of "Mosasau…".
+
+### Checked
+- **Transparent PNG export works.** A possible problem noted during the v6 design work turned out to come from the test setup: PNG export with Transparent background gives a fully transparent background, in View and in the Studio.
+
 ## v6.04 - 2026-12-03
 
 ![The Mosasaurus with Vertices and Edges on: v6.03 (left) shows neither; v6.04 (right) shows both, following the animation](docs/screenshots/v6.04-skinned-overlays.png)
