@@ -15,6 +15,9 @@ Earlier versions in `versions/` still load these libraries from CDNs and are kep
 | three.js | r187 (used from v5.00) | https://github.com/mrdoob/three.js, tag `r187` | MIT ([`three-r187/LICENSE`](three-r187/LICENSE)) |
 | meshoptimizer | 1.3 (simplifier, used from v5.11) | https://github.com/zeux/meshoptimizer, tag `v1.3` (commit `9e1f07b159d3cb777f1c67ed31fc11fd117986f4`) | MIT ([`meshoptimizer-1.3/LICENSE.md`](meshoptimizer-1.3/LICENSE.md)) |
 | JSZip | 3.10.1 | https://github.com/Stuk/jszip, tag `v3.10.1` | MIT or GPLv3, used under MIT ([`jszip-3.10.1/LICENSE.markdown`](jszip-3.10.1/LICENSE.markdown)) |
+| three-mesh-bvh | 0.9.18 (used from v6.11, for ray-traced stills) | https://github.com/gkjohnson/three-mesh-bvh, tag `v0.9.18` (commit `1d92383233482f12512ef0804748de45ad7f2f60`) | MIT ([`three-mesh-bvh-0.9.18/LICENSE`](three-mesh-bvh-0.9.18/LICENSE)) |
+| three-gpu-pathtracer | 0.0.28 (used from v6.11, for ray-traced stills) | https://github.com/gkjohnson/three-gpu-pathtracer, tag `v0.0.28` (commit `80d188848fd7ca0ae4c565392d0487d9770d5aa6`) | MIT ([`three-gpu-pathtracer-0.0.28/LICENSE`](three-gpu-pathtracer-0.0.28/LICENSE)) |
+| HDR environments | 6 images at 1K (used from v6.09) | [Poly Haven](https://polyhaven.com/hdris), the copies in three.js tag `r187` (`examples/textures/equirectangular/`) | CC0 (public domain); see below |
 | Inter | 4.0 (fonts, used from v6.00) | https://github.com/rsms/inter, release `v4.0` (Debian package `fonts-inter`) | SIL Open Font License 1.1 ([`inter-4/OFL.txt`](inter-4/OFL.txt)) |
 
 Each file was taken from the tag above. The 13 files that v3.02 and earlier loaded from CDNs (`cdn.jsdelivr.net/npm/three@0.128.0` and `cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1`) were checked byte for byte against those CDN copies, and all are identical.
@@ -28,7 +31,31 @@ Each file was taken from the tag above. The 13 files that v3.02 and earlier load
 - `generated/basis_worker.js`: the KTX2 transcoder worker, built by [`tools/make_basis_worker.mjs`](../tools/make_basis_worker.mjs) exactly as KTX2Loader builds it at runtime. It is a file instead of a `blob:` URL so the page's strict policy stays in force (the transcoder evaluates code, which a `blob:` worker would inherit the policy against). The upstream check rebuilds it from the official files and compares it byte for byte.
 - `generated/worker/OBJLoader.js`, `STLLoader.js`, `PLYLoader.js` (from v6.03): the official r187 loaders with one line changed, the `import ... from 'three'` now pointing at `../../build/three.core.js`, because workers don't read import maps. Built by [`tools/make_worker_loader.py`](../tools/make_worker_loader.py); the upstream check rebuilds them from the official files and compares them byte for byte. Paradigm's background reader imports them, after the page has fetched each one against its pinned hash.
 
+From v6.07 to v6.09, the Studio added these unchanged r187 files:
+- v6.07 (shadows): the horizontal and vertical blur shaders, for the soft contact shadow.
+- v6.08 (post-processing): `postprocessing/` (EffectComposer, RenderPass, ShaderPass, OutputPass, MaskPass, Pass, GTAOPass, BokehPass, UnrealBloomPass), the shaders they use (Copy, Output, GTAO, Poisson denoise, Bokeh, luminosity high-pass) and `math/SimplexNoise.js`.
+- v6.09 (environments): `loaders/HDRLoader.js` and six HDR images from `examples/textures/equirectangular/` (8.8 MB in all, each downloaded only when chosen):
+
+  | File | Name and author on Poly Haven |
+  |---|---|
+  | `ferndale_studio_04_1k.hdr` | Ferndale Studio 04, by Dimitrios Savva and Jarod Guest |
+  | `monochrome_studio_02_1k.hdr` | Monochrome Studio 02, by Grzegorz Wronkowski |
+  | `venice_sunset_1k.hdr` | Venice Sunset, by Greg Zaal |
+  | `quarry_01_1k.hdr` | Quarry 01, by Sergej Majboroda |
+  | `pedestrian_overpass_1k.hdr` | Pedestrian Overpass, by Greg Zaal |
+  | `moonless_golf_1k.hdr` | Moonless Golf, by Greg Zaal |
+
+  All six are CC0 on Poly Haven (checked on polyhaven.com), and Paradigm credits each one in the Studio when it's chosen. They are byte for byte the copies in three.js r187, so the upstream check covers them too.
+
 Only the files reachable from what Paradigm imports are included. `three-r128/` stays for v3.03 to v4.05.
+
+## Ray tracing (from v6.11)
+
+`three-gpu-pathtracer-0.0.28/` holds the 72 files that `core/WebGLPathTracer.js` imports, and `three-mesh-bvh-0.9.18/` the 55 files of three-mesh-bvh's `src/index.js` that it uses, all unchanged from the tags above (the folders mirror each repository's `src/`). Paradigm imports them only when you press Render a ray-traced still, and pins every one of them in the import map.
+
+three-mesh-bvh's repository keeps 6 files as templates (`*.template.js`) and makes a direct and an `_indirect` version of each when it builds. Those 12 `*.generated.js` files are built by [`tools/make_bvh_generated.py`](../tools/make_bvh_generated.py), which implements the three directives the templates use (`@if INDIRECT`, `@else`/`@endif`, `@echo INDIRECT_STRING`) and refuses anything else. The upstream check rebuilds them from the official templates and compares them byte for byte, so these files are anchored outside this repository like the rest.
+
+Version 0.0.28 of three-gpu-pathtracer is the first made for three.js r187. Its WebGL path tracer is marked as deprecated in favour of a WebGPU one, which needs three.js's WebGPU renderer; Paradigm will move to it with the WebGPU work on the roadmap.
 
 ## Decoders for compressed models (added in v3.04, three.js r128)
 
@@ -62,6 +89,9 @@ In r128, three.js publishes the KTX2 loader and its helpers only as ES modules. 
   - three.js, tag `r128`, commit `d4aa9e00ea29808534a3e082f602c544e5f2419c`
   - three.js, tag `r187`, commit `7e89746a687bb88271253698fa108b1dd59825d0`
   - JSZip, tag `v3.10.1`, commit `0f2f1e4d0509514417db83fe5b86bde90e0ffe8d`
+  - meshoptimizer, tag `v1.3`, commit `9e1f07b159d3cb777f1c67ed31fc11fd117986f4`
+  - three-mesh-bvh, tag `v0.9.18`, commit `1d92383233482f12512ef0804748de45ad7f2f60`
+  - three-gpu-pathtracer, tag `v0.0.28`, commit `80d188848fd7ca0ae4c565392d0487d9770d5aa6`
 
   This anchor sits outside this repository, so changing a file here and its checksum below together still fails. The 4 `classic/` files are changed builds, so they're checked by reading, as described above. The check runs on every push, every pull request and weekly.
 - **Live site compared with the repository.** [`tools/verify_live.py`](../tools/verify_live.py) downloads every file from GitHub Pages daily and after deployments, and compares it with `main`.
@@ -85,6 +115,133 @@ The three files add up to 80 KB. They load from this folder, never from a font s
 | `inter-4/InterDisplay-SemiBold.woff` | `d832644238224e0952aee4c71172e38d6a0ea1fc372e82348433ebaf8cad807c` |
 | `jszip-3.10.1/jszip.min.js` | `acc7e41455a80765b5fd9c7ee1b8078a6d160bbbca455aeae854de65c947d59e` |
 | `meshoptimizer-1.3/meshopt_simplifier.js` | `c3098ee4cb4fc242b84f064c88898e76e44bf58b0e1f693507f323c08cdbb5ed` |
+| `three-gpu-pathtracer-0.0.28/core/PathTracingRenderer.js` | `7b858e9d9cc4e0e2181b1d8c8ad5571e81fdca9ff4a78a662388a1accc4fa49e` |
+| `three-gpu-pathtracer-0.0.28/core/PathTracingSceneGenerator.js` | `b22494c75c8a8304795d1005d86ca9c43b60e31a095c79549f48c897c0265110` |
+| `three-gpu-pathtracer-0.0.28/core/WebGLPathTracer.js` | `3d0f8b8c47571d3af7717919097118663e70569e4510d4a0c27f975686b3247d` |
+| `three-gpu-pathtracer-0.0.28/core/utils/BakedGeometry.js` | `abdf1aa133f0a58ff8d8dace4591a68da7de7e329db99684aca46e4d0fc396e0` |
+| `three-gpu-pathtracer-0.0.28/core/utils/BufferAttributeUtils.js` | `d800e714c5806ebb983164f385f9850d0a3ca58fe98b69092bab2818d609ea7a` |
+| `three-gpu-pathtracer-0.0.28/core/utils/GeometryPreparationUtils.js` | `157bf759942eb6f262f13c595c59787add3f7400f136f26197708c43a899dff6` |
+| `three-gpu-pathtracer-0.0.28/core/utils/MeshDiff.js` | `12c0450110b884ca73a7c7bfae8fd2ae608b85bacdc4b3d55dab1520374e3e47` |
+| `three-gpu-pathtracer-0.0.28/core/utils/StaticGeometryGenerator.js` | `1f90e69fc741042aacde8ade6e174b5ec594119574c4aa9e82a6b03b94e8921a` |
+| `three-gpu-pathtracer-0.0.28/core/utils/convertToStaticGeometry.js` | `4831d543863a20d88543a8efb0770286c03b5d6b17a82401741091bff034a926` |
+| `three-gpu-pathtracer-0.0.28/core/utils/mergeGeometries.js` | `2c1f5ded2245f1910b6e41ce5240bd38ab5d9da9d19d0bc446f298b4405d6611` |
+| `three-gpu-pathtracer-0.0.28/core/utils/sceneUpdateUtils.js` | `8519eed8471038607cfee9a448761cc94681cb1ecbd3e0845bcbe5649434dfd2` |
+| `three-gpu-pathtracer-0.0.28/materials/MaterialBase.js` | `3b34a08c4bd3be2c5462040d119dc3c6a034cc1f82e7259dc8db5ba62b5db74b` |
+| `three-gpu-pathtracer-0.0.28/materials/fullscreen/BlendMaterial.js` | `fa82379f06db4c877748a79596671a044da7fd8e3051f1481339936eedcd18b1` |
+| `three-gpu-pathtracer-0.0.28/materials/fullscreen/ClampedInterpolationMaterial.js` | `ed70fe70bfa8923575fca16e9aeac12d6ce7caa83ea0a222893633cacff37de1` |
+| `three-gpu-pathtracer-0.0.28/materials/pathtracing/PhysicalPathTracingMaterial.js` | `22f148d1b7e68bef10b0e57c6d1924c96311b36ec4c22bc3b2747c330b48ae91` |
+| `three-gpu-pathtracer-0.0.28/materials/pathtracing/glsl/attenuate_hit_function.glsl.js` | `c7b02aaf74d536aec75b056757a74e76471f6a9cd5836414adeda66d5e84fd5b` |
+| `three-gpu-pathtracer-0.0.28/materials/pathtracing/glsl/camera_util_functions.glsl.js` | `83b4f8f74e73d2cc5463c45e2e8071c42408f5596705f6ff91229c5cb93dcaba` |
+| `three-gpu-pathtracer-0.0.28/materials/pathtracing/glsl/direct_light_contribution_function.glsl.js` | `69232f83e78841236df2fee66bc7a5dcacf9ea922d85d1aac6b4c5daad13fafa` |
+| `three-gpu-pathtracer-0.0.28/materials/pathtracing/glsl/get_surface_record_function.glsl.js` | `44439dd8b4f6d0a38bb627001795e6e85ebeadc0c7fe23071466587f709d2762` |
+| `three-gpu-pathtracer-0.0.28/materials/pathtracing/glsl/index.js` | `5742f3db3aab2a832a2608c1b0f7b05f0701fa0f706447923a241b7c5fbf6edd` |
+| `three-gpu-pathtracer-0.0.28/materials/pathtracing/glsl/render_structs.glsl.js` | `48ecade01ec37bd9c9c9e7d8d005af6da5dc0c2f1e918fe4983aac66ab716622` |
+| `three-gpu-pathtracer-0.0.28/materials/pathtracing/glsl/trace_scene_function.glsl.js` | `d94bdd88fcdd1f4756f319f038033f8392a5a8e17bd55c4110767d746fc963d9` |
+| `three-gpu-pathtracer-0.0.28/objects/PhysicalCamera.js` | `b1789705289c0587107f1ffdca2e5da4d797666b0467cc1f81a78587af5020bd` |
+| `three-gpu-pathtracer-0.0.28/shader/bsdf/bsdf_functions.glsl.js` | `948a2a42d6a43ef6c7c3649f14a4c487232651a451cd8cdb3b9403dcee7e2736` |
+| `three-gpu-pathtracer-0.0.28/shader/bsdf/fog_functions.glsl.js` | `0be16171d376d640dcf6fbb1b2ef9c4303e2baa52c0417b8b4e4faa8ab302426` |
+| `three-gpu-pathtracer-0.0.28/shader/bsdf/ggx_functions.glsl.js` | `bbd8771bcf828e472a7f1c343b3fb14a744379cdd3430c4c6267506c65d85c5f` |
+| `three-gpu-pathtracer-0.0.28/shader/bsdf/index.js` | `eed382ca0fd2636356d5102e39389db7a3f74bceacd8edac18ef2eeba4aa2465` |
+| `three-gpu-pathtracer-0.0.28/shader/bsdf/iridescence_functions.glsl.js` | `45c2eb4ce32f454b5a2a9060d9eebfdfdd144f75953651c81f85c7ad2219c5d6` |
+| `three-gpu-pathtracer-0.0.28/shader/bsdf/sheen_functions.glsl.js` | `a9feebe6a243a607d75e3ef904e23987a565f0e142093e2c60d8b213b778b5c8` |
+| `three-gpu-pathtracer-0.0.28/shader/bvh/index.js` | `fdff59a61ef2e04ced6dd4bbcc7234bc44f83a78b324ff15b871a95146c2ee8a` |
+| `three-gpu-pathtracer-0.0.28/shader/bvh/inside_fog_volume_function.glsl.js` | `e16aec80f9496e099ffb38ff696caf6c66f7647b268bc117c487fd0409bbb1e3` |
+| `three-gpu-pathtracer-0.0.28/shader/bvh/ray_any_hit_function.glsl.js` | `0fd5db0062a4d539b05713f503c106fbb2e7320ad25acdae04ea99f8c97574ed` |
+| `three-gpu-pathtracer-0.0.28/shader/common/fresnel_functions.glsl.js` | `53cfefc4c71029cd8315c85e1e887e23e6161cbadf5ca71983c5fa69e23b9d2e` |
+| `three-gpu-pathtracer-0.0.28/shader/common/index.js` | `761aa4c54e7652315b36c59cf20bd6e6c1d1818cdddd9528677dcee86af4041d` |
+| `three-gpu-pathtracer-0.0.28/shader/common/math_functions.glsl.js` | `cd5044ba3e23f03fd97ee66a821777d7a7b06f2cdc24110a6948dd0837d6e37a` |
+| `three-gpu-pathtracer-0.0.28/shader/common/shape_intersection_functions.glsl.js` | `82712be5ebe74e151815581ca054e3ddccc941437c197410c9d4e812be0bb5a8` |
+| `three-gpu-pathtracer-0.0.28/shader/common/texture_sample_functions.glsl.js` | `a21d29106e8f71db7b2d71767678fd67f59207fcb6ec0b86a293f483b4abcaf7` |
+| `three-gpu-pathtracer-0.0.28/shader/common/util_functions.glsl.js` | `66c6c7693c3c692e6fa75f9291e2c7ff4803f148a513629528f78f90661f75b9` |
+| `three-gpu-pathtracer-0.0.28/shader/rand/index.js` | `b32dce59631b0b1e9cf99bf9cd8c6f6d429fd749c00a5a3b066b3b162d6e4b38` |
+| `three-gpu-pathtracer-0.0.28/shader/rand/pcg.glsl.js` | `ed81594cde7038b63ddbe4822082e3ecdf1a2888f9ec4ab3cbe7e50b0d7b1b52` |
+| `three-gpu-pathtracer-0.0.28/shader/rand/sobol.glsl.js` | `7e6c1800737a1de2dc794dd6f023219098d3a84f89e1e05ccbb890c2856fe49f` |
+| `three-gpu-pathtracer-0.0.28/shader/rand/stratified.glsl.js` | `44219b54f1f67f49e6e684852492c521a7417f8f0d73b3653b9c2e6b54c92bf3` |
+| `three-gpu-pathtracer-0.0.28/shader/sampling/equirect_sampling_functions.glsl.js` | `d65b58a8362a812382d76d2dd3884c8f2a0fe0d7fbdd2467e35764ea68606353` |
+| `three-gpu-pathtracer-0.0.28/shader/sampling/index.js` | `9befff9fc73e742463efe7d2f98b18ae7eef35c834380cf7b61f86bf230621bf` |
+| `three-gpu-pathtracer-0.0.28/shader/sampling/light_sampling_functions.glsl.js` | `f50f432cd1a148bcd47360c6a9d82bfcc4216ed7d2e4d11932085aa9572ca1bc` |
+| `three-gpu-pathtracer-0.0.28/shader/sampling/shape_sampling_functions.glsl.js` | `475bb5016fc54108b40e90bbe69c408639e78bd36e604034b33e057ba369f57d` |
+| `three-gpu-pathtracer-0.0.28/shader/structs/camera_struct.glsl.js` | `7701f1ac13eba3056446ac3c83f7ca3597fff35c5d165e0dd177661b83a4511f` |
+| `three-gpu-pathtracer-0.0.28/shader/structs/equirect_struct.glsl.js` | `c9d2688e5810ee2d133943c587dde4234b392dc0a6b376f12565035b45bb44a4` |
+| `three-gpu-pathtracer-0.0.28/shader/structs/index.js` | `6fb5a5816165b50452772757ed392afb2f388e64121f41a9da20f445783721c3` |
+| `three-gpu-pathtracer-0.0.28/shader/structs/lights_struct.glsl.js` | `d5c973da20468ae84fe6ef39e7f8f6c339da0fa78f532f8da5c90bd2289e67dc` |
+| `three-gpu-pathtracer-0.0.28/shader/structs/material_struct.glsl.js` | `6d94cb70101d93c05425769993421ac8065d8da6cf0c318b7e79e20ee4aeeb2f` |
+| `three-gpu-pathtracer-0.0.28/shader/structs/surface_record_struct.glsl.js` | `0af446f9d18a78e018dd898405ce74ce808f507d5140c9a957228a2e19219bd8` |
+| `three-gpu-pathtracer-0.0.28/textures/BlueNoiseTexture.js` | `390450c1ba8276b6da6649344fa8f93ee2792d35030ae13176fb76ac377ac2f9` |
+| `three-gpu-pathtracer-0.0.28/textures/GradientEquirectTexture.js` | `618929c30ea6d411b6fe9317051368ce2bf31dc102b90f1ed9e16e34516cbb7a` |
+| `three-gpu-pathtracer-0.0.28/textures/ProceduralEquirectTexture.js` | `253942972eabea6b5b0760deda0bdc795574209994c7c1f4feb972dfb461c394` |
+| `three-gpu-pathtracer-0.0.28/textures/blueNoise/BlueNoiseGenerator.js` | `294a24077d3201e3c12607b01953c50120a29d75667da2a58d0cdabf1a0934a8` |
+| `three-gpu-pathtracer-0.0.28/textures/blueNoise/BlueNoiseSamples.js` | `4d3a3207c739f464207d91cd582d096a9d500c2646bed35851686a02382ac729` |
+| `three-gpu-pathtracer-0.0.28/textures/blueNoise/utils.js` | `d8bb06299274b450b911da96df5861b42b51aea3cfb521eb0e60a3c0b2e76d8a` |
+| `three-gpu-pathtracer-0.0.28/uniforms/AttributesTextureArray.js` | `3b57131bf0b15c421a7582d6b42420448dfdec6fead7a4851816ea7e3349c5b5` |
+| `three-gpu-pathtracer-0.0.28/uniforms/EquirectHdrInfoUniform.js` | `f9c9863be62cf5aae90b9b32d94306b7490a5680a2c7d0f58cfc91d16996b64c` |
+| `three-gpu-pathtracer-0.0.28/uniforms/FloatAttributeTextureArray.js` | `2b045c4ac53a7b4e927a27994ac82f6ddb52b958bb2388d41bdb3e0f968f5699` |
+| `three-gpu-pathtracer-0.0.28/uniforms/LightsInfoUniformStruct.js` | `087cade2c691330f1c72622e1fb28f5aa9db2fdfa793b4fb089abf904cc5a484` |
+| `three-gpu-pathtracer-0.0.28/uniforms/MaterialsTexture.js` | `d490fdee2d775feba5dab4571c8255c1093db78204aad298f959e35efa34fab1` |
+| `three-gpu-pathtracer-0.0.28/uniforms/PhysicalCameraUniform.js` | `f39c61e90369c400e4890022054462e6c05e8df12004e209b3d5370f210a115d` |
+| `three-gpu-pathtracer-0.0.28/uniforms/RenderTarget2DArray.js` | `9cd6423b2e5cb57527fac3952f07bd7f21e48e58b0ca3f2c9b789197ea6e68b6` |
+| `three-gpu-pathtracer-0.0.28/uniforms/StratifiedSamplesTexture.js` | `5aff54b5857a855c4bd986ac76f296ee253ab4a661875e78740432956ebb9144` |
+| `three-gpu-pathtracer-0.0.28/uniforms/stratified/StratifiedSampler.js` | `5282278e0821d94e09575f51c649a1c59bdbe6a689ee97e360aec56ba0d8fc38` |
+| `three-gpu-pathtracer-0.0.28/uniforms/stratified/StratifiedSamplerCombined.js` | `a717f164a66c613c28d2e39d2b2f645feaf99d48a3f296bb22432d09801b75c0` |
+| `three-gpu-pathtracer-0.0.28/utils/CubeToEquirectGenerator.js` | `b28ebbbb7c384e026e3694f911e3f0fcf999a963785b99cb2d5b06b0c110c71d` |
+| `three-gpu-pathtracer-0.0.28/utils/SobolNumberMapGenerator.js` | `135d012c5a483cbd2a33893a4fcc760d52f6c3b0cfe6db00e71942da4fba1fdd` |
+| `three-gpu-pathtracer-0.0.28/utils/TextureUtils.js` | `78a6c0d3ed64cd8afa7666d6cff34cb4e1246a3039d574485668186716d7b852` |
+| `three-gpu-pathtracer-0.0.28/utils/bufferToHash.js` | `62248407ba0873b19c11ce5dee31b2eb30822ab52d0d11ff6393fb50f00bf70f` |
+| `three-mesh-bvh-0.9.18/core/BVH.js` | `2a0813bf437c245e14937bb929776b7106f48d94bc98cf96cc106f54356b8a34` |
+| `three-mesh-bvh-0.9.18/core/BVHTraversalHelper.js` | `68959d21d75001e2fdb345b4890821991c2044c9d9fd938132fc926b3035f2db` |
+| `three-mesh-bvh-0.9.18/core/Constants.js` | `e90ef67390dd02a67c3d26a1308475c91b8f4436c1a987f207aa334731c08f48` |
+| `three-mesh-bvh-0.9.18/core/GeometryBVH.js` | `1ce7464e1f77be01e69029ffbb3d76b182b38f6a10947763e46891696888bf7f` |
+| `three-mesh-bvh-0.9.18/core/LineBVH.js` | `5e494eeab88a8f473081ef206c854d5c72a6139e50866e047ff06ab9fbdb67f3` |
+| `three-mesh-bvh-0.9.18/core/MeshBVH.js` | `fd1f0e3413bb9d76eead54e58d74e3a87ae12e6e293c2e52ceef1be013469e80` |
+| `three-mesh-bvh-0.9.18/core/ObjectBVH.js` | `01b3cac6e88d72bbea2c1dd04f9f10393a5364049d2d2496448752a488f3aea3` |
+| `three-mesh-bvh-0.9.18/core/PointsBVH.js` | `8abcd7a85bbb9621b13837ef9ef2e431de21548f582b97a87dcbea7022e73d0e` |
+| `three-mesh-bvh-0.9.18/core/SkinnedMeshBVH.js` | `8305377bc8fb72d597418b0e708754a2e452f00ddeec405356f0926542c837d0` |
+| `three-mesh-bvh-0.9.18/core/build/buildTree.js` | `c312a7fea22f54b7bf86190b62a95404eca925eed6d4c0b4b58c8f745f0a8fa2` |
+| `three-mesh-bvh-0.9.18/core/build/computeBoundsUtils.js` | `b0596bd329f99f9dcc5f33c3af909ca853726c07d7d7ced42ca974319a46b3e4` |
+| `three-mesh-bvh-0.9.18/core/build/geometryUtils.js` | `ae71dfbadf9e6a3a8963b0784aaf4d3f1b12a7ee8a8f3bccc9b251c838360e3e` |
+| `three-mesh-bvh-0.9.18/core/build/sortUtils.js` | `54923f99e4d5e779943b0c211b12a2c65b3a9f5579da6e1d589b1088128a3add` |
+| `three-mesh-bvh-0.9.18/core/build/splitUtils.js` | `b15849b6a8cfcd729b458e47b124c23907c3a5d88f694fdf59f9c0c2ca7eb93d` |
+| `three-mesh-bvh-0.9.18/core/cast/bvhcast.js` | `be889ce017e3fb0d2758a40082969fbbc3db6d0a1bdb098a88e4f404e5e20ddd` |
+| `three-mesh-bvh-0.9.18/core/cast/closestPointToGeometry.generated.js` | `7223621cf40f1224adfb69b5b86f4444673a60c4565b32121968b26e4ecaa5ee` |
+| `three-mesh-bvh-0.9.18/core/cast/closestPointToGeometry_indirect.generated.js` | `3181baa07d8903d655a47a07595c3748198796cc75c95b8ec79184951424c83a` |
+| `three-mesh-bvh-0.9.18/core/cast/closestPointToPoint.js` | `296711939d33aab99c7b887fedd97dae5a53a35ff6bb2ad9f9ecb181a5badcd4` |
+| `three-mesh-bvh-0.9.18/core/cast/intersectsGeometry.generated.js` | `5d65956daf2a8dd6dc203a4841697ec3d6ddda3fd579b1c2491ca033f5f23753` |
+| `three-mesh-bvh-0.9.18/core/cast/intersectsGeometry_indirect.generated.js` | `e74e14ebe59fdf1c7638830023e4c3b91255d10953c73009f94c12035bdb3d78` |
+| `three-mesh-bvh-0.9.18/core/cast/raycast.generated.js` | `f1a048c24c35254c0391ab89cb6028762c848c3dec2d0a6328260c699d0c6bf2` |
+| `three-mesh-bvh-0.9.18/core/cast/raycastFirst.generated.js` | `8f0905acbc31bcd6a88c5535c745ba14292f7d984460ceb4a94c63508519f0f6` |
+| `three-mesh-bvh-0.9.18/core/cast/raycastFirst_indirect.generated.js` | `8f684dac324d470dfc2753b45fc1d6faccb9856ed817d874549d6b5ff24cf4a4` |
+| `three-mesh-bvh-0.9.18/core/cast/raycast_indirect.generated.js` | `e1950c91a46783d03d091c5054c15368526181a80205f1f0a673e33c04b4b765` |
+| `three-mesh-bvh-0.9.18/core/cast/refit.generated.js` | `34b83fc00940d94f51461a6dc694bd589521cf82684b57067853c084b8493815` |
+| `three-mesh-bvh-0.9.18/core/cast/refit_indirect.generated.js` | `9bc345c2eee48c50773eadd2cb6e00a7650a21a9d28e4d3557e5cdd3798750ae` |
+| `three-mesh-bvh-0.9.18/core/cast/shapecast.js` | `9fa4aed17f4e2895c2b1a34cb0f072c37acc8ded99868066d4f07fa0e2f570a2` |
+| `three-mesh-bvh-0.9.18/core/utils/BufferStack.js` | `c94b20fde61b58d10596ff4c969667eb19ac19f09c7397f3f4fc06449abc0375` |
+| `three-mesh-bvh-0.9.18/core/utils/intersectUtils.js` | `b98f82110a9c6c45a3b29a9e79583a4f35f0f1f4bd7d126c8fc072112546540c` |
+| `three-mesh-bvh-0.9.18/core/utils/iterationUtils.generated.js` | `ecde74642c9ae89f4ea68309319d8ad0f0451e845da9af12f5add6627fb5ee25` |
+| `three-mesh-bvh-0.9.18/core/utils/iterationUtils_indirect.generated.js` | `4e09a215b926a70e89cce43399ec050e214fd74e413fbb6c03d9327beeb3a1c9` |
+| `three-mesh-bvh-0.9.18/core/utils/nodeBufferUtils.js` | `8632a4444c086c1984a471bc75f0902964cbcd52013aba06c73df4403401b0b2` |
+| `three-mesh-bvh-0.9.18/debug/Debug.js` | `89e23aed54b12ad28e92b32aa3a6fad8388946d1eb621e1036b44352a0c789de` |
+| `three-mesh-bvh-0.9.18/index.js` | `efadf3334005a46ea097f2b9d05b5c7aa5082ec873ee83ca95c2e967831795f9` |
+| `three-mesh-bvh-0.9.18/math/ExtendedTriangle.js` | `20e6af81044d9c5d095da0e838ea7d9f1c1ecb129f1280bc7ddd71ff43c8f6c5` |
+| `three-mesh-bvh-0.9.18/math/MathUtilities.js` | `9b1f8facd181b29506c32dda303097c3c2515b95c19ac1f5121e8d8a9946154b` |
+| `three-mesh-bvh-0.9.18/math/OrientedBox.js` | `023cb8751d0b14541904f831b85c2935e01f6c311077a8d93b03c3d15db1504d` |
+| `three-mesh-bvh-0.9.18/math/SeparatingAxisBounds.js` | `3e608a7bb5acc71d1f09af9a3b169518ea4de7cc436f11f7d868f5823ac09434` |
+| `three-mesh-bvh-0.9.18/objects/BVHHelper.js` | `31938e93768bbfad44bcb1bdf5a05201c354e413f96b5d47e477accd5113d609` |
+| `three-mesh-bvh-0.9.18/utils/ArrayBoxUtilities.js` | `56c502a363c0ad7890f341c18ffb39339ab2a4df29a263427944c790349bca33` |
+| `three-mesh-bvh-0.9.18/utils/BufferUtils.js` | `b83540dd60363892ce18082c5910a8e2cc87f37d6e811768830a0f34863b5658` |
+| `three-mesh-bvh-0.9.18/utils/ExtendedTrianglePool.js` | `b6bf7e421537d4cb7be66f6d7a60a87eb8a96b45b41e51e89e344f81f4295a37` |
+| `three-mesh-bvh-0.9.18/utils/ExtensionUtilities.js` | `bfd3997c8350432e4388e799e93c4dff8b84fa26094558f2f083272ae1f9859b` |
+| `three-mesh-bvh-0.9.18/utils/GeometryRayIntersectUtilities.js` | `cbb52046616cc9e0c9c5d20e309b8ce5d0b1c7695937a5cf1db8baebdc5b5a34` |
+| `three-mesh-bvh-0.9.18/utils/PrimitivePool.js` | `91c2510b6414084634479cacb9af1dee2f56114025108d68ab0ae01814ba329a` |
+| `three-mesh-bvh-0.9.18/utils/StaticGeometryGenerator.js` | `1449a338f92c7c0fe90a41917b991782091b469ccbd94ce052c9a3a157ab0fd2` |
+| `three-mesh-bvh-0.9.18/utils/ThreeRayIntersectUtilities.js` | `157bed8831521365f325ed5c4c1827f6d7b7afa0a6cf2b0cbc2ec34df0043240` |
+| `three-mesh-bvh-0.9.18/utils/TriangleUtilities.js` | `1b6118e427f613160570f22da94b1016420d1b692610aaade00d74a83736b8ce` |
+| `three-mesh-bvh-0.9.18/webgl/BVHShaderGLSL.js` | `1680ce1b28a7eee5db9f339378c90b2eaffe64b3aa66badad3ab401e8fd4cf1c` |
+| `three-mesh-bvh-0.9.18/webgl/MeshBVHUniformStruct.js` | `44ecf9812b1cf6855863dcef9075edac426ea7697a5f1e723ccd8ba395c71970` |
+| `three-mesh-bvh-0.9.18/webgl/VertexAttributeTexture.js` | `92faf674385c53a00b53d04f07418caf74dcd7d9c355b68556e2b1d85472c68e` |
+| `three-mesh-bvh-0.9.18/webgl/glsl/bvh_distance_functions.glsl.js` | `e8b716d9cf0740a9c0a898d9f6498ba7bc33bc09add5e4fb7f0279092f86e855` |
+| `three-mesh-bvh-0.9.18/webgl/glsl/bvh_ray_functions.glsl.js` | `1da5da042843d879e1170086a7f479b70ba89b600603ae3eaceeeafd648475a5` |
+| `three-mesh-bvh-0.9.18/webgl/glsl/bvh_struct_definitions.glsl.js` | `e196322216da3954a5bace7c091cd19308b78c0988650ef71a790a5d8c88c97c` |
+| `three-mesh-bvh-0.9.18/webgl/glsl/common_functions.glsl.js` | `19ee249214138a0d9aba7712121cccd06780640e53a3f0edb7f80c61780e0bae` |
 | `three-r128/build/three.min.js` | `9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2` |
 | `three-r128/classic/KTX2Loader.js` | `5d526452d0644f2d8504925032ab19b58aa2bf6ed211803870fab9deef8a957d` |
 | `three-r128/classic/basis_worker.js` | `6bdeda1afcdf6abde3399329c15a52d5b9d8374ee615aa90447860a524020e97` |
@@ -132,6 +289,7 @@ The three files add up to 80 KB. They load from this folder, never from a font s
 | `three-r187/examples/jsm/loaders/DRACOLoader.js` | `344684542690b7381d86970bbc428a87c89293730f9e9ec8be592b9e5b3263a9` |
 | `three-r187/examples/jsm/loaders/FBXLoader.js` | `04daa9a7054f17838b78a114e7d400c05d08d72afa7b62f2fc1d508909a6df3c` |
 | `three-r187/examples/jsm/loaders/GLTFLoader.js` | `532ac726e120039acbcd6cf54328c57acbf7b438176afaa6951257126d11bff1` |
+| `three-r187/examples/jsm/loaders/HDRLoader.js` | `0986b578f9acd14cec74e5ee85e07f45e681b40bcd229a601a0391201f9b5ff1` |
 | `three-r187/examples/jsm/loaders/KTX2Loader.js` | `468143c5e5e6a3103eb262963c80a19c0e1a6490df4b6cdf383420b59c450942` |
 | `three-r187/examples/jsm/loaders/MTLLoader.js` | `19ea5563d215d4b2bb4ac2f8d84a6f2cb208d0ef560c7c4946e09ac6c29a919e` |
 | `three-r187/examples/jsm/loaders/OBJLoader.js` | `355484026ac163fdeceececaa943b0473a2e169444015cd2209cc7d27b5b894d` |
@@ -139,9 +297,33 @@ The three files add up to 80 KB. They load from this folder, never from a font s
 | `three-r187/examples/jsm/loaders/STLLoader.js` | `a07441b8cd812faf8049741fe5e95373b19547e4038694753dfec26fe230a7eb` |
 | `three-r187/examples/jsm/loaders/TGALoader.js` | `034c95f0a27380ec2ce14aa0a5eb2a937444fd90ccc95f6be58c4cf3c283a2b4` |
 | `three-r187/examples/jsm/math/ColorSpaces.js` | `cc35c01c793cd17ccded7bc8142abffd3ce0d60dd6de8d5d216983bd05aee262` |
+| `three-r187/examples/jsm/math/SimplexNoise.js` | `4b1455617135e6b477de76244de07547d95570643379b72f4758e50161b06072` |
+| `three-r187/examples/jsm/postprocessing/BokehPass.js` | `3e1b0b0077a190fcea7f728c3929d1b33fb182bbac15549635e113193d868f45` |
+| `three-r187/examples/jsm/postprocessing/EffectComposer.js` | `4e079a5886152d7e529a59aef644e968ab4d32c6a33ce016b36bf29b2eac26f7` |
+| `three-r187/examples/jsm/postprocessing/GTAOPass.js` | `78f278563029f53a97c662bf9bcc5bf89b12b3e9ab2b80270dbb53c2d0a81162` |
+| `three-r187/examples/jsm/postprocessing/MaskPass.js` | `7cd08eee9d5d6f5578beaddbdcbe9c384f6873810af27f22ab7db3ceeb127aa3` |
+| `three-r187/examples/jsm/postprocessing/OutputPass.js` | `02e4a261af34de71338185e9e87f0cbe5cba9115608d984363e1269dec1d2272` |
+| `three-r187/examples/jsm/postprocessing/Pass.js` | `444b409c235ead986893c472e720da1b779a56985c7d10b279c7944b52bd61c5` |
+| `three-r187/examples/jsm/postprocessing/RenderPass.js` | `817f6c3cdcd0fd41515d112359ea0532568eefb5aabd3b33903957ebca1b8a6a` |
+| `three-r187/examples/jsm/postprocessing/ShaderPass.js` | `e2500a5913b26bbf5148ceaae644c6edcff06a18b01494ee37bf856353d2ab9d` |
+| `three-r187/examples/jsm/postprocessing/UnrealBloomPass.js` | `ba8f2fcadfa6588384c9473498f974d81d120f02f0e63a0e59c265202a006b5a` |
+| `three-r187/examples/jsm/shaders/BokehShader.js` | `bd8525158e3574a803f2e2ce5d5e263349a80ee41bf789e71446b9caa256aa9a` |
+| `three-r187/examples/jsm/shaders/CopyShader.js` | `a33057d5ac91c43304c186ac0e8816e62bb2ed471d3a00ff3018dfd5c0389718` |
+| `three-r187/examples/jsm/shaders/GTAOShader.js` | `f7663d7726e884cee748d9b86ddc7416a99f81a181342cfbaa0845d993ea09cc` |
+| `three-r187/examples/jsm/shaders/HorizontalBlurShader.js` | `a155715ca3bfe4fd1f9efc51f189fecd5c53160df47dd571a7d5936dc436ab0c` |
+| `three-r187/examples/jsm/shaders/LuminosityHighPassShader.js` | `5044f780b6e6cf863947f64c36fe1587132f7fbe395ada863cd1e5f0388dcf1e` |
+| `three-r187/examples/jsm/shaders/OutputShader.js` | `353479f77a8d7e2629d49ccac9fc2f5dbfdda5442e0adf867b00377a2fcb0cb2` |
+| `three-r187/examples/jsm/shaders/PoissonDenoiseShader.js` | `b07ccfcdcd74f83cffd6d48834b18873545806421204a4d75143bd09756bc92d` |
+| `three-r187/examples/jsm/shaders/VerticalBlurShader.js` | `67792abdf08ba2305fc2a2f45ca151f55b66a82f5aebbe45230246cdb72181d7` |
 | `three-r187/examples/jsm/utils/BufferGeometryUtils.js` | `7bda2a8ba836b2bcf67cb938d4b9e1bb5d1b1bc616817103ed858c0b58296ce7` |
 | `three-r187/examples/jsm/utils/SkeletonUtils.js` | `b1632a703206c3d830de9fcbe515696770d04b71a15ee6b50afa6d2c3298c86f` |
 | `three-r187/examples/jsm/utils/WorkerPool.js` | `5ac7095fd566bc9ae48376055fd66edf27cb9ebbf9e1269dc206bfd4933ae9eb` |
+| `three-r187/examples/textures/equirectangular/ferndale_studio_04_1k.hdr` | `71e136500f8b0227ac287ebf00a68d83773ea4eb11d84f54ead1af4a73d5937a` |
+| `three-r187/examples/textures/equirectangular/monochrome_studio_02_1k.hdr` | `c8e142f3dbeb5d3f3dc42921b61481269bf9c6f29f3e28330f284c478f3c7e6e` |
+| `three-r187/examples/textures/equirectangular/moonless_golf_1k.hdr` | `4f597078024bd81429431e872d466d8808653ad62a8bc8c61d8052af7466c3aa` |
+| `three-r187/examples/textures/equirectangular/pedestrian_overpass_1k.hdr` | `3d2c4068676cfead5dce9a12896cf1ebcac4e97914938e3c2987b70cad4e4c4a` |
+| `three-r187/examples/textures/equirectangular/quarry_01_1k.hdr` | `a3101f0ae89ed847dbed88da3ffa3ddb17b5acf8063099b26ceae08f640eea9b` |
+| `three-r187/examples/textures/equirectangular/venice_sunset_1k.hdr` | `0e72ed46b5316cb5fb67fc81ff85b024a09146fd89ef3811a8d2299647ada118` |
 | `three-r187/generated/basis_worker.js` | `a28fb722d2673693c04edc96ca252ee4056e01836e851f2927c578a671ceec66` |
 | `three-r187/generated/worker/OBJLoader.js` | `88433ff1741cb2983c35c736e6cba468c49dfabb8af2028980c3ab3c4bcf6753` |
 | `three-r187/generated/worker/PLYLoader.js` | `00b00b6f1bf744cb01354a3d5f163ad732d6a57862817c96d63732cfb5e337b6` |

@@ -9,6 +9,9 @@ and update its checksum together. This check uses an anchor outside the reposito
 the libraries' own GitHub repositories at pinned commits. It downloads the official
 files with git and fails if any vendored file is not byte-for-byte identical.
 
+three-mesh-bvh and three-gpu-pathtracer (from v6.11, for ray-traced stills) are unchanged official
+files too, except three-mesh-bvh's *.generated.js files, which are rebuilt here from its official
+templates with tools/make_bvh_generated.py and compared byte for byte.
 Every three.js r187 file (vendor/three-r187/, used from v5.00) is an unchanged official file,
 except the files in generated/, which are rebuilt here from the official files (with
 tools/make_basis_worker.mjs and tools/make_worker_loader.py) and compared byte for byte.
@@ -27,6 +30,8 @@ SOURCES = {
     'three-r187': ('https://github.com/mrdoob/three.js.git', 'r187', '7e89746a687bb88271253698fa108b1dd59825d0', ''),
     'meshoptimizer-1.3': ('https://github.com/zeux/meshoptimizer.git', 'v1.3', '9e1f07b159d3cb777f1c67ed31fc11fd117986f4', 'js/'),
     'jszip-3.10.1': ('https://github.com/Stuk/jszip.git', 'v3.10.1', '0f2f1e4d0509514417db83fe5b86bde90e0ffe8d', 'dist/'),
+    'three-mesh-bvh-0.9.18': ('https://github.com/gkjohnson/three-mesh-bvh.git', 'v0.9.18', '1d92383233482f12512ef0804748de45ad7f2f60', 'src/'),
+    'three-gpu-pathtracer-0.0.28': ('https://github.com/gkjohnson/three-gpu-pathtracer.git', 'v0.0.28', '80d188848fd7ca0ae4c565392d0487d9770d5aa6', 'src/'),
 }
 # Changed builds and the upstream files they were made from.
 DERIVED = {
@@ -43,6 +48,15 @@ GENERATED = {
     'three-r187/generated/worker/STLLoader.js': ['python3', 'tools/make_worker_loader.py', 'STLLoader'],
     'three-r187/generated/worker/PLYLoader.js': ['python3', 'tools/make_worker_loader.py', 'PLYLoader'],
 }
+# three-mesh-bvh (v6.11): the repository keeps its casting code as templates and generates a direct and an "_indirect"
+# variant of each when it builds, so these are rebuilt from the official templates by tools/make_bvh_generated.py.
+GENERATED_FROM = {}
+for _t in ('core/cast/closestPointToGeometry', 'core/cast/intersectsGeometry', 'core/cast/raycast', 'core/cast/raycastFirst',
+           'core/cast/refit', 'core/utils/iterationUtils'):
+    for _v, _suffix in (('direct', ''), ('indirect', '_indirect')):
+        _g = f'three-mesh-bvh-0.9.18/{_t}{_suffix}.generated.js'
+        GENERATED[_g] = ['python3', 'tools/make_bvh_generated.py', _t + '.template.js', _v]
+        GENERATED_FROM[_g] = 'src/' + _t + '.template.js'
 
 
 def git(*args, cwd=None):
@@ -67,11 +81,14 @@ def main():
     for lib, (url, tag, commit, prefix) in SOURCES.items():
         base = os.path.join(ROOT, 'vendor', lib)
         files = sorted(os.path.relpath(os.path.join(d, f), base).replace(os.sep, '/')
-                       for d, _, fs in os.walk(base) for f in fs if f.endswith(('.js', '.wasm')))
+                       for d, _, fs in os.walk(base) for f in fs if f.endswith(('.js', '.wasm', '.hdr')))
+        if not os.path.isdir(base):
+            continue
         direct = [f for f in files if f'{lib}/{f}' not in DERIVED and f'{lib}/{f}' not in GENERATED]
         sources = sorted({s for k, v in DERIVED.items() if k.startswith(lib + '/') for s in v})
         with tempfile.TemporaryDirectory() as tmp:
-            head = fetch(url, commit, [prefix + f for f in direct] + sources, tmp)
+            templates = sorted({v for k, v in GENERATED_FROM.items() if k.startswith(lib + '/')})
+            head = fetch(url, commit, [prefix + f for f in direct] + sources + templates, tmp)
             if head != commit:
                 problems.append(f'{lib}: fetched {head}, expected pinned commit {commit}')
             try:

@@ -2,6 +2,63 @@
 
 Format: newest first. Version rules are in the README.
 
+## v6.11 - 2026-12-04
+
+![A ray-traced still of the torus knot (right) next to the normal view (left)](docs/screenshots/v6.11-raytraced.png)
+
+**Ray-traced stills: the light, simulated.**
+
+### Added
+- [#116](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/116) **Render a ray-traced still**, in the Studio's Render tab. Paradigm follows the light as it bounces around the scene, so shadows soften naturally, reflections show the model itself, and colour bleeds from one surface onto another. Choose 64 samples for a quick look, 256 for a good picture or 1,024 for the best, and watch it sharpen. A bar shows the progress, **Save PNG** saves it at the size of your screen (cropped to the Present frame if one is set), and **Done** (or Esc) takes you back.
+- It uses your Studio setup: the key, fill and rim lights, the HDR environment or the built-in studio room, the background, and a real floor under the model when shadows are on and the background is a colour. An animated model is traced in the pose it's in. Post-processing effects aren't applied to it.
+- Powered by three-gpu-pathtracer and three-mesh-bvh by Garrett Johnson (MIT), served from Paradigm itself, every file pinned, and downloaded only the first time you use it.
+
+## v6.10 - 2026-12-04
+
+![A saved setup, "Moonlit museum", next to the presets, with Save, Use and Delete in the Present tab](docs/screenshots/v6.10-setups.png)
+
+**Your own Studio looks, one tap away.**
+
+### Added
+- [#116](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/116) **Saved setups.** In the Studio's Present tab, name the look you've built and press Save. It keeps the lights, environment, ground and shadows, effects, tone mapping, guides and frame. Your setups appear next to the six presets at the top, with a dashed outline, and you can use or delete them from the list. Saving with a name you've used before updates that setup. Up to 24 are kept, in this browser on this device.
+- **A setup for each model.** Tick "Use this setup whenever this model opens", and that model (matched by file name and size) opens with the look you gave it. Changes you make while it's open are kept for it, and the next model you open goes back to your usual setup.
+
+### Fixed
+- A rectangle of the background colour could show just below the desktop Studio panel when an HDR background or an effect was on (found while testing v6.08 and v6.09, never released). ([#129](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/129)) Chrome skips drawing anything under a scrolling panel it believes is fully opaque, including the part of the 3D view just past the panel's edge. The panel and the export card are now 99.5% opaque, which looks the same and stops it.
+
+## v6.09 - 2026-12-04
+
+![Outdoor: the Quarry midday environment lights the Mosasaurus and shows, blurred, as the background](docs/screenshots/v6.09-environments.png)
+
+**Light your model with real places.**
+
+### Added
+- [#116](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/116) **Six HDR environments**, in the Studio's Environment tab: Ferndale studio (cool), Monochrome studio, Venice sunset, Quarry midday, City overpass and Night golf course, plus the built-in studio room. Each lights the model and its reflections from a photo of a real place. They're free (CC0) from Poly Haven, credited in the panel, served from Paradigm itself and checked against a pinned hash before use. Each is about 1.5 MB, downloaded the first time you pick it.
+- **Show the environment as the background**, with a background blur so the model stays the star.
+- Studio softbox and Product white now use the Monochrome studio, Outdoor uses Quarry midday with a blurred background, and Night uses the Night golf course.
+
+## v6.08 - 2026-12-04
+
+![The Dramatic preset's ambient occlusion, bloom, vignette and contrast on the Mosasaurus, with the effect controls in the Render tab](docs/screenshots/v6.08-effects.png)
+
+**A camera's worth of finishing touches.**
+
+### Added
+- [#116](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/116) **Post-processing effects** in the Studio's Render tab: ambient occlusion (strength and reach), bloom (strength, glow from brightness, spread) and depth of field (blur, and focus nearer or further than the model), plus a Look section with vignette, contrast, saturation, warmth, sharpening, film grain and chromatic aberration. "Turn every effect off" resets them in one go.
+- **Off by default, and light on phones.** Standard uses no effects, and nothing is drawn through the effects pipeline unless one is on, so View and Standard cost exactly what they did. The presets use a few each: Studio softbox adds ambient occlusion and a light vignette, Product white ambient occlusion, Dramatic ambient occlusion, bloom, a vignette and more contrast, Outdoor ambient occlusion, bloom and a little more colour, and Night bloom, a vignette, a cooler tone and film grain.
+- Shot, batch export and turntable video include the effects, and transparent PNGs stay transparent with them on.
+
+## v6.07 - 2026-12-04
+
+![Product white: a contact shadow and the key light's shadow under the Mosasaurus, with the Ground and shadows controls](docs/screenshots/v6.07-shadows.png)
+
+**Your model finally touches the ground.**
+
+### Added
+- [#116](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/116) **Ground and shadows**, in the Studio's Environment tab. A **contact shadow** darkens the ground right under the model (strength and softness), and the **key light casts a real shadow** across the ground (softness, and quality Low, Medium or High). Both are kept in exports, transparent PNGs included.
+- Every preset except Standard now uses both.
+- The contact shadow is only redrawn when the model, its pose or the setting changes, so a still view costs nothing extra. Phones start at Low quality.
+
 ## v6.06 - 2026-12-04 (stable)
 
 ![The Library telling you why a model couldn't be saved](docs/screenshots/v6.06-library-full.png)
