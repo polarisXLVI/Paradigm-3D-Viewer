@@ -13,6 +13,8 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#118](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/118) | Library: storage errors are silent | v2.00 to v6.05 | v6.06 | Fixed |
+| [#117](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/117) | Library: two different models with the same name and size overwrite each other | v2.00 to v6.05 | v6.06 | Fixed |
 | [#114](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/114) | Animated models show no vertices or edges | v1.01 to v6.03 | v6.04 | Fixed |
 | [#111](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/111) | Studio dock squeezed on landscape phones when the panel opens | v6.00 to v6.01 | v6.02 | Fixed |
 | [#108](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/108) | Old icon in the taskbar, and no icon on the browser tab | v6.00 | v6.01 | Fixed |
@@ -49,6 +51,23 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 - **Cause:** a v5.03 rule (#69) pinned the stats 30 px from the left on that side to clear the rounded corner. v5.05 added a right-hand position but the older, later rule still set the left one, so the bar spanned both. The slides started after the blur had cleared, so the layout seemed to move by itself.
 - **Fix:** the old rule now applies only to the vertex settings card. With Settings open, the stats drop below the pills. The slide-in animations are removed; only the blur remains.
 - **Verified:** in Chrome with simulated iPhone safe areas, both landscape sides, with Settings open and closed: the stats sit right of the pills and never overlap them.
+
+---
+
+## #118: Library: storage errors are silent
+
+- **What happened:** when the browser refused to store a model (storage full, private browsing, storage blocked, or a failed write), Paradigm said nothing. The model opened but never appeared in the Library.
+- **Cause:** the Library's storage helper turned every error into "no result", and nothing checked for it.
+- **Fix (v6.06):** a failed write now shows a message saying why: the storage is full (with how to free space), storage isn't allowed in this browser mode, or the error's name otherwise. Reading the Library still fails quietly, so an unavailable Library just shows as empty.
+- **Verified:** headless Chrome with storage writes made to fail as "quota exceeded": the message appears and the model stays open.
+
+---
+
+## #117: Library: two different models with the same name and size overwrite each other
+
+- **What happened:** the Library keyed each saved model by its file name and size (`name|size`). A second, different file with the same name and size replaced the first without a warning.
+- **Fix (v6.06):** entries are keyed by a SHA-256 fingerprint of the model (plus the names and sizes of files kept with it), computed with the browser's built-in `crypto.subtle`. Opening the same files again updates their one entry. When a model saved by v6.05 or earlier is opened again, its old entry is removed only if its contents match.
+- **Verified:** headless Chrome: two different 105-byte `same.stl` files make two entries (v6.05: one); opening the first again keeps two; an entry saved the old way is replaced by one fingerprinted entry.
 
 ---
 

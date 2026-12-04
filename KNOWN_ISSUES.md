@@ -1,6 +1,6 @@
 # Known issues and limitations
 
-Status as of v5.11. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
+Status as of v6.06. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
 
 ## Not yet verified
 - The v4.00 layouts were tested in Chrome with emulated phone, foldable and tablet screens, not yet on real devices. The maintainer has checked Android and iPhone (Safari and Chrome) with v4.01. Foldables and iPad are still to be tried on real devices.
@@ -9,6 +9,9 @@ Status as of v5.11. Limitations are listed here. Bugs and their fixes are logged
 - Not yet tested with a wide range of real-world FBX, GLB and UDIM texture sets.
 
 ## Limitations
+- Studio (v6.00): lighting and look set in the Studio stay on when you go back to View, until you choose Back to standard. The Present frame and guides show only in the Studio. Shadows and post-processing effects are not available yet.
+- Background reading (v6.03): OBJ, STL and PLY are read in a background worker. FBX and glTF are still read on the page, and sending a model to the graphics card still pauses the view briefly.
+- Library entries saved by v6.05 or earlier keep their old name-and-size key until the model is opened again (v6.06).
 - From v5.00, Paradigm can't be opened straight from a file on disk (`file://`), because browsers block ES modules there; it says so and links to the website. Use the installed app offline, or serve the folder locally (for example `python3 -m http.server`). v4.05 and earlier still open from disk, where their libraries load without integrity checks.
 - Import-map integrity is enforced by Chrome and Edge 127+, Safari 18+ and Firefox 138+. Older browsers still run v5.00 but don't check the three.js modules' hashes; the decoder files are checked everywhere.
 - The KTX2 worker file is checked when Paradigm fetches it, then started by the browser with a second request from the same place (or the app's cache), which isn't hash-checked itself. The same applied in v4.05.
@@ -45,7 +48,6 @@ Status as of v5.11. Limitations are listed here. Bugs and their fixes are logged
 - Displacement moves the mesh's vertices, so it needs a densely subdivided mesh to show detail. On low-poly meshes, use Height as Bump.
 - Normal, emission and roughness channels have no effect on unlit (Basic) materials.
 - Glossiness is converted to roughness by inverting it. If both a roughness map and a gloss map are given for the same material, the one added last is used.
-- Vertices and edges are not drawn on rigged (skinned) meshes. The material highlighter does work on them.
 - Phones and tablets have no hover. Tap a material in the list, or choose it in "Apply to", to flash its parts instead.
 - Edge counts are estimated (shown with `~`) above about 600,000 triangles.
 - Vertex dots keep a fixed pixel size, so they look smaller in 4K exports.
