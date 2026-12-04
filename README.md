@@ -56,7 +56,7 @@ Supported formats: GLB, GLTF (including Draco, Meshopt and KTX2 compressed), FBX
 | v1.02 | `versions/v1.02/` | https://claude.ai/artifact/265japVnDRcZ5PHB74Bxd3 |
 | v1.01 | `versions/v1.01/` | https://claude.ai/artifact/LckkR8ii8zcsrbhYijSbFU |
 
-Older versions are never deleted or overwritten. The one exception was a security patch to v1.01 to v3.02 in v4.04 (see [SECURITY.md](SECURITY.md)). App icon and icon design rules: [brand/](brand/README.md). See [CHANGELOG.md](CHANGELOG.md), [FEATURES.md](FEATURES.md), [KNOWN_ISSUES.md](KNOWN_ISSUES.md), [BENCHMARKS.md](BENCHMARKS.md) and [BUGS.md](BUGS.md) (every bug found, its cause and its fix).
+Older versions are never deleted or overwritten. The one exception was a security patch to v1.01 to v3.02 in v4.04 (see [SECURITY.md](SECURITY.md)). App icon and icon design rules: [brand/](brand/README.md). What comes next: [ROADMAP.md](ROADMAP.md). See [CHANGELOG.md](CHANGELOG.md), [FEATURES.md](FEATURES.md), [KNOWN_ISSUES.md](KNOWN_ISSUES.md), [BENCHMARKS.md](BENCHMARKS.md) and [BUGS.md](BUGS.md) (every bug found, its cause and its fix).
 
 ## Versioning rules
 
