@@ -1,4 +1,7 @@
-# Features (v6.11)
+# Features (v6.12)
+
+## New in v6.12
+- Ray-traced stills work with the built-in studio room, not only the HDR environments.
 
 ## New in v6.11
 - Ray-traced stills in the Studio: 64, 256 or 1,024 samples, with the Studio's lights, environment, background and ground; saved as PNG at screen size, cropped to the Present frame.

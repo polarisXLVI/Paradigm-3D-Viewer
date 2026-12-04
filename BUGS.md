@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#131](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/131) | Ray tracing fails with the built-in studio room ("Can not resolve #include <cube_uv_reflection_fragment>") | v6.11 | v6.12 | Fixed |
 | [#129](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/129) | Studio: a rectangle of the background colour below the desktop panel | v6.08 to v6.09 drafts | v6.08 | Fixed before release |
 | [#118](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/118) | Library: storage errors are silent | v2.00 to v6.05 | v6.06 | Fixed |
 | [#117](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/117) | Library: two different models with the same name and size overwrite each other | v2.00 to v6.05 | v6.06 | Fixed |
@@ -52,6 +53,15 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 - **Cause:** a v5.03 rule (#69) pinned the stats 30 px from the left on that side to clear the rounded corner. v5.05 added a right-hand position but the older, later rule still set the left one, so the bar spanned both. The slides started after the blur had cleared, so the layout seemed to move by itself.
 - **Fix:** the old rule now applies only to the vertex settings card. With Settings open, the stats drop below the pills. The slide-in animations are removed; only the blur remains.
 - **Verified:** in Chrome with simulated iPhone safe areas, both landscape sides, with Settings open and closed: the stats sit right of the pills and never overlap them.
+
+---
+
+## #131: Ray tracing fails with the built-in studio room
+
+- **What happened:** Render a ray-traced still showed "Ray tracing could not start here: THREE.WebGLProgram: Can not resolve #include <cube_uv_reflection_fragment>" whenever the environment was the built-in studio room (Standard, Dramatic, View). HDR environments worked.
+- **Cause:** v6.11 rendered the room into a cube map for the path tracer. three-gpu-pathtracer 0.0.28 turns cube maps into flat images with a shader that includes `cube_uv_reflection_fragment`, a three.js shader chunk that r187 no longer has. The v6.11 tests only used presets with HDR environments, so this path never ran.
+- **Fix (v6.12):** Paradigm renders the room into a cube map and converts it to a flat (equirectangular) HDR image with a small shader of its own, then gives the path tracer that image. Every other shader chunk the two libraries include was checked against r187.
+- **Verified:** headless Chrome, torus knot with Standard: v6.12 finishes 64 samples lit by the room; v6.11 shows the error.
 
 ---
 

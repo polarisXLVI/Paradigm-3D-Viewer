@@ -2,6 +2,13 @@
 
 Format: newest first. Version rules are in the README.
 
+## v6.12 - 2026-12-04
+
+![Standard preset: the normal view (left) and a ray-traced still lit by the built-in studio room (right)](docs/screenshots/v6.12-room-raytraced.png)
+
+### Fixed
+- [#131](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/131) **Ray-traced stills now work with the built-in studio room.** In v6.11, Render a ray-traced still failed with "Can not resolve #include <cube_uv_reflection_fragment>" whenever no HDR environment was chosen (Standard, Dramatic, and View). The path tracer's own cube-map converter uses a piece of shader code that three.js r187 removed; Paradigm now converts the room into a flat HDR image itself, so that converter is never used.
+
 ## v6.11 - 2026-12-04
 
 ![A ray-traced still of the torus knot (right) next to the normal view (left)](docs/screenshots/v6.11-raytraced.png)
