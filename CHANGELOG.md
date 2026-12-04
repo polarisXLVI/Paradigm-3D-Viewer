@@ -2,11 +2,11 @@
 
 Format: newest first. Version rules are in the README.
 
-## v6.06 - 2026-12-04
+## v6.06 - 2026-12-04 (stable)
 
 ![The Library telling you why a model couldn't be saved](docs/screenshots/v6.06-library-full.png)
 
-**Your Library is safer.**
+**The new stable Paradigm.** It brings together everything since v6.01: smooth pop-ups and a library that slides down from the top (v6.02), big models opening in the background (v6.03), vertices and edges on animated models (v6.04), and room for model names on phones (v6.05). And your Library is safer:
 
 ### Fixed
 - [#117](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/117) **Two different models with the same name and size no longer overwrite each other in the Library.** Each saved model is now identified by a fingerprint of its contents (SHA-256), not its file name and size. Opening the very same file again still updates its one entry, and models saved by earlier versions are tidied up the next time you open them.

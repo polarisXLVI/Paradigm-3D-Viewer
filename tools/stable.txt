@@ -1,5 +1,6 @@
 # Stable releases: versions with a GitHub release, newest first, one per line.
 # Add a version here when its stable release is published, then run: python3 tools/make_index.py
+v6.06
 v6.01
 v5.10
 v4.05
