@@ -2,7 +2,7 @@
 
 Where Paradigm is going, in the order it's planned. Every line links to a GitHub issue with the full checklist. Versions follow the project's rules: a fix or feature adds 0.01, and a design update or a new workspace starts a new major version (v7.00, v8.00, ...). The order can change; the issues are kept up to date.
 
-Last updated: 7 December 2026 (v6.19).
+Last updated: 7 December 2026 (v6.24).
 
 ## What Paradigm is
 
@@ -11,7 +11,7 @@ A private, local-first 3D viewer that runs in the browser and installs as an app
 | Workspace | Main purpose | Status |
 |---|---|---|
 | **View** | Inspect, navigate and understand 3D models | Done |
-| **Lighting** (called Studio until v6.15) | Lights, renders, turntables, screenshots and presentation | Done in v6.00 to v6.11 ([#116](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/116)); live global illumination later |
+| **Lighting** (called Studio until v6.15) | Lights, renders, turntables, screenshots and presentation | Done in v6.00 to v6.11 ([#116](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/116)); live global illumination and reflections on WebGPU in v6.19 |
 | **Inspector** | Geometry, UV, texture and material checks | Planned ([#8](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/8), [#9](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/9)) |
 | **Library** | Organise, compare and manage assets | Planned ([#119](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/119)) |
 | **Studio** (planned as the Editor until v6.15) | Arrange, repair, optimise and export | Planned ([#101](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/101)) |
