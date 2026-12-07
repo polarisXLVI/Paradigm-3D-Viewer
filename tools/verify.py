@@ -66,6 +66,8 @@ ADDED_IN = {
     'vendor/three-r187/build/three.webgpu.js': (6, 16), 'vendor/three-r187/build/three.tsl.js': (6, 16),
     # v6.18: the Lighting effects on WebGPU (#138)
     **{f'vendor/three-r187/examples/jsm/tsl/display/{m}.js': (6, 18) for m in ('SSAONode', 'depthAwareBlur', 'BloomNode', 'DepthOfFieldNode', 'GaussianBlurNode')},
+    # v6.19: live global illumination and reflections on WebGPU (#138)
+    **{f'vendor/three-r187/examples/jsm/tsl/{m}.js': (6, 19) for m in ('display/SSGINode', 'display/SSRNode', 'display/TRAANode', 'display/boxBlur', 'display/ImportanceSampledEnvironment', 'utils/TAAUtils', 'utils/RNoise', 'utils/SpecularHelpers')},
 }
 
 

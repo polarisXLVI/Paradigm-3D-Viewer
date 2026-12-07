@@ -2,6 +2,31 @@
 
 Format: newest first. Version rules are in the README.
 
+## v6.20 - 2026-12-07
+
+**Smoother with effects on WebGPU.**
+
+### Fixed
+- [#143](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/143) **Fewer slowdowns with effects on WebGPU.** When the graphics card needs more than about 28 ms for a frame, Paradigm now draws the scene for the effects at 80%, then 60% of the screen's resolution, and steps back up as soon as there's room again (dynamic resolution). Exports are always drawn at full resolution. In the test machine's software renderer, ambient occlusion, bloom and the contact shadow went from 156 ms of graphics work per frame to 70 ms.
+- The contact shadow is redrawn at most about 30 times a second while a model animates (it was every frame), and ambient occlusion on WebGPU reads lighter, 8-bit normals.
+
+### Added
+- **GPU time on WebGPU** in the performance stats (it said "not available"), measured by the graphics card itself, plus the current effects resolution when it's below 100%.
+
+![Performance stats on WebGPU showing GPU time and the effects resolution at 60%](docs/screenshots/v6.20-gpu-time.png)
+
+## v6.19 - 2026-12-07
+
+![WebGPU: the torus knot without (left) and with live global illumination (middle), and with reflections too (right)](docs/screenshots/v6.19-live-gi.png)
+
+**Light that bounces, live.**
+
+### Added
+- [#138](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/138) Step 3 of the move to WebGPU: **live global illumination** and **reflections**, in the Lighting Render tab under "Light that bounces". Global illumination lets light bounce from one surface onto the next, so colours tint their neighbours and the insides of curves fill with soft light, and it brings its own ambient occlusion. Reflections show the model and the ground in shiny surfaces. Both update as you move, and settle over a moment into a clean picture.
+- Both are off by default and need the WebGPU (beta) engine; on WebGL the switches explain where to turn it on. On phones they run at half resolution with fewer samples.
+- They work from what's on screen (three.js's screen-space GI and reflections): something hidden behind the model can't light it. Ray-traced stills remain the fully accurate option.
+- Shots, batch export and turntable video include them; each exported frame is drawn a few times first so it comes out settled.
+
 ## v6.18 - 2026-12-07
 
 ![WebGPU: a transparent PNG of the torus knot with the Dramatic preset's effects, key-light shadow and contact shadow](docs/screenshots/v6.18-webgpu-effects.png)
