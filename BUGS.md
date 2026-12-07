@@ -63,7 +63,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 - **What happened:** on an iPhone, tapping Video (or Shot) in the Studio reloaded the page, and after a second try Safari showed "A problem repeatedly occurred".
 - **Cause:** opening the export window rendered the whole export (4K by default) at once, just to show the preview. Since v6.08 an export with effects also draws through the effects pipeline at that size: two 4K buffers with 4x multisampling, plus ambient occlusion, bloom and depth-of-field buffers. Together with the 4K canvas that is well over a gigabyte of graphics memory, and iOS closes the page when it runs out. (Measured in headless Chrome: opening the Video tab grew the canvas to 8.1 megapixels in v6.12, and 0.95 in v6.13.)
 - **Fix (v6.13):** the preview is rendered at most 1280 px across and the full size only when you press Save. The effect buffers skip multisampling above 4 megapixels and on phones. On phones, exports stay within 3.7 megapixels with effects on and 8.9 without, and the window says when it reduced a size.
-- **Verified:** headless Chrome as an iPhone 13 and on desktop: the largest canvas while opening the Video and Image tabs is about 1 megapixel; saving at 1080p still writes a full-size PNG. Not yet checked on a real iPhone.
+- **Verified:** headless Chrome as an iPhone 13 and on desktop: the largest canvas while opening the Video and Image tabs is about 1 megapixel; saving at 1080p still writes a full-size PNG. Confirmed fixed on a real iPhone by the owner on 7 December 2026 (v6.15).
 
 ---
 
