@@ -12,7 +12,7 @@ Fails (exit code 1) if:
      script (v4.05 and later pin every decoder file this way), in its import map
      (v5.00 and later pin every three.js module there), or on a script tag; or a page
      with an import map leaves one of the vendored three.js modules unpinned (or, from
-     v6.11, one of the three-mesh-bvh or three-gpu-pathtracer modules, when it maps them)
+     v6.11, one of the three-mesh-bvh or three-gpu-pathtracer modules, when it maps them, scoped entries included)
   5. app/ is not the latest version, built by tools/make_app.py
   6. index.html (the home page) is not what tools/make_index.py builds, or its script isn't pinned
 Uses only the Python standard library, so it runs anywhere, including GitHub Actions.
@@ -116,7 +116,12 @@ def check_page(rel):
         for url, h in pins.items():
             pin_ok(rel, url, posixpath.normpath(posixpath.join(here, url)), h[len('sha384-'):] if h.startswith('sha384-') else h)
         libs = set()
-        for spec, url in imap.get('imports', {}).items():
+        # scoped entries (v6.21: the WebGPU path tracer gets its own three-mesh-bvh) are checked like the top-level ones
+        entries = list(imap.get('imports', {}).items()) + [(f'{spec} (in {scope})', url) for scope, m in imap.get('scopes', {}).items() for spec, url in m.items()]
+        for scope in imap.get('scopes', {}):
+            if not posixpath.normpath(posixpath.join(here, scope)).startswith('vendor/'):
+                problems.append(f'{rel}: import map scope {scope} is outside vendor/')
+        for spec, url in entries:
             target = posixpath.normpath(posixpath.join(here, url))
             if not target.startswith('vendor/'):
                 problems.append(f'{rel}: import map entry {spec} points outside vendor/')

@@ -1,4 +1,7 @@
-# Features (v6.20)
+# Features (v6.21)
+
+## New in v6.21
+- Ray-traced stills on the WebGPU engine, with three-gpu-pathtracer's WebGPU path tracer.
 
 ## New in v6.20
 - Dynamic resolution for the WebGPU effects, and GPU time on WebGPU in the performance stats.
@@ -13,7 +16,7 @@
 - Vertex size and colour work on WebGPU, and the dots follow animated models there.
 
 ## New in v6.16
-- Graphics engine in Settings: WebGL (default) or WebGPU (beta). View and Lighting work on both; effects, the contact shadow, ray tracing, UDIM textures and moving wireframes on animated models still need WebGL.
+- Graphics engine in Settings: WebGL (default) or WebGPU (beta). View, Lighting, the effects, the contact shadow and ray-traced stills (v6.21) work on both; UDIM textures still need WebGL, and live global illumination and reflections need WebGPU.
 
 ## New in v6.15
 - The Studio workspace is now called Lighting (shortcut L). "Studio" is saved for the model-editing workspace on the roadmap.

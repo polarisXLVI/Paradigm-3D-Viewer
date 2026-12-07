@@ -10,6 +10,9 @@ and checks they're byte for byte what's in vendor/.
 The templates use only three directives, which this script implements exactly:
   /* @if INDIRECT */ ... /* @else */ ... /* @endif */   keep one branch
   /* @echo INDIRECT_STRING */                           '_indirect' or ''
+  /* @echo VERSION */                                   the package version (from v0.10.0, utils/Revision.template.js):
+                                                        the publish build ("--environment RELEASE") writes package.json's
+                                                        version as it is, so it's read from the checkout's package.json
 Anything else in a template is an error, so a change upstream can't slip through unnoticed.
 
 Usage: python3 tools/make_bvh_generated.py <template under src/> <direct|indirect> <upstream checkout> <output file>
@@ -20,8 +23,8 @@ import os, re, sys
 DIRECTIVE = re.compile(r'/\*\s*@(if|else|endif|echo)\b\s*([A-Z_]*)\s*\*/')
 
 
-def build(src, indirect, name):
-    env = {'INDIRECT': indirect, 'INDIRECT_STRING': '_indirect' if indirect else ''}
+def build(src, indirect, name, version=None):
+    env = {'INDIRECT': indirect, 'INDIRECT_STRING': '_indirect' if indirect else '', 'VERSION': version}
     out, keep, pos = [], [True], 0
     for m in DIRECTIVE.finditer(src):
         if all(keep):
@@ -40,7 +43,7 @@ def build(src, indirect, name):
                 raise SystemExit(f'{name}: @endif without @if')
             keep.pop()
         elif all(keep):
-            if arg != 'INDIRECT_STRING':
+            if arg not in ('INDIRECT_STRING', 'VERSION') or env[arg] is None:
                 raise SystemExit(f'{name}: unknown @echo {arg}')
             out.append(env[arg])
         pos = m.end()
@@ -59,7 +62,11 @@ def main():
         raise SystemExit(__doc__)
     tpl, variant, root, dest = sys.argv[1:]
     src = open(os.path.join(root, 'src', tpl), encoding='utf-8').read()
-    open(dest, 'w', encoding='utf-8').write(build(src, variant == 'indirect', os.path.basename(tpl)))
+    version = None
+    if '@echo VERSION' in src:
+        import json
+        version = json.load(open(os.path.join(root, 'package.json'), encoding='utf-8'))['version']
+    open(dest, 'w', encoding='utf-8').write(build(src, variant == 'indirect', os.path.basename(tpl), version))
 
 
 if __name__ == '__main__':
