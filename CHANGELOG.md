@@ -2,6 +2,14 @@
 
 Format: newest first. Version rules are in the README.
 
+## v6.17 - 2026-12-07
+
+![WebGPU: vertex size 1 and 12 on the torus knot, now the same as on WebGL](docs/screenshots/v6.17-vertex-size.png)
+
+### Fixed
+- [#140](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/140) **Vertex size works on WebGPU.** WebGPU can only draw points one pixel wide, so on WebGPU each vertex dot is now a small square facing the camera, which keeps the size and colour you choose. On animated models such as the Mosasaurus the dots follow the animation again (in v6.16 they were white, tiny and stood still).
+- The performance stats on WebGPU now count draw calls per frame (they showed the running total of frames drawn, such as "2,792").
+
 ## v6.16 - 2026-12-07
 
 ![The Torus knot exported with WebGL (left) and WebGPU (right): the same picture](docs/screenshots/v6.16-webgpu.png)

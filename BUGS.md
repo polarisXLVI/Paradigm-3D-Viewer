@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#140](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/140) | Vertex size doesn't change on WebGPU | v6.16 | v6.17 | Fixed |
 | [#133](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/133) | Turntable video and Shot close the app on iPhone | v6.08 to v6.12 | v6.13 | Fixed |
 | [#132](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/132) | Rotating a phone while ray tracing squeezes the picture | v6.11 to v6.12 | v6.13 | Fixed |
 | [#131](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/131) | Ray tracing fails with the built-in studio room ("Can not resolve #include <cube_uv_reflection_fragment>") | v6.11 | v6.12 | Fixed |
@@ -55,6 +56,15 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 - **Cause:** a v5.03 rule (#69) pinned the stats 30 px from the left on that side to clear the rounded corner. v5.05 added a right-hand position but the older, later rule still set the left one, so the bar spanned both. The slides started after the blur had cleared, so the layout seemed to move by itself.
 - **Fix:** the old rule now applies only to the vertex settings card. With Settings open, the stats drop below the pills. The slide-in animations are removed; only the blur remains.
 - **Verified:** in Chrome with simulated iPhone safe areas, both landscape sides, with Settings open and closed: the stats sit right of the pills and never overlap them.
+
+---
+
+## #140: Vertex size doesn't change on WebGPU
+
+- **What happened:** on iPhone with WebGPU (beta) turned on, the Vertex size slider did nothing, and on the Mosasaurus the dots were white, tiny and didn't follow the animation.
+- **Cause:** WebGPU can only draw points one pixel wide, so a point's size is ignored there. And on animated models, v6.16 skipped the WebGL-only skinning code on WebGPU but also forgot to hand back the dots' material, so they got three.js's default (white, 1 px, not skinned).
+- **Fix (v6.17):** on WebGPU, each dot is an instanced square facing the camera (a Sprite with three.js's PointsNodeMaterial), drawn at the chosen size and colour. On animated models, the positions of the dots on screen are skinned on the processor before each frame. WebGL is unchanged.
+- **Verified:** headless Chrome with WebGPU: vertex size 1 and 12 on the torus knot look the same as on WebGL; the slider changes them; the Mosasaurus dots are orange and sized. WebGL in iPhone emulation: unchanged.
 
 ---
 
