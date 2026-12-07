@@ -46,6 +46,7 @@ The workspaces themselves are tracked in [#18](https://github.com/polarisXLVI/Pa
 12. **Lighting, advanced** ([#116](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/116)): beyond screen-space light (which comes with WebGPU, #138): light probes and baked lighting for whole scenes.
 13. **Your models on all your devices** ([#100](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/100)): optional and off by default, encrypted on your device before it leaves.
 14. **Rigging and animation** ([#99](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/99)): auto rigging, bones and an animation engine (to be scoped).
+15. **Native export to Unity, Unreal Engine and Blender** ([#150](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/150)): send a model straight into each one, set up the way it expects: a Unity package with materials mapped to its Lit shaders, an Unreal-ready file with its units, axes and LODs, and a Blender scene with Principled BSDF materials, the Lighting setup, cameras and animation. Builds on Model export (#123) and project files (#120).
 
 ## Always on
 
