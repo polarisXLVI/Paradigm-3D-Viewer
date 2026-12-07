@@ -1,4 +1,7 @@
-# Features (v6.16)
+# Features (v6.17)
+
+## New in v6.17
+- Vertex size and colour work on WebGPU, and the dots follow animated models there.
 
 ## New in v6.16
 - Graphics engine in Settings: WebGL (default) or WebGPU (beta). View and Lighting work on both; effects, the contact shadow, ray tracing, UDIM textures and moving wireframes on animated models still need WebGL.
