@@ -21,7 +21,7 @@ The workspaces themselves are tracked in [#18](https://github.com/polarisXLVI/Pa
 ## Now: v6.x
 
 1. **WebGPU** ([#138](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/138)), one version per step: WebGPU as an opt-in engine (v6.16, done), then the Lighting effects rebuilt for it (v6.18, done), then live global illumination and reflections (v6.19, done), then ray-traced stills on WebGPU (v6.21, done), then WebGPU by default where browsers support it (v6.23, done).
-2. **Detail levels, stage 3** ([#57](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/57)): keep the built levels in the Library so reopening is instant.
+2. **Detail levels, stage 3** ([#57](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/57)): keep the built levels in the Library so reopening is instant (v6.24, done). Still to do: close-ups of models made of many separate meshes (merging small meshes into clusters).
 
 ## Next: v7, the Inspector
 
@@ -46,6 +46,7 @@ The workspaces themselves are tracked in [#18](https://github.com/polarisXLVI/Pa
 12. **Lighting, advanced** ([#116](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/116)): beyond screen-space light (which comes with WebGPU, #138): light probes and baked lighting for whole scenes.
 13. **Your models on all your devices** ([#100](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/100)): optional and off by default, encrypted on your device before it leaves.
 14. **Rigging and animation** ([#99](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/99)): auto rigging, bones and an animation engine (to be scoped).
+15. **Native export to Unity, Unreal Engine and Blender** ([#150](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/150)): send a model straight into each one, set up the way it expects: a Unity package with materials mapped to its Lit shaders, an Unreal-ready file with its units, axes and LODs, and a Blender scene with Principled BSDF materials, the Lighting setup, cameras and animation. Builds on Model export (#123) and project files (#120).
 
 ## Always on
 
@@ -54,6 +55,7 @@ The workspaces themselves are tracked in [#18](https://github.com/polarisXLVI/Pa
 
 ## Done recently
 
+- v6.24: detail levels kept in the Library, so dense models reopen instantly ([#57](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/57))
 - v6.23: WebGPU by default, UDIM on WebGPU ([#138](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/138))
 - v6.22: more ray-tracing samples ([#147](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/147)), text sizes on iPhone ([#146](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/146))
 - v6.21: ray-traced stills on WebGPU ([#138](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/138))

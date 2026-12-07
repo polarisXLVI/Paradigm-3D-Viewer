@@ -1,6 +1,6 @@
 # Known issues and limitations
 
-Status as of v6.23. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
+Status as of v6.24. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
 
 ## Not yet verified
 - The v4.00 layouts were tested in Chrome with emulated phone, foldable and tablet screens, not yet on real devices. The maintainer has checked Android and iPhone (Safari and Chrome) with v4.01. Foldables and iPad are still to be tried on real devices.
@@ -20,6 +20,7 @@ Status as of v6.23. Limitations are listed here. Bugs and their fixes are logged
 - Ray-traced stills on WebGPU (v6.21) use a newer path tracer than WebGL (three-gpu-pathtracer's WebGPU one), so the same scene can come out slightly different between the engines. Before the first sample it builds the scene and compiles its shaders, which can take several seconds on a big model. It has been tested in a software renderer, not yet on real graphics cards or phones.
 - Live global illumination and reflections (v6.19) need WebGPU, and only use what's on screen: light from something behind the model or off the edge of the view doesn't reach it. They settle over a moment after you move, so fast turns can show a little smearing, and they're the most demanding effects in Paradigm.
 - Background reading (v6.03): OBJ, STL and PLY are read in a background worker. FBX and glTF are still read on the page, and sending a model to the graphics card still pauses the view briefly.
+- Detail levels in the Library (v6.24) are only kept for models in the Library, not for samples. They're saved a few seconds after a dense model opens, once they're built, so closing the page straight away skips saving them; the next open builds them again. If the browser refuses to store them (storage full), Paradigm builds them each time, as before.
 - Library entries saved by v6.05 or earlier keep their old name-and-size key until the model is opened again (v6.06).
 - From v5.00, Paradigm can't be opened straight from a file on disk (`file://`), because browsers block ES modules there; it says so and links to the website. Use the installed app offline, or serve the folder locally (for example `python3 -m http.server`). v4.05 and earlier still open from disk, where their libraries load without integrity checks.
 - Import-map integrity is enforced by Chrome and Edge 127+, Safari 18+ and Firefox 138+. Older browsers still run v5.00 but don't check the three.js modules' hashes; the decoder files are checked everywhere.

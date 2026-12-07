@@ -11,6 +11,18 @@ Real-device results, kept so each version can be compared with the last. Newest 
 
 A frame rate of 60 (or 120 on fast screens) usually means the screen's refresh rate is the limit, not the device. From v4.03, the **GPU time** row shows how long the graphics card itself takes per frame, where the browser allows it, and **GPU limit** estimates how fast it could go.
 
+## v6.24: detail levels kept in the Library (stage 3)
+
+Headless Chrome on the build machine (software rendering), Fallen curved tree sample (2,673,000 triangles, 35 dense meshes), opened as a file so it goes into the Library.
+
+| | First open (built) | Reopened from the Library |
+|---|---|---|
+| Making the detail levels | 12.1 s of simplifying, after the model appears | 18 ms to read them back (5.2 MB, 104 triangle lists) |
+| Fingerprinting the 55 MB file (SHA-256) | 77 ms | 77 ms |
+| Levels and clusters | 35 meshes | identical (checked list by list) |
+
+On a reopen the read waits for the page to finish showing the model, so the levels arrive with the model rather than 12 seconds later. Needs measuring on a phone, where building takes longest.
+
 ## v5.12: detail clusters (stage 2)
 
 Test meshes built in the page, headless Chrome with a software renderer, 900 × 581 canvas. Triangles drawn in one frame:

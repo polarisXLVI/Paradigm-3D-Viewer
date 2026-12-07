@@ -1,4 +1,7 @@
-# Features (v6.23)
+# Features (v6.24)
+
+## New in v6.24
+- Detail levels and clusters are kept with the model in the Library, so dense models reopen instantly.
 
 ## New in v6.23
 - WebGPU is the default engine wherever the browser has it; UDIM tiles work on WebGPU.

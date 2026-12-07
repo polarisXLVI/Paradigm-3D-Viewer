@@ -2,6 +2,16 @@
 
 Format: newest first. Version rules are in the README.
 
+## v6.24 - 2026-12-07
+
+**Dense models reopen instantly.** Stage 3 of detail levels ([#57](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/57)).
+
+### Added
+- **Detail levels are kept in the Library.** The simplified versions Paradigm builds for dense models (from 300,000 triangles), and the detail clusters for huge meshes, are now saved alongside the model. Reopen it from the Library, or open the same file again, and they're read back in milliseconds instead of being rebuilt. On the 2.7-million-triangle Fallen curved tree, building them took 12 seconds; reading them back takes 18 ms, so the view is light and fast as soon as the model appears.
+- They're matched to the exact file by its SHA-256 fingerprint (the same one the Library uses) and checked against the model's meshes before use, so a different file never picks up the wrong levels. Deleting a model from the Library, or clearing the Library, deletes its levels too. For the Fallen curved tree they take 5.2 MB.
+
+![The Fallen curved tree reopened from the Library: 1.1M of 2.67M triangles drawn](docs/screenshots/v6.24-cached-levels.png)
+
 ## v6.23 - 2026-12-07
 
 **WebGPU is now the default.** The final step of the WebGPU plan ([#138](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/138)).
