@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#153](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/153) | Performance stats: Triangles several times the face count on WebGPU | v6.16 to v6.25 | v7.00 | Fixed |
 | [#146](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/146) | Text sizes inconsistent on iPhone in landscape | v6.00 to v6.21 | v6.22 | Fixed |
 | [#143](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/143) | Performance dips with WebGPU effects on an animated model | v6.18 to v6.19 | v6.20 | Improved |
 | [#140](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/140) | Vertex size doesn't change on WebGPU | v6.16 | v6.17 | Fixed |
@@ -58,6 +59,15 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 - **Cause:** a v5.03 rule (#69) pinned the stats 30 px from the left on that side to clear the rounded corner. v5.05 added a right-hand position but the older, later rule still set the left one, so the bar spanned both. The slides started after the blur had cleared, so the layout seemed to move by itself.
 - **Fix:** the old rule now applies only to the vertex settings card. With Settings open, the stats drop below the pills. The slide-in animations are removed; only the blur remains.
 - **Verified:** in Chrome with simulated iPhone safe areas, both landscape sides, with Settings open and closed: the stats sit right of the pills and never overlap them.
+
+---
+
+## #153: Performance stats: Triangles several times the face count on WebGPU
+
+- **What happened:** on the Fallen curved tree (2.67M faces) with detail levels off, the performance stats showed 12,276,632 triangles on WebGPU.
+- **Cause:** the count came from the renderer, which counts every pass that draws the model: the view, the key light's shadow map, the contact shadow and the effects. WebGPU adds them all up for the frame. WebGL resets its count for each render call, so it showed fewer, but still included the shadow map.
+- **Fix (v7.00):** Paradigm counts the triangles drawn for the view itself, once per object (and per cluster group) per frame, from the main camera's draws. The renderer's total is shown as **All passes** when it's higher.
+- **Verified:** Fallen curved tree, detail levels off: Triangles 2,667,252 on both WebGL and WebGPU, matching Faces; All passes 4,803,682.
 
 ---
 

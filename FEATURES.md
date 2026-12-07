@@ -1,4 +1,8 @@
-# Features (v6.25)
+# Features (v7.00)
+
+## New in v7.00
+- The Inspector workspace (Inspect, or I): open edges, non-manifold edges, flipped faces, degenerate triangles, duplicate vertices, small loose pieces and objects without UVs, with a watertight verdict, highlights on the model and a list of objects by triangle count.
+- Performance stats count the triangles drawn for the view; other passes show as All passes.
 
 ## New in v6.25
 - Overlapping meshes (like a tree's leaf chunks) are regrouped into compact parts, so close-ups draw nearby detail in full and distant detail simplified.
@@ -249,4 +253,4 @@ Everything below is carried over from earlier versions.
 
 ## Interface
 - Works on desktop, iPhone and Android. Light, dark or system theme.
-- Keyboard shortcuts: R reset, W shading, G grid, A rotate, M measure, O ortho, 1 to 4 views, Space play or pause.
+- Keyboard shortcuts: R reset, W shading, G grid, A rotate, M measure, O ortho, 1 to 4 views, Space play or pause, L Lighting, I Inspector.
