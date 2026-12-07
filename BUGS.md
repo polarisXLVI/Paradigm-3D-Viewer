@@ -13,6 +13,8 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#133](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/133) | Turntable video and Shot close the app on iPhone | v6.08 to v6.12 | v6.13 | Fixed |
+| [#132](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/132) | Rotating a phone while ray tracing squeezes the picture | v6.11 to v6.12 | v6.13 | Fixed |
 | [#131](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/131) | Ray tracing fails with the built-in studio room ("Can not resolve #include <cube_uv_reflection_fragment>") | v6.11 | v6.12 | Fixed |
 | [#129](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/129) | Studio: a rectangle of the background colour below the desktop panel | v6.08 to v6.09 drafts | v6.08 | Fixed before release |
 | [#118](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/118) | Library: storage errors are silent | v2.00 to v6.05 | v6.06 | Fixed |
@@ -53,6 +55,24 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 - **Cause:** a v5.03 rule (#69) pinned the stats 30 px from the left on that side to clear the rounded corner. v5.05 added a right-hand position but the older, later rule still set the left one, so the bar spanned both. The slides started after the blur had cleared, so the layout seemed to move by itself.
 - **Fix:** the old rule now applies only to the vertex settings card. With Settings open, the stats drop below the pills. The slide-in animations are removed; only the blur remains.
 - **Verified:** in Chrome with simulated iPhone safe areas, both landscape sides, with Settings open and closed: the stats sit right of the pills and never overlap them.
+
+---
+
+## #133: Turntable video and Shot close the app on iPhone
+
+- **What happened:** on an iPhone, tapping Video (or Shot) in the Studio reloaded the page, and after a second try Safari showed "A problem repeatedly occurred".
+- **Cause:** opening the export window rendered the whole export (4K by default) at once, just to show the preview. Since v6.08 an export with effects also draws through the effects pipeline at that size: two 4K buffers with 4x multisampling, plus ambient occlusion, bloom and depth-of-field buffers. Together with the 4K canvas that is well over a gigabyte of graphics memory, and iOS closes the page when it runs out. (Measured in headless Chrome: opening the Video tab grew the canvas to 8.1 megapixels in v6.12, and 0.95 in v6.13.)
+- **Fix (v6.13):** the preview is rendered at most 1280 px across and the full size only when you press Save. The effect buffers skip multisampling above 4 megapixels and on phones. On phones, exports stay within 3.7 megapixels with effects on and 8.9 without, and the window says when it reduced a size.
+- **Verified:** headless Chrome as an iPhone 13 and on desktop: the largest canvas while opening the Video and Image tabs is about 1 megapixel; saving at 1080p still writes a full-size PNG. Not yet checked on a real iPhone.
+
+---
+
+## #132: Rotating a phone while ray tracing squeezes the picture
+
+- **What happened:** turning a phone between portrait and landscape during a ray-traced still left the picture squeezed or stretched.
+- **Cause:** the ray tracer restarted as soon as the window said it had resized, before Paradigm had given the view its new shape, so it kept tracing with the old proportions.
+- **Fix (v6.13):** each frame, the ray tracer checks the size of the view, and when it has changed it takes the camera's new shape and starts again.
+- **Verified:** headless Chrome, 844 × 390 turned to 390 × 844 at sample 5: the torus knot keeps its proportions and tracing carries on.
 
 ---
 

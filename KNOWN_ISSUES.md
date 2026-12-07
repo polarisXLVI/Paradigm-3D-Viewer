@@ -1,6 +1,6 @@
 # Known issues and limitations
 
-Status as of v6.12. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
+Status as of v6.15. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
 
 ## Not yet verified
 - The v4.00 layouts were tested in Chrome with emulated phone, foldable and tablet screens, not yet on real devices. The maintainer has checked Android and iPhone (Safari and Chrome) with v4.01. Foldables and iPad are still to be tried on real devices.
@@ -14,6 +14,8 @@ Status as of v6.12. Limitations are listed here. Bugs and their fixes are logged
 - HDR environments (v6.09): each is downloaded the first time you choose it (about 1.5 MB), so it needs a connection then; the installed app keeps the ones you've used. They're 1K images, sharp enough for lighting and a blurred background, not for a crisp backdrop.
 - Saved setups (v6.10) stay in this browser on this device. A per-model setup matches models by file name and size, so two different files with the same name and size share it.
 - Ray-traced stills (v6.11) render at the size of the screen, not the export sizes, and are always opaque (no transparent background). They use the Studio's lights and environment; the soft ambient light is approximated, effects aren't applied, and the shadow-only ground becomes a real floor in the background colour; with an environment shown as the background there is no floor, so the model casts no shadow on the ground. They freeze an animated model in its current pose. A very dense model takes a few seconds to prepare and needs extra memory. On phones they can be slow.
+- Exports on phones (v6.13) are limited to 3.7 megapixels with effects on and 8.9 without, so a portrait 4K image with effects comes out smaller; the export window says when.
+- Save to (v6.14): a web page can't open a folder in Finder, Explorer or Files, so after saving, Open shows the file instead. Ask where each time and A folder you choose need Chrome or Edge on a computer; on iPhone and Android use Share or Save to Files. A chosen folder may ask for permission again after the browser restarts.
 - Background reading (v6.03): OBJ, STL and PLY are read in a background worker. FBX and glTF are still read on the page, and sending a model to the graphics card still pauses the view briefly.
 - Library entries saved by v6.05 or earlier keep their old name-and-size key until the model is opened again (v6.06).
 - From v5.00, Paradigm can't be opened straight from a file on disk (`file://`), because browsers block ES modules there; it says so and links to the website. Use the installed app offline, or serve the folder locally (for example `python3 -m http.server`). v4.05 and earlier still open from disk, where their libraries load without integrity checks.
