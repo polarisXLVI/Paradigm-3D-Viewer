@@ -17,6 +17,8 @@ Earlier versions in `versions/` still load these libraries from CDNs and are kep
 | JSZip | 3.10.1 | https://github.com/Stuk/jszip, tag `v3.10.1` | MIT or GPLv3, used under MIT ([`jszip-3.10.1/LICENSE.markdown`](jszip-3.10.1/LICENSE.markdown)) |
 | three-mesh-bvh | 0.9.18 (used from v6.11, for ray-traced stills) | https://github.com/gkjohnson/three-mesh-bvh, tag `v0.9.18` (commit `1d92383233482f12512ef0804748de45ad7f2f60`) | MIT ([`three-mesh-bvh-0.9.18/LICENSE`](three-mesh-bvh-0.9.18/LICENSE)) |
 | three-gpu-pathtracer | 0.0.28 (used from v6.11, for ray-traced stills) | https://github.com/gkjohnson/three-gpu-pathtracer, tag `v0.0.28` (commit `80d188848fd7ca0ae4c565392d0487d9770d5aa6`) | MIT ([`three-gpu-pathtracer-0.0.28/LICENSE`](three-gpu-pathtracer-0.0.28/LICENSE)) |
+| three-mesh-bvh | 0.10.0 (used from v6.21, for ray-traced stills on WebGPU) | https://github.com/gkjohnson/three-mesh-bvh, tag `v0.10.0` (commit `92072f8e98ca9756c16530934c5b5391351611c2`) | MIT ([`three-mesh-bvh-0.10.0/LICENSE`](three-mesh-bvh-0.10.0/LICENSE)) |
+| three-gpu-pathtracer | 0.0.30 (used from v6.21, for ray-traced stills on WebGPU) | https://github.com/gkjohnson/three-gpu-pathtracer, tag `v0.0.30` (commit `e8247313952f4a1bad7acdce49dbc853990297f3`) | MIT ([`three-gpu-pathtracer-0.0.30/LICENSE`](three-gpu-pathtracer-0.0.30/LICENSE)) |
 | HDR environments | 6 images at 1K (used from v6.09) | [Poly Haven](https://polyhaven.com/hdris), the copies in three.js tag `r187` (`examples/textures/equirectangular/`) | CC0 (public domain); see below |
 | Inter | 4.0 (fonts, used from v6.00) | https://github.com/rsms/inter, release `v4.0` (Debian package `fonts-inter`) | SIL Open Font License 1.1 ([`inter-4/OFL.txt`](inter-4/OFL.txt)) |
 
@@ -57,7 +59,13 @@ Only the files reachable from what Paradigm imports are included. `three-r128/` 
 
 three-mesh-bvh's repository keeps 6 files as templates (`*.template.js`) and makes a direct and an `_indirect` version of each when it builds. Those 12 `*.generated.js` files are built by [`tools/make_bvh_generated.py`](../tools/make_bvh_generated.py), which implements the three directives the templates use (`@if INDIRECT`, `@else`/`@endif`, `@echo INDIRECT_STRING`) and refuses anything else. The upstream check rebuilds them from the official templates and compares them byte for byte, so these files are anchored outside this repository like the rest.
 
-Version 0.0.28 of three-gpu-pathtracer is the first made for three.js r187. Its WebGL path tracer is marked as deprecated in favour of a WebGPU one, which needs three.js's WebGPU renderer; Paradigm will move to it with the WebGPU work on the roadmap.
+Version 0.0.28 of three-gpu-pathtracer is the first made for three.js r187. Its WebGL path tracer is marked as deprecated in favour of a WebGPU one, which needs three.js's WebGPU renderer. From v6.21 Paradigm uses that one on the WebGPU engine (below) and keeps 0.0.28 for WebGL.
+
+### On WebGPU (from v6.21)
+
+`three-gpu-pathtracer-0.0.30/` holds the 81 files that `webgpu/WebGPUPathTracer.js` imports (not the denoiser or upscaler, which need two more libraries Paradigm doesn't use), and `three-mesh-bvh-0.10.0/` the 73 files of three-mesh-bvh's `src/index.js` and `src/webgpu/index.js` that it uses, unchanged from the tags above. The WebGPU path tracer needs three-mesh-bvh 0.10, so the import map gives it its own: a `scopes` entry maps `three-mesh-bvh` and `three-mesh-bvh/webgpu` to 0.10.0 for modules inside these two folders only, and everything else keeps 0.9.18. Every module is pinned in the import map, and `tools/verify.py` checks scoped entries like the top-level ones.
+
+three-mesh-bvh 0.10.0 has one more template, `utils/Revision.template.js`, which writes the package version (`@echo VERSION`). Its publish build writes `package.json`'s version as it is, so `tools/make_bvh_generated.py` reads it from the official `package.json` at the pinned commit, and the upstream check fetches that file too. Its 13 `*.generated.js` files are rebuilt and compared byte for byte like 0.9.18's.
 
 ## Decoders for compressed models (added in v3.04, three.js r128)
 
@@ -94,6 +102,8 @@ In r128, three.js publishes the KTX2 loader and its helpers only as ES modules. 
   - meshoptimizer, tag `v1.3`, commit `9e1f07b159d3cb777f1c67ed31fc11fd117986f4`
   - three-mesh-bvh, tag `v0.9.18`, commit `1d92383233482f12512ef0804748de45ad7f2f60`
   - three-gpu-pathtracer, tag `v0.0.28`, commit `80d188848fd7ca0ae4c565392d0487d9770d5aa6`
+  - three-mesh-bvh, tag `v0.10.0`, commit `92072f8e98ca9756c16530934c5b5391351611c2`
+  - three-gpu-pathtracer, tag `v0.0.30`, commit `e8247313952f4a1bad7acdce49dbc853990297f3`
 
   This anchor sits outside this repository, so changing a file here and its checksum below together still fails. The 4 `classic/` files are changed builds, so they're checked by reading, as described above. The check runs on every push, every pull request and weekly.
 - **Live site compared with the repository.** [`tools/verify_live.py`](../tools/verify_live.py) downloads every file from GitHub Pages daily and after deployments, and compares it with `main`.
@@ -189,6 +199,160 @@ The three files add up to 80 KB. They load from this folder, never from a font s
 | `three-gpu-pathtracer-0.0.28/utils/SobolNumberMapGenerator.js` | `135d012c5a483cbd2a33893a4fcc760d52f6c3b0cfe6db00e71942da4fba1fdd` |
 | `three-gpu-pathtracer-0.0.28/utils/TextureUtils.js` | `78a6c0d3ed64cd8afa7666d6cff34cb4e1246a3039d574485668186716d7b852` |
 | `three-gpu-pathtracer-0.0.28/utils/bufferToHash.js` | `62248407ba0873b19c11ce5dee31b2eb30822ab52d0d11ff6393fb50f00bf70f` |
+| `three-gpu-pathtracer-0.0.30/core/utils/GeometryPreparationUtils.js` | `405143a62f50f4a080cc09a31bc38545147cacec29f370ed2680e97670c8ff23` |
+| `three-gpu-pathtracer-0.0.30/core/utils/sceneUpdateUtils.js` | `13eb36fb4733d1876a9b04676acc9fb9bf09768a851a9d5b706d154f730d1fe5` |
+| `three-gpu-pathtracer-0.0.30/textures/BlueNoiseTexture.js` | `390450c1ba8276b6da6649344fa8f93ee2792d35030ae13176fb76ac377ac2f9` |
+| `three-gpu-pathtracer-0.0.30/textures/blueNoise/BlueNoiseGenerator.js` | `294a24077d3201e3c12607b01953c50120a29d75667da2a58d0cdabf1a0934a8` |
+| `three-gpu-pathtracer-0.0.30/textures/blueNoise/BlueNoiseSamples.js` | `4d3a3207c739f464207d91cd582d096a9d500c2646bed35851686a02382ac729` |
+| `three-gpu-pathtracer-0.0.30/textures/blueNoise/utils.js` | `d8bb06299274b450b911da96df5861b42b51aea3cfb521eb0e60a3c0b2e76d8a` |
+| `three-gpu-pathtracer-0.0.30/uniforms/LightsInfoUniformStruct.js` | `087cade2c691330f1c72622e1fb28f5aa9db2fdfa793b4fb089abf904cc5a484` |
+| `three-gpu-pathtracer-0.0.30/uniforms/MaterialsTexture.js` | `32be4e99fafaee1b41a56f1e0dfc9c4838904810dbee19612502d4791661410a` |
+| `three-gpu-pathtracer-0.0.30/utils/CubeToEquirectGenerator.js` | `1303ac26958b0d3ffaff59e3c1604f69e18f21a104c0bb3169be4b6e5397cb17` |
+| `three-gpu-pathtracer-0.0.30/utils/FrameWatchdog.js` | `c511854e6a4312dd3f2979844ef5903ed48bb6a38306df19430558405fd8d309` |
+| `three-gpu-pathtracer-0.0.30/utils/TextureUtils.js` | `78a6c0d3ed64cd8afa7666d6cff34cb4e1246a3039d574485668186716d7b852` |
+| `three-gpu-pathtracer-0.0.30/utils/bufferToHash.js` | `62248407ba0873b19c11ce5dee31b2eb30822ab52d0d11ff6393fb50f00bf70f` |
+| `three-gpu-pathtracer-0.0.30/webgpu/AtlasTexture.js` | `9544639b76a1284997090076d5db5860a5c220788a4ac2a3d0ab4384c1aa992d` |
+| `three-gpu-pathtracer-0.0.30/webgpu/BlurredEnvMapGenerator.js` | `22fb2891471478b7080daa723df2bf34ccd2252c4eb8c41f0630131d7b25ae1e` |
+| `three-gpu-pathtracer-0.0.30/webgpu/EmissiveTrianglesInfo.js` | `ce18655199c66524bb36023f6b7d8168e1a43c92cdceb63f02057a81f064270c` |
+| `three-gpu-pathtracer-0.0.30/webgpu/EnvironmentCdfTexture.js` | `ef925eef5fbd983857a0a814df5ffc87516effa1d2d8fb90d5159b85a5dd3ce3` |
+| `three-gpu-pathtracer-0.0.30/webgpu/EquirectBackgroundInfo.js` | `7bc16b1f6fecb64d34b1e3aa1575200aed9e14f513d7ea9e2ec6571719e430b1` |
+| `three-gpu-pathtracer-0.0.30/webgpu/EquirectHdrInfoNode.js` | `2aa42666220f4039adcd0c01792b1e830ff8457d225ebf80ee2cdb445d05b9e5` |
+| `three-gpu-pathtracer-0.0.30/webgpu/LightTreeBVH.js` | `1f104f90e7d2b40dde7af552986f89eee5419b4632e69fecbc67125f3f957cb0` |
+| `three-gpu-pathtracer-0.0.30/webgpu/LightsInfoNode.js` | `0d409fd886c05525bd771b9270568241104ded92e984c2ec07c681f8e9eb0983` |
+| `three-gpu-pathtracer-0.0.30/webgpu/LinearDataTexture.js` | `22e4319d66ebf547bf5817bd8115b2e87c5c20e197a67679499c136096162ff6` |
+| `three-gpu-pathtracer-0.0.30/webgpu/MegaKernelPathTracer.js` | `bb4eb3b2fc8939b9475cd095c0e101e2fa015a13379bd97ad7f3bdd504cbf52c` |
+| `three-gpu-pathtracer-0.0.30/webgpu/PathTracerBackend.js` | `c0490ef04eae131c3109cd67657590a85ce821955d4967bbe4c6945c4534b944` |
+| `three-gpu-pathtracer-0.0.30/webgpu/TurquinTexture.js` | `00302b2e8018a00f3d052b3d2c3cb154271edbce2a76069bce5568641c30a6fd` |
+| `three-gpu-pathtracer-0.0.30/webgpu/WaveFrontPathTracer.js` | `022ce6198eacfb18a5629dc214f1e45d5fc2132cd9cc2700886c3a769d905939` |
+| `three-gpu-pathtracer-0.0.30/webgpu/WebGPUPathTracer.js` | `8382a5bdf486aea7100fbbf49d4c73cb430fc5efb60e7307fd19d1df9776221b` |
+| `three-gpu-pathtracer-0.0.30/webgpu/compute/ComputeKernel.js` | `813bcc3fe0d2a9543503b9705cc5317eb706dc01b7cd7aa46121171540785aba` |
+| `three-gpu-pathtracer-0.0.30/webgpu/compute/CopyBufferKernel.js` | `f74837066bd5059b6b47f5c9cbb08153b5207df0dd458e9c731aaa294e6573c7` |
+| `three-gpu-pathtracer-0.0.30/webgpu/compute/PathTracerMegaKernel.js` | `547fd7441b54dfc94d4ad7d4693ec5a9a8f9cea43a2f33f9def3cc3af5f14c38` |
+| `three-gpu-pathtracer-0.0.30/webgpu/compute/TallySampleCountsKernel.js` | `b420714b8a5c0a052d09e33881bf136d2380ab262862755f3aac1e1aee1d7ec1` |
+| `three-gpu-pathtracer-0.0.30/webgpu/compute/ZeroOutBufferKernel.js` | `a72c24102af83504b802e831cdcdc371afe2a44abd5f487bd7c4a1200935aeb4` |
+| `three-gpu-pathtracer-0.0.30/webgpu/compute/ZeroOutKernel.js` | `e889a8d651f4b558bbc35fd47351a9e9d26b628fcde3f231903de449ff220e53` |
+| `three-gpu-pathtracer-0.0.30/webgpu/compute/targets.js` | `a365db41191f3a450465201c99cc8533cab75dc24ed591c538da6794f04b3e0c` |
+| `three-gpu-pathtracer-0.0.30/webgpu/compute/wavefront/CameraMediumKernel.js` | `903a23bd2c0a752d710f485dd28a6ecc0f2b3b2ff20bd2b25a889719d8878261` |
+| `three-gpu-pathtracer-0.0.30/webgpu/compute/wavefront/CameraRayKernel.js` | `1e4760f912dad5b7f463b42329e9bb6aa501c3c145d1564c2e8691ad17bfe6bc` |
+| `three-gpu-pathtracer-0.0.30/webgpu/compute/wavefront/LogicKernel.js` | `8dbd8e544f4d15397645ffde8b1c078b2013f1b189c5536ff694c62ca84dcf29` |
+| `three-gpu-pathtracer-0.0.30/webgpu/compute/wavefront/MaterialKernel.js` | `bf91cdcbcd190c0d19d74d7f0245825681dbe925d27be5ddd5c7d3e3659a6a55` |
+| `three-gpu-pathtracer-0.0.30/webgpu/compute/wavefront/PixelQueueRebuildDispatchKernel.js` | `e5a7f5a6381f36dbd5f19de0a45f7f5c12ae4bbf36cd73d0d244874bde3543a9` |
+| `three-gpu-pathtracer-0.0.30/webgpu/compute/wavefront/PopulatePixelIndicesKernel.js` | `33b3d590167dcef2d353bb7dc898607301e6ca6eb2a8525031c219de2e38531d` |
+| `three-gpu-pathtracer-0.0.30/webgpu/compute/wavefront/QueueLengthToDispatchKernel.js` | `e912e581118865fb89e3afda9c859b34cc5a86a6e8520b772bc0fdd67b475415` |
+| `three-gpu-pathtracer-0.0.30/webgpu/compute/wavefront/QueueMediumWalksKernel.js` | `634aeec698192cc83a9b351d0a1225746ccfec6bede0737949ddaafca6f8ac8c` |
+| `three-gpu-pathtracer-0.0.30/webgpu/compute/wavefront/RebuildPixelQueueKernel.js` | `795abf36ad0412a2725dc15fee8122801267df60605db03204d0aa12534acd1f` |
+| `three-gpu-pathtracer-0.0.30/webgpu/compute/wavefront/ResetSlotsKernel.js` | `493249b0c69d0b348e1a66007d3e54e8ba2d94e79399a7a194bec6613fd4df72` |
+| `three-gpu-pathtracer-0.0.30/webgpu/compute/wavefront/SortByMaterialKernel.js` | `3b6ad90351d6dd220ba96c42edd26c44e40c0beb6880eb95acfb8905da89b2cf` |
+| `three-gpu-pathtracer-0.0.30/webgpu/compute/wavefront/SubsurfaceKernel.js` | `93b27f17feadfdf3479628d97d435cd7cbfa5c6f993dec200b608cea11f49ffb` |
+| `three-gpu-pathtracer-0.0.30/webgpu/compute/wavefront/TraceRayKernel.js` | `a1851b47d7e5239fed38929e9ee0d5b19a398d3e3fde65b122990120e50a030a` |
+| `three-gpu-pathtracer-0.0.30/webgpu/compute/wavefront/TraceShadowRayKernel.js` | `7a91694ad2e5ba934313b0d9a310fce6e0e057875637f58d8e6a3ce80bcd7254` |
+| `three-gpu-pathtracer-0.0.30/webgpu/compute/wavefront/structs.js` | `eca9b0e0f9fb196580eac9a103c2c204454460659d1bdaabf354de261a83de22` |
+| `three-gpu-pathtracer-0.0.30/webgpu/constants.js` | `344107c940db69d93a91ecb03a9ea018be094307e5221ca1550f4e5742f1e693` |
+| `three-gpu-pathtracer-0.0.30/webgpu/materialGraphs/MaterialGraphBuilder.js` | `4bd4f9d15ad2f38c0e6b30d7c5e08d064cc0526cf363714c85a322d596309bfc` |
+| `three-gpu-pathtracer-0.0.30/webgpu/materialGraphs/MaterialGraphs.js` | `63b91ddc2742789605d6630aab2ad46603f895eeb75752fdc13749408223900f` |
+| `three-gpu-pathtracer-0.0.30/webgpu/materialGraphs/materialGraph.wgsl.js` | `9911ac951963760c504b14f3a4d28bc758cadf6ccd694f045e66b67f4d4ec9da` |
+| `three-gpu-pathtracer-0.0.30/webgpu/materials/RenderToScreenMaterial.js` | `336ca2f32c1df0fe003940178fae578c76c2bab6972947e2efd5af05b8177d30` |
+| `three-gpu-pathtracer-0.0.30/webgpu/materials/debug/AtlasDebugMaterial.js` | `ed17698ae8d8ad6eb324a1debab95469a6fbfacc858090417983f01bf9c4d69b` |
+| `three-gpu-pathtracer-0.0.30/webgpu/materials/debug/AuxDebugMaterial.js` | `dfec7fcbd7936bc177965f0edf9de4162d07d528ece4cf16ebabdf960fc3a743` |
+| `three-gpu-pathtracer-0.0.30/webgpu/materials/debug/SampleDensityMaterial.js` | `2ccd5f163fb1728000bfce40897ea9f5c174165e0764eb338f4aa2e1d50d486f` |
+| `three-gpu-pathtracer-0.0.30/webgpu/nodes/DependentStructTypeNode.js` | `884a8fe768ca151dde506f38481a88feba223ae3471d9a997ece6a4cd0198ee8` |
+| `three-gpu-pathtracer-0.0.30/webgpu/nodes/NodeProxyObject.js` | `bc92ead68739b40329bc4035d6df580299262b0c144809f121320f85ac979dcd` |
+| `three-gpu-pathtracer-0.0.30/webgpu/nodes/PathtracerBVHComputeData.js` | `59a4e3d2799ec9b43a90ded8df232c911c79600ab44b9ed0964d08229347b771` |
+| `three-gpu-pathtracer-0.0.30/webgpu/nodes/auxiliary.wgsl.js` | `65751358061120798b3b623233575d872dd682cbccebe0b90ae93d52029d0038` |
+| `three-gpu-pathtracer-0.0.30/webgpu/nodes/cdf.wgsl.js` | `261786ba547a8abbc4c2e9ca524e65ade9b9f0ab66a4368a1c9c19980564fa9b` |
+| `three-gpu-pathtracer-0.0.30/webgpu/nodes/debugBounds.wgsl.js` | `23acbb3a709ff6a80091c147771f834d40b1eb880e030094bd18f0952f38dafc` |
+| `three-gpu-pathtracer-0.0.30/webgpu/nodes/eon.wgsl.js` | `5ba539a3e576d51483bfca78ed22fe08ef40db5dc84927c9de71ec18294e0066` |
+| `three-gpu-pathtracer-0.0.30/webgpu/nodes/features.js` | `70fca01f0c6df5c167c28443e37c6c26214efa1f092cdd1c9a8d2f38c3275ff7` |
+| `three-gpu-pathtracer-0.0.30/webgpu/nodes/ggx.wgsl.js` | `050646f8533a243c74de6855bea1958d1da42b080db5f1b8216877de7a90e049` |
+| `three-gpu-pathtracer-0.0.30/webgpu/nodes/lights.wgsl.js` | `756c4d469bb01124e4d2f0e111cc537ef858eaaf423326c82e15cc300f7b721b` |
+| `three-gpu-pathtracer-0.0.30/webgpu/nodes/material.wgsl.js` | `eb92c63f7001f66a97c422ed07f1f2f5e3efb2fde0cc2dc5a6b3421aa556621d` |
+| `three-gpu-pathtracer-0.0.30/webgpu/nodes/medium.wgsl.js` | `184ed01a957eda7f050d2555dd2bcb4af42117ecf9f54e1de83a10bb9badc2f8` |
+| `three-gpu-pathtracer-0.0.30/webgpu/nodes/output.wgsl.js` | `ea80422229f904de905d02935ccecba97bab06c42f5422dca753969be25e00c8` |
+| `three-gpu-pathtracer-0.0.30/webgpu/nodes/rand/bluedither.wgsl.js` | `b51bb75db8816d74b6f257eb89a70ba814d22c8c2216a4411aded52a13a13788` |
+| `three-gpu-pathtracer-0.0.30/webgpu/nodes/rand/pcg.wgsl.js` | `275588e8494e03e0ddc706b7c49e96dc685ac0c60916f0ba84678468b80391c6` |
+| `three-gpu-pathtracer-0.0.30/webgpu/nodes/rand/sobol.wgsl.js` | `12557c8d054f319b844c5929cba04303ed292abe4f4d0f3de363a959ab0cdeb1` |
+| `three-gpu-pathtracer-0.0.30/webgpu/nodes/random.wgsl.js` | `d2a6124ffbf39934f1f67d03e85a996a9548a54364453f5d1a564a8b03b595e6` |
+| `three-gpu-pathtracer-0.0.30/webgpu/nodes/sampling.wgsl.js` | `aef137942fe2d882676414e978b2f75a7c51cc20a31c0733c0264996da2b7a37` |
+| `three-gpu-pathtracer-0.0.30/webgpu/nodes/sheen.wgsl.js` | `3b6d36aaf8eb50887963dd3f229a90e8b7874e674b9bebe564f25a37f2a12702` |
+| `three-gpu-pathtracer-0.0.30/webgpu/nodes/structs.wgsl.js` | `edaf4013627ddfa790f2797c15e3f7cbc13c5e380704d9788028241cf22d7b0d` |
+| `three-gpu-pathtracer-0.0.30/webgpu/nodes/utils.wgsl.js` | `f95a5ac5f262da39b77ced295a514a4a06e541f6a0e1254a05d7f7fe374714b2` |
+| `three-gpu-pathtracer-0.0.30/webgpu/shadingModels/GLTFShadingModel.js` | `a297d6340d1c8979127fc98c50ab42dc8debb052fca4df9ac51e50f5c92937fa` |
+| `three-gpu-pathtracer-0.0.30/webgpu/shadingModels/ShadingModel.js` | `43022bd25f76e217528965323280e662e69b574eb1f16785aaefdff425c70df2` |
+| `three-gpu-pathtracer-0.0.30/webgpu/shims/MaterialGraphShims.js` | `5a811649b84efc111ca7f076607517ccb5a3673099a10d3dc632adcebb273ba7` |
+| `three-gpu-pathtracer-0.0.30/webgpu/shims/nearPlaneBounds.js` | `e78fd7dd997d810cd835866d35ff8ef54fce5e126a93d541d5524d13d6ce7e28` |
+| `three-mesh-bvh-0.10.0/core/BVH.js` | `405b5d67565c833a297d5375d5d3207b9f46147adece003d856df8a020cbc466` |
+| `three-mesh-bvh-0.10.0/core/BVHTraversalHelper.js` | `68959d21d75001e2fdb345b4890821991c2044c9d9fd938132fc926b3035f2db` |
+| `three-mesh-bvh-0.10.0/core/Constants.js` | `e90ef67390dd02a67c3d26a1308475c91b8f4436c1a987f207aa334731c08f48` |
+| `three-mesh-bvh-0.10.0/core/GeometryBVH.js` | `9fe83530a0fbd55b7512afaa0b9670879d0986f9283c96669f0b5ba6a5c00259` |
+| `three-mesh-bvh-0.10.0/core/LineBVH.js` | `6c72049d8337a68d66fe0d63d79dc70bea9c99a003eb0566f2ed56155e13ee5f` |
+| `three-mesh-bvh-0.10.0/core/MeshBVH.js` | `de87efcd3e0b49f1a06e346dbe7f775adc15ec5f702b53fbfa3cfb96a933968b` |
+| `three-mesh-bvh-0.10.0/core/ObjectBVH.js` | `e1f7f05fbf72bb0d8f5fa1f2f61c857ed4d8903d64ae83a985e9ba4f5836550b` |
+| `three-mesh-bvh-0.10.0/core/PointsBVH.js` | `7fe0d0dc8b0f9477547d999e0aa09fb2cb5f2c0b162ed1eb7c340d8e5bb930b9` |
+| `three-mesh-bvh-0.10.0/core/SkinnedMeshBVH.js` | `8305377bc8fb72d597418b0e708754a2e452f00ddeec405356f0926542c837d0` |
+| `three-mesh-bvh-0.10.0/core/build/buildTree.js` | `c312a7fea22f54b7bf86190b62a95404eca925eed6d4c0b4b58c8f745f0a8fa2` |
+| `three-mesh-bvh-0.10.0/core/build/computeBoundsUtils.js` | `b0596bd329f99f9dcc5f33c3af909ca853726c07d7d7ced42ca974319a46b3e4` |
+| `three-mesh-bvh-0.10.0/core/build/geometryUtils.js` | `dedc70c09e82c82b07ce291d8af383c05ca49ea2438d9bfefe002b025b551c79` |
+| `three-mesh-bvh-0.10.0/core/build/sortUtils.js` | `54923f99e4d5e779943b0c211b12a2c65b3a9f5579da6e1d589b1088128a3add` |
+| `three-mesh-bvh-0.10.0/core/build/splitUtils.js` | `cade001dfba2da5761706105a4b65908ca7d4413085d91a54b6974f4c9752067` |
+| `three-mesh-bvh-0.10.0/core/cast/bvhcast.js` | `be889ce017e3fb0d2758a40082969fbbc3db6d0a1bdb098a88e4f404e5e20ddd` |
+| `three-mesh-bvh-0.10.0/core/cast/closestPointToGeometry.generated.js` | `7223621cf40f1224adfb69b5b86f4444673a60c4565b32121968b26e4ecaa5ee` |
+| `three-mesh-bvh-0.10.0/core/cast/closestPointToGeometry_indirect.generated.js` | `3181baa07d8903d655a47a07595c3748198796cc75c95b8ec79184951424c83a` |
+| `three-mesh-bvh-0.10.0/core/cast/closestPointToPoint.js` | `296711939d33aab99c7b887fedd97dae5a53a35ff6bb2ad9f9ecb181a5badcd4` |
+| `three-mesh-bvh-0.10.0/core/cast/intersectsGeometry.generated.js` | `5d65956daf2a8dd6dc203a4841697ec3d6ddda3fd579b1c2491ca033f5f23753` |
+| `three-mesh-bvh-0.10.0/core/cast/intersectsGeometry_indirect.generated.js` | `e74e14ebe59fdf1c7638830023e4c3b91255d10953c73009f94c12035bdb3d78` |
+| `three-mesh-bvh-0.10.0/core/cast/raycast.generated.js` | `f1a048c24c35254c0391ab89cb6028762c848c3dec2d0a6328260c699d0c6bf2` |
+| `three-mesh-bvh-0.10.0/core/cast/raycastFirst.generated.js` | `8f0905acbc31bcd6a88c5535c745ba14292f7d984460ceb4a94c63508519f0f6` |
+| `three-mesh-bvh-0.10.0/core/cast/raycastFirst_indirect.generated.js` | `8f684dac324d470dfc2753b45fc1d6faccb9856ed817d874549d6b5ff24cf4a4` |
+| `three-mesh-bvh-0.10.0/core/cast/raycast_indirect.generated.js` | `e1950c91a46783d03d091c5054c15368526181a80205f1f0a673e33c04b4b765` |
+| `three-mesh-bvh-0.10.0/core/cast/refit.generated.js` | `34b83fc00940d94f51461a6dc694bd589521cf82684b57067853c084b8493815` |
+| `three-mesh-bvh-0.10.0/core/cast/refit_indirect.generated.js` | `9bc345c2eee48c50773eadd2cb6e00a7650a21a9d28e4d3557e5cdd3798750ae` |
+| `three-mesh-bvh-0.10.0/core/cast/shapecast.js` | `9fa4aed17f4e2895c2b1a34cb0f072c37acc8ded99868066d4f07fa0e2f570a2` |
+| `three-mesh-bvh-0.10.0/core/utils/BufferStack.js` | `c94b20fde61b58d10596ff4c969667eb19ac19f09c7397f3f4fc06449abc0375` |
+| `three-mesh-bvh-0.10.0/core/utils/intersectUtils.js` | `b98f82110a9c6c45a3b29a9e79583a4f35f0f1f4bd7d126c8fc072112546540c` |
+| `three-mesh-bvh-0.10.0/core/utils/iterationUtils.generated.js` | `ecde74642c9ae89f4ea68309319d8ad0f0451e845da9af12f5add6627fb5ee25` |
+| `three-mesh-bvh-0.10.0/core/utils/iterationUtils_indirect.generated.js` | `4e09a215b926a70e89cce43399ec050e214fd74e413fbb6c03d9327beeb3a1c9` |
+| `three-mesh-bvh-0.10.0/core/utils/nodeBufferUtils.js` | `8632a4444c086c1984a471bc75f0902964cbcd52013aba06c73df4403401b0b2` |
+| `three-mesh-bvh-0.10.0/debug/Debug.js` | `89e23aed54b12ad28e92b32aa3a6fad8388946d1eb621e1036b44352a0c789de` |
+| `three-mesh-bvh-0.10.0/index.js` | `9e39835086b719e895bbbdf56ccaaea43e7b55771a71a6a26ce996ca479c3856` |
+| `three-mesh-bvh-0.10.0/math/ExtendedTriangle.js` | `20e6af81044d9c5d095da0e838ea7d9f1c1ecb129f1280bc7ddd71ff43c8f6c5` |
+| `three-mesh-bvh-0.10.0/math/MathUtilities.js` | `9b1f8facd181b29506c32dda303097c3c2515b95c19ac1f5121e8d8a9946154b` |
+| `three-mesh-bvh-0.10.0/math/OrientedBox.js` | `5e4a4b7f842842dd7a276a268be3aa9aa155506a835400fb92172df196347e84` |
+| `three-mesh-bvh-0.10.0/math/SeparatingAxisBounds.js` | `3e608a7bb5acc71d1f09af9a3b169518ea4de7cc436f11f7d868f5823ac09434` |
+| `three-mesh-bvh-0.10.0/objects/BVHHelper.js` | `64941bff784413c2c3f6dfef781c4a8ecfd9a99313e102927900642c03310d02` |
+| `three-mesh-bvh-0.10.0/utils/ArrayBoxUtilities.js` | `56c502a363c0ad7890f341c18ffb39339ab2a4df29a263427944c790349bca33` |
+| `three-mesh-bvh-0.10.0/utils/BufferUtils.js` | `27d8346035643cfb2f7303aa0aee7315ea35b80df643976c034591ca9f001746` |
+| `three-mesh-bvh-0.10.0/utils/ExtendedTrianglePool.js` | `b6bf7e421537d4cb7be66f6d7a60a87eb8a96b45b41e51e89e344f81f4295a37` |
+| `three-mesh-bvh-0.10.0/utils/ExtensionUtilities.js` | `bfd3997c8350432e4388e799e93c4dff8b84fa26094558f2f083272ae1f9859b` |
+| `three-mesh-bvh-0.10.0/utils/GeometryRayIntersectUtilities.js` | `cbb52046616cc9e0c9c5d20e309b8ce5d0b1c7695937a5cf1db8baebdc5b5a34` |
+| `three-mesh-bvh-0.10.0/utils/InstanceUtilities.js` | `b28cc9aa8168f8e5e90b8a5caf5b90590a275d202a3c9204affea20e3bc82f20` |
+| `three-mesh-bvh-0.10.0/utils/PrimitivePool.js` | `91c2510b6414084634479cacb9af1dee2f56114025108d68ab0ae01814ba329a` |
+| `three-mesh-bvh-0.10.0/utils/Revision.generated.js` | `3534914aea0c9ca55d31aa6b46477184cb05b1db2980c7b2290d2ef9f5092d2b` |
+| `three-mesh-bvh-0.10.0/utils/StaticGeometryGenerator.js` | `1449a338f92c7c0fe90a41917b991782091b469ccbd94ce052c9a3a157ab0fd2` |
+| `three-mesh-bvh-0.10.0/utils/ThreeRayIntersectUtilities.js` | `157bed8831521365f325ed5c4c1827f6d7b7afa0a6cf2b0cbc2ec34df0043240` |
+| `three-mesh-bvh-0.10.0/utils/TriangleUtilities.js` | `1b6118e427f613160570f22da94b1016420d1b692610aaade00d74a83736b8ce` |
+| `three-mesh-bvh-0.10.0/webgl/BVHShaderGLSL.js` | `1680ce1b28a7eee5db9f339378c90b2eaffe64b3aa66badad3ab401e8fd4cf1c` |
+| `three-mesh-bvh-0.10.0/webgl/MeshBVHUniformStruct.js` | `44ecf9812b1cf6855863dcef9075edac426ea7697a5f1e723ccd8ba395c71970` |
+| `three-mesh-bvh-0.10.0/webgl/VertexAttributeTexture.js` | `92faf674385c53a00b53d04f07418caf74dcd7d9c355b68556e2b1d85472c68e` |
+| `three-mesh-bvh-0.10.0/webgl/glsl/bvh_distance_functions.glsl.js` | `e8b716d9cf0740a9c0a898d9f6498ba7bc33bc09add5e4fb7f0279092f86e855` |
+| `three-mesh-bvh-0.10.0/webgl/glsl/bvh_ray_functions.glsl.js` | `1da5da042843d879e1170086a7f479b70ba89b600603ae3eaceeeafd648475a5` |
+| `three-mesh-bvh-0.10.0/webgl/glsl/bvh_struct_definitions.glsl.js` | `e196322216da3954a5bace7c091cd19308b78c0988650ef71a790a5d8c88c97c` |
+| `three-mesh-bvh-0.10.0/webgl/glsl/common_functions.glsl.js` | `19ee249214138a0d9aba7712121cccd06780640e53a3f0edb7f80c61780e0bae` |
+| `three-mesh-bvh-0.10.0/webgpu/BVHComputeData.js` | `e7612137519c7f16e94385c9a80ab66c3afcd4632f17429d848ba7fc47a7bd5f` |
+| `three-mesh-bvh-0.10.0/webgpu/ClusteredBVH.js` | `2f73c106db9522e8755654f5ffc6d0dcc1fd90d095b1bb1d64a3ec92fc29c52f` |
+| `three-mesh-bvh-0.10.0/webgpu/index.js` | `8846f52c0af5d7a0b1f48b8c65c371bf9f040eec2bee5598d35bf0bc4eb7046e` |
+| `three-mesh-bvh-0.10.0/webgpu/nodes/NodeProxy.js` | `e968309da42cc23716d1c886ebb70a082b9ca9cee571e7baa541a57ce6b7692a` |
+| `three-mesh-bvh-0.10.0/webgpu/nodes/WGSLTagFnNode.js` | `b4eb3db59e0ceaff2a3119b2a6210850276c4a4d50732c2f79ec4c405bc76891` |
+| `three-mesh-bvh-0.10.0/webgpu/shapecastFns/getClosestPointToPointFn.js` | `38a30de599e0bd230b294f0394af92577af2d41d9e2590c26566f32d4962e60d` |
+| `three-mesh-bvh-0.10.0/webgpu/shapecastFns/getRaycastAnyHitFn.js` | `049af397adb6dfc7e220a39289e81ace112674d49180249c6921d128a2facf42` |
+| `three-mesh-bvh-0.10.0/webgpu/shapecastFns/getRaycastFirstHitFn.js` | `17758fcb8c96b14ee7ecf2c42579fa42f4125905b6491672292ff9307bd8b473` |
+| `three-mesh-bvh-0.10.0/webgpu/shapecastFns/getSampleTrianglePointFn.js` | `1b0bf818782355b2a40e0d3d2fd6d1382f0b74341eb1bcf3260d8a090d6b54ac` |
+| `three-mesh-bvh-0.10.0/webgpu/shapecastFns/getShapecastFn.js` | `f8c6cce50a08189e140585eb59171f13085479bc706e96cdd71ecf7f2dc0dcf9` |
+| `three-mesh-bvh-0.10.0/webgpu/shapecastFns/getVertexFn.js` | `38fc2d92130481b3f2d32a3cec8ab463fbfd08037b10ea4ef3f1dec0fcd0fb32` |
+| `three-mesh-bvh-0.10.0/webgpu/shapecastFns/rayShapecastUtils.js` | `87fa2012ecb2957c864016df7db65fba2dd6ddad34448b89b540f0a17649e51b` |
+| `three-mesh-bvh-0.10.0/webgpu/tsl/constants.js` | `d241d2d9dc4b7527fb08243bcfe355d4636151201f19e88fc31dffcdde0b45e2` |
+| `three-mesh-bvh-0.10.0/webgpu/tsl/fns.js` | `8197bc127c2cf906e2797f46a8ee873a042b37fcb3e3b718ea4c0868842fd2a0` |
+| `three-mesh-bvh-0.10.0/webgpu/tsl/structs.js` | `868943e477e8350ce031a156ce93e60823175b798e2106c2727d1eb624ba5502` |
+| `three-mesh-bvh-0.10.0/webgpu/utils/packBVHBufferUtils.js` | `ceb92ab039148243bd602bf2dc36480bd81e2c0ddc02bb75a0105610b8171d61` |
 | `three-mesh-bvh-0.9.18/core/BVH.js` | `2a0813bf437c245e14937bb929776b7106f48d94bc98cf96cc106f54356b8a34` |
 | `three-mesh-bvh-0.9.18/core/BVHTraversalHelper.js` | `68959d21d75001e2fdb345b4890821991c2044c9d9fd938132fc926b3035f2db` |
 | `three-mesh-bvh-0.9.18/core/Constants.js` | `e90ef67390dd02a67c3d26a1308475c91b8f4436c1a987f207aa334731c08f48` |

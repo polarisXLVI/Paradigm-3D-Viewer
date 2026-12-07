@@ -2,6 +2,16 @@
 
 Format: newest first. Version rules are in the README.
 
+## v6.21 - 2026-12-07
+
+**Ray-traced stills on WebGPU.** Step 4 of the WebGPU plan ([#138](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/138)).
+
+### Added
+- **Render a ray-traced still now works on the WebGPU engine.** It uses three-gpu-pathtracer's new WebGPU path tracer, which runs on compute shaders, so you get the same true soft shadows, reflections and light bouncing between surfaces as on WebGL, without switching engines. While the tracer gets ready, the bar shows "Preparing the scene" and "Compiling the ray tracer". The tracer counts samples per pixel and stops by itself at the number you chose. Save reads the picture back from the graphics card at the size of the view, cropped to the Present frame as before.
+- three-gpu-pathtracer 0.0.30 and three-mesh-bvh 0.10.0 are vendored, pinned in the import map and checked against their official tags like every other library. They're mapped only for the WebGPU tracer (in an import-map scope), so the WebGL tracer keeps three-gpu-pathtracer 0.0.28 and three-mesh-bvh 0.9.18. Nothing is downloaded until you press Render.
+
+![A ray-traced still on the WebGPU engine](docs/screenshots/v6.21-webgpu-raytrace.png)
+
 ## v6.20 - 2026-12-07
 
 **Smoother with effects on WebGPU.**

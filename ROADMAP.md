@@ -20,7 +20,7 @@ The workspaces themselves are tracked in [#18](https://github.com/polarisXLVI/Pa
 
 ## Now: v6.x
 
-1. **WebGPU** ([#138](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/138)), one version per step: WebGPU as an opt-in engine (v6.16, done), then the Lighting effects rebuilt for it (v6.18, done), then live global illumination and reflections (v6.19, done), then ray-traced stills on WebGPU, then WebGPU by default where browsers support it.
+1. **WebGPU** ([#138](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/138)), one version per step: WebGPU as an opt-in engine (v6.16, done), then the Lighting effects rebuilt for it (v6.18, done), then live global illumination and reflections (v6.19, done), then ray-traced stills on WebGPU (v6.21, done), then WebGPU by default where browsers support it.
 2. **Detail levels, stage 3** ([#57](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/57)): keep the built levels in the Library so reopening is instant.
 
 ## Next: v7, the Inspector
@@ -54,6 +54,7 @@ The workspaces themselves are tracked in [#18](https://github.com/polarisXLVI/Pa
 
 ## Done recently
 
+- v6.21: ray-traced stills on WebGPU ([#138](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/138))
 - v6.19: live global illumination and reflections on WebGPU ([#138](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/138))
 - v6.18: the Lighting effects and contact shadow on WebGPU ([#138](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/138))
 - v6.16: WebGPU (beta) as a second graphics engine ([#138](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/138))

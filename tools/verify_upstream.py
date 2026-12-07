@@ -9,9 +9,9 @@ and update its checksum together. This check uses an anchor outside the reposito
 the libraries' own GitHub repositories at pinned commits. It downloads the official
 files with git and fails if any vendored file is not byte-for-byte identical.
 
-three-mesh-bvh and three-gpu-pathtracer (from v6.11, for ray-traced stills) are unchanged official
-files too, except three-mesh-bvh's *.generated.js files, which are rebuilt here from its official
-templates with tools/make_bvh_generated.py and compared byte for byte.
+three-mesh-bvh and three-gpu-pathtracer (from v6.11, for ray-traced stills; their newer versions from v6.21, for
+ray-traced stills on WebGPU) are unchanged official files too, except three-mesh-bvh's *.generated.js files, which
+are rebuilt here from its official templates with tools/make_bvh_generated.py and compared byte for byte.
 Every three.js r187 file (vendor/three-r187/, used from v5.00) is an unchanged official file,
 except the files in generated/, which are rebuilt here from the official files (with
 tools/make_basis_worker.mjs and tools/make_worker_loader.py) and compared byte for byte.
@@ -32,6 +32,9 @@ SOURCES = {
     'jszip-3.10.1': ('https://github.com/Stuk/jszip.git', 'v3.10.1', '0f2f1e4d0509514417db83fe5b86bde90e0ffe8d', 'dist/'),
     'three-mesh-bvh-0.9.18': ('https://github.com/gkjohnson/three-mesh-bvh.git', 'v0.9.18', '1d92383233482f12512ef0804748de45ad7f2f60', 'src/'),
     'three-gpu-pathtracer-0.0.28': ('https://github.com/gkjohnson/three-gpu-pathtracer.git', 'v0.0.28', '80d188848fd7ca0ae4c565392d0487d9770d5aa6', 'src/'),
+    # v6.21 (#138, step 4): the WebGPU path tracer and the three-mesh-bvh version it needs, used only on the WebGPU engine
+    'three-mesh-bvh-0.10.0': ('https://github.com/gkjohnson/three-mesh-bvh.git', 'v0.10.0', '92072f8e98ca9756c16530934c5b5391351611c2', 'src/'),
+    'three-gpu-pathtracer-0.0.30': ('https://github.com/gkjohnson/three-gpu-pathtracer.git', 'v0.0.30', 'e8247313952f4a1bad7acdce49dbc853990297f3', 'src/'),
 }
 # Changed builds and the upstream files they were made from.
 DERIVED = {
@@ -57,6 +60,13 @@ for _t in ('core/cast/closestPointToGeometry', 'core/cast/intersectsGeometry', '
         _g = f'three-mesh-bvh-0.9.18/{_t}{_suffix}.generated.js'
         GENERATED[_g] = ['python3', 'tools/make_bvh_generated.py', _t + '.template.js', _v]
         GENERATED_FROM[_g] = 'src/' + _t + '.template.js'
+    for _v, _suffix in (('direct', ''), ('indirect', '_indirect')):
+        _g = f'three-mesh-bvh-0.10.0/{_t}{_suffix}.generated.js'
+        GENERATED[_g] = ['python3', 'tools/make_bvh_generated.py', _t + '.template.js', _v]
+        GENERATED_FROM[_g] = 'src/' + _t + '.template.js'
+# v0.10.0 also writes its version into utils/Revision.generated.js, from package.json
+GENERATED['three-mesh-bvh-0.10.0/utils/Revision.generated.js'] = ['python3', 'tools/make_bvh_generated.py', 'utils/Revision.template.js', 'direct']
+GENERATED_FROM['three-mesh-bvh-0.10.0/utils/Revision.generated.js'] = ['src/utils/Revision.template.js', 'package.json']
 
 
 def git(*args, cwd=None):
@@ -87,7 +97,7 @@ def main():
         direct = [f for f in files if f'{lib}/{f}' not in DERIVED and f'{lib}/{f}' not in GENERATED]
         sources = sorted({s for k, v in DERIVED.items() if k.startswith(lib + '/') for s in v})
         with tempfile.TemporaryDirectory() as tmp:
-            templates = sorted({v for k, v in GENERATED_FROM.items() if k.startswith(lib + '/')})
+            templates = sorted({x for k, v in GENERATED_FROM.items() if k.startswith(lib + '/') for x in ([v] if isinstance(v, str) else v)})
             head = fetch(url, commit, [prefix + f for f in direct] + sources + templates, tmp)
             if head != commit:
                 problems.append(f'{lib}: fetched {head}, expected pinned commit {commit}')
