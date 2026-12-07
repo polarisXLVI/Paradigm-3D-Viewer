@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#146](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/146) | Text sizes inconsistent on iPhone in landscape | v6.00 to v6.21 | v6.22 | Fixed |
 | [#143](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/143) | Performance dips with WebGPU effects on an animated model | v6.18 to v6.19 | v6.20 | Improved |
 | [#140](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/140) | Vertex size doesn't change on WebGPU | v6.16 | v6.17 | Fixed |
 | [#133](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/133) | Turntable video and Shot close the app on iPhone | v6.08 to v6.12 | v6.13 | Fixed |
@@ -57,6 +58,15 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 - **Cause:** a v5.03 rule (#69) pinned the stats 30 px from the left on that side to clear the rounded corner. v5.05 added a right-hand position but the older, later rule still set the left one, so the bar spanned both. The slides started after the blur had cleared, so the layout seemed to move by itself.
 - **Fix:** the old rule now applies only to the vertex settings card. With Settings open, the stats drop below the pills. The slide-in animations are removed; only the blur remains.
 - **Verified:** in Chrome with simulated iPhone safe areas, both landscape sides, with Settings open and closed: the stats sit right of the pills and never overlap them.
+
+---
+
+## #146: Text sizes inconsistent on iPhone in landscape
+
+- **What happened:** on an iPhone in landscape, long notes in the panels (like the live global illumination note) and some headings (like Effects) were much bigger than the controls next to them.
+- **Cause:** Safari on iPhone enlarges blocks of text when the phone is in landscape ("text autosizing") unless a page sets `text-size-adjust`. Paradigm's pages didn't, so Safari picked some paragraphs and headings to enlarge.
+- **Fix (v6.22):** `-webkit-text-size-adjust:100%` and `text-size-adjust:100%` on the page, so every text keeps its designed size. Pinch-zoom still works.
+- **Verified:** the style is on the page in v6.22. Text autosizing only happens on a real iPhone, so it needs checking there.
 
 ---
 
