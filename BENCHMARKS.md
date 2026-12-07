@@ -11,6 +11,20 @@ Real-device results, kept so each version can be compared with the last. Newest 
 
 A frame rate of 60 (or 120 on fast screens) usually means the screen's refresh rate is the limit, not the device. From v4.03, the **GPU time** row shows how long the graphics card itself takes per frame, where the browser allows it, and **GPU limit** estimates how fast it could go.
 
+## v6.25: overlapping meshes regrouped by place
+
+Headless Chrome on the build machine (software rendering, WebGL), 900 × 600. Triangles drawn per frame.
+
+| Tree | View | v6.24 | v6.25 |
+|---|---|---|---|
+| Dense (5M) | from inside the crown | 4,408,040 | 2,275,169 |
+| Dense (5M) | close-up at the crown's edge | 1,249,967 (nearest leaves simplified into blobs) | 1,680,806 (nearest leaves in full) |
+| Dense (5M) | whole tree | 305,594 | 499,173 |
+| Extreme (20M) | middle distance | 4,934,068 | 3,793,082 |
+| Extreme (20M) | from inside the crown | 4,934,068 | 4,691,989 |
+
+Regrouping the Extreme tree's 275 leaf meshes into 317 parts runs before it's shown; building the detail levels afterwards took 57 s (67 s in v6.24). Needs measuring on the iPhone, where the Extreme tree close-up ran at 22 fps.
+
 ## v6.24: detail levels kept in the Library (stage 3)
 
 Headless Chrome on the build machine (software rendering), Fallen curved tree sample (2,673,000 triangles, 35 dense meshes), opened as a file so it goes into the Library.

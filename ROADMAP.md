@@ -2,7 +2,7 @@
 
 Where Paradigm is going, in the order it's planned. Every line links to a GitHub issue with the full checklist. Versions follow the project's rules: a fix or feature adds 0.01, and a design update or a new workspace starts a new major version (v7.00, v8.00, ...). The order can change; the issues are kept up to date.
 
-Last updated: 7 December 2026 (v6.19).
+Last updated: 7 December 2026 (v6.25).
 
 ## What Paradigm is
 
@@ -11,7 +11,7 @@ A private, local-first 3D viewer that runs in the browser and installs as an app
 | Workspace | Main purpose | Status |
 |---|---|---|
 | **View** | Inspect, navigate and understand 3D models | Done |
-| **Lighting** (called Studio until v6.15) | Lights, renders, turntables, screenshots and presentation | Done in v6.00 to v6.11 ([#116](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/116)); live global illumination later |
+| **Lighting** (called Studio until v6.15) | Lights, renders, turntables, screenshots and presentation | Done in v6.00 to v6.11 ([#116](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/116)); live global illumination and reflections on WebGPU in v6.19 |
 | **Inspector** | Geometry, UV, texture and material checks | Planned ([#8](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/8), [#9](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/9)) |
 | **Library** | Organise, compare and manage assets | Planned ([#119](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/119)) |
 | **Studio** (planned as the Editor until v6.15) | Arrange, repair, optimise and export | Planned ([#101](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/101)) |
@@ -21,7 +21,7 @@ The workspaces themselves are tracked in [#18](https://github.com/polarisXLVI/Pa
 ## Now: v6.x
 
 1. **WebGPU** ([#138](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/138)), one version per step: WebGPU as an opt-in engine (v6.16, done), then the Lighting effects rebuilt for it (v6.18, done), then live global illumination and reflections (v6.19, done), then ray-traced stills on WebGPU (v6.21, done), then WebGPU by default where browsers support it (v6.23, done).
-2. **Detail levels, stage 3** ([#57](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/57)): keep the built levels in the Library so reopening is instant (v6.24, done). Still to do: close-ups of models made of many separate meshes (merging small meshes into clusters).
+2. **Detail levels** ([#57](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/57)): stage 3, keeping the built levels in the Library (v6.24, done), and sharp close-ups of models made of many overlapping meshes (v6.25, done).
 
 ## Next: v7, the Inspector
 
@@ -55,6 +55,7 @@ The workspaces themselves are tracked in [#18](https://github.com/polarisXLVI/Pa
 
 ## Done recently
 
+- v6.25: overlapping meshes regrouped by place, for sharp close-ups ([#57](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/57))
 - v6.24: detail levels kept in the Library, so dense models reopen instantly ([#57](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/57))
 - v6.23: WebGPU by default, UDIM on WebGPU ([#138](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/138))
 - v6.22: more ray-tracing samples ([#147](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/147)), text sizes on iPhone ([#146](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/146))

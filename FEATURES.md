@@ -1,4 +1,7 @@
-# Features (v6.24)
+# Features (v6.25)
+
+## New in v6.25
+- Overlapping meshes (like a tree's leaf chunks) are regrouped into compact parts, so close-ups draw nearby detail in full and distant detail simplified.
 
 ## New in v6.24
 - Detail levels and clusters are kept with the model in the Library, so dense models reopen instantly.

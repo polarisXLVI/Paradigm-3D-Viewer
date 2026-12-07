@@ -2,6 +2,18 @@
 
 Format: newest first. Version rules are in the README.
 
+## v6.25 - 2026-12-07
+
+**Sharp leaves up close.** The last part of detail levels ([#57](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/57)).
+
+### Improved
+- **Close-ups of models made of many overlapping meshes.** Some models come as many meshes whose triangles are spread through the same space. The Dense and Extreme trees deal their leaves out to chunks across the whole crown, and exporters often cut big models into pieces by vertex count instead of by place. Each chunk then chose one level of detail for the whole crown, so in a close-up the leaves right in front of the camera could be drawn simplified into angular blobs, or, from inside the crown, every chunk was drawn in full.
+- Paradigm now regroups those meshes into compact parts by place before showing the model. Each separate piece, like a leaf or a bolt, is kept whole, and the vertex data is copied as is, so the model looks exactly the same. Each part then picks its own detail, so nearby leaves are drawn in full and distant ones simplified.
+- On the Dense tree (5M triangles), a close-up from the edge of the crown now draws the nearest leaves in their real shape, with about the same triangle count (1.7M instead of 1.25M blobby ones). From inside the crown, it draws 2.3M triangles instead of 4.4M.
+- It only applies to meshes that share a material and overlap. Parts stay within the same 16-bit limit as their sources, so memory doesn't grow. Animated models aren't changed, and models whose meshes don't overlap (like the Fallen curved tree) are left exactly as they are.
+
+![Close-up of the Dense tree: v6.24 (left) drew the nearest leaves simplified; v6.25 (right) draws them in full](docs/screenshots/v6.25-close-up-leaves.png)
+
 ## v6.24 - 2026-12-07
 
 **Dense models reopen instantly.** Stage 3 of detail levels ([#57](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/57)).
