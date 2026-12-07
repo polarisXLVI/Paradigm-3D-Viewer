@@ -2,6 +2,18 @@
 
 Format: newest first. Version rules are in the README.
 
+## v6.19 - 2026-12-07
+
+![WebGPU: the torus knot without (left) and with live global illumination (middle), and with reflections too (right)](docs/screenshots/v6.19-live-gi.png)
+
+**Light that bounces, live.**
+
+### Added
+- [#138](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/138) Step 3 of the move to WebGPU: **live global illumination** and **reflections**, in the Lighting Render tab under "Light that bounces". Global illumination lets light bounce from one surface onto the next, so colours tint their neighbours and the insides of curves fill with soft light, and it brings its own ambient occlusion. Reflections show the model and the ground in shiny surfaces. Both update as you move, and settle over a moment into a clean picture.
+- Both are off by default and need the WebGPU (beta) engine; on WebGL the switches explain where to turn it on. On phones they run at half resolution with fewer samples.
+- They work from what's on screen (three.js's screen-space GI and reflections): something hidden behind the model can't light it. Ray-traced stills remain the fully accurate option.
+- Shots, batch export and turntable video include them; each exported frame is drawn a few times first so it comes out settled.
+
 ## v6.18 - 2026-12-07
 
 ![WebGPU: a transparent PNG of the torus knot with the Dramatic preset's effects, key-light shadow and contact shadow](docs/screenshots/v6.18-webgpu-effects.png)

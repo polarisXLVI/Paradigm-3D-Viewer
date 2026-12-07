@@ -1,4 +1,7 @@
-# Features (v6.18)
+# Features (v6.19)
+
+## New in v6.19
+- Live global illumination and reflections in Lighting (WebGPU, off by default).
 
 ## New in v6.18
 - The Lighting effects and the contact shadow work on WebGPU (beta).

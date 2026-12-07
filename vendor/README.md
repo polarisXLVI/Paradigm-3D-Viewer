@@ -47,7 +47,7 @@ From v6.07 to v6.09, the Studio added these unchanged r187 files:
 
   All six are CC0 on Poly Haven (checked on polyhaven.com), and Paradigm credits each one in the Studio when it's chosen. They are byte for byte the copies in three.js r187, so the upstream check covers them too.
 
-From v6.16, `build/three.webgpu.js` and `build/three.tsl.js` (unchanged r187 files) hold three.js's WebGPU renderer and its node shading language. They share `build/three.core.js` with the WebGL build, and are only downloaded when the WebGPU (beta) engine is switched on in Settings. From v6.18, `examples/jsm/tsl/display/` (SSAONode, depthAwareBlur, BloomNode, DepthOfFieldNode, GaussianBlurNode; unchanged r187 files) hold the WebGPU versions of the Lighting effects, loaded only when an effect is on with WebGPU.
+From v6.16, `build/three.webgpu.js` and `build/three.tsl.js` (unchanged r187 files) hold three.js's WebGPU renderer and its node shading language. They share `build/three.core.js` with the WebGL build, and are only downloaded when the WebGPU (beta) engine is switched on in Settings. From v6.18, `examples/jsm/tsl/display/` (SSAONode, depthAwareBlur, BloomNode, DepthOfFieldNode, GaussianBlurNode; unchanged r187 files) hold the WebGPU versions of the Lighting effects, loaded only when an effect is on with WebGPU. From v6.19 they're joined by SSGINode, SSRNode, TRAANode, boxBlur and ImportanceSampledEnvironment, and `tsl/utils/` TAAUtils, RNoise and SpecularHelpers (unchanged r187 files), for live global illumination and reflections.
 
 Only the files reachable from what Paradigm imports are included. `three-r128/` stays for v3.03 to v4.05.
 
@@ -322,8 +322,16 @@ The three files add up to 80 KB. They load from this folder, never from a font s
 | `three-r187/examples/jsm/tsl/display/BloomNode.js` | `e7a39bf41581b5ada6463dfd2e571c6fff27648e459cc0d7fd13d64bbcf0f6ea` |
 | `three-r187/examples/jsm/tsl/display/DepthOfFieldNode.js` | `4f01cf44b4dbaa4d66b391ffb82cc7f911bd3253f43a10f5277150b516e048c2` |
 | `three-r187/examples/jsm/tsl/display/GaussianBlurNode.js` | `7da1d6c70f4af9f601d6a7714fbcc43330fb1d03c8ce73d15554c1d4657c7c7a` |
+| `three-r187/examples/jsm/tsl/display/ImportanceSampledEnvironment.js` | `bdc3178097fef93fb5f55e46658e85b3762028964b0b617b10ba58b79cf841d9` |
 | `three-r187/examples/jsm/tsl/display/SSAONode.js` | `fb4d8b406d4f22de5a5f1eab4f4f565a9bc8b26a49827d2e18aa5e61f25c9f59` |
+| `three-r187/examples/jsm/tsl/display/SSGINode.js` | `3385643e022570e0b9998342952528ee2a39e8b36a5e0d0440b67f70a6c824d8` |
+| `three-r187/examples/jsm/tsl/display/SSRNode.js` | `3f59131d1682a9f0738e7e84060d526286c43566df141239d11401e87a8d2480` |
+| `three-r187/examples/jsm/tsl/display/TRAANode.js` | `c1e253f9953b90534b1604e4e8afd8a0a7f4865ecc29697068df050c2e1c25e2` |
+| `three-r187/examples/jsm/tsl/display/boxBlur.js` | `fa6f4ce3c9b1205fa3cc8a9da7783e57405402b6aa62a4bd984a8b0ac5ded115` |
 | `three-r187/examples/jsm/tsl/display/depthAwareBlur.js` | `63adcf205b903ca202a0a2c3b0ed4d230ddac1e761b580e76e23ab3ed18cf80e` |
+| `three-r187/examples/jsm/tsl/utils/RNoise.js` | `a235650eba39528ff10f987c497552c65a3affc4633591f34aae24b4ae98a20b` |
+| `three-r187/examples/jsm/tsl/utils/SpecularHelpers.js` | `55b5b399aa03e5b384dee384a57e8bcc17372a1c200ccf11634ac3317f9b5bed` |
+| `three-r187/examples/jsm/tsl/utils/TAAUtils.js` | `f1a9b0530383c20bbeceda2c4276d6e676130ca9bea71c74a3373bf35a637bb7` |
 | `three-r187/examples/jsm/utils/BufferGeometryUtils.js` | `7bda2a8ba836b2bcf67cb938d4b9e1bb5d1b1bc616817103ed858c0b58296ce7` |
 | `three-r187/examples/jsm/utils/SkeletonUtils.js` | `b1632a703206c3d830de9fcbe515696770d04b71a15ee6b50afa6d2c3298c86f` |
 | `three-r187/examples/jsm/utils/WorkerPool.js` | `5ac7095fd566bc9ae48376055fd66edf27cb9ebbf9e1269dc206bfd4933ae9eb` |
