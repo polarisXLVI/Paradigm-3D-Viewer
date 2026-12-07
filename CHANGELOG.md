@@ -13,6 +13,8 @@ Format: newest first. Version rules are in the README.
 ### Added
 - **GPU time on WebGPU** in the performance stats (it said "not available"), measured by the graphics card itself, plus the current effects resolution when it's below 100%.
 
+![Performance stats on WebGPU showing GPU time and the effects resolution at 60%](docs/screenshots/v6.20-gpu-time.png)
+
 ## v6.19 - 2026-12-07
 
 ![WebGPU: the torus knot without (left) and with live global illumination (middle), and with reflections too (right)](docs/screenshots/v6.19-live-gi.png)
