@@ -1,4 +1,7 @@
-# Features (v6.17)
+# Features (v6.18)
+
+## New in v6.18
+- The Lighting effects and the contact shadow work on WebGPU (beta).
 
 ## New in v6.17
 - Vertex size and colour work on WebGPU, and the dots follow animated models there.

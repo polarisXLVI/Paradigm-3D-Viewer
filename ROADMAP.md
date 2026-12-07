@@ -2,7 +2,7 @@
 
 Where Paradigm is going, in the order it's planned. Every line links to a GitHub issue with the full checklist. Versions follow the project's rules: a fix or feature adds 0.01, and a design update or a new workspace starts a new major version (v7.00, v8.00, ...). The order can change; the issues are kept up to date.
 
-Last updated: 7 December 2026 (v6.16).
+Last updated: 7 December 2026 (v6.18).
 
 ## What Paradigm is
 
@@ -20,7 +20,7 @@ The workspaces themselves are tracked in [#18](https://github.com/polarisXLVI/Pa
 
 ## Now: v6.x
 
-1. **WebGPU** ([#138](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/138)), one version per step: WebGPU as an opt-in engine (v6.16, done), then the Lighting effects rebuilt for it, then live global illumination and reflections, then ray-traced stills on WebGPU, then WebGPU by default where browsers support it.
+1. **WebGPU** ([#138](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/138)), one version per step: WebGPU as an opt-in engine (v6.16, done), then the Lighting effects rebuilt for it (v6.18, done), then live global illumination and reflections, then ray-traced stills on WebGPU, then WebGPU by default where browsers support it.
 2. **Detail levels, stage 3** ([#57](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/57)): keep the built levels in the Library so reopening is instant.
 
 ## Next: v7, the Inspector
@@ -54,6 +54,7 @@ The workspaces themselves are tracked in [#18](https://github.com/polarisXLVI/Pa
 
 ## Done recently
 
+- v6.18: the Lighting effects and contact shadow on WebGPU ([#138](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/138))
 - v6.16: WebGPU (beta) as a second graphics engine ([#138](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/138))
 - v6.15: the Studio workspace is renamed Lighting; Studio becomes the model-editing workspace ([#135](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/135))
 - v6.14: choose where exports are saved, and open them afterwards ([#134](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/134))
