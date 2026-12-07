@@ -62,6 +62,8 @@ ADDED_IN = {
         'postprocessing/RenderPass', 'postprocessing/ShaderPass', 'postprocessing/UnrealBloomPass', 'shaders/BokehShader',
         'shaders/CopyShader', 'shaders/GTAOShader', 'shaders/LuminosityHighPassShader', 'shaders/OutputShader',
         'shaders/PoissonDenoiseShader', 'shaders/HorizontalBlurShader', 'shaders/VerticalBlurShader')},
+    # v6.16: three.js's WebGPU renderer (#138)
+    'vendor/three-r187/build/three.webgpu.js': (6, 16), 'vendor/three-r187/build/three.tsl.js': (6, 16),
 }
 
 

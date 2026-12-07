@@ -47,6 +47,8 @@ From v6.07 to v6.09, the Studio added these unchanged r187 files:
 
   All six are CC0 on Poly Haven (checked on polyhaven.com), and Paradigm credits each one in the Studio when it's chosen. They are byte for byte the copies in three.js r187, so the upstream check covers them too.
 
+From v6.16, `build/three.webgpu.js` and `build/three.tsl.js` (unchanged r187 files) hold three.js's WebGPU renderer and its node shading language. They share `build/three.core.js` with the WebGL build, and are only downloaded when the WebGPU (beta) engine is switched on in Settings.
+
 Only the files reachable from what Paradigm imports are included. `three-r128/` stays for v3.03 to v4.05.
 
 ## Ray tracing (from v6.11)
@@ -271,6 +273,8 @@ The three files add up to 80 KB. They load from this folder, never from a font s
 | `three-r128/examples/js/loaders/TGALoader.js` | `919899fb923e9c2f09e0bada9a5d9d0de1f4fffdedd91ca3d981abfeeaab1d1c` |
 | `three-r187/build/three.core.js` | `613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578` |
 | `three-r187/build/three.module.js` | `104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341` |
+| `three-r187/build/three.tsl.js` | `d8f3cdb8b85b799a5631bd9a8d77e185d88ce1eb1bb051f48b332728a5423e3f` |
+| `three-r187/build/three.webgpu.js` | `eafead3154ec06093f3108bddceab360f048a6fcebd7c085d5aae0ab5404bd25` |
 | `three-r187/examples/jsm/controls/OrbitControls.js` | `e7fca2fe9e7670a828af9b28084669a5909445b7f36f1f26cee9bf8f2961c32c` |
 | `three-r187/examples/jsm/curves/NURBSCurve.js` | `f5aaeff3ed9b659c3d9c599878ede3106d93665e3243e502a09375f2edaed7fa` |
 | `three-r187/examples/jsm/curves/NURBSUtils.js` | `c6bd7c4137d585098923f189687898ea3e8762ea3ecbe255d749a56353894379` |

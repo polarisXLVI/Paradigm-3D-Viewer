@@ -2,6 +2,18 @@
 
 Format: newest first. Version rules are in the README.
 
+## v6.16 - 2026-12-07
+
+![The Torus knot exported with WebGL (left) and WebGPU (right): the same picture](docs/screenshots/v6.16-webgpu.png)
+
+**WebGPU arrives, in beta.**
+
+### Added
+- [#138](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/138) **Graphics engine**, in Settings: WebGL (the default) or **WebGPU (beta)**, the newer way browsers talk to the graphics card. WebGPU runs in Safari 26 on iPhone, iPad and Mac, Chrome and Edge on computers and Android 12 or later, and Firefox on Windows and Apple Silicon Macs. Paradigm reloads to switch, and goes back to WebGL by itself if WebGPU can't start.
+- On WebGPU, everything in View works: opening and viewing models, the Library, measuring, clipping, wireframes and overlays, detail levels, Shot, batch export and turntable video. Lighting works too, with its lights, presets, HDR environments, backgrounds and key-light shadows.
+- Still WebGL-only in this first step, with a note in the panel when WebGPU is on: the Lighting effects, the contact shadow, ray-traced stills, UDIM textures, and wireframes that follow an animated model. They move to WebGPU in the next steps, followed by live global illumination and reflections.
+- Exports on WebGPU are drawn into an off-screen picture and read back, so they come out exactly as on WebGL (the test export of the torus knot matches pixel for pixel).
+
 ## v6.15 - 2026-12-07
 
 ![The Lighting workspace, with the Studio softbox preset on the Mosasaurus](docs/screenshots/v6.15-lighting.png)

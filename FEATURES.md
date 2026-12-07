@@ -1,4 +1,7 @@
-# Features (v6.15)
+# Features (v6.16)
+
+## New in v6.16
+- Graphics engine in Settings: WebGL (default) or WebGPU (beta). View and Lighting work on both; effects, the contact shadow, ray tracing, UDIM textures and moving wireframes on animated models still need WebGL.
 
 ## New in v6.15
 - The Studio workspace is now called Lighting (shortcut L). "Studio" is saved for the model-editing workspace on the roadmap.
