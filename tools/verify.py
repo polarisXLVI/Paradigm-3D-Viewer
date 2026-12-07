@@ -64,6 +64,8 @@ ADDED_IN = {
         'shaders/PoissonDenoiseShader', 'shaders/HorizontalBlurShader', 'shaders/VerticalBlurShader')},
     # v6.16: three.js's WebGPU renderer (#138)
     'vendor/three-r187/build/three.webgpu.js': (6, 16), 'vendor/three-r187/build/three.tsl.js': (6, 16),
+    # v6.18: the Lighting effects on WebGPU (#138)
+    **{f'vendor/three-r187/examples/jsm/tsl/display/{m}.js': (6, 18) for m in ('SSAONode', 'depthAwareBlur', 'BloomNode', 'DepthOfFieldNode', 'GaussianBlurNode')},
 }
 
 

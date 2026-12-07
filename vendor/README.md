@@ -47,7 +47,7 @@ From v6.07 to v6.09, the Studio added these unchanged r187 files:
 
   All six are CC0 on Poly Haven (checked on polyhaven.com), and Paradigm credits each one in the Studio when it's chosen. They are byte for byte the copies in three.js r187, so the upstream check covers them too.
 
-From v6.16, `build/three.webgpu.js` and `build/three.tsl.js` (unchanged r187 files) hold three.js's WebGPU renderer and its node shading language. They share `build/three.core.js` with the WebGL build, and are only downloaded when the WebGPU (beta) engine is switched on in Settings.
+From v6.16, `build/three.webgpu.js` and `build/three.tsl.js` (unchanged r187 files) hold three.js's WebGPU renderer and its node shading language. They share `build/three.core.js` with the WebGL build, and are only downloaded when the WebGPU (beta) engine is switched on in Settings. From v6.18, `examples/jsm/tsl/display/` (SSAONode, depthAwareBlur, BloomNode, DepthOfFieldNode, GaussianBlurNode; unchanged r187 files) hold the WebGPU versions of the Lighting effects, loaded only when an effect is on with WebGPU.
 
 Only the files reachable from what Paradigm imports are included. `three-r128/` stays for v3.03 to v4.05.
 
@@ -319,6 +319,11 @@ The three files add up to 80 KB. They load from this folder, never from a font s
 | `three-r187/examples/jsm/shaders/OutputShader.js` | `353479f77a8d7e2629d49ccac9fc2f5dbfdda5442e0adf867b00377a2fcb0cb2` |
 | `three-r187/examples/jsm/shaders/PoissonDenoiseShader.js` | `b07ccfcdcd74f83cffd6d48834b18873545806421204a4d75143bd09756bc92d` |
 | `three-r187/examples/jsm/shaders/VerticalBlurShader.js` | `67792abdf08ba2305fc2a2f45ca151f55b66a82f5aebbe45230246cdb72181d7` |
+| `three-r187/examples/jsm/tsl/display/BloomNode.js` | `e7a39bf41581b5ada6463dfd2e571c6fff27648e459cc0d7fd13d64bbcf0f6ea` |
+| `three-r187/examples/jsm/tsl/display/DepthOfFieldNode.js` | `4f01cf44b4dbaa4d66b391ffb82cc7f911bd3253f43a10f5277150b516e048c2` |
+| `three-r187/examples/jsm/tsl/display/GaussianBlurNode.js` | `7da1d6c70f4af9f601d6a7714fbcc43330fb1d03c8ce73d15554c1d4657c7c7a` |
+| `three-r187/examples/jsm/tsl/display/SSAONode.js` | `fb4d8b406d4f22de5a5f1eab4f4f565a9bc8b26a49827d2e18aa5e61f25c9f59` |
+| `three-r187/examples/jsm/tsl/display/depthAwareBlur.js` | `63adcf205b903ca202a0a2c3b0ed4d230ddac1e761b580e76e23ab3ed18cf80e` |
 | `three-r187/examples/jsm/utils/BufferGeometryUtils.js` | `7bda2a8ba836b2bcf67cb938d4b9e1bb5d1b1bc616817103ed858c0b58296ce7` |
 | `three-r187/examples/jsm/utils/SkeletonUtils.js` | `b1632a703206c3d830de9fcbe515696770d04b71a15ee6b50afa6d2c3298c86f` |
 | `three-r187/examples/jsm/utils/WorkerPool.js` | `5ac7095fd566bc9ae48376055fd66edf27cb9ebbf9e1269dc206bfd4933ae9eb` |

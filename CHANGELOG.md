@@ -2,6 +2,17 @@
 
 Format: newest first. Version rules are in the README.
 
+## v6.18 - 2026-12-07
+
+![WebGPU: a transparent PNG of the torus knot with the Dramatic preset's effects, key-light shadow and contact shadow](docs/screenshots/v6.18-webgpu-effects.png)
+
+**The Lighting effects come to WebGPU.**
+
+### Added
+- [#138](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/138) Step 2 of the move to WebGPU: on the WebGPU (beta) engine, every Lighting effect now works: ambient occlusion, bloom, depth of field, vignette, contrast, saturation, warmth, sharpening, film grain and chromatic aberration, plus the **contact shadow** under the model. They're built from three.js's own WebGPU effects, and the look (colour grading, grain and so on) is the same code as on WebGL, rewritten for WebGPU.
+- Shots, batch export, turntable video and transparent PNGs include them on WebGPU too.
+- Only ray-traced stills and UDIM textures still need WebGL; ray tracing is the next step.
+
 ## v6.17 - 2026-12-07
 
 ![WebGPU: vertex size 1 and 12 on the torus knot, now the same as on WebGL](docs/screenshots/v6.17-vertex-size.png)
