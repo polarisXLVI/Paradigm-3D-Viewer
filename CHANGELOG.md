@@ -2,6 +2,31 @@
 
 Format: newest first. Version rules are in the README.
 
+## v7.00 - 2026-12-07
+
+**Meet the Inspector.** Paradigm's third workspace, and the start of v7 ([#8](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/8)).
+
+### Added
+- **The Inspector.** A new **Inspect** button sits next to View and Lighting (or press **I**). It checks every object in the model, exactly, from its own triangles:
+  - **Open edges:** holes and open borders.
+  - **Non-manifold edges:** three or more faces sharing one edge.
+  - **Flipped faces:** faces turned the wrong way from their neighbours.
+  - **Degenerate triangles:** triangles with no area.
+  - **Duplicate vertices:** identical in position, normal and UV.
+  - **Small loose pieces:** stray bits under 2% of their object.
+  - **Objects without UVs.**
+- **A clear verdict.** "No problems found", or how many checks found something, and whether the model is **watertight**: closed and consistent, ready for 3D printing.
+- **See it on the model.** Tick a check and everything it found lights up in that check's colour, through the surface: orange lines for holes, red for flipped faces, coloured dots for the rest. Highlights show only while you're in the Inspector.
+- **Objects.** Every object's share of the model's triangles, with its problems listed underneath, so the heavy or broken parts stand out.
+- **Fast and in the background.** The checks run in their own background worker, so the view stays smooth. The Dense tree (5M triangles, 79 objects) takes about 20 s on the build machine; most models take a moment. Vertices in exactly the same place count as joined, so split normals and UV seams aren't reported as holes.
+
+### Fixed
+- [#153](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/153) **Triangles in the performance stats** now counts what's drawn for the view, so it matches the model's face count when nothing is simplified (2,667,252 on the Fallen curved tree, where it showed 12,276,632 on WebGPU). The extra passes that draw the model again (the key light's shadow, the contact shadow, effects) are shown separately as **All passes**.
+
+![The Inspector on a deliberately broken box](docs/screenshots/v7.00-inspector.png)
+
+![The Inspector on a phone, portrait and landscape](docs/screenshots/v7.00-inspector-phone.png)
+
 ## v6.25 - 2026-12-07
 
 **Sharp leaves up close.** The last part of detail levels ([#57](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/57)).
