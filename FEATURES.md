@@ -1,4 +1,17 @@
-# Features (v6.11)
+# Features (v6.15)
+
+## New in v6.15
+- The Studio workspace is now called Lighting (shortcut L). "Studio" is saved for the model-editing workspace on the roadmap.
+
+## New in v6.14
+- Save to: Downloads, ask where each time, a folder you choose (remembered), or the share sheet on phones (Save to Files). Open shows the file you just exported.
+
+## New in v6.13
+- The export window previews quickly at a small size and renders the full size when you save, so big exports with effects no longer close the app on iPhone.
+- Ray tracing restarts at the new shape when you rotate a phone.
+
+## New in v6.12
+- Ray-traced stills work with the built-in studio room, not only the HDR environments.
 
 ## New in v6.11
 - Ray-traced stills in the Studio: 64, 256 or 1,024 samples, with the Studio's lights, environment, background and ground; saved as PNG at screen size, cropped to the Present frame.

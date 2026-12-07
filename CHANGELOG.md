@@ -2,6 +2,47 @@
 
 Format: newest first. Version rules are in the README.
 
+## v6.15 - 2026-12-07
+
+![The Lighting workspace, with the Studio softbox preset on the Mosasaurus](docs/screenshots/v6.15-lighting.png)
+
+**Studio is now Lighting.**
+
+### Changed
+- [#135](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/135) The workspace for lights, environments, effects and presentation is now called **Lighting**. Press **L** to open it (S still works). Your settings, presets and saved setups carry over unchanged. The name **Studio** is saved for the model-editing workspace on the roadmap.
+
+## v6.14 - 2026-12-07
+
+![On a phone: Save to, set to Share or Save to Files](docs/screenshots/v6.14-save-to.png)
+
+**Your exports, where you want them.**
+
+### Added
+- [#134](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/134) **Save to**, in the export window, for images, turntable videos, batch views and ray-traced stills. The choices depend on what your browser can do:
+  - **Downloads**, everywhere.
+  - **Ask where each time**: a save dialog for every export (Chrome and Edge on computers).
+  - **A folder you choose**: pick it once and every export goes straight there, remembered next time. A file never overwrites another: the next one becomes "name (2)" (Chrome and Edge on computers).
+  - **Share or Save to Files**: the share sheet, where Save to Files lets you pick any folder, or send it to Photos or an app (iPhone, iPad, Android).
+- **Open**: after saving, open the file you just exported. Browsers don't let a web page open a folder in Finder, Explorer or Files, so this opens the file itself.
+
+## v6.13 - 2026-12-07
+
+![Rotating a phone while ray tracing: the picture restarts at the new shape](docs/screenshots/v6.13-rotate-raytrace.png)
+
+**Steadier on phones.**
+
+### Fixed
+- [#133](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/133) **Turntable video and Shot no longer close the app on iPhone.** Opening the export window used to render the full 4K export just to show its preview, and with effects on that needs more graphics memory than an iPhone allows. Now the preview is rendered at most 1280 px across and the full size only when you save. The effect buffers use less memory for large pictures and on phones, and on phones an export with effects stays within 3.7 megapixels (8.9 without), with a note saying so when the size is reduced.
+- [#132](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/132) **Rotating a phone while ray tracing no longer squeezes the picture.** The ray tracer now waits for the view's new shape and starts again from it.
+- Opening the export window while ray tracing ends the ray tracing first.
+
+## v6.12 - 2026-12-04
+
+![Standard preset: the normal view (left) and a ray-traced still lit by the built-in studio room (right)](docs/screenshots/v6.12-room-raytraced.png)
+
+### Fixed
+- [#131](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/131) **Ray-traced stills now work with the built-in studio room.** In v6.11, Render a ray-traced still failed with "Can not resolve #include <cube_uv_reflection_fragment>" whenever no HDR environment was chosen (Standard, Dramatic, and View). The path tracer's own cube-map converter uses a piece of shader code that three.js r187 removed; Paradigm now converts the room into a flat HDR image itself, so that converter is never used.
+
 ## v6.11 - 2026-12-04
 
 ![A ray-traced still of the torus knot (right) next to the normal view (left)](docs/screenshots/v6.11-raytraced.png)

@@ -2,7 +2,7 @@
 
 Where Paradigm is going, in the order it's planned. Every line links to a GitHub issue with the full checklist. Versions follow the project's rules: a fix or feature adds 0.01, and a design update or a new workspace starts a new major version (v7.00, v8.00, ...). The order can change; the issues are kept up to date.
 
-Last updated: 4 December 2026 (v6.11).
+Last updated: 7 December 2026 (v6.15).
 
 ## What Paradigm is
 
@@ -11,10 +11,10 @@ A private, local-first 3D viewer that runs in the browser and installs as an app
 | Workspace | Main purpose | Status |
 |---|---|---|
 | **View** | Inspect, navigate and understand 3D models | Done |
-| **Studio** | Renders, turntables, screenshots and presentation | Done in v6.00 to v6.11 ([#116](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/116)); live global illumination later |
+| **Lighting** (called Studio until v6.15) | Lights, renders, turntables, screenshots and presentation | Done in v6.00 to v6.11 ([#116](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/116)); live global illumination later |
 | **Inspector** | Geometry, UV, texture and material checks | Planned ([#8](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/8), [#9](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/9)) |
 | **Library** | Organise, compare and manage assets | Planned ([#119](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/119)) |
-| **Editor** | Arrange, repair, optimise and export | Planned ([#101](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/101)) |
+| **Studio** (planned as the Editor until v6.15) | Arrange, repair, optimise and export | Planned ([#101](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/101)) |
 
 The workspaces themselves are tracked in [#18](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/18).
 
@@ -33,7 +33,7 @@ The workspaces themselves are tracked in [#18](https://github.com/polarisXLVI/Pa
 5. **Asset management** ([#119](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/119)): recently opened, collections, tags, favourites, search, filters, sorting, renaming, notes, duplicate detection, bulk delete, storage usage, and backups.
 6. **`.paradigm` project files** ([#120](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/120)): a ZIP with a manifest, the models and every setting (scene, cameras, lighting, measurements, export choices), so you can close Paradigm and carry on later, or move a project to another computer.
 
-## Then: v8, the Editor
+## Then: v8, the Studio (model editing)
 
 7. **Scene and objects** ([#101](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/101)): outliner, several models at once, selection, hide and isolate, transform gizmos, duplicate, group, rename, lock, reset, ground placement, alignment, snapping, and world and local space.
 8. **Editing and optimisation** ([#121](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/121)): decimation, simplification, normal repair, merge vertices, pivots, apply transforms, collision bounds, LODs, texture resizing and compression, mesh compression, with a side-by-side before-and-after comparison.
@@ -42,7 +42,7 @@ The workspaces themselves are tracked in [#18](https://github.com/polarisXLVI/Pa
 ## Later
 
 10. **File formats** ([#122](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/122)): 3MF, USD/USDZ, VRM, COLLADA, STEP/IGES and VDB, and folder import that finds every texture and dependency automatically.
-11. **Studio, advanced** ([#116](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/116)): live global illumination, and moving ray tracing to WebGPU, once Paradigm can use three.js's WebGPU renderer.
+11. **Lighting, advanced** ([#116](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/116)): live global illumination, and moving ray tracing to WebGPU, once Paradigm can use three.js's WebGPU renderer.
 12. **Your models on all your devices** ([#100](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/100)): optional and off by default, encrypted on your device before it leaves.
 13. **Rigging and animation** ([#99](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/99)): auto rigging, bones and an animation engine (to be scoped).
 
@@ -53,7 +53,11 @@ The workspaces themselves are tracked in [#18](https://github.com/polarisXLVI/Pa
 
 ## Done recently
 
-- v6.07 to v6.11: the Studio is complete: shadows, post-processing, six HDR environments, saved setups and ray-traced stills ([#116](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/116))
+- v6.15: the Studio workspace is renamed Lighting; Studio becomes the model-editing workspace ([#135](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/135))
+- v6.14: choose where exports are saved, and open them afterwards ([#134](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/134))
+- v6.13: no more crashes from Turntable video and Shot on iPhone; ray tracing survives rotating the phone ([#133](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/133), [#132](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/132))
+- v6.12: ray-traced stills work with the built-in studio room ([#131](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/131))
+- v6.07 to v6.11: the Lighting workspace (then called Studio) is complete: shadows, post-processing, six HDR environments, saved setups and ray-traced stills ([#116](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/116))
 - v6.06: the Library never mixes up models that share a name and size, and says when it can't save ([#117](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/117), [#118](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/118))
 - v6.05: model names fit the phone top bar; transparent PNG export checked ([#127](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/127))
 - v6.04: vertices and edges on animated models ([#114](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/114))
