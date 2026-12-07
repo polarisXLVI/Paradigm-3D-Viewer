@@ -2,6 +2,17 @@
 
 Format: newest first. Version rules are in the README.
 
+## v6.20 - 2026-12-07
+
+**Smoother with effects on WebGPU.**
+
+### Fixed
+- [#143](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/143) **Fewer slowdowns with effects on WebGPU.** When the graphics card needs more than about 28 ms for a frame, Paradigm now draws the scene for the effects at 80%, then 60% of the screen's resolution, and steps back up as soon as there's room again (dynamic resolution). Exports are always drawn at full resolution. In the test machine's software renderer, ambient occlusion, bloom and the contact shadow went from 156 ms of graphics work per frame to 70 ms.
+- The contact shadow is redrawn at most about 30 times a second while a model animates (it was every frame), and ambient occlusion on WebGPU reads lighter, 8-bit normals.
+
+### Added
+- **GPU time on WebGPU** in the performance stats (it said "not available"), measured by the graphics card itself, plus the current effects resolution when it's below 100%.
+
 ## v6.19 - 2026-12-07
 
 ![WebGPU: the torus knot without (left) and with live global illumination (middle), and with reflections too (right)](docs/screenshots/v6.19-live-gi.png)

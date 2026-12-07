@@ -1,4 +1,7 @@
-# Features (v6.19)
+# Features (v6.20)
+
+## New in v6.20
+- Dynamic resolution for the WebGPU effects, and GPU time on WebGPU in the performance stats.
 
 ## New in v6.19
 - Live global illumination and reflections in Lighting (WebGPU, off by default).
