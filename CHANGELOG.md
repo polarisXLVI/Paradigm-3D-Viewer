@@ -2,6 +2,31 @@
 
 Format: newest first. Version rules are in the README.
 
+## v6.23 - 2026-12-07
+
+**WebGPU is now the default.** The final step of the WebGPU plan ([#138](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/138)).
+
+### Changed
+- **Paradigm starts on WebGPU wherever your browser has it**: Chrome and Edge on computers and Android, and Safari on iPhone, iPad and Mac with WebGPU. That turns on everything built for it in v6.16 to v6.21: the faster renderer, live global illumination and reflections, and ray-traced stills on compute shaders. Where WebGPU isn't available or can't start, Paradigm quietly uses WebGL as before.
+- **Your choice is kept.** If you picked an engine in Settings › Graphics engine, Paradigm keeps using it. WebGPU is no longer marked beta.
+
+### Added
+- **UDIM tiles on WebGPU.** Texture sets with UDIM tiles (name.1001.png, name.1002.png…) now land on the right tiles on WebGPU too, so UDIM no longer needs WebGL.
+
+![Settings with WebGPU as the graphics engine](docs/screenshots/v6.23-webgpu-default.png)
+
+## v6.22 - 2026-12-07
+
+**Bigger renders, tidier text.**
+
+### Added
+- [#147](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/147) **More samples for ray-traced stills: 2,048, 4,096, or any number up to 65,536 with Custom.** More samples means less grain, so very bright or glossy scenes can be rendered completely clean. Paradigm remembers your choice on this device.
+
+### Fixed
+- [#146](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/146) **Text sizes on iPhone in landscape.** Safari was enlarging long notes and some headings in the panels, so they came out much bigger than the controls next to them. Every text now keeps the size it was designed at.
+
+![Custom samples for a ray-traced still](docs/screenshots/v6.22-samples.png)
+
 ## v6.21 - 2026-12-07
 
 **Ray-traced stills on WebGPU.** Step 4 of the WebGPU plan ([#138](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/138)).

@@ -1,4 +1,10 @@
-# Features (v6.21)
+# Features (v6.23)
+
+## New in v6.23
+- WebGPU is the default engine wherever the browser has it; UDIM tiles work on WebGPU.
+
+## New in v6.22
+- Ray-traced stills with 2,048, 4,096 or a custom number of samples (up to 65,536).
 
 ## New in v6.21
 - Ray-traced stills on the WebGPU engine, with three-gpu-pathtracer's WebGPU path tracer.
@@ -16,7 +22,7 @@
 - Vertex size and colour work on WebGPU, and the dots follow animated models there.
 
 ## New in v6.16
-- Graphics engine in Settings: WebGL (default) or WebGPU (beta). View, Lighting, the effects, the contact shadow and ray-traced stills (v6.21) work on both; UDIM textures still need WebGL, and live global illumination and reflections need WebGPU.
+- Graphics engine in Settings: WebGPU (the default where the browser has it, from v6.23) or WebGL. Everything works on both, except live global illumination and reflections, which need WebGPU.
 
 ## New in v6.15
 - The Studio workspace is now called Lighting (shortcut L). "Studio" is saved for the model-editing workspace on the roadmap.
