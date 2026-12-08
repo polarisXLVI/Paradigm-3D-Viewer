@@ -13,6 +13,9 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#161](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/161) | Viewport sometimes freezes | being investigated | | Open |
+| [#160](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/160) | Phones: header and view bar overcrowded; tab labels cut off | v6.00 to v7.10 | v7.11 | Fixed |
+| [#159](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/159) | Inspector: long tooltips cut off at the panel's edge | v6.00 to v7.10 | v7.11 | Fixed |
 | [#157](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/157) | After saving an export, the header Open button reads "Open GLB" and the saved file's Open button does nothing | v6.14 to v7.08 | v7.09 | Fixed |
 | [#156](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/156) | Persp button not highlighted after switching back from Ortho | v1.02 to v7.07 | v7.08 | Fixed |
 | [#153](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/153) | Performance stats: Triangles several times the face count on WebGPU | v6.16 to v6.25 | v7.00 | Fixed |
@@ -61,6 +64,31 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 - **Cause:** a v5.03 rule (#69) pinned the stats 30 px from the left on that side to clear the rounded corner. v5.05 added a right-hand position but the older, later rule still set the left one, so the bar spanned both. The slides started after the blur had cleared, so the layout seemed to move by itself.
 - **Fix:** the old rule now applies only to the vertex settings card. With Settings open, the stats drop below the pills. The slide-in animations are removed; only the blur remains.
 - **Verified:** in Chrome with simulated iPhone safe areas, both landscape sides, with Settings open and closed: the stats sit right of the pills and never overlap them.
+
+---
+
+## #161: Viewport sometimes freezes
+
+- **What happened:** reported on desktop and phone: the viewport tends to freeze.
+- **Status:** open. Waiting on when it happens, whether it recovers, and which graphics engine is in use.
+
+---
+
+## #160: Phones: header and view bar overcrowded; tab labels cut off
+
+- **What happened:** on phones the header carried two workspace buttons plus Open, Export and Settings, squeezing the model name (one letter on an iPhone SE). In landscape the side rail ran off the screen and the view bar scrolled. Tab labels were cut off ("Texture …", "Environm…").
+- **Cause:** the phone layouts kept every desktop control and its full label.
+- **Fix (v7.11):** one workspace button with a menu, Library in the Open menu, one Persp/Ortho toggle, short view names, a "Textures" tab label and smaller tab labels on small screens.
+- **Verified:** iPhone 13 (portrait and landscape) and iPhone SE: the header shows the name in full, the view bar fits without scrolling on the iPhone 13, and no tab label is cut off.
+
+---
+
+## #159: Inspector: long tooltips cut off at the panel's edge
+
+- **What happened:** hovering a check such as Objects without UVs showed its explanation on one line that ran past the panel's left edge.
+- **Cause:** every tooltip used `white-space:nowrap`, and the panel clips what's outside it.
+- **Fix (v7.11):** tooltips inside the panel wrap, as wide as their row.
+- **Verified:** the Objects without UVs explanation shows in full on two lines.
 
 ---
 
