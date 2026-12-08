@@ -2,7 +2,7 @@
 
 Where Paradigm is going, in the order it's planned. Every line links to a GitHub issue with the full checklist. Versions follow the project's rules: a fix or feature adds 0.01, and a design update or a new workspace starts a new major version (v7.00, v8.00, ...). The order can change; the issues are kept up to date.
 
-Last updated: 8 December 2026 (v7.01).
+Last updated: 8 December 2026 (v7.02).
 
 ## What Paradigm is
 
@@ -26,7 +26,7 @@ The workspaces themselves are tracked in [#18](https://github.com/polarisXLVI/Pa
 ## Now: v7, the Inspector
 
 3. **Model inspection** ([#8](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/8)): v7.00 checks open edges, non-manifold edges, flipped faces, degenerate triangles, duplicate vertices, small loose pieces and missing UVs, with a watertight verdict and highlights. v7.01 adds the mesh density heat map. Still to come: overlapping geometry, missing tangents, and quads that could be merged.
-4. **UV, texture and material inspection** ([#9](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/9)): UV viewer, checkerboard, stretching and overlaps, UV channels and UDIM tiles; a texture inspector (resolution, format, colour space, bit depth, channel, size, transparency); a material inspector for every PBR property.
+4. **UV, texture and material inspection** ([#9](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/9)): UV viewer, checkerboard, stretching and overlaps, UV channels and UDIM tiles; a texture inspector (resolution, format, colour space, bit depth, channel, size, transparency); a material inspector for every PBR property. UV inspection is in v7.02.
 5. AI explanations and suggestions come after the exact checks, built on top of them.
 
 ## Then: the Library and projects
@@ -55,6 +55,7 @@ The workspaces themselves are tracked in [#18](https://github.com/polarisXLVI/Pa
 
 ## Done recently
 
+- v7.02: UV inspection ([#9](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/9))
 - v7.01: mesh density heat map ([#8](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/8))
 - v7.00: the Inspector workspace ([#8](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/8)); performance stats count the view's triangles ([#153](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/153))
 - v6.25: overlapping meshes regrouped by place, for sharp close-ups ([#57](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/57))

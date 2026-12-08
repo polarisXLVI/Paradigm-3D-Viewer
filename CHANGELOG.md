@@ -2,6 +2,21 @@
 
 Format: newest first. Version rules are in the README.
 
+## v7.02 - 2026-12-08
+
+**UV inspection.** The Inspector learns textures' first language ([#9](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/9)).
+
+### Added
+- **A UVs tab in the Inspector.**
+  - **The UV map** of any object, drawn flat and tile by tile (1001 is the first UDIM tile), with stretched triangles filled red and overlapping ones blue.
+  - **A checkerboard preview** that wraps the whole model in a labelled, coloured grid through the UV channel you choose, so squashed, stretched or unevenly sized squares show exactly where a texture will look wrong.
+  - **Stretched UVs:** triangles whose texture is squashed or stretched compared with what's usual for their object (more than 2.5 times more lopsided, or 4 times larger or smaller), or collapsed to nothing. An object mapped evenly but not square, like a tube with a repeating texture, isn't flagged.
+  - **Overlapping UVs:** triangles that share the same part of the texture with others. Often on purpose for mirrored or repeated parts, but a problem for baked lighting and texture painting. Triangles whose UVs span more than a tile (repeating textures) are left out.
+  - **UV channels, UDIM tiles in use, and which texture reads which channel** (Base colour → UV0, Normal → UV0…).
+- Both checks can be highlighted on the model, like the other checks, and count towards the Inspector's summary.
+
+![UV inspection on the Fallen curved tree](docs/screenshots/v7.02-uvs.png)
+
 ## v7.01 - 2026-12-08
 
 **See where the triangles are.** The density heat map ([#8](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/8)).

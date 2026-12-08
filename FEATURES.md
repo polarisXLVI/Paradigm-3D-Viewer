@@ -1,4 +1,7 @@
-# Features (v7.01)
+# Features (v7.02)
+
+## New in v7.02
+- UV inspection: UV map viewer, checkerboard preview, stretched and overlapping UVs, UV channels, UDIM tiles and which texture uses which channel.
 
 ## New in v7.01
 - Density heat map in the Inspector, with the densest objects compared with the model's average.
