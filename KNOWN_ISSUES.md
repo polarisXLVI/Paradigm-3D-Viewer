@@ -1,6 +1,6 @@
 # Known issues and limitations
 
-Status as of v7.00. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
+Status as of v7.01. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
 
 ## Not yet verified
 - The v4.00 layouts were tested in Chrome with emulated phone, foldable and tablet screens, not yet on real devices. The maintainer has checked Android and iPhone (Safari and Chrome) with v4.01. Foldables and iPad are still to be tried on real devices.
@@ -21,6 +21,7 @@ Status as of v7.00. Limitations are listed here. Bugs and their fixes are logged
 - Live global illumination and reflections (v6.19) need WebGPU, and only use what's on screen: light from something behind the model or off the edge of the view doesn't reach it. They settle over a moment after you move, so fast turns can show a little smearing, and they're the most demanding effects in Paradigm.
 - Background reading (v6.03): OBJ, STL and PLY are read in a background worker. FBX and glTF are still read on the page, and sending a model to the graphics card still pauses the view briefly.
 - Detail levels in the Library (v6.24) are only kept for models in the Library, not for samples. They're saved a few seconds after a dense model opens, once they're built, so closing the page straight away skips saving them; the next open builds them again. If the browser refuses to store them (storage full), Paradigm builds them each time, as before.
+- Density heat map (v7.01): it always draws objects at full detail (detail levels don't apply while it's on), so very large models can be slower to turn while it's showing. Density is measured per vertex, from the triangles around it, so it blends smoothly across an object rather than showing each triangle on its own. Animated models are coloured at rest.
 - Inspector (v7.00): objects over 6 million triangles skip the edge checks (open, non-manifold and flipped), which would need too much memory; the other checks still run. Highlights show at most 200,000 places per check and object. On animated models, highlights sit where the model is at rest. Models made of separate cards, like tree leaves, are correctly reported as not watertight, with many open edges. The model name in the top bar has less room on narrow desktop windows now that there are three workspace buttons.
 - Regrouped parts (v6.25): overlapping meshes that share a material are rebuilt into compact parts named after the first one ("Leaves 1 · part 3"), so the original mesh names and the number of meshes aren't kept for those meshes. Regrouping a very large model adds a few seconds to opening it (about 9 seconds including growing the 20M-triangle Extreme tree on the build machine).
 - Library entries saved by v6.05 or earlier keep their old name-and-size key until the model is opened again (v6.06).

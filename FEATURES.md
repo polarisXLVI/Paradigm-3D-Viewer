@@ -1,4 +1,7 @@
-# Features (v7.00)
+# Features (v7.01)
+
+## New in v7.01
+- Density heat map in the Inspector, with the densest objects compared with the model's average.
 
 ## New in v7.00
 - The Inspector workspace (Inspect, or I): open edges, non-manifold edges, flipped faces, degenerate triangles, duplicate vertices, small loose pieces and objects without UVs, with a watertight verdict, highlights on the model and a list of objects by triangle count.

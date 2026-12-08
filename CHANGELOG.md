@@ -2,6 +2,17 @@
 
 Format: newest first. Version rules are in the README.
 
+## v7.01 - 2026-12-08
+
+**See where the triangles are.** The density heat map ([#8](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/8)).
+
+### Added
+- **Density heat map** in the Inspector's new **Density** tab. Turn it on and the model is coloured by how small its triangles are: blue where they're large, through green and yellow, to red where they're packed tightly. The scale is set by the model's own range (from the 2nd to the 98th percentile), so one stray triangle doesn't wash everything out, and the panel tells you how much smaller the red end is than the blue end. Over-detailed parts, detail that will never show, and areas that need simplifying stand out at a glance.
+- **Densest objects.** The five objects with the most triangles for their surface area, compared with the model's average (on the Fallen curved tree, one object is 10× the average).
+- The heat map uses each object's own vertices and triangles at full detail, takes about a second on the 2.7-million-triangle Fallen curved tree, and turns off when you leave the Inspector.
+
+![The density heat map on the Fallen curved tree](docs/screenshots/v7.01-density.png)
+
 ## v7.00 - 2026-12-07
 
 **Meet the Inspector.** Paradigm's third workspace, and the start of v7 ([#8](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/8)).
