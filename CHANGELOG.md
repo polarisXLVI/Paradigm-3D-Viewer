@@ -2,6 +2,27 @@
 
 Format: newest first. Version rules are in the README.
 
+## v7.07 - 2026-12-08
+
+**Open more, drop whole folders.** More formats and folder import ([#122](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/122)).
+
+### Added
+- **Three new formats**, read by three.js's own r187 loaders and fetched only the first time you open one:
+  - **3MF**, the 3D-printing format, with its colours and textures. It's stood upright, since 3MF files lie on the print bed (Z up).
+  - **DAE (COLLADA)**, with its skeletons, animations and textures. Z-up files are turned upright.
+  - **USDZ, USDA and USDC** (Universal Scene Description), including the textures packed inside a USDZ.
+- **Open a folder…** in the Open menu picks a whole folder, and dropping a folder works as before. Paradigm finds the model in it and the textures, MTL and BIN files it needs.
+  - If the folder has several models, the main one is chosen: the most capable format (GLB first), and of those the biggest file, so a low-detail or collision copy isn't picked. Paradigm tells you it opened that one.
+  - Textures are now also found when the name matches but the type doesn't, for example a model asking for `body.tga` when the folder has `body.png`.
+- Tested on three.js's sample models: the 3MF truck (205,310 triangles, 24 textures), the animated COLLADA Stormtrooper dropped as a folder (texture found, animation playing), the COLLADA elf folder (4 textures found) and a USDZ (its packed texture read).
+
+### Fixed
+- Skinned models from the new loaders are measured in their posed shape, so the view frames them properly instead of zooming in on their feet.
+
+![A 3MF truck](docs/screenshots/v7.07-formats.png)
+
+![The COLLADA Stormtrooper, opened as a folder](docs/screenshots/v7.07-collada-folder.png)
+
 ## v7.06 - 2026-12-08
 
 **Take your models anywhere.** Model export ([#123](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/123)).

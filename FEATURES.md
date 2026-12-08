@@ -1,4 +1,8 @@
-# Features (v7.06)
+# Features (v7.07)
+
+## New in v7.07
+- Opens 3MF, DAE (COLLADA), USDZ, USDA and USDC.
+- Open a folder: the main model and the files it needs are found for you.
 
 ## New in v7.06
 - Model export: GLB, glTF, OBJ, STL, 3MF, PLY and USDZ, in the model's own units, at full detail.

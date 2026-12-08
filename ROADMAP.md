@@ -2,7 +2,7 @@
 
 Where Paradigm is going, in the order it's planned. Every line links to a GitHub issue with the full checklist. Versions follow the project's rules: a fix or feature adds 0.01, and a design update or a new workspace starts a new major version (v7.00, v8.00, ...). The order can change; the issues are kept up to date.
 
-Last updated: 8 December 2026 (v7.06).
+Last updated: 8 December 2026 (v7.07).
 
 ## What Paradigm is
 
@@ -42,7 +42,7 @@ The workspaces themselves are tracked in [#18](https://github.com/polarisXLVI/Pa
 
 ## Later
 
-11. **File formats** ([#122](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/122)): 3MF, USD/USDZ, VRM, COLLADA, STEP/IGES and VDB, and folder import that finds every texture and dependency automatically.
+11. **File formats** ([#122](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/122)): 3MF, USD/USDZ, VRM, COLLADA, STEP/IGES and VDB, and folder import that finds every texture and dependency automatically. 3MF, USD/USDZ, COLLADA and folder import done in v7.07; VRM, STEP/IGES and VDB still to come.
 12. **Lighting, advanced** ([#116](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/116)): beyond screen-space light (which comes with WebGPU, #138): light probes and baked lighting for whole scenes.
 13. **Your models on all your devices** ([#100](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/100)): optional and off by default, encrypted on your device before it leaves.
 14. **Rigging and animation** ([#99](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/99)): auto rigging, bones and an animation engine (to be scoped).
@@ -55,6 +55,7 @@ The workspaces themselves are tracked in [#18](https://github.com/polarisXLVI/Pa
 
 ## Done recently
 
+- v7.07: more formats and folder import ([#122](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/122))
 - v7.06: model export ([#123](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/123))
 - v7.05: Library asset management ([#119](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/119))
 - v7.04: the last model checks ([#8](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/8))

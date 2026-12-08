@@ -61,6 +61,14 @@ three-mesh-bvh's repository keeps 6 files as templates (`*.template.js`) and mak
 
 Version 0.0.28 of three-gpu-pathtracer is the first made for three.js r187. Its WebGL path tracer is marked as deprecated in favour of a WebGPU one, which needs three.js's WebGPU renderer. From v6.21 Paradigm uses that one on the WebGPU engine (below) and keeps 0.0.28 for WebGL.
 
+### Model export (from v7.06)
+
+`three-r187/examples/jsm/exporters/` holds three.js's GLTFExporter, OBJExporter, STLExporter, PLYExporter and USDZExporter from the r187 release, unchanged, used by Export › 3D model.
+
+### More formats (from v7.07)
+
+`three-r187/examples/jsm/loaders/` adds three.js's 3MFLoader, ColladaLoader (with `collada/ColladaParser.js` and `collada/ColladaComposer.js`) and USDLoader (with `usd/USDAParser.js`, `usd/USDCParser.js` and `usd/USDComposer.js`) from the r187 release, unchanged. They are fetched only when a 3MF, DAE or USD file is opened. The deprecated USDZLoader wrapper is not included; USDLoader reads USDZ, USDA and USDC.
+
 ### On WebGPU (from v6.21)
 
 `three-gpu-pathtracer-0.0.30/` holds the 81 files that `webgpu/WebGPUPathTracer.js` imports (not the denoiser or upscaler, which need two more libraries Paradigm doesn't use), and `three-mesh-bvh-0.10.0/` the 73 files of three-mesh-bvh's `src/index.js` and `src/webgpu/index.js` that it uses, unchanged from the tags above. The WebGPU path tracer needs three-mesh-bvh 0.10, so the import map gives it its own: a `scopes` entry maps `three-mesh-bvh` and `three-mesh-bvh/webgpu` to 0.10.0 for modules inside these two folders only, and everything else keeps 0.9.18. Every module is pinned in the import map, and `tools/verify.py` checks scoped entries like the top-level ones.
@@ -459,6 +467,8 @@ The three files add up to 80 KB. They load from this folder, never from a font s
 | `three-r187/examples/jsm/libs/ktx-parse.module.js` | `f40c491f6c44dde511268121f778a0050e73b1a15fd844c1ae2c78c73213eafc` |
 | `three-r187/examples/jsm/libs/meshopt_decoder.module.js` | `d428e73a000057c6c94bfcedc3412d0c2dc14ca8800e88553aab05113ad2bf19` |
 | `three-r187/examples/jsm/libs/zstddec.module.js` | `5cbf818e842628a4464e748594a6deae18ceddda3c2f541e7b3a0ff5fc7611e2` |
+| `three-r187/examples/jsm/loaders/3MFLoader.js` | `154d7cb43f9fd3f936350209c99e591f4dbe2f61f014862043f9e151b047e1c6` |
+| `three-r187/examples/jsm/loaders/ColladaLoader.js` | `539406f55a8b7aaafecb00672d0a76f9f393b81c1eacb6131b8ee9431f0d14ac` |
 | `three-r187/examples/jsm/loaders/DRACOLoader.js` | `344684542690b7381d86970bbc428a87c89293730f9e9ec8be592b9e5b3263a9` |
 | `three-r187/examples/jsm/loaders/FBXLoader.js` | `04daa9a7054f17838b78a114e7d400c05d08d72afa7b62f2fc1d508909a6df3c` |
 | `three-r187/examples/jsm/loaders/GLTFLoader.js` | `532ac726e120039acbcd6cf54328c57acbf7b438176afaa6951257126d11bff1` |
@@ -469,6 +479,12 @@ The three files add up to 80 KB. They load from this folder, never from a font s
 | `three-r187/examples/jsm/loaders/PLYLoader.js` | `751ff866f793ba1fc9181425748d88b7f9234c6e9983386fdaf2e664221340f2` |
 | `three-r187/examples/jsm/loaders/STLLoader.js` | `a07441b8cd812faf8049741fe5e95373b19547e4038694753dfec26fe230a7eb` |
 | `three-r187/examples/jsm/loaders/TGALoader.js` | `034c95f0a27380ec2ce14aa0a5eb2a937444fd90ccc95f6be58c4cf3c283a2b4` |
+| `three-r187/examples/jsm/loaders/USDLoader.js` | `f19f955bd67c9d672f1e9f4f8fd8247f4d2530bc238a5c9362572771f80ae170` |
+| `three-r187/examples/jsm/loaders/collada/ColladaComposer.js` | `eb262d262790a59d3e3b3c50abc56d565f6d97a34a3979151321da73ab9846a1` |
+| `three-r187/examples/jsm/loaders/collada/ColladaParser.js` | `d9532ab17f1d9e2919deba8029d759d5dcaed2f21195ded9e29491f719b1a0c6` |
+| `three-r187/examples/jsm/loaders/usd/USDAParser.js` | `3e5e8064b51b6ba46572dff547c167174bb18fcfa4530e3183239ec4f0a544ef` |
+| `three-r187/examples/jsm/loaders/usd/USDCParser.js` | `636747f63b4e118d67f0b6336cb0986cee616e87951e368b1c14948018d5df8e` |
+| `three-r187/examples/jsm/loaders/usd/USDComposer.js` | `0c8a742cd6f9d4152f7a0bdd1643d1b8f55e1a9feeb72c9c9ecd69222ff8865c` |
 | `three-r187/examples/jsm/math/ColorSpaces.js` | `cc35c01c793cd17ccded7bc8142abffd3ce0d60dd6de8d5d216983bd05aee262` |
 | `three-r187/examples/jsm/math/SimplexNoise.js` | `4b1455617135e6b477de76244de07547d95570643379b72f4758e50161b06072` |
 | `three-r187/examples/jsm/postprocessing/BokehPass.js` | `3e1b0b0077a190fcea7f728c3929d1b33fb182bbac15549635e113193d868f45` |
