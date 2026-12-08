@@ -2,6 +2,28 @@
 
 Format: newest first. Version rules are in the README.
 
+## v7.05 - 2026-12-08
+
+**A Library that keeps up with you.** Proper asset management ([#119](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/119)).
+
+### Added
+- **Search** saved models by name, tags, notes or collection, **filter** by format or collection (Favourites included), and **sort** by recently opened, name, file size or triangle count. The sort is remembered.
+- **Details for every model** (the … button on its card):
+  - rename it (the file name is kept)
+  - put it in a collection
+  - add tags and notes
+  - mark it as a favourite (or tap the star on the card)
+  - see its file, format, size (and any files kept alongside), triangles, when it was saved and last opened
+  - delete it
+- **More thumbnails:** add the current view as a thumbnail (up to six) and pick which one the card shows.
+- **Duplicates** are marked: the same model saved more than once with different files alongside it gets a Duplicate badge and a note in its details.
+- **Select** several models and delete them together.
+- **Storage use:** how much this browser lets Paradigm store and how much is used.
+- **Back up and Restore:** download the whole Library (models, files kept alongside, thumbnails, names, tags, notes, collections and favourites) as one .zip, and add it back on this or another device; models already there are skipped.
+- The cards are drawn from small records kept with the details, so searching and filtering never read the models themselves, however big the Library gets.
+
+![A model's details in the Library](docs/screenshots/v7.05-library.png)
+
 ## v7.04 - 2026-12-08
 
 **The full model check-up.** The last model checks from [#8](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/8).

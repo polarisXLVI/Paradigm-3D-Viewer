@@ -1,6 +1,6 @@
 # Known issues and limitations
 
-Status as of v7.04. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
+Status as of v7.05. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
 
 ## Not yet verified
 - The v4.00 layouts were tested in Chrome with emulated phone, foldable and tablet screens, not yet on real devices. The maintainer has checked Android and iPhone (Safari and Chrome) with v4.01. Foldables and iPad are still to be tried on real devices.
@@ -21,6 +21,7 @@ Status as of v7.04. Limitations are listed here. Bugs and their fixes are logged
 - Live global illumination and reflections (v6.19) need WebGPU, and only use what's on screen: light from something behind the model or off the edge of the view doesn't reach it. They settle over a moment after you move, so fast turns can show a little smearing, and they're the most demanding effects in Paradigm.
 - Background reading (v6.03): OBJ, STL and PLY are read in a background worker. FBX and glTF are still read on the page, and sending a model to the graphics card still pauses the view briefly.
 - Detail levels in the Library (v6.24) are only kept for models in the Library, not for samples. They're saved a few seconds after a dense model opens, once they're built, so closing the page straight away skips saving them; the next open builds them again. If the browser refuses to store them (storage full), Paradigm builds them each time, as before.
+- Library (v7.05): a backup is a single .zip of up to 3.9 GB (the classic .zip limit); a bigger Library needs some models deleted first. Restore reads the whole backup into memory, so a very large backup can be too much for a phone. Triangle counts appear once a model has been opened in v7.05. Collections are a single level (no folders inside folders).
 - Model checks (v7.04): duplicate faces are found when two triangles share the same three corners exactly; triangles that overlap without sharing corners (two separate surfaces in the same place) aren't found yet. The quad count is a matching made edge by edge, so on some shapes it can be a little under the best possible.
 - Texture inspector (v7.03): the size in the file is known for textures inside glTF and GLB files; for other formats it says "not recorded". Bit depth is what the browser decoded (8 bits per channel for PNG and JPEG, even 16-bit PNGs). Transparency is measured from a 64 × 64 sample, so a few see-through pixels can be missed; compressed (KTX2) textures can't be sampled.
 - UV checks (v7.02): overlaps are found on a 1024 × 1024 grid per tile, in up to 4 tiles and 20 million grid pixels per object, so overlaps smaller than a grid pixel can be missed, and a very large object may be checked in part (the panel says so). The stretch and overlap checks read the main UV channel (UV0). They add about a third to the Inspector's time on a big model (about 10 s on the Fallen curved tree on the build machine).

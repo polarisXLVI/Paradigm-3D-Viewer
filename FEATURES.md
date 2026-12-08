@@ -1,4 +1,7 @@
-# Features (v7.04)
+# Features (v7.05)
+
+## New in v7.05
+- Library asset management: search, filters, sorting, names, collections, tags, favourites, notes, thumbnails, duplicates, bulk delete, storage use, backup and restore.
 
 ## New in v7.04
 - Inspector checks for duplicate faces, broken normals, objects without normals, normal maps without tangents and triangle pairs that could be quads.
