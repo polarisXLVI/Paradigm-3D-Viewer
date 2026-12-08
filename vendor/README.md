@@ -442,6 +442,11 @@ The three files add up to 80 KB. They load from this folder, never from a font s
 | `three-r187/examples/jsm/controls/OrbitControls.js` | `e7fca2fe9e7670a828af9b28084669a5909445b7f36f1f26cee9bf8f2961c32c` |
 | `three-r187/examples/jsm/curves/NURBSCurve.js` | `f5aaeff3ed9b659c3d9c599878ede3106d93665e3243e502a09375f2edaed7fa` |
 | `three-r187/examples/jsm/curves/NURBSUtils.js` | `c6bd7c4137d585098923f189687898ea3e8762ea3ecbe255d749a56353894379` |
+| `three-r187/examples/jsm/exporters/GLTFExporter.js` | `569793baeba62baeb4ab0b3619b6b1495b45d4b2ba9690430497adb58307bdf2` |
+| `three-r187/examples/jsm/exporters/OBJExporter.js` | `07ff71681b4aaba69561a6a272f20fd3e16c49ded3329fa361d1c93aa9fcc769` |
+| `three-r187/examples/jsm/exporters/PLYExporter.js` | `3459f884884b21051e122ae25c7c7ba744825f9adc1449818ce42f565db14151` |
+| `three-r187/examples/jsm/exporters/STLExporter.js` | `6508e5f79d120c7fdb677430342179609b27f59942dd6a2e215eef3ff60a7e60` |
+| `three-r187/examples/jsm/exporters/USDZExporter.js` | `06e27fd44bab2172929717aa076a7c264dd24a9071357aea415028aaad2df794` |
 | `three-r187/examples/jsm/libs/basis/basis_transcoder.js` | `8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1` |
 | `three-r187/examples/jsm/libs/basis/basis_transcoder.wasm` | `6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a` |
 | `three-r187/examples/jsm/libs/draco/draco_decoder.js` | `30e4d486fa020737af10e3c56197693e5b904bdc05b8bfa5d7b06751dec6da04` |

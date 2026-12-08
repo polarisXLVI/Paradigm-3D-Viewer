@@ -1,4 +1,7 @@
-# Features (v7.05)
+# Features (v7.06)
+
+## New in v7.06
+- Model export: GLB, glTF, OBJ, STL, 3MF, PLY and USDZ, in the model's own units, at full detail.
 
 ## New in v7.05
 - Library asset management: search, filters, sorting, names, collections, tags, favourites, notes, thumbnails, duplicates, bulk delete, storage use, backup and restore.

@@ -2,6 +2,26 @@
 
 Format: newest first. Version rules are in the README.
 
+## v7.06 - 2026-12-08
+
+**Take your models anywhere.** Model export ([#123](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/123)).
+
+### Added
+- **A 3D model tab in Export** (the camera button). Save the open model as:
+  - **GLB** (recommended) or **glTF**: everything, with materials, textures, skeletons and animations, for Blender, Unity, Unreal, three.js and most viewers.
+  - **OBJ**: shapes and texture coordinates.
+  - **STL**: for slicers.
+  - **3MF**: for 3D printing, with a colour per material.
+  - **PLY**: shapes, normals and vertex colours.
+  - **USDZ**: for AR Quick Look on iPhone and iPad.
+- The model goes out in its **own units and position** (not the fitted view), at **full detail** (never a simplified level), with its materials as they are now, including any changes made in Paradigm. Paradigm's overlays and Inspector highlights are left out.
+- STL and 3MF are written in millimetres, so you pick the model's units (metres are preselected for glTF and FBX). For glTF and USDZ you can cap the texture size, and for glTF you can leave the animations out.
+- The file name starts from the model's name, and it saves wherever you've chosen in Save to, like images and videos.
+- Tested on the animated Mosasaurus: every format holds exactly its 67,434 triangles, and GLB and glTF keep its animation, skeletons and textures.
+- three.js's own exporters (GLTFExporter, OBJExporter, STLExporter, PLYExporter and USDZExporter from r187) are vendored unchanged, pinned and checked against the official release like the rest of three.js. The 3MF writer is Paradigm's own.
+
+![Exporting a 3D model](docs/screenshots/v7.06-export-model.png)
+
 ## v7.05 - 2026-12-08
 
 **A Library that keeps up with you.** Proper asset management ([#119](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/119)).

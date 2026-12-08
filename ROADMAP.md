@@ -2,7 +2,7 @@
 
 Where Paradigm is going, in the order it's planned. Every line links to a GitHub issue with the full checklist. Versions follow the project's rules: a fix or feature adds 0.01, and a design update or a new workspace starts a new major version (v7.00, v8.00, ...). The order can change; the issues are kept up to date.
 
-Last updated: 8 December 2026 (v7.05).
+Last updated: 8 December 2026 (v7.06).
 
 ## What Paradigm is
 
@@ -38,7 +38,7 @@ The workspaces themselves are tracked in [#18](https://github.com/polarisXLVI/Pa
 
 8. **Scene and objects** ([#101](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/101)): outliner, several models at once, selection, hide and isolate, transform gizmos, duplicate, group, rename, lock, reset, ground placement, alignment, snapping, and world and local space.
 9. **Editing and optimisation** ([#121](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/121)): decimation, simplification, normal repair, merge vertices, pivots, apply transforms, collision bounds, LODs, texture resizing and compression, mesh compression, with a side-by-side before-and-after comparison.
-10. **Model export** ([#123](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/123)): GLB, glTF, OBJ, STL, 3MF and USDZ, choosing original or optimised geometry, the whole scene or a selection, LODs, and embedded or separate textures.
+10. **Model export** ([#123](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/123)): GLB, glTF, OBJ, STL, 3MF and USDZ, choosing original or optimised geometry, the whole scene or a selection, LODs, and embedded or separate textures. Done in v7.06 (plus PLY).
 
 ## Later
 
@@ -55,6 +55,7 @@ The workspaces themselves are tracked in [#18](https://github.com/polarisXLVI/Pa
 
 ## Done recently
 
+- v7.06: model export ([#123](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/123))
 - v7.05: Library asset management ([#119](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/119))
 - v7.04: the last model checks ([#8](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/8))
 - v7.03: texture and material inspector ([#9](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/9))
