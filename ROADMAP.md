@@ -2,7 +2,7 @@
 
 Where Paradigm is going, in the order it's planned. Every line links to a GitHub issue with the full checklist. Versions follow the project's rules: a fix or feature adds 0.01, and a design update or a new workspace starts a new major version (v7.00, v8.00, ...). The order can change; the issues are kept up to date.
 
-Last updated: 8 December 2026 (v7.07).
+Last updated: 8 December 2026 (v7.08).
 
 ## What Paradigm is
 
@@ -32,7 +32,7 @@ The workspaces themselves are tracked in [#18](https://github.com/polarisXLVI/Pa
 ## Then: the Library and projects
 
 6. **Asset management** ([#119](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/119)): recently opened, collections, tags, favourites, search, filters, sorting, renaming, notes, duplicate detection, bulk delete, storage usage, and backups. Done in v7.05.
-7. **`.paradigm` project files** ([#120](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/120)): a ZIP with a manifest, the models and every setting (scene, cameras, lighting, measurements, export choices), so you can close Paradigm and carry on later, or move a project to another computer.
+7. **`.paradigm` project files** ([#120](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/120)): a ZIP with a manifest, the models and every setting (scene, cameras, lighting, measurements, export choices), so you can close Paradigm and carry on later, or move a project to another computer. Done in v7.08 (one model per project for now).
 
 ## Then: v8, the Studio (model editing)
 
@@ -55,6 +55,7 @@ The workspaces themselves are tracked in [#18](https://github.com/polarisXLVI/Pa
 
 ## Done recently
 
+- v7.08: .paradigm projects ([#120](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/120))
 - v7.07: more formats and folder import ([#122](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/122))
 - v7.06: model export ([#123](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/123))
 - v7.05: Library asset management ([#119](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/119))

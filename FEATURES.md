@@ -1,4 +1,7 @@
-# Features (v7.07)
+# Features (v7.08)
+
+## New in v7.08
+- .paradigm projects: the model plus camera, lighting, material changes, measurement, animation, display and export settings, in one file (Ctrl+S).
 
 ## New in v7.07
 - Opens 3MF, DAE (COLLADA), USDZ, USDA and USDC.

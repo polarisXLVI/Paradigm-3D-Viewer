@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#156](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/156) | Persp button not highlighted after switching back from Ortho | v1.02 to v7.07 | v7.08 | Fixed |
 | [#153](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/153) | Performance stats: Triangles several times the face count on WebGPU | v6.16 to v6.25 | v7.00 | Fixed |
 | [#146](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/146) | Text sizes inconsistent on iPhone in landscape | v6.00 to v6.21 | v6.22 | Fixed |
 | [#143](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/143) | Performance dips with WebGPU effects on an animated model | v6.18 to v6.19 | v6.20 | Improved |
@@ -59,6 +60,15 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 - **Cause:** a v5.03 rule (#69) pinned the stats 30 px from the left on that side to clear the rounded corner. v5.05 added a right-hand position but the older, later rule still set the left one, so the bar spanned both. The slides started after the blur had cleared, so the layout seemed to move by itself.
 - **Fix:** the old rule now applies only to the vertex settings card. With Settings open, the stats drop below the pills. The slide-in animations are removed; only the blur remains.
 - **Verified:** in Chrome with simulated iPhone safe areas, both landscape sides, with Settings open and closed: the stats sit right of the pills and never overlap them.
+
+---
+
+## #156: Persp button not highlighted after switching back from Ortho
+
+- **What happened:** after switching the camera to Ortho and back to Persp, neither button was highlighted.
+- **Cause:** `syncCam()` compared each button with `C.isOrthographicCamera`. A perspective camera doesn't have that property, so it was `undefined`, which never equals `false`.
+- **Fix (v7.08):** the comparison uses `!!C.isOrthographicCamera`.
+- **Verified:** found and checked while testing .paradigm projects, which restore the camera: Persp is highlighted after a project opens.
 
 ---
 

@@ -2,6 +2,31 @@
 
 Format: newest first. Version rules are in the README.
 
+## v7.08 - 2026-12-08
+
+**Pick up exactly where you left off.** .paradigm project files ([#120](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/120)).
+
+### Added
+- **Save project…** in the Open menu (or **Ctrl+S** / **Cmd+S**) saves one `.paradigm` file holding:
+  - the **model's own files**, with the textures, MTL and BIN files that came with it
+  - the **camera**: position, target, Persp or Ortho, focal length
+  - the **lighting**: the whole Studio setup, environment, background and effects
+  - **material changes**: colour, roughness, metalness, opacity, emission, normal strength and more, for every material
+  - which **objects are shown**, and the view mode (Solid, Wire, X-ray, Normals)
+  - the **measurement** on screen
+  - **animation**: which clip, its speed, frame rate, where it is and whether it's paused
+  - **display settings**: turntable, grid, axes, bounding box, cross-section and more
+  - **export settings**: image, video, 3D model and batch export choices
+- **Open a project** like any model: with Open, by dropping it, or with Open a folder. Everything comes back as it was.
+- A project is a plain ZIP with a `project.json` inside, so it can be backed up, moved to another computer or looked into.
+- **Safe to open:** a project is treated as untrusted, like any model. Every value in `project.json` is checked against what Paradigm expects (type, shape and size), only known settings are applied, file names can't point outside the project, and nothing in it is ever run.
+- Tested by changing a dozen settings on the Mosasaurus, saving, reloading Paradigm and opening the project: every one came back the same.
+
+### Fixed
+- **The Persp button wasn't highlighted after switching back from Ortho** ([#156](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/156)), since v1.02.
+
+![A project reopened with its measurement, materials and camera](docs/screenshots/v7.08-project.png)
+
 ## v7.07 - 2026-12-08
 
 **Open more, drop whole folders.** More formats and folder import ([#122](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/122)).
