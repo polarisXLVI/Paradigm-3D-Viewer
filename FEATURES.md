@@ -1,4 +1,9 @@
-# Features (v7.08)
+# Features (v7.09)
+
+## New in v7.09
+- Lower resolution while moving, sharp when still.
+- Texture size limit (4096 to 512 px); exports keep full-size textures.
+- Texture memory counts every texture.
 
 ## New in v7.08
 - .paradigm projects: the model plus camera, lighting, material changes, measurement, animation, display and export settings, in one file (Ctrl+S).

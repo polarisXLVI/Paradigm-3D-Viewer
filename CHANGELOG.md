@@ -2,6 +2,27 @@
 
 Format: newest first. Version rules are in the README.
 
+## v7.09 - 2026-12-08
+
+**Smoother on every device.** Performance ([#124](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/124)).
+
+### Added
+- **Resolution while moving** (View › Display): while you orbit, zoom or pan, Paradigm can draw at a lower resolution so the view keeps up, then sharpens it as soon as you stop.
+  - **Lower when slow** (the default) only drops it when frames start taking too long: to 70%, or 50% if it's very slow.
+  - **Always lower** drops it to 50% for every move. **Always full** never changes it.
+  - "Stopped" means nothing visibly moving, so the slow glide at the end of a drag doesn't keep the view soft.
+- **Texture size limit** (View › Display): shrink big textures to 4096, 2048, 1024 or 512 px to save graphics memory on phones and older computers. Paradigm tells you how much it saved, and the limit is remembered for the next model.
+  - On the Mosasaurus, 512 px takes its textures from 66.9 MB to 4.2 MB.
+  - **Exports always use the full-size textures.** Paradigm swaps them back while it writes the file.
+  - Compressed (KTX2) textures are left as they are, since they're already small on the graphics card.
+- **Texture memory** in Performance stats now counts every texture a material uses (clearcoat, sheen, transmission, specular and more), not only the common maps, and counts a texture shared by several materials once.
+- The texture limit is saved in .paradigm projects.
+
+### Fixed
+- **After saving an export, the header's Open button read "Open GLB"** and the saved file's Open button did nothing ([#157](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/157)), since v6.14.
+
+![Texture size limit and resolution while moving](docs/screenshots/v7.09-performance.png)
+
 ## v7.08 - 2026-12-08
 
 **Pick up exactly where you left off.** .paradigm project files ([#120](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/120)).
