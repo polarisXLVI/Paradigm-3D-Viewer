@@ -13,7 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
-| [#161](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/161) | Viewport sometimes freezes | being investigated | | Open |
+| [#161](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/161) | Viewport freezes when switching to the Inspector or after exporting a picture | v7.02 to v7.11 | v7.12 | Fixed (Inspector); export guarded |
 | [#160](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/160) | Phones: header and view bar overcrowded; tab labels cut off | v6.00 to v7.10 | v7.11 | Fixed |
 | [#159](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/159) | Inspector: long tooltips cut off at the panel's edge | v6.00 to v7.10 | v7.11 | Fixed |
 | [#157](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/157) | After saving an export, the header Open button reads "Open GLB" and the saved file's Open button does nothing | v6.14 to v7.08 | v7.09 | Fixed |
@@ -67,10 +67,13 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 ---
 
-## #161: Viewport sometimes freezes
+## #161: Viewport freezes when switching to the Inspector or after exporting a picture
 
-- **What happened:** reported on desktop and phone: the viewport tends to freeze.
-- **Status:** open. Waiting on when it happens, whether it recovers, and which graphics engine is in use.
+- **What happened:** the viewport froze for a moment when switching workspaces (into the Inspector) and sometimes after exporting a picture.
+- **Cause (Inspector):** every time the checks finished, Paradigm redrew the UV map (up to 300,000 triangles as one canvas path) and rebuilt the texture and material lists, including texture thumbnails, even when those tabs were closed. Entering the Inspector runs the checks, so it held the page: 1.3 s on the 14,080-triangle torus knot in a software test, and seconds on a model like the 489,304-face Porsche.
+- **Cause (export):** v7.09's resolution while moving could change the canvas size while Export was rendering its picture.
+- **Fix (v7.12):** the UV map and the texture and material lists are built only when their tab is open. The UV wireframe is drawn about 8 ms at a time, so it never holds the page, and is capped at 150,000 triangles. Resolution while moving stays put while Export renders.
+- **Verified (WebGPU, software):** switching into the Inspector went from a 1,285 ms stall to none; workspace switches and opening and closing Export showed no stalls over 50 ms.
 
 ---
 

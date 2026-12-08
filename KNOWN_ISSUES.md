@@ -1,6 +1,6 @@
 # Known issues and limitations
 
-Status as of v7.11. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
+Status as of v7.12. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
 
 ## Not yet verified
 - The v4.00 layouts were tested in Chrome with emulated phone, foldable and tablet screens, not yet on real devices. The maintainer has checked Android and iPhone (Safari and Chrome) with v4.01. Foldables and iPad are still to be tried on real devices.
@@ -21,7 +21,7 @@ Status as of v7.11. Limitations are listed here. Bugs and their fixes are logged
 - Live global illumination and reflections (v6.19) need WebGPU, and only use what's on screen: light from something behind the model or off the edge of the view doesn't reach it. They settle over a moment after you move, so fast turns can show a little smearing, and they're the most demanding effects in Paradigm.
 - Background reading (v6.03): OBJ, STL and PLY are read in a background worker. FBX and glTF are still read on the page, and sending a model to the graphics card still pauses the view briefly.
 - Detail levels in the Library (v6.24) are only kept for models in the Library, not for samples. They're saved a few seconds after a dense model opens, once they're built, so closing the page straight away skips saving them; the next open builds them again. If the browser refuses to store them (storage full), Paradigm builds them each time, as before.
-- The viewport sometimes freezes ([#161](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/161)): reported, being investigated.
+- On WebGPU, the first time a workspace turns on new lighting or effects, the browser prepares its shaders, which can take a moment on a big model.
 - Ray-traced stills (v7.10): a transparent background leaves out ground shadows. Big sizes use a lot of graphics memory: 4K on a phone may be scaled down to fit. Transparent stills were tested with WebGL; on WebGPU they use the ray tracer's empty background (the same approach) but haven't been checked on a real device yet.
 - Performance (v7.09): the texture limit doesn't shrink compressed (KTX2) or raw-data (TGA, HDR) textures. Textures dropped onto a model after it opens follow the limit the next time it's changed. Resolution while moving doesn't apply during ray tracing, recording or exports.
 - Projects (v7.08): a project holds one model at a time (Paradigm shows one model). Textures you dropped onto a model after opening it, and the Inspector's checks, aren't saved. Material changes are matched by order, so they're only restored if the model's files are unchanged. Projects are stored ZIPs (not compressed), so they're about the size of the model's files. Saved presentation cameras will come with Studio editing (v8).

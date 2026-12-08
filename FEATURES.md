@@ -1,4 +1,4 @@
-# Features (v7.11)
+# Features (v7.12)
 
 ## New in v7.11
 - Export icon; tidier phone layout with one workspace button and a Persp/Ortho toggle.
