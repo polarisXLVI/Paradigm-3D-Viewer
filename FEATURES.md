@@ -1,4 +1,7 @@
-# Features (v7.03)
+# Features (v7.04)
+
+## New in v7.04
+- Inspector checks for duplicate faces, broken normals, objects without normals, normal maps without tangents and triangle pairs that could be quads.
 
 ## New in v7.03
 - Texture and material inspector: every texture with its resolution, format, colour space, bit depth, use, transparency, file size and memory; every material with all its settings.

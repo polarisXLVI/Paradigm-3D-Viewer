@@ -2,6 +2,20 @@
 
 Format: newest first. Version rules are in the README.
 
+## v7.04 - 2026-12-08
+
+**The full model check-up.** The last model checks from [#8](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/8).
+
+### Added
+- **Duplicate faces:** triangles sitting exactly on top of another one with the same three corners. They make the surface flicker (z-fighting) and get counted twice. Highlighted in pink.
+- **Broken normals:** vertex normals that are zero, not a number, or far from one unit long, so the lighting there is black or wrong. Shown as dots.
+- **Objects without normals:** they're shaded flat, so smooth surfaces look faceted.
+- **Normal maps without tangents** (for information): objects with a normal map but no stored tangents. Paradigm works them out as it draws, but some bakers expect the stored ones.
+- **Triangle pairs that could be quads** (for information): neighbouring triangles that lie flat together and make a convex four-sided shape. Useful if you take the model back into a modelling tool. Pairs are matched across their longest shared edge first, so a triangulated grid comes back as its quads.
+- Information rows are shown in grey and don't count as problems in the summary. The objects list now also notes missing normals and duplicate faces.
+
+![The new checks on a broken box](docs/screenshots/v7.04-checks.png)
+
 ## v7.03 - 2026-12-08
 
 **Every texture and material, laid bare.** ([#9](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/9))
