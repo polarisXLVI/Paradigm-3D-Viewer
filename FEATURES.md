@@ -1,4 +1,7 @@
-# Features (v7.09)
+# Features (v7.10)
+
+## New in v7.10
+- Ray-traced stills at 1080p, 1440p, 4K or the Export size, with an optional transparent background.
 
 ## New in v7.09
 - Lower resolution while moving, sharp when still.

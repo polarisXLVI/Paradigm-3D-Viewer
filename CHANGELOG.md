@@ -2,6 +2,24 @@
 
 Format: newest first. Version rules are in the README.
 
+## v7.10 - 2026-12-08
+
+**Ray-traced stills, any size, any background.** ([#116](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/116))
+
+### Added
+- **Size** for ray-traced stills (Studio › Render): Screen, Full HD 1080p, QHD 1440p, 4K 2160p, or **Export settings** (the exact image size and shape chosen in Export).
+  - Full HD, QHD and 4K set the short side and keep the view's shape, or the Studio frame's shape when one is set.
+  - While it renders, the view shows the whole picture at its real shape, and the bar shows the size (for example "1895 × 1080").
+  - A narrower picture than the view widens the lens so nothing is cut off at the sides, as Export does.
+  - Anything bigger than the device can draw is scaled down to fit, and the bar says so.
+- **Transparent background** for ray-traced stills. The PNG keeps only the model, ready for a slide, a page or another picture. A checkerboard shows through while it renders. Ground shadows aren't included.
+- Both choices are remembered on this device and saved in .paradigm projects.
+- Tested with WebGL: a 64-sample still at 1895 × 1080 with a transparent background (fully transparent around the model), and a 720 × 720 square from Export settings. The view went back to normal afterwards.
+
+![A 1080p ray-traced still rendering with a transparent background](docs/screenshots/v7.10-raytrace-size.png)
+
+![The saved PNG on a checkerboard](docs/screenshots/v7.10-raytrace-transparent.png)
+
 ## v7.09 - 2026-12-08
 
 **Smoother on every device.** Performance ([#124](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/124)).
