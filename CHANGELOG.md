@@ -2,6 +2,15 @@
 
 Format: newest first. Version rules are in the README.
 
+## v7.12 - 2026-12-08
+
+**No more freezes in the Inspector.** ([#161](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/161))
+
+### Fixed
+- **The viewport froze when switching to the Inspector**, for a second on a small model and several on a big one. Every time the checks finished, Paradigm redrew the UV map and rebuilt the texture and material lists, even with those tabs closed. Now each is built only when its tab is open, and the UV map is drawn a slice at a time so it never holds up the page. In a test, switching into the Inspector went from a 1.3-second stall to none.
+- **Exporting a picture could leave the view at the wrong size.** v7.09's resolution while moving could change the canvas while Export was rendering; it now waits.
+- The UV tab's object list no longer runs off the edge of the panel with long names.
+
 ## v7.11 - 2026-12-08
 
 **Tidier on phones, clearer everywhere.**

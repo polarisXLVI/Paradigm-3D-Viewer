@@ -2,7 +2,7 @@
 
 Where Paradigm is going, in the order it's planned. Every line links to a GitHub issue with the full checklist. Versions follow the project's rules: a fix or feature adds 0.01, and a design update or a new workspace starts a new major version (v7.00, v8.00, ...). The order can change; the issues are kept up to date.
 
-Last updated: 8 December 2026 (v7.11).
+Last updated: 8 December 2026 (v7.12).
 
 ## What Paradigm is
 
@@ -55,6 +55,7 @@ The workspaces themselves are tracked in [#18](https://github.com/polarisXLVI/Pa
 
 ## Done recently
 
+- v7.12: Inspector freeze fixed ([#161](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/161))
 - v7.11: export icon, tidier phone layout, wrapped tooltips
 - v7.10: ray-traced stills at export sizes, transparent background ([#116](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/116))
 - v7.09: performance: resolution while moving, texture size limit ([#124](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/124))
