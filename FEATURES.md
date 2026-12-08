@@ -1,4 +1,7 @@
-# Features (v7.02)
+# Features (v7.03)
+
+## New in v7.03
+- Texture and material inspector: every texture with its resolution, format, colour space, bit depth, use, transparency, file size and memory; every material with all its settings.
 
 ## New in v7.02
 - UV inspection: UV map viewer, checkerboard preview, stretched and overlapping UVs, UV channels, UDIM tiles and which texture uses which channel.

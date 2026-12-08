@@ -2,6 +2,24 @@
 
 Format: newest first. Version rules are in the README.
 
+## v7.03 - 2026-12-08
+
+**Every texture and material, laid bare.** ([#9](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/9))
+
+### Added
+- **Texture maps** in the Inspector: every texture the model uses, once each, largest first, with a thumbnail. Tap one for:
+  - resolution (and whether it's a power of two)
+  - format (PNG, JPEG, WebP, KTX2…)
+  - colour space and bit depth
+  - what it's used for, and which materials and how many objects use it
+  - transparency, measured from its pixels
+  - file size (for glTF files, read from the file itself) and graphics memory
+  - wrapping, tiling and mipmaps
+- It warns about the classic mistakes: an sRGB normal or roughness map, which reads wrong, and a linear colour map, which looks washed out. The summary gives the total graphics memory and file size (7 textures, 25.1 MB in memory and 4.3 MB in the file for the Fallen curved tree).
+- **Materials** in the Inspector: every material, with a colour swatch, its type and how many objects use it, and all its settings: colour, metalness, roughness, emissive, opacity and blending, sides, normal strength, ambient occlusion, reflections, and the physical extras (clearcoat, sheen, transmission, index of refraction, specular, iridescence, anisotropy, dispersion) plus the maps it uses. Materials changed in Paradigm say so.
+
+![Texture maps in the Inspector](docs/screenshots/v7.03-textures.png)
+
 ## v7.02 - 2026-12-08
 
 **UV inspection.** The Inspector learns textures' first language ([#9](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/9)).
