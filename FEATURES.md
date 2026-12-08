@@ -1,4 +1,7 @@
-# Features (v7.10)
+# Features (v7.11)
+
+## New in v7.11
+- Export icon; tidier phone layout with one workspace button and a Persp/Ortho toggle.
 
 ## New in v7.10
 - Ray-traced stills at 1080p, 1440p, 4K or the Export size, with an optional transparent background.

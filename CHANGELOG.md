@@ -2,6 +2,28 @@
 
 Format: newest first. Version rules are in the README.
 
+## v7.11 - 2026-12-08
+
+**Tidier on phones, clearer everywhere.**
+
+### Changed
+- **The Export button has an export icon** (a box with an arrow leaving it) instead of a camera, and its description now covers everything it does: "Export an image, turntable video or 3D model".
+- **Phones have far fewer buttons** ([#160](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/160)):
+  - one **workspace button** shows the workspace you're in (View, Lighting or Inspect) and opens a small menu to switch
+  - **Library** is in the Open menu in landscape too, like in portrait
+  - **Persp and Ortho** are one toggle
+  - the views use short names (Fr, Bk, L, R, Top, Bot, Iso) on every phone, so the view bar fits without scrolling on an iPhone 13
+  - the model's name now has room in the header, even on an iPhone SE
+- The Inspector's texture tab reads **Textures**, and tab labels are a little smaller on small screens, so none are cut off.
+- The View workspace button has an eye icon, like the others.
+
+### Fixed
+- **Long tooltips in the panel were cut off** ([#159](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/159)). They now wrap within the panel.
+
+![Phone header and the workspace menu](docs/screenshots/v7.11-phone.png)
+
+![A wrapped tooltip in the Inspector](docs/screenshots/v7.11-tooltips.png)
+
 ## v7.10 - 2026-12-08
 
 **Ray-traced stills, any size, any background.** ([#116](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/116))
