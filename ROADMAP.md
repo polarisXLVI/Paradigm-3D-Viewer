@@ -2,7 +2,7 @@
 
 Where Paradigm is going, in the order it's planned. Every line links to a GitHub issue with the full checklist. Versions follow the project's rules: a fix or feature adds 0.01, and a design update or a new workspace starts a new major version (v7.00, v8.00, ...). The order can change; the issues are kept up to date.
 
-Last updated: 8 December 2026 (v7.01).
+Last updated: 8 December 2026 (v7.10).
 
 ## What Paradigm is
 
@@ -25,24 +25,24 @@ The workspaces themselves are tracked in [#18](https://github.com/polarisXLVI/Pa
 
 ## Now: v7, the Inspector
 
-3. **Model inspection** ([#8](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/8)): v7.00 checks open edges, non-manifold edges, flipped faces, degenerate triangles, duplicate vertices, small loose pieces and missing UVs, with a watertight verdict and highlights. v7.01 adds the mesh density heat map. Still to come: overlapping geometry, missing tangents, and quads that could be merged.
-4. **UV, texture and material inspection** ([#9](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/9)): UV viewer, checkerboard, stretching and overlaps, UV channels and UDIM tiles; a texture inspector (resolution, format, colour space, bit depth, channel, size, transparency); a material inspector for every PBR property.
+3. **Model inspection** ([#8](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/8)): done in v7.00 to v7.04: open and non-manifold edges, flipped faces, degenerate triangles, duplicate vertices and faces, loose pieces, missing UVs and normals, broken normals, tangents, quads, a watertight verdict, highlights and a density heat map.
+4. **UV, texture and material inspection** ([#9](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/9)): UV viewer, checkerboard, stretching and overlaps, UV channels and UDIM tiles; a texture inspector (resolution, format, colour space, bit depth, channel, size, transparency); a material inspector for every PBR property. UV inspection is in v7.02, textures and materials in v7.03.
 5. AI explanations and suggestions come after the exact checks, built on top of them.
 
 ## Then: the Library and projects
 
-6. **Asset management** ([#119](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/119)): recently opened, collections, tags, favourites, search, filters, sorting, renaming, notes, duplicate detection, bulk delete, storage usage, and backups.
-7. **`.paradigm` project files** ([#120](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/120)): a ZIP with a manifest, the models and every setting (scene, cameras, lighting, measurements, export choices), so you can close Paradigm and carry on later, or move a project to another computer.
+6. **Asset management** ([#119](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/119)): recently opened, collections, tags, favourites, search, filters, sorting, renaming, notes, duplicate detection, bulk delete, storage usage, and backups. Done in v7.05.
+7. **`.paradigm` project files** ([#120](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/120)): a ZIP with a manifest, the models and every setting (scene, cameras, lighting, measurements, export choices), so you can close Paradigm and carry on later, or move a project to another computer. Done in v7.08 (one model per project for now).
 
 ## Then: v8, the Studio (model editing)
 
 8. **Scene and objects** ([#101](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/101)): outliner, several models at once, selection, hide and isolate, transform gizmos, duplicate, group, rename, lock, reset, ground placement, alignment, snapping, and world and local space.
 9. **Editing and optimisation** ([#121](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/121)): decimation, simplification, normal repair, merge vertices, pivots, apply transforms, collision bounds, LODs, texture resizing and compression, mesh compression, with a side-by-side before-and-after comparison.
-10. **Model export** ([#123](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/123)): GLB, glTF, OBJ, STL, 3MF and USDZ, choosing original or optimised geometry, the whole scene or a selection, LODs, and embedded or separate textures.
+10. **Model export** ([#123](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/123)): GLB, glTF, OBJ, STL, 3MF and USDZ, choosing original or optimised geometry, the whole scene or a selection, LODs, and embedded or separate textures. Done in v7.06 (plus PLY).
 
 ## Later
 
-11. **File formats** ([#122](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/122)): 3MF, USD/USDZ, VRM, COLLADA, STEP/IGES and VDB, and folder import that finds every texture and dependency automatically.
+11. **File formats** ([#122](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/122)): 3MF, USD/USDZ, VRM, COLLADA, STEP/IGES and VDB, and folder import that finds every texture and dependency automatically. 3MF, USD/USDZ, COLLADA and folder import done in v7.07; VRM, STEP/IGES and VDB still to come.
 12. **Lighting, advanced** ([#116](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/116)): beyond screen-space light (which comes with WebGPU, #138): light probes and baked lighting for whole scenes.
 13. **Your models on all your devices** ([#100](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/100)): optional and off by default, encrypted on your device before it leaves.
 14. **Rigging and animation** ([#99](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/99)): auto rigging, bones and an animation engine (to be scoped).
@@ -55,6 +55,15 @@ The workspaces themselves are tracked in [#18](https://github.com/polarisXLVI/Pa
 
 ## Done recently
 
+- v7.10: ray-traced stills at export sizes, transparent background ([#116](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/116))
+- v7.09: performance: resolution while moving, texture size limit ([#124](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/124))
+- v7.08: .paradigm projects ([#120](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/120))
+- v7.07: more formats and folder import ([#122](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/122))
+- v7.06: model export ([#123](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/123))
+- v7.05: Library asset management ([#119](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/119))
+- v7.04: the last model checks ([#8](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/8))
+- v7.03: texture and material inspector ([#9](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/9))
+- v7.02: UV inspection ([#9](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/9))
 - v7.01: mesh density heat map ([#8](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/8))
 - v7.00: the Inspector workspace ([#8](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/8)); performance stats count the view's triangles ([#153](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/153))
 - v6.25: overlapping meshes regrouped by place, for sharp close-ups ([#57](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/57))

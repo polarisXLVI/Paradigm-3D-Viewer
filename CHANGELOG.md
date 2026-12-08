@@ -2,6 +2,180 @@
 
 Format: newest first. Version rules are in the README.
 
+## v7.10 - 2026-12-08
+
+**Ray-traced stills, any size, any background.** ([#116](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/116))
+
+### Added
+- **Size** for ray-traced stills (Studio › Render): Screen, Full HD 1080p, QHD 1440p, 4K 2160p, or **Export settings** (the exact image size and shape chosen in Export).
+  - Full HD, QHD and 4K set the short side and keep the view's shape, or the Studio frame's shape when one is set.
+  - While it renders, the view shows the whole picture at its real shape, and the bar shows the size (for example "1895 × 1080").
+  - A narrower picture than the view widens the lens so nothing is cut off at the sides, as Export does.
+  - Anything bigger than the device can draw is scaled down to fit, and the bar says so.
+- **Transparent background** for ray-traced stills. The PNG keeps only the model, ready for a slide, a page or another picture. A checkerboard shows through while it renders. Ground shadows aren't included.
+- Both choices are remembered on this device and saved in .paradigm projects.
+- Tested with WebGL: a 64-sample still at 1895 × 1080 with a transparent background (fully transparent around the model), and a 720 × 720 square from Export settings. The view went back to normal afterwards.
+
+![A 1080p ray-traced still rendering with a transparent background](docs/screenshots/v7.10-raytrace-size.png)
+
+![The saved PNG on a checkerboard](docs/screenshots/v7.10-raytrace-transparent.png)
+
+## v7.09 - 2026-12-08
+
+**Smoother on every device.** Performance ([#124](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/124)).
+
+### Added
+- **Resolution while moving** (View › Display): while you orbit, zoom or pan, Paradigm can draw at a lower resolution so the view keeps up, then sharpens it as soon as you stop.
+  - **Lower when slow** (the default) only drops it when frames start taking too long: to 70%, or 50% if it's very slow.
+  - **Always lower** drops it to 50% for every move. **Always full** never changes it.
+  - "Stopped" means nothing visibly moving, so the slow glide at the end of a drag doesn't keep the view soft.
+- **Texture size limit** (View › Display): shrink big textures to 4096, 2048, 1024 or 512 px to save graphics memory on phones and older computers. Paradigm tells you how much it saved, and the limit is remembered for the next model.
+  - On the Mosasaurus, 512 px takes its textures from 66.9 MB to 4.2 MB.
+  - **Exports always use the full-size textures.** Paradigm swaps them back while it writes the file.
+  - Compressed (KTX2) textures are left as they are, since they're already small on the graphics card.
+- **Texture memory** in Performance stats now counts every texture a material uses (clearcoat, sheen, transmission, specular and more), not only the common maps, and counts a texture shared by several materials once.
+- The texture limit is saved in .paradigm projects.
+
+### Fixed
+- **After saving an export, the header's Open button read "Open GLB"** and the saved file's Open button did nothing ([#157](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/157)), since v6.14.
+
+![Texture size limit and resolution while moving](docs/screenshots/v7.09-performance.png)
+
+## v7.08 - 2026-12-08
+
+**Pick up exactly where you left off.** .paradigm project files ([#120](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/120)).
+
+### Added
+- **Save project…** in the Open menu (or **Ctrl+S** / **Cmd+S**) saves one `.paradigm` file holding:
+  - the **model's own files**, with the textures, MTL and BIN files that came with it
+  - the **camera**: position, target, Persp or Ortho, focal length
+  - the **lighting**: the whole Studio setup, environment, background and effects
+  - **material changes**: colour, roughness, metalness, opacity, emission, normal strength and more, for every material
+  - which **objects are shown**, and the view mode (Solid, Wire, X-ray, Normals)
+  - the **measurement** on screen
+  - **animation**: which clip, its speed, frame rate, where it is and whether it's paused
+  - **display settings**: turntable, grid, axes, bounding box, cross-section and more
+  - **export settings**: image, video, 3D model and batch export choices
+- **Open a project** like any model: with Open, by dropping it, or with Open a folder. Everything comes back as it was.
+- A project is a plain ZIP with a `project.json` inside, so it can be backed up, moved to another computer or looked into.
+- **Safe to open:** a project is treated as untrusted, like any model. Every value in `project.json` is checked against what Paradigm expects (type, shape and size), only known settings are applied, file names can't point outside the project, and nothing in it is ever run.
+- Tested by changing a dozen settings on the Mosasaurus, saving, reloading Paradigm and opening the project: every one came back the same.
+
+### Fixed
+- **The Persp button wasn't highlighted after switching back from Ortho** ([#156](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/156)), since v1.02.
+
+![A project reopened with its measurement, materials and camera](docs/screenshots/v7.08-project.png)
+
+## v7.07 - 2026-12-08
+
+**Open more, drop whole folders.** More formats and folder import ([#122](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/122)).
+
+### Added
+- **Three new formats**, read by three.js's own r187 loaders and fetched only the first time you open one:
+  - **3MF**, the 3D-printing format, with its colours and textures. It's stood upright, since 3MF files lie on the print bed (Z up).
+  - **DAE (COLLADA)**, with its skeletons, animations and textures. Z-up files are turned upright.
+  - **USDZ, USDA and USDC** (Universal Scene Description), including the textures packed inside a USDZ.
+- **Open a folder…** in the Open menu picks a whole folder, and dropping a folder works as before. Paradigm finds the model in it and the textures, MTL and BIN files it needs.
+  - If the folder has several models, the main one is chosen: the most capable format (GLB first), and of those the biggest file, so a low-detail or collision copy isn't picked. Paradigm tells you it opened that one.
+  - Textures are now also found when the name matches but the type doesn't, for example a model asking for `body.tga` when the folder has `body.png`.
+- Tested on three.js's sample models: the 3MF truck (205,310 triangles, 24 textures), the animated COLLADA Stormtrooper dropped as a folder (texture found, animation playing), the COLLADA elf folder (4 textures found) and a USDZ (its packed texture read).
+
+### Fixed
+- Skinned models from the new loaders are measured in their posed shape, so the view frames them properly instead of zooming in on their feet.
+
+![A 3MF truck](docs/screenshots/v7.07-formats.png)
+
+![The COLLADA Stormtrooper, opened as a folder](docs/screenshots/v7.07-collada-folder.png)
+
+## v7.06 - 2026-12-08
+
+**Take your models anywhere.** Model export ([#123](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/123)).
+
+### Added
+- **A 3D model tab in Export** (the camera button). Save the open model as:
+  - **GLB** (recommended) or **glTF**: everything, with materials, textures, skeletons and animations, for Blender, Unity, Unreal, three.js and most viewers.
+  - **OBJ**: shapes and texture coordinates.
+  - **STL**: for slicers.
+  - **3MF**: for 3D printing, with a colour per material.
+  - **PLY**: shapes, normals and vertex colours.
+  - **USDZ**: for AR Quick Look on iPhone and iPad.
+- The model goes out in its **own units and position** (not the fitted view), at **full detail** (never a simplified level), with its materials as they are now, including any changes made in Paradigm. Paradigm's overlays and Inspector highlights are left out.
+- STL and 3MF are written in millimetres, so you pick the model's units (metres are preselected for glTF and FBX). For glTF and USDZ you can cap the texture size, and for glTF you can leave the animations out.
+- The file name starts from the model's name, and it saves wherever you've chosen in Save to, like images and videos.
+- Tested on the animated Mosasaurus: every format holds exactly its 67,434 triangles, and GLB and glTF keep its animation, skeletons and textures.
+- three.js's own exporters (GLTFExporter, OBJExporter, STLExporter, PLYExporter and USDZExporter from r187) are vendored unchanged, pinned and checked against the official release like the rest of three.js. The 3MF writer is Paradigm's own.
+
+![Exporting a 3D model](docs/screenshots/v7.06-export-model.png)
+
+## v7.05 - 2026-12-08
+
+**A Library that keeps up with you.** Proper asset management ([#119](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/119)).
+
+### Added
+- **Search** saved models by name, tags, notes or collection, **filter** by format or collection (Favourites included), and **sort** by recently opened, name, file size or triangle count. The sort is remembered.
+- **Details for every model** (the … button on its card):
+  - rename it (the file name is kept)
+  - put it in a collection
+  - add tags and notes
+  - mark it as a favourite (or tap the star on the card)
+  - see its file, format, size (and any files kept alongside), triangles, when it was saved and last opened
+  - delete it
+- **More thumbnails:** add the current view as a thumbnail (up to six) and pick which one the card shows.
+- **Duplicates** are marked: the same model saved more than once with different files alongside it gets a Duplicate badge and a note in its details.
+- **Select** several models and delete them together.
+- **Storage use:** how much this browser lets Paradigm store and how much is used.
+- **Back up and Restore:** download the whole Library (models, files kept alongside, thumbnails, names, tags, notes, collections and favourites) as one .zip, and add it back on this or another device; models already there are skipped.
+- The cards are drawn from small records kept with the details, so searching and filtering never read the models themselves, however big the Library gets.
+
+![A model's details in the Library](docs/screenshots/v7.05-library.png)
+
+## v7.04 - 2026-12-08
+
+**The full model check-up.** The last model checks from [#8](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/8).
+
+### Added
+- **Duplicate faces:** triangles sitting exactly on top of another one with the same three corners. They make the surface flicker (z-fighting) and get counted twice. Highlighted in pink.
+- **Broken normals:** vertex normals that are zero, not a number, or far from one unit long, so the lighting there is black or wrong. Shown as dots.
+- **Objects without normals:** they're shaded flat, so smooth surfaces look faceted.
+- **Normal maps without tangents** (for information): objects with a normal map but no stored tangents. Paradigm works them out as it draws, but some bakers expect the stored ones.
+- **Triangle pairs that could be quads** (for information): neighbouring triangles that lie flat together and make a convex four-sided shape. Useful if you take the model back into a modelling tool. Pairs are matched across their longest shared edge first, so a triangulated grid comes back as its quads.
+- Information rows are shown in grey and don't count as problems in the summary. The objects list now also notes missing normals and duplicate faces.
+
+![The new checks on a broken box](docs/screenshots/v7.04-checks.png)
+
+## v7.03 - 2026-12-08
+
+**Every texture and material, laid bare.** ([#9](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/9))
+
+### Added
+- **Texture maps** in the Inspector: every texture the model uses, once each, largest first, with a thumbnail. Tap one for:
+  - resolution (and whether it's a power of two)
+  - format (PNG, JPEG, WebP, KTX2…)
+  - colour space and bit depth
+  - what it's used for, and which materials and how many objects use it
+  - transparency, measured from its pixels
+  - file size (for glTF files, read from the file itself) and graphics memory
+  - wrapping, tiling and mipmaps
+- It warns about the classic mistakes: an sRGB normal or roughness map, which reads wrong, and a linear colour map, which looks washed out. The summary gives the total graphics memory and file size (7 textures, 25.1 MB in memory and 4.3 MB in the file for the Fallen curved tree).
+- **Materials** in the Inspector: every material, with a colour swatch, its type and how many objects use it, and all its settings: colour, metalness, roughness, emissive, opacity and blending, sides, normal strength, ambient occlusion, reflections, and the physical extras (clearcoat, sheen, transmission, index of refraction, specular, iridescence, anisotropy, dispersion) plus the maps it uses. Materials changed in Paradigm say so.
+
+![Texture maps in the Inspector](docs/screenshots/v7.03-textures.png)
+
+## v7.02 - 2026-12-08
+
+**UV inspection.** The Inspector learns textures' first language ([#9](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/9)).
+
+### Added
+- **A UVs tab in the Inspector.**
+  - **The UV map** of any object, drawn flat and tile by tile (1001 is the first UDIM tile), with stretched triangles filled red and overlapping ones blue.
+  - **A checkerboard preview** that wraps the whole model in a labelled, coloured grid through the UV channel you choose, so squashed, stretched or unevenly sized squares show exactly where a texture will look wrong.
+  - **Stretched UVs:** triangles whose texture is squashed or stretched compared with what's usual for their object (more than 2.5 times more lopsided, or 4 times larger or smaller), or collapsed to nothing. An object mapped evenly but not square, like a tube with a repeating texture, isn't flagged.
+  - **Overlapping UVs:** triangles that share the same part of the texture with others. Often on purpose for mirrored or repeated parts, but a problem for baked lighting and texture painting. Triangles whose UVs span more than a tile (repeating textures) are left out.
+  - **UV channels, UDIM tiles in use, and which texture reads which channel** (Base colour → UV0, Normal → UV0…).
+- Both checks can be highlighted on the model, like the other checks, and count towards the Inspector's summary.
+
+![UV inspection on the Fallen curved tree](docs/screenshots/v7.02-uvs.png)
+
 ## v7.01 - 2026-12-08
 
 **See where the triangles are.** The density heat map ([#8](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/8)).

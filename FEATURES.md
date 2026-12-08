@@ -1,4 +1,34 @@
-# Features (v7.01)
+# Features (v7.10)
+
+## New in v7.10
+- Ray-traced stills at 1080p, 1440p, 4K or the Export size, with an optional transparent background.
+
+## New in v7.09
+- Lower resolution while moving, sharp when still.
+- Texture size limit (4096 to 512 px); exports keep full-size textures.
+- Texture memory counts every texture.
+
+## New in v7.08
+- .paradigm projects: the model plus camera, lighting, material changes, measurement, animation, display and export settings, in one file (Ctrl+S).
+
+## New in v7.07
+- Opens 3MF, DAE (COLLADA), USDZ, USDA and USDC.
+- Open a folder: the main model and the files it needs are found for you.
+
+## New in v7.06
+- Model export: GLB, glTF, OBJ, STL, 3MF, PLY and USDZ, in the model's own units, at full detail.
+
+## New in v7.05
+- Library asset management: search, filters, sorting, names, collections, tags, favourites, notes, thumbnails, duplicates, bulk delete, storage use, backup and restore.
+
+## New in v7.04
+- Inspector checks for duplicate faces, broken normals, objects without normals, normal maps without tangents and triangle pairs that could be quads.
+
+## New in v7.03
+- Texture and material inspector: every texture with its resolution, format, colour space, bit depth, use, transparency, file size and memory; every material with all its settings.
+
+## New in v7.02
+- UV inspection: UV map viewer, checkerboard preview, stretched and overlapping UVs, UV channels, UDIM tiles and which texture uses which channel.
 
 ## New in v7.01
 - Density heat map in the Inspector, with the densest objects compared with the model's average.
