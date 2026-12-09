@@ -1,4 +1,17 @@
-# Features (v8.07)
+# Features (v8.11)
+
+## New in v8.11
+- Detail levels that adapt to the device's measured speed; opening another model frees all of the old one's graphics memory.
+
+## New in v8.10
+- Files checked before unpacking (bombs, oversized textures, broken headers, absurd scenes), a hostile-file test on every push, and inline styles forbidden by the content policy.
+
+## New in v8.09
+- Export set up for Unity (package with URP or Built-in materials, LOD Group, colliders), Unreal Engine (FBX in centimetres, collision boxes, LOD files) and Blender (scene with camera and lights, environment, setup script).
+- FBX: shape keys and their animation, cameras and lights.
+
+## New in v8.08
+- Fix: tooltips on the bottom tool bars open above them, without scrollbars.
 
 ## New in v8.07
 - Undo and redo buttons in Studio on phones and tablets.

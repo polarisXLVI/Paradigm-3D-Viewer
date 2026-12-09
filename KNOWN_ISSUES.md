@@ -1,6 +1,6 @@
 # Known issues and limitations
 
-Status as of v8.07. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
+Status as of v8.11. Limitations are listed here. Bugs and their fixes are logged in [BUGS.md](BUGS.md). Everything below is a limitation found by reading the code, or something not yet verified.
 
 ## Not yet verified
 - The v4.00 layouts were tested in Chrome with emulated phone, foldable and tablet screens, not yet on real devices. The maintainer has checked Android and iPhone (Safari and Chrome) with v4.01. Foldables and iPad are still to be tried on real devices.
@@ -9,7 +9,8 @@ Status as of v8.07. Limitations are listed here. Bugs and their fixes are logged
 - Not yet tested with a wide range of real-world FBX, GLB and UDIM texture sets.
 
 ## Limitations
-- FBX export (v8.04, v8.05): checked by reading files back with three.js's FBX reader, not yet in Blender, Unity, Unreal or Maya themselves. Materials are Phong (FBX has no PBR), so they look a little different from glTF. Morph targets (blend shapes), cameras and lights aren't written yet. Smooth animation is sampled at 30 fps. Textures are always embedded.
+- Unity, Unreal and Blender exports (v8.09) were checked by reading the files back (package contents, material settings, FBX units, glTF lights and camera, the Python script's syntax) but not yet opened in Unity, Unreal or Blender themselves. HDRP materials aren't written (URP and Built-in are). In Blender the environment's rotation may be off by a half turn. Unreal detail levels are separate files to import into the mesh's LOD slots.
+- FBX export (v8.04, v8.05): checked by reading files back with three.js's FBX reader, not yet in Blender, Unity, Unreal or Maya themselves. Materials are Phong (FBX has no PBR), so they look a little different from glTF. Smooth animation is sampled at 30 fps. Textures are always embedded.
 - The Studio (v8.00 to v8.03): animations of models added with Add model don't play alongside the first model's. A duplicated animated (skinned) mesh moves with the original's skeleton. Models added to a scene keep their own units, so one in millimetres next to one in metres looks very different in size. The Inspector's checks run again after edits. Exporting only some animated parts can leave their skeleton out. Show differences isn't drawn for animated (skinned) meshes. In projects, an edited scene is stored as GLB, so details only the original format had (FBX-only settings, for example) aren't kept.
 - With global illumination or reflections on (WebGPU), the scene is always drawn at full size, so slow devices don't get the dynamic-resolution speed-up with those two effects (the price of the #164 fix).
 - FBX cut-out materials link the colour texture as the transparency map (#171). three.js's FBX reader reads that map's green channel rather than its alpha, so leaves reopened in Paradigm from its own FBX can look partly see-through.

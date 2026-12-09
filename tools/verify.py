@@ -105,6 +105,16 @@ def check_page(rel):
         h = b64('sha256', body.encode('utf-8'))
         if h not in pinned:
             problems.append(f'{rel}: inline script hash sha256-{h} is not in its policy (run: python3 tools/csp.py {rel})')
+    # v8.10 and later forbid inline styles: every <style> block is pinned in style-src and no element has a style attribute
+    ss = re.search(r"style-src ([^;]*)", csp)
+    if ss and "'unsafe-inline'" not in ss.group(1):
+        spin = set(re.findall(r"'sha256-([A-Za-z0-9+/=]+)'", ss.group(1)))
+        for body in re.findall(r'<style[^>]*>(.*?)</style>', t, re.S):
+            h = b64('sha256', body.encode('utf-8'))
+            if h not in spin:
+                problems.append(f'{rel}: <style> hash sha256-{h} is not in its policy (run: python3 tools/csp.py {rel})')
+        if re.search(r'<[a-zA-Z][^>]*\sstyle="', re.sub(r'<script[^>]*>.*?</script>', '', t, flags=re.S)):
+            problems.append(f'{rel}: an element has a style attribute, which its policy blocks')
     here = posixpath.dirname(rel.replace(os.sep, '/'))
     # integrity hashes written inside the page's scripts (v4.05 and later): each must match its vendored file.
     # Short paths are relative to the three.js folder the script names (three-r128 before v5.00).
