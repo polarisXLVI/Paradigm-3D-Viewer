@@ -2,6 +2,15 @@
 
 Format: newest first. Version rules are in the README.
 
+## v8.08 - 2026-12-09
+
+**No more scrollbars on the tool bar.**
+
+### Fixed
+- [#175](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/175) **Hovering a button on the bottom tool bar no longer adds scrollbars to it** (seen on Windows, in Studio). The button's tooltip opened below it, inside the bar, so the bar tried to scroll to show it and the tip was cut off. Tooltips on the bottom bars now open above the button, in full, and the bars never show scrollbars. This covers every workspace's bar.
+
+![The Studio tool bar with the Move tooltip above it](docs/screenshots/v8.08-bar-tooltip.png)
+
 ## v8.07 - 2026-12-09
 
 **Undo, one tap away.** ([#172](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/172))

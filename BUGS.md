@@ -14,6 +14,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
 | [#165](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/165) | Ray-traced stills never start on animated models | v6.17 to v7.12 | v8.00 | Fixed |
+| [#175](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/175) | Bottom tool bars show scrollbars when a button is hovered (Windows) | v6.00 to v8.07 | v8.08 | Fixed |
 | [#173](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/173) | Studio tool bar too wide on upright iPhones | v8.00 to v8.06 | v8.07 | Fixed |
 | [#171](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/171) | FBX: cut-out materials (leaves) exported without their transparency | v8.04 to v8.05 | v8.06 | Fixed |
 | [#170](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/170) | Messages hidden behind the ray-tracing bar | v6.11 to v8.05 | v8.06 | Fixed |
@@ -80,6 +81,15 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 - **Cause:** the WebGPU ray tracer copies skinned meshes with three.js's `copy()`, which copies their children and turns each `userData` into JSON. The vertex dots that follow animated models (v6.17) keep a reference to their model in `userData`, which is circular, so the copy failed. The error was caught, but the progress bar stayed. The same JSON step also serialised Paradigm's detail levels and material notes whenever anything was copied.
 - **Fix (v8.00):** Paradigm's references on objects and materials are non-enumerable, so copies and exports skip them. A still that can't start closes its bar and says why.
 - **Verified:** WebGPU (software), Mosasaurus, 1080p with a transparent background: ray tracing starts ("Ray tracing · 0 of 64 · 1853 × 1080").
+
+---
+
+## #175: Bottom tool bars show scrollbars when a button is hovered
+
+- **What happened:** on Windows, the Studio tool bar showed a vertical and a horizontal scrollbar (screenshot from the user).
+- **Cause:** tooltips hang 6 px below their button. The bottom bars scroll sideways on narrow screens (overflow auto), so a tooltip inside one made the bar taller than its box: 77 px of content in 52. Systems with classic scrollbars then show both scrollbars, and the tip is cut off. Phones and Macs hide scrollbars, which is why the layout checks didn't show it.
+- **Fix (v8.08):** tooltips on the bottom bars open above the button; the bars never show scrollbars; from 900 px wide (not on phones) they don't clip their contents at all.
+- **Verified:** with classic scrollbars on, hovering in the View, Lighting and Studio bars at 1920, 1280, 1024 and 900 px: no bar overflows, and the tooltip shows in full above the button.
 
 ---
 

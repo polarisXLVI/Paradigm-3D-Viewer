@@ -1,4 +1,7 @@
-# Features (v8.07)
+# Features (v8.08)
+
+## New in v8.08
+- Fix: tooltips on the bottom tool bars open above them, without scrollbars.
 
 ## New in v8.07
 - Undo and redo buttons in Studio on phones and tablets.
