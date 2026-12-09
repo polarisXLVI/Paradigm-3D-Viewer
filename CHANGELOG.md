@@ -2,6 +2,40 @@
 
 Format: newest first. Version rules are in the README.
 
+## v8.05 - 2026-12-09
+
+**FBX, now with skeletons and animation.** ([#123](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/123))
+
+### Added
+- **FBX export carries skinned (animated) meshes and their animations**:
+  - the skeleton as FBX bones (LimbNodes)
+  - each mesh's skin weights, one cluster per bone, plus a bind pose
+  - **every animation clip** as its own take, with moves, rotations and scales on each bone and object
+- Rotations are written as XYZ Euler angles, FBX's default, kept continuous so they don't spin the long way round. Smooth (cubic) glTF animation is sampled at 30 fps.
+- Tested by exporting the animated samples and reading them back with three.js's FBX reader:
+  - The Triceratops kept its 29,160 triangles, 140 bones and all **6 animations**, with matching lengths and track counts.
+  - The Mosasaurus kept its 67,434 triangles, its textures and its 13.2-second swim.
+  - Both stand the same way up and move the same way.
+
+![Triceratops: original (left) and reloaded from Paradigm's FBX (right)](docs/screenshots/v8.05-fbx-animated.png)
+
+## v8.04 - 2026-12-09
+
+**FBX export.** Paradigm's own FBX writer ([#123](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/123)).
+
+### Added
+- **FBX** in Export › 3D model, for Unity, Unreal Engine, Blender and Maya. three.js has no FBX writer, so Paradigm has its own.
+  - It writes binary FBX 7.4, the version every one of those reads (Blender doesn't read text FBX).
+  - The object tree, with each object's own move, rotation and scale. Hidden objects stay hidden.
+  - Meshes with normals, two UV sets and vertex colours, and several materials per mesh.
+  - Materials as Phong (FBX has no PBR): colour, emission, specular from metalness, shininess from roughness, opacity and reflection.
+  - Textures embedded in the file as PNG (colour, normal, emissive, opacity, bump, roughness, metalness, ambient occlusion), so it's one file to move around.
+  - The model's units, so Unity and Unreal import it at the right size: metres by default, or centimetres, millimetres or inches.
+- Works with the export choices: the selection only, lighter detail levels, and a texture size cap.
+- Tested by exporting the 3MF truck and reading it back with three.js's FBX reader: 40 meshes, 205,310 triangles, 31 materials and 24 textures, all identical, at the same size.
+
+![The truck: original (left) and reloaded from Paradigm's FBX (right)](docs/screenshots/v8.04-fbx-static.png)
+
 ## v8.03 - 2026-12-09
 
 **Projects remember your whole scene, and your favourite angles.** ([#120](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/120))
