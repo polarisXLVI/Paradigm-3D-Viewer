@@ -1,4 +1,10 @@
-# Features (v8.03)
+# Features (v8.05)
+
+## New in v8.05
+- FBX export with skeletons, skinning and every animation.
+
+## New in v8.04
+- FBX export (binary 7.4): objects, meshes, materials, embedded textures and units.
 
 ## New in v8.03
 - Saved views; projects keep an edited scene (several models, moves, groups, edits, hidden and locked objects).
