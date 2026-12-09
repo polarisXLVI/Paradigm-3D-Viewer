@@ -2,6 +2,15 @@
 
 Format: newest first. Version rules are in the README.
 
+## v8.12 - 2026-12-09
+
+**Long shadows, done right.**
+
+### Fixed
+- [#179](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/179) **Low lights no longer chop the shadow off with a straight edge.** The key light's shadow was worked out inside a fixed box around the orbit point. A low light stretches the shadow across the ground, past the end of that box, so it stopped dead in a square edge; for the torus knot that started below about 11°. The box now wraps the model and every stretch of ground its shadow can reach, at any light height, and stays centred on the model when you pan. A bonus: since the box fits the model snugly, shadows are sharper at the same quality setting.
+
+![An 8° key light: v8.11's shadow cut square (top), v8.12's tapering to its natural tip (bottom)](docs/screenshots/v8.12-shadow.png)
+
 ## v8.11 - 2026-12-09
 
 **Lighter on memory, smarter about speed.** ([#124](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/124))

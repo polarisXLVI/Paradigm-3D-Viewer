@@ -14,6 +14,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
 | [#165](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/165) | Ray-traced stills never start on animated models | v6.17 to v7.12 | v8.00 | Fixed |
+| [#179](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/179) | Key light shadow cut off with a straight edge when the light is low | v6.07 to v8.11 | v8.12 | Fixed |
 | [#177](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/177) | Graphics memory not freed when another model opens (textures, skeletons) | up to v8.10 | v8.11 | Fixed |
 | [#176](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/176) | Export › 3D model shows the picture's size note | v7.06 to v8.08 | v8.09 | Fixed |
 | [#175](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/175) | Bottom tool bars show scrollbars when a button is hovered (Windows) | v6.00 to v8.07 | v8.08 | Fixed |
@@ -83,6 +84,15 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 - **Cause:** the WebGPU ray tracer copies skinned meshes with three.js's `copy()`, which copies their children and turns each `userData` into JSON. The vertex dots that follow animated models (v6.17) keep a reference to their model in `userData`, which is circular, so the copy failed. The error was caught, but the progress bar stayed. The same JSON step also serialised Paradigm's detail levels and material notes whenever anything was copied.
 - **Fix (v8.00):** Paradigm's references on objects and materials are non-enumerable, so copies and exports skip them. A still that can't start closes its bar and says why.
 - **Verified:** WebGPU (software), Mosasaurus, 1080p with a transparent background: ray tracing starts ("Ray tracing · 0 of 64 · 1853 × 1080").
+
+---
+
+## #179: Key light shadow cut off with a straight edge when the light is low
+
+- **What happened:** with a low key light, the shadow on the ground ended in a square edge (screenshot from the user, torus knot, Custom lighting).
+- **Cause:** the key light's shadow camera was a fixed box, ±2.6 units around the orbit point and 20 units deep from a light 10 units out. The ground a shadow can reach grows as the light drops (the model's height divided by the sine of the light's height), and past the box's far end nothing is shadowed. For the torus knot the shadow needs 21.5 units at 10° and 29 at 6°. Mosasaurus fits even at 6°, but the triceratops and fallen tree don't. Panning also moved the box off the model, because it followed the orbit point.
+- **Fix (v8.12):** each frame the shadow box is centred on the model's bounding sphere, just wide enough for it (radius plus 5%), and deep enough to reach the farthest ground the shadow can fall on (up to 60 model radii for nearly flat light). The depth bias grows with the box's depth.
+- **Verified:** the torus knot with an 8° key light seen from above: v8.11's shadow ends square, v8.12's tapers to a point. At 25° to 40°, shadows match v8.11 apart from being sharper.
 
 ---
 

@@ -1,4 +1,7 @@
-# Features (v8.11)
+# Features (v8.12)
+
+## New in v8.12
+- Fix: the key light's shadow reaches its natural end at any light height.
 
 ## New in v8.11
 - Detail levels that adapt to the device's measured speed; opening another model frees all of the old one's graphics memory.
