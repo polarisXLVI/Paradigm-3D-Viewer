@@ -2,7 +2,7 @@
 
 Where Paradigm is going, in the order it's planned. Every line links to a GitHub issue with the full checklist. Versions follow the project's rules: a fix or feature adds 0.01, and a design update or a new workspace starts a new major version (v7.00, v8.00, ...). The order can change; the issues are kept up to date.
 
-Last updated: 9 December 2026 (v8.06).
+Last updated: 9 December 2026 (v8.07).
 
 ## What Paradigm is
 
@@ -57,6 +57,7 @@ The workspaces themselves are tracked in [#18](https://github.com/polarisXLVI/Pa
 
 - v8.04 and v8.05: FBX export, with skeletons and animation ([#123](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/123))
 - v8.06: the WebGPU frozen-view fix ([#164](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/164)), FBX cut-outs, and layout fixes from a check at eight screen sizes
+- v8.07: undo and redo buttons for touch screens ([#172](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/172))
 - v8.00 to v8.03: the Studio, optimisation, export, projects ([#101](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/101), [#121](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/121), [#123](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/123), [#120](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/120))
 - v7.12: Inspector freeze fixed ([#161](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/161))
 - v7.11: export icon, tidier phone layout, wrapped tooltips

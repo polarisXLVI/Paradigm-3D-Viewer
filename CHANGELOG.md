@@ -2,6 +2,22 @@
 
 Format: newest first. Version rules are in the README.
 
+## v8.07 - 2026-12-09
+
+**Undo, one tap away.** ([#172](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/172))
+
+### Added
+- **Undo and redo buttons in Studio on phones and tablets**, so a slip of the finger is one tap to take back, without opening the panel:
+  - On iPad and phones held sideways they sit at the end of the tool bar.
+  - On phones held upright they float at the right edge, just above the tool bar.
+  - Each says what it will undo or redo ("Undo Move") and greys out when there's nothing to take back.
+  - Computers keep Ctrl+Z and Ctrl+Shift+Z, plus the buttons in the panel.
+
+### Fixed
+- [#173](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/173) The Studio tool bar was wider than an upright iPhone, so it scrolled sideways and hid the Select tool off the edge. It's a little tighter now and fits, even on iPhone SE.
+
+![Undo and redo on iPhone 13 and iPhone SE held upright (top) and on a phone held sideways (bottom)](docs/screenshots/v8.07-undo-redo.png)
+
 ## v8.06 - 2026-12-09
 
 **The frozen-view mystery, solved.** ([#164](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/164))

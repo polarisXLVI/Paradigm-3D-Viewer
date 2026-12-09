@@ -14,6 +14,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
 | [#165](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/165) | Ray-traced stills never start on animated models | v6.17 to v7.12 | v8.00 | Fixed |
+| [#173](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/173) | Studio tool bar too wide on upright iPhones | v8.00 to v8.06 | v8.07 | Fixed |
 | [#171](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/171) | FBX: cut-out materials (leaves) exported without their transparency | v8.04 to v8.05 | v8.06 | Fixed |
 | [#170](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/170) | Messages hidden behind the ray-tracing bar | v6.11 to v8.05 | v8.06 | Fixed |
 | [#169](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/169) | Inspector "Materials" tab label cut off on iPad portrait | v7.11 to v8.05 | v8.06 | Fixed |
@@ -79,6 +80,15 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 - **Cause:** the WebGPU ray tracer copies skinned meshes with three.js's `copy()`, which copies their children and turns each `userData` into JSON. The vertex dots that follow animated models (v6.17) keep a reference to their model in `userData`, which is circular, so the copy failed. The error was caught, but the progress bar stayed. The same JSON step also serialised Paradigm's detail levels and material notes whenever anything was copied.
 - **Fix (v8.00):** Paradigm's references on objects and materials are non-enumerable, so copies and exports skip them. A still that can't start closes its bar and says why.
 - **Verified:** WebGPU (software), Mosasaurus, 1080p with a transparent background: ray tracing starts ("Ray tracing · 0 of 64 · 1853 × 1080").
+
+---
+
+## #173: Studio tool bar too wide on upright iPhones
+
+- **What happened:** on iPhone 13 and iPhone SE held upright, the Studio tool bar scrolled sideways and the Select tool sat off the left edge.
+- **Cause:** six buttons (four tools, World, Snap) need 311 px; the bar has 352 px on iPhone 13 but only 282 on iPhone SE, and adding undo and redo would have pushed it past iPhone 13 too. The layout check looked for things outside the page, and the bar scrolls inside itself, so it wasn't flagged.
+- **Fix (v8.07):** tighter tool buttons on upright phones (smaller World and Snap below 360 px wide), and undo and redo float above the bar there instead of joining it.
+- **Verified:** iPhone 13, iPhone SE, iPhone sideways and iPad: the bar no longer scrolls, and undo and redo work by tap (a move undone and redone, the buttons' state and labels following).
 
 ---
 
