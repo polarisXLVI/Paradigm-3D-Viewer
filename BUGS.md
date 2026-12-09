@@ -14,7 +14,12 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
 | [#165](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/165) | Ray-traced stills never start on animated models | v6.17 to v7.12 | v8.00 | Fixed |
-| [#164](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/164) | View stays on the previous model after importing (WebGPU) | reported on v7.12 | | Open: reasons are now shown |
+| [#173](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/173) | Studio tool bar too wide on upright iPhones | v8.00 to v8.06 | v8.07 | Fixed |
+| [#171](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/171) | FBX: cut-out materials (leaves) exported without their transparency | v8.04 to v8.05 | v8.06 | Fixed |
+| [#170](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/170) | Messages hidden behind the ray-tracing bar | v6.11 to v8.05 | v8.06 | Fixed |
+| [#169](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/169) | Inspector "Materials" tab label cut off on iPad portrait | v7.11 to v8.05 | v8.06 | Fixed |
+| [#168](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/168) | Header buttons pushed off screen at 1024 px; "X-ray" wraps at 1280 px | v8.00 to v8.05 | v8.06 | Fixed |
+| [#164](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/164) | View freezes on WebGPU (stays on the previous model; ray tracer stuck at 0) | v6.20 to v8.05 | v8.06 | Fixed |
 | [#161](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/161) | Viewport freezes when switching to the Inspector or after exporting a picture | v7.02 to v7.11 | v7.12 | Fixed (Inspector); export guarded |
 | [#160](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/160) | Phones: header and view bar overcrowded; tab labels cut off | v6.00 to v7.10 | v7.11 | Fixed |
 | [#159](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/159) | Inspector: long tooltips cut off at the panel's edge | v6.00 to v7.10 | v7.11 | Fixed |
@@ -78,10 +83,56 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 ---
 
-## #164: View stays on the previous model after importing (WebGPU)
+## #173: Studio tool bar too wide on upright iPhones
+
+- **What happened:** on iPhone 13 and iPhone SE held upright, the Studio tool bar scrolled sideways and the Select tool sat off the left edge.
+- **Cause:** six buttons (four tools, World, Snap) need 311 px; the bar has 352 px on iPhone 13 but only 282 on iPhone SE, and adding undo and redo would have pushed it past iPhone 13 too. The layout check looked for things outside the page, and the bar scrolls inside itself, so it wasn't flagged.
+- **Fix (v8.07):** tighter tool buttons on upright phones (smaller World and Snap below 360 px wide), and undo and redo float above the bar there instead of joining it.
+- **Verified:** iPhone 13, iPhone SE, iPhone sideways and iPad: the bar no longer scrolls, and undo and redo work by tap (a move undone and redone, the buttons' state and labels following).
+
+---
+
+## #171: FBX: cut-out materials exported without their transparency
+
+- **What happened:** the fallen tree exported to FBX looked untextured in Blender (grey leaves, white bark, green grass).
+- **Cause:** two things. All 7 textures were in the file and linked, but Blender's Solid view shows base colours (the leaves' 0.3 grey, the bark's white, the grass's plain green colours, which have no texture in the original). And the leaves' cut-out comes from the colour texture's alpha, which FBX doesn't carry unless the texture is also linked as TransparentColor, so they'd be solid cards in Material Preview, Maya or Unity.
+- **Fix (v8.06):** materials that are see-through or alpha-tested link their colour texture as TransparentColor too (no separate alpha map), as Blender's own FBX exporter does.
+- **Verified:** the exported tree's links read back with a binary FBX reader: each leaf material has DiffuseColor, NormalMap and TransparentColor; the bark has DiffuseColor and NormalMap. Not yet opened in Blender itself.
+
+---
+
+## #170: Messages hidden behind the ray-tracing bar
+
+- **What happened:** while a still rendered, error messages sat behind the ray-tracing bar and couldn't be read (seen in the #164 recording).
+- **Cause:** both are centred near the bottom of the view, and the bar is drawn on top.
+- **Fix (v8.06):** on computers and tablets, messages move above the bar while it's showing (on phones the bar is at the top).
+
+---
+
+## #169: Inspector "Materials" tab label cut off on iPad portrait
+
+- **Cause:** at 820 pixels wide the seven Inspector tabs are 46 px each; "Materials" needs 49.
+- **Fix (v8.06):** tab labels at 10 px below 900 px wide.
+- **Verified:** layout check at iPad portrait size, no cut labels.
+
+---
+
+## #168: Header buttons off screen at 1024 px; "X-ray" wraps at 1280 px
+
+- **What happened:** a layout check at eight screen sizes found Library, Shot, Full screen and Panel past the right edge at 1024×768 in every workspace, and the X-ray view mode on two lines at 1280×720.
+- **Cause:** v8.00 added a fourth workspace (Studio) to the header, and the workspace buttons kept their names at every width.
+- **Fix (v8.06):** below 1440 px only the current workspace shows its name; below 1120 px all workspaces show icons only (names stay in tooltips); mode and workspace labels never wrap.
+- **Verified:** the layout check at 1920, 1440, 1280 and 1024 wide, iPad, and three iPhone sizes finds nothing off screen, cut or wrapped (apart from long file names, which end in "…" on iPhone SE by design).
+
+---
+
+## #164: View freezes on WebGPU (stays on the previous model after importing)
 
 - **What happened:** in a screen recording, the Porsche's name, counts and Lighting setup appeared, but the view kept showing the torus knot.
-- **Status:** open, not reproduced with the samples. v8.00 reports drawing errors, WebGPU errors and a lost device, with the reason, so the next occurrence says what failed.
+- **Also seen:** a ray-traced still of the Porsche and T-rex stuck at "0 of 256" with a black view and "invalid due to a previous error".
+- **Cause:** the error message added in v8.00 showed "Copy … 1075×529 does not cover the entire subresource … 1344×662 … Depth24Plus". With global illumination or reflections on, three.js's TRAA (temporal anti-aliasing) copies the scene pass's depth into its history every frame. Its history is sized from the full drawing buffer, but dynamic resolution (v6.20, #143) draws the scene pass at 80% or 60% when frames are slow. The depth copy then doesn't match, WebGPU rejects it, and every later command buffer is invalid, so nothing is drawn again and the ray tracer can't run.
+- **Fix (v8.06):** the scene pass stays at full resolution whenever TRAA is in the pipeline (global illumination or reflections on).
+- **Verified:** reproduced in headless Chrome's WebGPU with global illumination on: v8.05 dropped to 60% and logged the same copy error, then "invalid due to a previous error", once a ray-traced still started; v8.06 stays at 100% with no errors.
 
 ---
 
