@@ -33,7 +33,8 @@ jobs:
 
   hostile:
     if: github.event_name == 'push' || github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
+    # pinned: Playwright's browser installer supports named Ubuntu releases, and ubuntu-latest can move ahead of it
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0, pinned to its exact commit
