@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Paradigm">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' file: 'wasm-unsafe-eval' 'sha256-AdYLmEoVQIcBWPxnoE/KZ95PQYmhtgf8inufYFynrNg=' 'sha256-7cBQ3jfsvVLuavrx6ughrKXEUGfqsezURfTvMMChr64='; style-src 'self' 'unsafe-inline'; img-src 'self' file: data: blob:; connect-src 'self' file: data: blob:; media-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' file: 'wasm-unsafe-eval' 'sha256-AdYLmEoVQIcBWPxnoE/KZ95PQYmhtgf8inufYFynrNg=' 'sha256-TGjim8SgzXKAvQ32qaKKbIDRHtswYpT9dzwKlTnQOqI='; style-src 'self' 'unsafe-inline'; img-src 'self' file: data: blob:; connect-src 'self' file: data: blob:; media-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Paradigm v6.20 – 3D viewer</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpolygon%20points%3D%2214.626%2C22.639%2018.667%2C21.146%2012.000%2C23.125%22%20fill%3D%22%23162268%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.18%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%2212.000%2C23.125%205.333%2C20.855%208.420%2C22.237%22%20fill%3D%22%23162268%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.18%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%223.283%2C18.776%205.333%2C20.855%201.212%2C15.202%22%20fill%3D%22%231c2b7b%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.21%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%2222.788%2C15.674%2022.788%2C8.798%2022.247%2C10.910%22%20fill%3D%22%23162268%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.18%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%2215.580%2C1.763%2020.717%2C5.224%2018.667%2C3.145%22%20fill%3D%22%23283d9f%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.27%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%229.374%2C1.361%2015.580%2C1.763%2012.000%2C0.875%22%20fill%3D%22%234d6ae0%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.38%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%225.333%2C2.854%201.212%2C8.326%204.792%2C4.965%22%20fill%3D%22%238ca1f2%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.44%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%2222.247%2C10.910%2022.788%2C8.798%2020.717%2C5.224%22%20fill%3D%22%23162268%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.18%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%2218.667%2C21.146%2022.788%2C15.674%2020.717%2C16.922%22%20fill%3D%22%23162268%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.18%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%229.374%2C1.361%205.333%2C2.854%204.792%2C4.965%22%20fill%3D%22%239caff6%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.45%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%222.363%2C10.671%201.212%2C8.326%201.212%2C15.202%22%20fill%3D%22%234b69e0%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.38%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%2220.717%2C16.922%2022.788%2C15.674%2022.247%2C10.910%22%20fill%3D%22%23162268%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.18%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%2218.667%2C21.146%2015.580%2C19.764%2012.000%2C23.125%22%20fill%3D%22%23162268%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.18%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%224.792%2C4.965%201.212%2C8.326%202.363%2C10.671%22%20fill%3D%22%2394a8f4%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.44%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%225.333%2C20.855%204.792%2C16.090%201.212%2C15.202%22%20fill%3D%22%23293fa2%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.27%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%2212.000%2C23.125%209.374%2C20.288%205.333%2C20.855%22%20fill%3D%22%23162268%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.18%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%2218.667%2C21.146%2020.717%2C16.922%2015.580%2C19.764%22%20fill%3D%22%23162268%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.18%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%2215.580%2C1.763%2017.793%2C6.562%2020.717%2C5.224%22%20fill%3D%22%23324dbe%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.32%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%229.374%2C1.361%2011.125%2C4.291%2015.580%2C1.763%22%20fill%3D%22%238198ef%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.43%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%221.212%2C15.202%204.792%2C16.090%202.363%2C10.671%22%20fill%3D%22%233a59d7%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.35%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%2220.717%2C5.224%2017.793%2C6.562%2022.247%2C10.910%22%20fill%3D%22%23213289%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.23%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%229.374%2C1.361%204.792%2C4.965%2011.125%2C4.291%22%20fill%3D%22%23b2c2fd%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.47%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%2212.000%2C23.125%2015.580%2C19.764%209.374%2C20.288%22%20fill%3D%22%23162268%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.18%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%225.333%2C20.855%209.374%2C20.288%204.792%2C16.090%22%20fill%3D%22%2322348d%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.24%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%2222.247%2C10.910%2017.793%2C13.438%2020.717%2C16.922%22%20fill%3D%22%23162268%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.18%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%2211.125%2C4.291%2017.793%2C6.562%2015.580%2C1.763%22%20fill%3D%22%235a76e4%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.39%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%224.792%2C4.965%202.363%2C10.671%207.005%2C9.764%22%20fill%3D%22%23aabbfa%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.46%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%2215.580%2C19.764%2020.717%2C16.922%2017.793%2C13.438%22%20fill%3D%22%23162268%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.18%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%2217.793%2C6.562%2017.793%2C13.438%2022.247%2C10.910%22%20fill%3D%22%2321348b%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.24%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%224.792%2C4.965%207.005%2C9.764%2011.125%2C4.291%22%20fill%3D%22%23b4c4fd%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.47%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%227.005%2C9.764%202.363%2C10.671%204.792%2C16.090%22%20fill%3D%22%236f88ea%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.41%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%229.374%2C20.288%2015.580%2C19.764%2011.125%2C15.417%22%20fill%3D%22%231d2c7d%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.21%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%2211.125%2C15.417%204.792%2C16.090%209.374%2C20.288%22%20fill%3D%22%232d46b0%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.29%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%2211.125%2C4.291%2013.138%2C9.525%2017.793%2C6.562%22%20fill%3D%22%23627de6%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.40%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%2215.580%2C19.764%2017.793%2C13.438%2011.125%2C15.417%22%20fill%3D%22%231f3085%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.23%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%227.005%2C9.764%204.792%2C16.090%2011.125%2C15.417%22%20fill%3D%22%234967df%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.37%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%2217.793%2C6.562%2013.138%2C9.525%2017.793%2C13.438%22%20fill%3D%22%23314cbd%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.31%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%2211.125%2C4.291%207.005%2C9.764%2013.138%2C9.525%22%20fill%3D%22%2393a7f4%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.44%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%2211.125%2C15.417%2017.793%2C13.438%2013.138%2C9.525%22%20fill%3D%22%23304ab9%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.31%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%2213.138%2C9.525%207.005%2C9.764%2011.125%2C15.417%22%20fill%3D%22%235874e3%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.39%22%20stroke-width%3D%220.16%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
@@ -602,7 +602,7 @@ input[type=checkbox]:checked{background:var(--acc);border-color:var(--acc)}
 <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4.5 9.5 9 5M4.5 9.5H15a5 5 0 0 1 0 10h-3"/></symbol>
 <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 14l4.5-4.5L15 5M19.5 9.5H9a5 5 0 0 0 0 10h3"/></symbol>
 <symbol id="i-wand" viewBox="0 0 24 24"><path d="M4 20 15 9M13.5 7.5l3 3M17 3v3M15.5 4.5h3M20 8v2M19 9h2M9 3v2M8 4h2"/></symbol><symbol id="i-export" viewBox="0 0 24 24"><path d="M13.5 4H20v6.5M20 4l-8.5 8.5M18 14v3.5a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 4 17.5v-9A2.5 2.5 0 0 1 6.5 6H10"/></symbol><symbol id="i-open" viewBox="0 0 24 24"><path d="M12 15.5V4M7.5 8.5 12 4l4.5 4.5M4 14.5v3.5a2.5 2.5 0 0 0 2.5 2.5h11a2.5 2.5 0 0 0 2.5-2.5v-3.5"/></symbol></svg><div id="app">
-<header><span class="logo"><svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mark"/></svg><span class="lt">Paradigm<small class="ver">v8.08</small></span></span><span class="nmb"><span id="fn"></span><small class="v2">Paradigm v8.08</small></span><button id="wsB" class="ic" aria-haspopup="true" aria-expanded="false" aria-label="Workspace: View"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg></button><div class="ws" role="group" aria-label="Workspace"><button data-w="view" class="on" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg><span>View</span></button><button data-w="studio" aria-pressed="false" title="Lighting: lights, environment, look and presentation (L)" aria-label="Lighting"><svg class="i" aria-hidden="true"><use href="#i-studio"/></svg><span>Lighting</span></button><button data-w="inspect" aria-pressed="false" title="Inspector: geometry checks, highlighted on the model (I)" aria-label="Inspector"><svg class="i" aria-hidden="true"><use href="#i-inspect"/></svg><span>Inspect</span></button><button data-w="edit" aria-pressed="false" title="Studio: arrange and edit what you open: objects, transforms, groups (E)" aria-label="Studio"><svg class="i" aria-hidden="true"><use href="#i-edit"/></svg><span>Studio</span></button></div><span class="sp"></span><div class="modes"><button data-m="solid" class="on">Solid</button><button data-m="wire">Wire</button><button data-m="xray">X-ray</button><button data-m="normals">Normals</button></div><span class="sp"></span>
+<header><span class="logo"><svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mark"/></svg><span class="lt">Paradigm<small class="ver">v8.09</small></span></span><span class="nmb"><span id="fn"></span><small class="v2">Paradigm v8.09</small></span><button id="wsB" class="ic" aria-haspopup="true" aria-expanded="false" aria-label="Workspace: View"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg></button><div class="ws" role="group" aria-label="Workspace"><button data-w="view" class="on" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg><span>View</span></button><button data-w="studio" aria-pressed="false" title="Lighting: lights, environment, look and presentation (L)" aria-label="Lighting"><svg class="i" aria-hidden="true"><use href="#i-studio"/></svg><span>Lighting</span></button><button data-w="inspect" aria-pressed="false" title="Inspector: geometry checks, highlighted on the model (I)" aria-label="Inspector"><svg class="i" aria-hidden="true"><use href="#i-inspect"/></svg><span>Inspect</span></button><button data-w="edit" aria-pressed="false" title="Studio: arrange and edit what you open: objects, transforms, groups (E)" aria-label="Studio"><svg class="i" aria-hidden="true"><use href="#i-edit"/></svg><span>Studio</span></button></div><span class="sp"></span><div class="modes"><button data-m="solid" class="on">Solid</button><button data-m="wire">Wire</button><button data-m="xray">X-ray</button><button data-m="normals">Normals</button></div><span class="sp"></span>
 <div class="split"><button id="bOpen" class="pri"><svg class="i" aria-hidden="true"><use href="#i-open"/></svg><span>Open</span></button><button id="bMenu" class="pri" aria-label="Samples and supported formats" aria-haspopup="true" aria-expanded="false"><svg class="i" aria-hidden="true"><use href="#i-chev-down"/></svg></button></div>
 <div id="menu" hidden><button id="mDir">Open a folder…</button><button id="mPSave" title="Save the model with your camera, lighting, materials, measurements, animation and export settings as one .paradigm file (Ctrl+S)">Save project…</button><button id="mLib" class="mlib"><svg class="i" aria-hidden="true"><use href="#i-library"/></svg>Library</button><button id="sKnot">Torus knot sample</button><button id="sOrb">Animated sample</button><button id="sTri">Triceratops sample</button><button id="sMosa">Mosasaurus sample</button><button id="sFall">Fallen tree sample (2.7M triangles, 55 MB)</button><div class="trs"><b>Dense tree sample</b><div class="row g"><button id="sTreeL">Light</button><button id="sTreeD">Dense</button><button id="sTreeX">Extreme</button></div><small class="mut" style="margin:0">About 0.5, 5 and 20 million triangles</small></div><p class="mut">Opens GLB, GLTF (including Draco, Meshopt and KTX2 compressed), FBX, OBJ, STL, PLY, DRC, 3MF, DAE (COLLADA), USDZ, USDA and USDC. Open or drop a whole folder and the textures, MTL and BIN files it needs are found for you. Save project keeps the model and everything you've set up in one .paradigm file to open later.</p><button id="bInstall" hidden>Install Paradigm as an app</button><p class="mut" id="pInstall" hidden></p><a href="../">All versions</a></div><button id="bLib" class="ic" title="Library" aria-label="Library"><svg class="i" aria-hidden="true"><use href="#i-library"/></svg></button><button id="bShot" class="ic" title="Export an image, turntable video or 3D model" aria-label="Export an image, a turntable video or the 3D model"><svg class="i" aria-hidden="true"><use href="#i-export"/></svg></button><button id="bFs" class="ic" title="Full screen" aria-label="Full screen"><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg></button><button id="bPanel" class="ic" title="Settings" aria-label="Settings"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg></button></header>
 <main id="stage"><div id="geo"><div id="pre" role="group" aria-label="Lighting presets"></div><label class="gt"><input type="checkbox" id="cFaces" checked><span class="gb"><b>Faces</b><small id="nF">0</small></span></label><label class="gt"><input type="checkbox" id="cVerts"><span class="gb"><b>Vertices</b><small id="nV">0</small></span></label><label class="gt"><input type="checkbox" id="cEdges"><span class="gb"><b>Edges</b><small id="nE">0</small></span></label></div><div id="gset" hidden><div id="gV"><label class="row"><span>Vertex size</span><input type="range" id="rPt" min="1" max="12" step="1" value="4"></label><label class="row"><span>Vertex color</span><input type="color" id="kV" value="#ffb020"></label></div><label class="row" id="gE"><span>Edge color</span><input type="color" id="kE" value="#10131a"></label><div id="gS" hidden><small id="gSt"></small><label class="row"><span>Show all (slower)</span><input type="checkbox" id="cAll"></label></div></div><div id="gdo" hidden><div id="gfr"></div></div><div id="hint">Drag to orbit, pinch or scroll to zoom, two fingers or right-drag to pan.</div><div id="prog" hidden role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-live="polite"><div class="pc"><div class="pt"><span class="spin" aria-hidden="true"></span><b id="pLabel">Working…</b><span id="pPct"></span></div><div class="pb" id="pTrack"><i id="pBar"></i></div><small id="pSub"></small></div></div><div id="perf" hidden></div><div id="drop" hidden>Drop your 3D file to open it</div>
@@ -867,13 +867,16 @@ input[type=checkbox]:checked{background:var(--acc);border-color:var(--acc)}
 <div class="opts"><label>Aspect ratio<select id="sAsp"><option value="m">Match view</option><option value="1:1">1:1 Square</option><option value="4:5">4:5 Portrait post</option><option value="9:16">9:16 Stories, Reels</option><option value="16:9">16:9 Video, YouTube</option><option value="4:3">4:3 Slides</option><option value="3:4">3:4 Portrait</option><option value="3:2">3:2 Photo</option><option value="2:3">2:3 Poster</option><option value="21:9">21:9 Ultrawide</option><option value="1.91:1">1.91:1 Link preview</option><option value="f">Free (manual)</option></select></label><label>Resolution<select id="sRes"><option value="0">Screen</option><option value="720">HD 720p</option><option value="1080">Full HD 1080p</option><option value="1440">QHD 1440p</option><option value="2160" selected>4K 2160p</option><option value="m">Manual</option></select></label>
 <label>Format<select id="sFmt"><option value="png">PNG</option><option value="jpeg">JPEG</option></select></label><label>JPEG quality<input type="range" id="rQ" min="50" max="100" value="92"></label></div>
 <div class="sz"><label>Width (px)<input type="number" id="iW" min="16" max="16384" inputmode="numeric"></label><button id="bSwap" class="ic" title="Swap width and height" aria-label="Swap width and height"><svg class="i" aria-hidden="true"><use href="#i-swap"/></svg></button><label>Height (px)<input type="number" id="iH" min="16" max="16384" inputmode="numeric"></label></div>
-<div class="opts xm" id="xOpts" hidden><label>Format<select id="sXFmt"><option value="glb">GLB (binary glTF, recommended)</option><option value="gltf">glTF</option><option value="fbx">FBX (Unity, Unreal, Blender, Maya)</option><option value="obj">OBJ (with MTL materials)</option><option value="stl">STL (3D printing)</option><option value="3mf">3MF (3D printing, with colours)</option><option value="ply">PLY (shape and vertex colours)</option><option value="usdz">USDZ (Apple AR Quick Look)</option></select></label>
+<div class="opts xm" id="xOpts" hidden><label>Format<select id="sXFmt"><option value="glb">GLB (binary glTF, recommended)</option><option value="gltf">glTF</option><option value="fbx">FBX (Unity, Unreal, Blender, Maya)</option><option value="obj">OBJ (with MTL materials)</option><option value="stl">STL (3D printing)</option><option value="3mf">3MF (3D printing, with colours)</option><option value="ply">PLY (shape and vertex colours)</option><option value="usdz">USDZ (Apple AR Quick Look)</option><optgroup label="Set up for an app"><option value="unity">Unity (package with materials set up)</option><option value="unreal">Unreal Engine (FBX in centimetres)</option><option value="blender">Blender (scene, camera, lights and setup script)</option></optgroup></select></label>
 <label id="lXWhat">Export<select id="sXWhat"><option value="all">Everything</option><option value="sel">Selected objects</option></select></label>
 <label id="lXPack">Files<select id="sXPack"><option value="zip">ZIP: model, materials and textures as separate files</option><option value="one">One file, textures inside</option></select></label>
 <label id="lXLod">Detail levels<select id="sXLod"><option value="0">Just this one</option><option value="2">Add two lighter versions (50% and 25%)</option><option value="3">Add three lighter versions (50%, 25%, 10%)</option></select></label>
 <label id="lXUnit">The model's units are<select id="sXUnit"><option value="1000">Metres (glTF, FBX)</option><option value="10">Centimetres</option><option value="1">Millimetres</option><option value="25.4">Inches</option></select></label>
 <label id="lXAn">Animations<select id="sXAn"><option value="1">Include</option><option value="0">Leave out</option></select></label>
 <label id="lXTex">Largest texture<select id="sXTex"><option value="0">As they are</option><option value="4096">4096 px</option><option value="2048">2048 px</option><option value="1024">1024 px</option></select></label>
+<label id="lXPipe" hidden>Unity render pipeline<select id="sXPipe"><option value="urp">URP (Unity 6’s default)</option><option value="std">Built-in</option></select></label>
+<label id="lXCol" hidden>Collision<select id="sXCol"><option value="0">None</option></select></label>
+<label id="lXCam" hidden>Camera and lights<select id="sXCam"><option value="1">Include the view’s camera and lights</option><option value="0">Leave out</option></select></label>
 <p class="mut" id="pX"></p></div>
 <div class="opts" id="vOpts" hidden><label>Format<select id="sVFmt"></select></label><label>Frame rate<select id="sVFps"><option value="24">24 fps (film)</option><option value="25">25 fps</option><option value="30" selected>30 fps</option><option value="50">50 fps</option><option value="60">60 fps</option><option value="120">120 fps</option><option value="144">144 fps</option><option value="240">240 fps</option></select></label>
 <label>Spin<select id="sVSpin"><option value="m">Model</option><option value="c">Camera</option></select></label><label>Direction<select id="sVDir"><option value="ccw">Anticlockwise</option><option value="cw">Clockwise</option></select></label>
@@ -2123,7 +2126,7 @@ function pjState(){const ui={};for(const id of PJUI){const el=E[id];if(el)ui[id]
  const m0=mode;pjMode('solid');const objs=pjObjs(),mats=objs.map(x=>[].concat(x.material).map(m=>{if(!m)return null;const o={tr:!!m.transparent,sd:m.side};if(m.color)o.c=m.color.getHex();if(m.emissive)o.e=m.emissive.getHex();
   for(const k of PJMK)if(typeof m[k]=='number')o[k]=m[k];if(m.normalScale)o.ns=[m.normalScale.x,m.normalScale.y];return o})),vis=objs.map(x=>x.visible);pjMode(m0);mk.updateMatrixWorld();
  const ai=act.findIndex(a=>a.isRunning()||a.enabled&&a.getEffectiveWeight()>0);
- return{paradigm:'project',v:PJV,app:'v8.08',saved:new Date().toISOString(),model:{main:'',files:[]},ui,rig:rigSnap(),mode:m0,
+ return{paradigm:'project',v:PJV,app:'v8.09',saved:new Date().toISOString(),model:{main:'',files:[]},ui,rig:rigSnap(),mode:m0,
   cam:{o:C.isOrthographicCamera,p:C.position.toArray(),t:ctl.target.toArray(),z:O.zoom,ry:holder.rotation.y},
   meas:pts.length==2?pts.map(p=>mk.worldToLocal(p.clone()).toArray()):[],anim:act.length?{i:Math.max(0,+E.sAnim.value||0),pause:!!mixer&&!mixer.timeScale,t:act[+E.sAnim.value||0]?act[+E.sAnim.value||0].time:0}:null,mats,vis}}
 
@@ -2709,7 +2712,7 @@ async function capture(full){
    const blob=await new Promise(r=>cv.toBlob(r,jpg?'image/jpeg':'image/png',+E.rQ.value/100));if(!blob)throw 0;rateLearn('r',mp,t2-t1);rateLearn(jpg?'j':'p',mp,performance.now()-t2);mbar(-1);shotBlob=blob}
   else{shotBlob=null;E.shot.src=pv.toDataURL('image/png')}
   const red=k<1?'. Reduced from '+ow+' × '+oh+' to fit this device’s '+(PHONE&&fxOn()?'memory with effects on':'limits')+'.':'';
-  if(!E.vOpts.hidden)vInfo();else E.shotInfo.textContent=W+' × '+H+' px, '+(jpg?'JPEG':'PNG')+(shotBlob?', '+(shotBlob.size>1e6?(shotBlob.size/1e6).toFixed(1)+' MB':Math.round(shotBlob.size/1e3)+' KB'):'. The full size is rendered when you save')+red
+  if(!E.vOpts.hidden)vInfo();else if(!E.xOpts.hidden){if(/ px, /.test(E.shotInfo.textContent))E.shotInfo.textContent=''}else E.shotInfo.textContent=W+' × '+H+' px, '+(jpg?'JPEG':'PNG')+(shotBlob?', '+(shotBlob.size>1e6?(shotBlob.size/1e6).toFixed(1)+' MB':Math.round(shotBlob.size/1e3)+' KB'):'. The full size is rendered when you save')+red
  }catch(e){console.warn('Export failed:',e);shotBlob=null;mbar(-1);E.shotInfo.textContent='Could not render at this size. Try a lower resolution.'}
  finally{G.forEach((o,i)=>o.visible=vis[i]);(fxTr=0,R.setClearColor(0x000000,0));C.fov=fov0;R.setPixelRatio(pr);rs();busy=0;if(pend){pend=0;capture()}}}
 const ratio=()=>{const v=E.sAsp.value;if(v=='m')return stage.clientWidth/stage.clientHeight;if(v=='f')return(+E.iW.value||1)/(+E.iH.value||1);const[a,b]=v.split(':').map(Number);return a/b};
@@ -3077,7 +3080,7 @@ E.bSVid.onclick=()=>{ptEnd();if(RIG.fr&&[...E.sAsp.options].some(o=>o.value==RIG
 // a 3MF writer here (a .zip of XML, with one colour per material). The model goes out in its own units and position, at full
 // detail, with the materials as they are now (Paradigm's adjustments included); Paradigm's overlays and highlights are left out.
 // STL and 3MF are in millimetres, so the model's units are asked for (metres for glTF and FBX).
-function xTab(on){E.tMod.setAttribute('aria-selected',on?'true':'false');const c=E.modal.querySelector('.card');if(on){c.dataset.mode='model';E.tImg.setAttribute('aria-selected','false');E.tVid.setAttribute('aria-selected','false');E.xOpts.hidden=false;E.vOpts.hidden=true;E.bSave.textContent='Export model';E.bSave.disabled=!holder.children.length;if(!E.iName.value||E.iName.value==='paradigm')E.iName.value=(E.fn.textContent.replace(/\.[^.]+$/,'').replace(/[^\w\- ]+/g,'').trim()||'paradigm').slice(0,60);xInfo()}
+function xTab(on){E.tMod.setAttribute('aria-selected',on?'true':'false');const c=E.modal.querySelector('.card');if(on){c.dataset.mode='model';E.tImg.setAttribute('aria-selected','false');E.tVid.setAttribute('aria-selected','false');E.xOpts.hidden=false;E.vOpts.hidden=true;E.bSave.textContent='Export model';if(/ px, /.test(E.shotInfo.textContent))E.shotInfo.textContent='';E.bSave.disabled=!holder.children.length;if(!E.iName.value||E.iName.value==='paradigm')E.iName.value=(E.fn.textContent.replace(/\.[^.]+$/,'').replace(/[^\w\- ]+/g,'').trim()||'paradigm').slice(0,60);xInfo()}
  else{delete c.dataset.mode;E.xOpts.hidden=true}}
 const XM=()=>E.modal.querySelector('.card').dataset.mode==='model';
 E.tMod.onclick=()=>xTab(1);{const ti=E.tImg.onclick,tv=E.tVid.onclick;E.tImg.onclick=()=>{xTab(0);ti()};E.tVid.onclick=()=>{xTab(0);tv()}}
@@ -3099,18 +3102,18 @@ function x3mf(o,k){const E3=[],cols=new Map;let res='',items='',id=1;const v=new
  return vZip(F.map(([name,t])=>{const u=new TextEncoder().encode(t);return{name,blob:new Blob([u]),size:u.byteLength,crc:crc32(u)}}))}
 async function xSave(){const o=xRoot();if(!o)return;const f=E.sXFmt.value,base=(E.iName.value||'paradigm').replace(/[\\/:*?"<>|]+/g,'').trim()||'paradigm';
  // v8.02 (#123): the selection only, separate files in a ZIP (glTF and OBJ), and lighter detail levels next to the model
- const selX=E.sXWhat.value=='sel'&&typeof ED!='undefined'&&ED?edTops().filter(x=>x!==o&&x.parent):[],pack=(f=='gltf'||f=='obj')&&E.sXPack.value=='zip',lods=E.lXLod.hidden?0:+E.sXLod.value||0,zip=pack||lods>0,name=base+'.'+(zip?'zip':f);
+ const selX=E.sXWhat.value=='sel'&&typeof ED!='undefined'&&ED?edTops().filter(x=>x!==o&&x.parent):[],pack=(f=='gltf'||f=='obj')&&E.sXPack.value=='zip',lods=E.lXLod.hidden?0:+E.sXLod.value||0,zip=pack||lods>0,name=base+'.'+(f=='unity'?'unitypackage':XENG[f]?'zip':zip?'zip':f);
  E.bSave.disabled=true;E.mBar.hidden=false;E.shotInfo.textContent='Exporting '+name+'…';await raf2();
  // set aside: overlays and highlights, the Inspector's stand-ins, and simplified versions; and take the model out of the fitted view
  const hm=HM.ms.length,ck=UVX.ck.length;if(hm)hmOff();if(ck)chkOff();const ov=[];o.traverse(x=>{if(x.userData.ov&&x.parent)ov.push([x,x.parent])});ov.forEach(([x,p])=>p.remove(x));
- const gs=[];o.traverse(x=>{if(x.isMesh){gs.push([x,x.geometry]);x.geometry=fullG(x)}});const par=o.parent,ct=o.userData._ct||new THREE.Vector3();par.remove(o);o.position.add(ct);o.updateMatrixWorld(true);
+ const gs=[];o.traverse(x=>{if(x.isMesh){gs.push([x,x.geometry]);x.geometry=fullG(x)}});const par=o.parent,ct=o.userData._ct||new THREE.Vector3();par.updateMatrixWorld(true);const XS=new THREE.Matrix4().makeTranslation(ct.x,ct.y,ct.z).multiply(par.matrixWorld.clone().invert());par.remove(o);o.position.add(ct);o.updateMatrixWorld(true);
  let blob=null,err=null;
  try{let tgt=o;
   if(selX.length){tgt=new THREE.Group();tgt.name=base;selX.forEach(x=>{const c=x.clone();x.matrixWorld.decompose(c.position,c.quaternion,c.scale);tgt.add(c)});tgt.updateMatrixWorld(true)}
-  const files=await xFiles(tgt,f,base,pack,!selX.length);
+  if(XENG[f])blob=await XENG[f](tgt,base,lods,XS,!selX.length);else{const files=await xFiles(tgt,f,base,pack,!selX.length);
   const LV=[.5,.25,.1];for(let i=0;i<lods;i++){E.shotInfo.textContent='Making the '+Math.round(LV[i]*100)+'% version…';await raf2();const lo=await xLighter(tgt,LV[i]);files.push(...await xFiles(lo,f,base+'_lod'+(i+1),pack,false))}
   if(zip){const enc=new TextEncoder(),F=files.map(q=>{const u8=typeof q.data=='string'?enc.encode(q.data):q.data instanceof Uint8Array?q.data:new Uint8Array(q.data);return{name:q.name,blob:new Blob([u8]),size:u8.length,crc:crc32(u8)}});blob=vZip(F)}
-  else blob=new Blob([files[0].data],{type:files[0].type||'application/octet-stream'})}
+  else blob=new Blob([files[0].data],{type:files[0].type||'application/octet-stream'})}}
  catch(e){err=e;console.warn(e)}
  finally{o.position.sub(ct);par.add(o);o.updateMatrixWorld(true);gs.forEach(([x,g])=>x.geometry=g);ov.forEach(([x,p])=>p.add(x));if(hm)hmOn();if(ck)chkOn();wake()}
  E.mBar.hidden=true;E.bSave.disabled=false;if(err||!blob){E.shotInfo.textContent='The export failed: '+(err&&err.message||err||'no data')+'.';return}
@@ -3122,7 +3125,7 @@ async function xSave(){const o=xRoot();if(!o)return;const f=E.sXFmt.value,base=(
 // file's units. three.js reads it back with its own FBXLoader, which is how it's checked. The structure follows Blender's
 // FBX writer and Autodesk's published layout.
 var FBXANIM=true;// v8.05 (#123): skeletons, skinning and animation in FBX
-async function xFBX(root,opt){const{zlibSync}=await import('three/addons/libs/fflate.module.js'),te=new TextEncoder(),KT=46186158000;
+async function xFBX(root,opt){const{zlibSync}=await import('three/addons/libs/fflate.module.js'),te=new TextEncoder(),KT=46186158000,SC=opt.sc||1,scM=mx=>{const c=mx.clone();c.elements[12]*=SC;c.elements[13]*=SC;c.elements[14]*=SC;return c};
  class N{constructor(n,p=[],k=[]){this.n=n;this.p=p;this.k=k}}
  const I=v=>['I',v|0],D=v=>['D',+v],L=v=>['L',typeof v=='bigint'?v:BigInt(Math.round(v))],S=v=>['S',String(v)],C=v=>['C',v?1:0],R=u=>['R',u],
   fa=a=>['f',Float32Array.from(a)],da=a=>['d',a instanceof Float64Array?a:Float64Array.from(a)],ia=a=>['i',a instanceof Int32Array?a:Int32Array.from(a)],la=a=>['l',a];
@@ -3130,9 +3133,9 @@ async function xFBX(root,opt){const{zlibSync}=await import('three/addons/libs/ff
  // the scene
  let nid=1e6;const id=()=>++nid,objs=[],conns=[],OO=(a,b)=>conns.push(new N('C',[S('OO'),L(a),L(b)])),OP=(a,b,p)=>conns.push(new N('C',[S('OP'),L(a),L(b),S(p)]));
  const counts={},cnt=k=>counts[k]=(counts[k]||0)+1,mid=new Map,matId=new Map,texId=new Map,skins=[],pose=new Map,deg=180/Math.PI,eu=new THREE.Euler(),col=c=>{const x=new THREE.Color().copy(c);x.convertLinearToSRGB();return[D(x.r),D(x.g),D(x.b)]};
- const bones=new Set;root.traverse(x=>{if(x.isBone)bones.add(x);if(x.isSkinnedMesh&&x.skeleton)x.skeleton.bones.forEach(b=>bones.add(b))});
+ const chans=new Map,bones=new Set;root.traverse(x=>{if(x.isBone)bones.add(x);if(x.isSkinnedMesh&&x.skeleton)x.skeleton.bones.forEach(b=>bones.add(b))});
  // textures as PNG, collected first (drawing a picture to PNG is asynchronous)
- const png=new Map;{const ts=new Set;root.traverse(x=>{if(x.isMesh&&!x.userData.ov)[].concat(x.material).forEach(m=>{if(m)for(const k in m){const t=m[k];if(t&&t.isTexture&&!t.isCompressedTexture)ts.add(t)}})});let i=0;
+ const png=new Map;if(!opt.notex){const ts=new Set;root.traverse(x=>{if(x.isMesh&&!x.userData.ov)[].concat(x.material).forEach(m=>{if(m)for(const k in m){const t=m[k];if(t&&t.isTexture&&!t.isCompressedTexture)ts.add(t)}})});let i=0;
   for(const t of ts){const im=(typeof TXFULL!='undefined'&&t.source&&TXFULL.get(t.source))||t.image;if(!txDrawable(im))continue;let w=im.width,h=im.height;const k=opt.tex&&Math.max(w,h)>opt.tex?opt.tex/Math.max(w,h):1;w=Math.max(1,Math.round(w*k));h=Math.max(1,Math.round(h*k));
    const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(im,0,0,w,h);const bl=await new Promise(r=>c.toBlob(r,'image/png'));if(!bl)continue;
    png.set(t,{name:(String(t.name||'texture').replace(/[^\w\-]+/g,'_').slice(0,40)||'texture')+'_'+(i++)+'.png',bytes:new Uint8Array(await bl.arrayBuffer())})}}
@@ -3141,17 +3144,17 @@ async function xFBX(root,opt){const{zlibSync}=await import('three/addons/libs/ff
   objs.push(new N('Texture',[L(tid),S(nm(p.name,'Texture')),S('')],[V('Type',S('TextureVideoClip')),V('Version',I(202)),V('TextureName',S(nm(p.name,'Texture'))),P70(P(S('UseMaterial'),S('bool'),S(''),S(''),I(1))),V('Media',S(nm(p.name,'Video'))),V('FileName',S(p.name)),V('RelativeFilename',S(p.name)),new N('ModelUVTranslation',[D(0),D(0)]),new N('ModelUVScaling',[D(1),D(1)]),V('Texture_Alpha_Source',S('None')),new N('Cropping',[I(0),I(0),I(0),I(0)])]));
   OO(vid,tid);texId.set(t,tid);return tid};
  const material=m=>{if(matId.has(m))return matId.get(m);const i=id();matId.set(m,i);cnt('Material');const r=m.roughness??.5,mt=m.metalness??0,op=m.transparent?m.opacity:1,sp=.04+.96*mt;
-  objs.push(new N('Material',[L(i),S(nm(m.name||'Material','Material')),S('')],[V('Version',I(102)),V('ShadingModel',S('Phong')),V('MultiLayer',I(0)),P70(
+  objs.push(new N('Material',[L(i),S(nm(opt.names&&opt.names.get(m)||m.name||'Material','Material')),S('')],[V('Version',I(102)),V('ShadingModel',S('Phong')),V('MultiLayer',I(0)),P70(
    P(S('DiffuseColor'),S('Color'),S(''),S('A'),...col(m.color||new THREE.Color(.8,.8,.8))),P(S('DiffuseFactor'),S('Number'),S(''),S('A'),D(1)),
    P(S('EmissiveColor'),S('Color'),S(''),S('A'),...col(m.emissive||new THREE.Color(0,0,0))),P(S('EmissiveFactor'),S('Number'),S(''),S('A'),D(m.emissiveIntensity??1)),
    P(S('AmbientColor'),S('Color'),S(''),S('A'),D(0),D(0),D(0)),P(S('SpecularColor'),S('Color'),S(''),S('A'),D(sp),D(sp),D(sp)),P(S('SpecularFactor'),S('Number'),S(''),S('A'),D((1-r)*.5)),
    P(S('ShininessExponent'),S('Number'),S(''),S('A'),D(Math.max(2,(1-r)**2*100))),P(S('Shininess'),S('Number'),S(''),S('A'),D(Math.max(2,(1-r)**2*100))),
    P(S('TransparencyFactor'),S('Number'),S(''),S('A'),D(1-op)),P(S('Opacity'),S('Number'),S(''),S('A'),D(op)),P(S('ReflectionFactor'),S('Number'),S(''),S('A'),D(mt)))]));
-  for(const[k,p]of[['map','DiffuseColor'],['normalMap','NormalMap'],['emissiveMap','EmissiveColor'],['alphaMap','TransparentColor'],['bumpMap','Bump'],['roughnessMap','ShininessExponent'],['metalnessMap','ReflectionFactor'],['aoMap','AmbientColor']]){const t=m[k];if(t&&t.isTexture){const tid=texture(t);if(tid)OP(tid,i,p)}}
-  if(m.map&&m.map.isTexture&&!m.alphaMap&&(m.transparent||m.alphaTest>0)){const tid=texture(m.map);if(tid)OP(tid,i,'TransparentColor')}
+  for(const[k,p]of[['map','DiffuseColor'],['normalMap','NormalMap'],['emissiveMap','EmissiveColor'],['alphaMap','TransparentColor'],['bumpMap','Bump'],['roughnessMap','ShininessExponent'],['metalnessMap','ReflectionFactor'],['aoMap','AmbientColor']]){const t=m[k];if(t&&t.isTexture&&!opt.notex){const tid=texture(t);if(tid)OP(tid,i,p)}}
+  if(!opt.notex&&m.map&&m.map.isTexture&&!m.alphaMap&&(m.transparent||m.alphaTest>0)){const tid=texture(m.map);if(tid)OP(tid,i,'TransparentColor')}
   return i};
  const geometry=(x,m)=>{const g=x.geometry,pa=g.attributes.position,n=pa.count,ix=g.index?g.index.array:null,T=Math.floor((ix?ix.length:n)/3),gid=id(),vi=k=>ix?ix[k]:k;cnt('Geometry');
-  const Vx=new Float64Array(n*3);for(let i=0;i<n;i++){Vx[i*3]=pa.getX(i);Vx[i*3+1]=pa.getY(i);Vx[i*3+2]=pa.getZ(i)}
+  const Vx=new Float64Array(n*3);for(let i=0;i<n;i++){Vx[i*3]=pa.getX(i)*SC;Vx[i*3+1]=pa.getY(i)*SC;Vx[i*3+2]=pa.getZ(i)*SC}
   const pvi=new Int32Array(T*3),cor=new Int32Array(T*3);for(let t=0;t<T*3;t++){const v=vi(t);cor[t]=v;pvi[t]=t%3==2?~v:v}
   const kids=[V('GeometryVersion',I(124)),new N('Vertices',[da(Vx)]),new N('PolygonVertexIndex',[ia(pvi)])],L0=[],L1=[],le=(type,i,arr)=>arr.push(new N('LayerElement',[],[V('Type',S(type)),V('TypedIndex',I(i))]));
   if(g.attributes.normal){const a=g.attributes.normal,o=new Float64Array(n*3);for(let i=0;i<n;i++){o[i*3]=a.getX(i);o[i*3+1]=a.getY(i);o[i*3+2]=a.getZ(i)}
@@ -3166,13 +3169,30 @@ async function xFBX(root,opt){const{zlibSync}=await import('three/addons/libs/ff
    kids.push(new N('LayerElementMaterial',[I(0)],[V('Version',I(101)),V('Name',S('')),V('MappingInformationType',S('ByPolygon')),V('ReferenceInformationType',S('IndexToDirect')),new N('Materials',[ia(mi)])]))}
   else kids.push(new N('LayerElementMaterial',[I(0)],[V('Version',I(101)),V('Name',S('')),V('MappingInformationType',S('AllSame')),V('ReferenceInformationType',S('IndexToDirect')),new N('Materials',[ia([0])])]));
   le('LayerElementMaterial',0,L0);kids.push(new N('Layer',[I(0)],[V('Version',I(100)),...L0]));if(L1.length)kids.push(new N('Layer',[I(1)],[V('Version',I(100)),...L1]));
-  objs.push(new N('Geometry',[L(gid),S(nm(g.name||x.name,'Geometry')),S('Mesh')],kids));OO(gid,m);ms.forEach(mm=>OO(material(mm),m));if(x.isSkinnedMesh)skins.push({x,m,gid})};
- const lcl=x=>{eu.setFromQuaternion(x.quaternion,'ZYX');return[P(S('Lcl Translation'),S('Lcl Translation'),S(''),S('A'),D(x.position.x),D(x.position.y),D(x.position.z)),P(S('Lcl Rotation'),S('Lcl Rotation'),S(''),S('A'),D(eu.x*deg),D(eu.y*deg),D(eu.z*deg)),P(S('Lcl Scaling'),S('Lcl Scaling'),S(''),S('A'),D(x.scale.x),D(x.scale.y),D(x.scale.z))]};
+  objs.push(new N('Geometry',[L(gid),S(nm(g.name||x.name,'Geometry')),S('Mesh')],kids));OO(gid,m);
+  // v8.09 (#123): shape keys (morph targets): a BlendShape deformer with one channel and one Shape per target
+  {const mp=g.morphAttributes&&g.morphAttributes.position;if(mp&&mp.length){const rel=!!g.morphTargetsRelative,mn=g.morphAttributes.normal,na=g.attributes.normal,dict=x.morphTargetDictionary||{},names=[];for(const k in dict)names[dict[k]]=k;
+   const bs=id(),ch=[];cnt('Deformer');objs.push(new N('Deformer',[L(bs),S(nm(x.name||'Shapes','Deformer')),S('BlendShape')],[V('Version',I(100))]));OO(bs,gid);
+   mp.forEach((a,j)=>{const ix=[],dv=[],dn=[],an=mn&&mn[j];for(let i=0;i<n;i++){let dx=a.getX(i),dy=a.getY(i),dz=a.getZ(i);if(!rel){dx-=pa.getX(i);dy-=pa.getY(i);dz-=pa.getZ(i)}
+     if(Math.abs(dx)+Math.abs(dy)+Math.abs(dz)<1e-9)continue;ix.push(i);dv.push(dx*SC,dy*SC,dz*SC);if(an){let ux=an.getX(i),uy=an.getY(i),uz=an.getZ(i);if(!rel&&na){ux-=na.getX(i);uy-=na.getY(i);uz-=na.getZ(i)}dn.push(ux,uy,uz)}}
+    const tn=names[j]||'Shape'+j,c=id(),sh=id(),w=x.morphTargetInfluences&&x.morphTargetInfluences[j]||0;cnt('Deformer');cnt('Geometry');
+    objs.push(new N('Deformer',[L(c),S(nm(tn,'SubDeformer')),S('BlendShapeChannel')],[V('Version',I(100)),V('DeformPercent',D(w*100)),new N('FullWeights',[da([100])])]));OO(c,bs);
+    const kk=[V('Version',I(100)),new N('Indexes',[ia(ix)]),new N('Vertices',[da(dv)])];if(an)kk.push(new N('Normals',[da(dn)]));
+    objs.push(new N('Geometry',[L(sh),S(nm(tn,'Geometry')),S('Shape')],kk));OO(sh,c);ch.push(c)});chans.set(x,ch)}}if(!/^UCX_/.test(x.name||''))ms.forEach(mm=>OO(material(mm),m));if(x.isSkinnedMesh)skins.push({x,m,gid})};
+ const lcl=x=>{eu.setFromQuaternion(x.quaternion,'ZYX');return[P(S('Lcl Translation'),S('Lcl Translation'),S(''),S('A'),D(x.position.x*SC),D(x.position.y*SC),D(x.position.z*SC)),P(S('Lcl Rotation'),S('Lcl Rotation'),S(''),S('A'),D(eu.x*deg),D(eu.y*deg),D(eu.z*deg)),P(S('Lcl Scaling'),S('Lcl Scaling'),S(''),S('A'),D(x.scale.x),D(x.scale.y),D(x.scale.z))]};
  const walk=(x,par)=>{if(x.userData&&x.userData.ov)return;const mesh=!!(x.isMesh&&x.geometry&&x.geometry.attributes.position),bone=bones.has(x),type=mesh?'Mesh':bone?'LimbNode':'Null',m=id();mid.set(x,m);cnt('Model');
   objs.push(new N('Model',[L(m),S(nm(x.name||type,'Model')),S(type)],[V('Version',I(232)),P70(...lcl(x),P(S('InheritType'),S('enum'),S(''),S(''),I(1)),P(S('DefaultAttributeIndex'),S('int'),S('Integer'),S(''),I(0)),P(S('Visibility'),S('Visibility'),S(''),S('A'),D(x.visible?1:0))),V('Shading',C(1)),V('Culling',S('CullingOff'))]));
   OO(m,par);if(!mesh){const a=id();cnt('NodeAttribute');objs.push(new N('NodeAttribute',[L(a),S(nm(x.name,'NodeAttribute')),S(bone?'LimbNode':'Null')],[V('TypeFlags',S(bone?'Skeleton':'Null'))]));OO(a,m)}
   if(mesh)geometry(x,m);x.children.forEach(c=>walk(c,m))};
  root.updateMatrixWorld(true);walk(root,0);
+ // v8.09 (#150): the view's camera and lights, at the top of the tree. FBX cameras look along +X and lights shine along -Y
+ for(const e of opt.extras||[]){const md=id(),at=id(),p=new THREE.Vector3(),q=new THREE.Quaternion(),s3=new THREE.Vector3();e.m.decompose(p,q,s3);const cam=e.kind=='camera';
+  if(cam)q.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),Math.PI/2));else q.setFromUnitVectors(new THREE.Vector3(0,-1,0),e.dir);
+  cnt('Model');cnt('NodeAttribute');objs.push(new N('Model',[L(md),S(nm(e.name,'Model')),S(cam?'Camera':'Light')],[V('Version',I(232)),P70(...lcl({position:p,quaternion:q,scale:new THREE.Vector3(1,1,1)}),P(S('DefaultAttributeIndex'),S('int'),S('Integer'),S(''),I(0))),V('Shading',C(1)),V('Culling',S('CullingOff'))]));OO(md,0);
+  if(cam){const fh=24,fw=fh*e.aspect,fl=fh/2/Math.tan(e.fov*Math.PI/360),hf=2*Math.atan(fw/2/fl)*deg;
+   objs.push(new N('NodeAttribute',[L(at),S(nm(e.name,'NodeAttribute')),S('Camera')],[P70(P(S('AspectWidth'),S('double'),S('Number'),S(''),D(Math.round(1080*e.aspect))),P(S('AspectHeight'),S('double'),S('Number'),S(''),D(1080)),P(S('ApertureMode'),S('enum'),S(''),S(''),I(3)),P(S('FilmWidth'),S('double'),S('Number'),S(''),D(fw/25.4)),P(S('FilmHeight'),S('double'),S('Number'),S(''),D(fh/25.4)),P(S('FocalLength'),S('double'),S('Number'),S(''),D(fl)),P(S('FieldOfView'),S('FieldOfView'),S(''),S('A'),D(hf)),P(S('NearPlane'),S('double'),S('Number'),S(''),D(e.near*SC)),P(S('FarPlane'),S('double'),S('Number'),S(''),D(e.far*SC))),V('TypeFlags',S('Camera')),V('GeometryVersion',I(124))]))}
+  else objs.push(new N('NodeAttribute',[L(at),S(nm(e.name,'NodeAttribute')),S('Light')],[P70(P(S('LightType'),S('enum'),S(''),S(''),I(e.type)),P(S('Color'),S('Color'),S(''),S('A'),...col(e.color)),P(S('Intensity'),S('Number'),S(''),S('A'),D(e.intensity*100)),P(S('CastShadows'),S('bool'),S(''),S(''),I(e.shadow?1:0)),P(S('DecayType'),S('enum'),S(''),S(''),I(0))),V('TypeFlags',S('Light')),V('GeometryVersion',I(124))]));
+  OO(at,md)}
  // skins: one Skin deformer per mesh, one Cluster per bone, and a bind pose
  if(FBXANIM)for(const{x,m,gid}of skins){const sk=x.skeleton,si=x.geometry.attributes.skinIndex,sw=x.geometry.attributes.skinWeight;if(!sk||!si||!sw||!sk.bones.some(b=>mid.has(b)))continue;
   const sid=id();cnt('Deformer');objs.push(new N('Deformer',[L(sid),S(nm('','Deformer')),S('Skin')],[V('Version',I(101)),V('Link_DeformAcuracy',D(50))]));OO(sid,gid);
@@ -3182,23 +3202,31 @@ async function xFBX(root,opt){const{zlibSync}=await import('three/addons/libs/ff
   // including those (like three.js's) that use the mesh's place instead of Transform
   const mw=x.matrixWorld.clone(),k=mw.clone().multiply(x.bindMatrix.clone().invert());pose.set(m,mw);
   sk.bones.forEach((b,bi)=>{const bm=mid.get(b);if(!bm)return;const link=k.clone().multiply(sk.boneInverses[bi].clone().invert()),tr=mw,cid=id();cnt('Deformer');
-   objs.push(new N('Deformer',[L(cid),S(nm(b.name,'SubDeformer')),S('Cluster')],[V('Version',I(100)),new N('UserData',[S(''),S('')]),new N('Indexes',[ia(per[bi].i)]),new N('Weights',[da(per[bi].w)]),new N('Transform',[da(tr.elements)]),new N('TransformLink',[da(link.elements)])]));
+   objs.push(new N('Deformer',[L(cid),S(nm(b.name,'SubDeformer')),S('Cluster')],[V('Version',I(100)),new N('UserData',[S(''),S('')]),new N('Indexes',[ia(per[bi].i)]),new N('Weights',[da(per[bi].w)]),new N('Transform',[da(scM(tr).elements)]),new N('TransformLink',[da(scM(link).elements)])]));
    OO(cid,sid);OO(bm,cid);if(!pose.has(bm))pose.set(bm,link)})}
- if(pose.size){const pid=id();cnt('Pose');objs.push(new N('Pose',[L(pid),S(nm('','Pose')),S('BindPose')],[V('Type',S('BindPose')),V('Version',I(100)),V('NbPoseNodes',I(pose.size)),...[...pose].map(([n,mx])=>new N('PoseNode',[],[V('Node',L(n)),V('Matrix',da(mx.elements))]))]))}
+ if(pose.size){const pid=id();cnt('Pose');objs.push(new N('Pose',[L(pid),S(nm('','Pose')),S('BindPose')],[V('Type',S('BindPose')),V('Version',I(100)),V('NbPoseNodes',I(pose.size)),...[...pose].map(([n,mx])=>new N('PoseNode',[],[V('Node',L(n)),V('Matrix',da(scM(mx).elements))]))]))}
  // animation: one stack per clip; rotations as XYZ Euler degrees (FBX's default order), sampled at 30 fps where the clip's own keys are curves
  const clips=FBXANIM&&opt.anim?(act||[]).map(a=>a.getClip()):[];let stop=0;
  for(const clip of clips){const st=id(),ly=id(),dur=Math.max(clip.duration,1/30);stop=Math.max(stop,dur);cnt('AnimationStack');cnt('AnimationLayer');
   objs.push(new N('AnimationStack',[L(st),S(nm(clip.name||'Take','AnimStack')),S('')],[P70(P(S('LocalStart'),S('KTime'),S('Time'),S(''),L(0)),P(S('LocalStop'),S('KTime'),S('Time'),S(''),L(dur*KT)),P(S('ReferenceStart'),S('KTime'),S('Time'),S(''),L(0)),P(S('ReferenceStop'),S('KTime'),S('Time'),S(''),L(dur*KT)))]));
   objs.push(new N('AnimationLayer',[L(ly),S(nm('BaseLayer','AnimLayer')),S('')],[]));OO(ly,st);
   const by=new Map;clip.tracks.forEach(tr=>{const pb=THREE.PropertyBinding.parseTrackName(tr.name),node=THREE.PropertyBinding.findNode(root,pb.nodeName);if(!node||!mid.has(node)||!['position','quaternion','scale'].includes(pb.propertyName))return;if(!by.has(node))by.set(node,{});by.get(node)[pb.propertyName]=tr});
+  // v8.09: shape-key animation, as DeformPercent curves on each channel
+  clip.tracks.forEach(tr=>{const pb=THREE.PropertyBinding.parseTrackName(tr.name);if(pb.propertyName!=='morphTargetInfluences'||!tr.times.length)return;const node=THREE.PropertyBinding.findNode(root,pb.nodeName);
+   const targets=[];if(node&&chans.has(node))targets.push(node);else if(node)node.traverse(y=>{if(chans.has(y))targets.push(y)});if(!targets.length)return;
+   const smooth=tr.getInterpolation()===THREE.InterpolateSmooth||!!tr.createInterpolant.isInterpolantFactoryMethodGLTFCubicSpline,times=smooth?Array.from({length:Math.max(2,Math.ceil(dur*30)+1)},(_,i)=>Math.min(dur,i/30)):Array.from(tr.times),ip=tr.createInterpolant(),rows=times.map(tm=>Array.from(ip.evaluate(tm))),kt=BigInt64Array.from(times,tm=>BigInt(Math.round(tm*KT)));
+   targets.forEach(nd=>{const ch=chans.get(nd),dict=nd.morphTargetDictionary||{},pick=pb.propertyIndex!==undefined?[[dict[pb.propertyIndex]??+pb.propertyIndex,0]]:ch.map((_,j)=>[j,j]);
+    for(const[j,cix]of pick){const c=ch[j];if(!c)continue;const vals=rows.map(r=>(r[cix]||0)*100),cn=id(),cv=id();cnt('AnimationCurveNode');cnt('AnimationCurve');
+     objs.push(new N('AnimationCurveNode',[L(cn),S(nm('DeformPercent','AnimCurveNode')),S('')],[P70(P(S('d|DeformPercent'),S('Number'),S(''),S('A'),D(vals[0])))]));OO(cn,ly);OP(cn,c,'DeformPercent');
+     objs.push(new N('AnimationCurve',[L(cv),S(nm('','AnimCurve')),S('')],[V('Default',D(vals[0])),V('KeyVer',I(4008)),new N('KeyTime',[la(kt)]),new N('KeyValueFloat',[fa(vals)]),new N('KeyAttrFlags',[ia([24836])]),new N('KeyAttrDataFloat',[fa([0,0,9.419963346924634e-30,0])]),new N('KeyAttrRefCount',[ia([times.length])])]));OP(cv,cn,'d|DeformPercent')}})});
   by.forEach((t,node)=>{const m=mid.get(node);for(const[k,lab,sh]of[['position','Lcl Translation','T'],['quaternion','Lcl Rotation','R'],['scale','Lcl Scaling','S']]){const tr=t[k];if(!tr||!tr.times.length)continue;
    const smooth=tr.getInterpolation()===THREE.InterpolateSmooth||!!tr.createInterpolant.isInterpolantFactoryMethodGLTFCubicSpline,times=smooth?Array.from({length:Math.max(2,Math.ceil(dur*30)+1)},(_,i)=>Math.min(dur,i/30)):Array.from(tr.times),ip=tr.createInterpolant(),vals=[];
-   let prev=null;for(const tm of times){const r=ip.evaluate(tm);let v;if(k=='quaternion'){eu.setFromQuaternion(new THREE.Quaternion(r[0],r[1],r[2],r[3]).normalize(),'ZYX');v=[eu.x*deg,eu.y*deg,eu.z*deg];if(prev)for(let j=0;j<3;j++){while(v[j]-prev[j]>180)v[j]-=360;while(v[j]-prev[j]<-180)v[j]+=360}}else v=[r[0],r[1],r[2]];vals.push(v);prev=v}
+   let prev=null;for(const tm of times){const r=ip.evaluate(tm);let v;if(k=='quaternion'){eu.setFromQuaternion(new THREE.Quaternion(r[0],r[1],r[2],r[3]).normalize(),'ZYX');v=[eu.x*deg,eu.y*deg,eu.z*deg];if(prev)for(let j=0;j<3;j++){while(v[j]-prev[j]>180)v[j]-=360;while(v[j]-prev[j]<-180)v[j]+=360}}else v=k=='position'?[r[0]*SC,r[1]*SC,r[2]*SC]:[r[0],r[1],r[2]];vals.push(v);prev=v}
    const cn=id();cnt('AnimationCurveNode');objs.push(new N('AnimationCurveNode',[L(cn),S(nm(sh,'AnimCurveNode')),S('')],[P70(P(S('d|X'),S('Number'),S(''),S('A'),D(vals[0][0])),P(S('d|Y'),S('Number'),S(''),S('A'),D(vals[0][1])),P(S('d|Z'),S('Number'),S(''),S('A'),D(vals[0][2])))]));OO(cn,ly);OP(cn,m,lab);
    const kt=BigInt64Array.from(times,tm=>BigInt(Math.round(tm*KT)));['X','Y','Z'].forEach((ax,j)=>{const cv=id();cnt('AnimationCurve');
     objs.push(new N('AnimationCurve',[L(cv),S(nm('','AnimCurve')),S('')],[V('Default',D(vals[0][j])),V('KeyVer',I(4008)),new N('KeyTime',[la(kt)]),new N('KeyValueFloat',[fa(vals.map(v=>v[j]))]),new N('KeyAttrFlags',[ia([24836])]),new N('KeyAttrDataFloat',[fa([0,0,9.419963346924634e-30,0])]),new N('KeyAttrRefCount',[ia([times.length])])]));OP(cv,cn,'d|'+ax)})}})}
  // the document around it
- const u=opt.mm/10,now=new Date(),doc=id(),creator='Paradigm '+(document.querySelector('.ver')||{}).textContent+' FBX writer',total=Object.values(counts).reduce((a,b)=>a+b,0)+1;
+ const u=opt.mm/10/SC,now=new Date(),doc=id(),creator='Paradigm '+(document.querySelector('.ver')||{}).textContent+' FBX writer',total=Object.values(counts).reduce((a,b)=>a+b,0)+1;
  const top=[new N('FBXHeaderExtension',[],[V('FBXHeaderVersion',I(1003)),V('FBXVersion',I(7400)),V('EncryptionType',I(0)),new N('CreationTimeStamp',[],[V('Version',I(1000)),V('Year',I(now.getFullYear())),V('Month',I(now.getMonth()+1)),V('Day',I(now.getDate())),V('Hour',I(now.getHours())),V('Minute',I(now.getMinutes())),V('Second',I(now.getSeconds())),V('Millisecond',I(now.getMilliseconds()))]),V('Creator',S(creator))]),
   V('FileId',R(Uint8Array.of(0x28,0xb3,0x2a,0xeb,0xb6,0x24,0xcc,0xc2,0xbf,0xc8,0xb0,0x2a,0xa9,0x2b,0xfc,0xf1))),V('CreationTime',S('1970-01-01 10:00:00:000')),V('Creator',S(creator)),
   new N('GlobalSettings',[],[V('Version',I(1000)),P70(P(S('UpAxis'),S('int'),S('Integer'),S(''),I(1)),P(S('UpAxisSign'),S('int'),S('Integer'),S(''),I(1)),P(S('FrontAxis'),S('int'),S('Integer'),S(''),I(2)),P(S('FrontAxisSign'),S('int'),S('Integer'),S(''),I(1)),P(S('CoordAxis'),S('int'),S('Integer'),S(''),I(0)),P(S('CoordAxisSign'),S('int'),S('Integer'),S(''),I(1)),
@@ -3221,6 +3249,211 @@ async function xFBX(root,opt){const{zlibSync}=await import('three/addons/libs/ff
  push(Uint8Array.of(0xfa,0xbc,0xab,0x09,0xd0,0xc8,0xd4,0x66,0xb1,0x76,0xfb,0x83,0x1c,0xf7,0x26,0x7e));push(new Uint8Array(4));{const o=off&15;let pad=((o+15)&~15)-o;if(!pad)pad=16;push(new Uint8Array(pad))}
  {const v=new Uint8Array(4);new DataView(v.buffer).setUint32(0,7400,true);push(v)}push(new Uint8Array(120));push(Uint8Array.of(0xf8,0x5a,0x8c,0x6a,0xde,0xf5,0xd9,0x7e,0xec,0xe9,0x0c,0xe3,0x75,0x8f,0x29,0x0b));
  const outb=new Uint8Array(off);let p=0;for(const x of parts){outb.set(x,p);p+=x.length}return outb}
+// --- v8.09 (#150): export set up for Unity, Unreal Engine and Blender, built on Paradigm's FBX and glTF writers.
+// Unity: a .unitypackage with the model, its textures and real Unity materials (URP Lit or Built-in Standard) already
+// wired to it, detail levels as a LOD Group and optional mesh colliders. Unreal Engine: FBX in centimetres (Unreal's unit)
+// with simple collision boxes and detail levels as separate files. Blender: the scene as glTF with the view's camera and
+// lights, the environment image, and a script that rebuilds the world, tone mapping and render settings.
+const XENG={};
+const xSafe=s=>String(s||'').replace(/[^\w\-. ]+/g,'_').replace(/^[ .]+|[ .]+$/g,'').slice(0,60)||'Model';
+const xGuid=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
+// the view's camera and visible lights, in the exported model's space (xs maps the scene onto it)
+function xExtras(xs){const out=[],q=new THREE.Quaternion(),p=new THREE.Vector3(),s=new THREE.Vector3();
+ const cm=xs.clone().multiply(C.matrixWorld);out.push({kind:'camera',name:'Paradigm camera',m:cm,fov:C.isPerspectiveCamera?C.fov:45,aspect:Math.max(.1,stage.clientWidth/Math.max(1,stage.clientHeight)),near:C.near,far:C.far});
+ LT.forEach((L,i)=>{if(!L.visible||!(L.intensity>0))return;L.updateMatrixWorld(true);L.target.updateMatrixWorld(true);const a=new THREE.Vector3().setFromMatrixPosition(L.matrixWorld).applyMatrix4(xs),b=new THREE.Vector3().setFromMatrixPosition(L.target.matrixWorld).applyMatrix4(xs);
+  const dir=b.clone().sub(a);if(dir.lengthSq()<1e-12)dir.set(0,-1,0);dir.normalize();
+  out.push({kind:'light',name:['Key light','Fill light','Rim light'][i],type:1,m:new THREE.Matrix4().compose(a,q.identity(),s.set(1,1,1)),dir,color:L.color.clone(),intensity:L.intensity,shadow:!!L.castShadow})});
+ return out}
+// textures as PNG files: as they are, or repacked for Unity (metal and smoothness in one map; occlusion in every channel)
+async function xPng(srcs,mode,cap){const im=t=>t&&((typeof TXFULL!='undefined'&&t.source&&TXFULL.get(t.source))||t.image),ok=srcs.map(im).filter(x=>x&&txDrawable(x));if(!ok.length&&mode!='mg')return null;
+ let w=1,h=1;ok.forEach(x=>{w=Math.max(w,x.width);h=Math.max(h,x.height)});const k=cap&&Math.max(w,h)>cap?cap/Math.max(w,h):1;w=Math.max(1,Math.round(w*k));h=Math.max(1,Math.round(h*k));
+ const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});
+ const read=t=>{const x=im(t);if(!x||!txDrawable(x))return null;g.clearRect(0,0,w,h);g.drawImage(x,0,0,w,h);return g.getImageData(0,0,w,h).data};
+ if(mode=='rgba')g.drawImage(ok[0],0,0,w,h);
+ else if(mode=='ao'){const a=read(srcs[0]),o=g.createImageData(w,h);for(let i=0;i<a.length;i+=4){o.data[i]=o.data[i+1]=o.data[i+2]=a[i];o.data[i+3]=255}g.putImageData(o,0,0)}
+ else{// mg: srcs = [metalnessMap, roughnessMap, metalness, roughness]; Unity wants metal in red and smoothness in alpha
+  const mt=srcs[0]?read(srcs[0]):null,ro=srcs[1]?(srcs[1]===srcs[0]&&mt?mt:read(srcs[1])):null,o=g.createImageData(w,h),M=srcs[2]??0,Rf=srcs[3]??1;
+  for(let i=0;i<o.data.length;i+=4){const m=(mt?mt[i+2]/255:1)*M,r=(ro?ro[i+1]/255:1)*Rf;o.data[i]=o.data[i+1]=o.data[i+2]=Math.round(m*255);o.data[i+3]=Math.round((1-r)*255)}g.putImageData(o,0,0)}
+ const bl=await new Promise(r=>c.toBlob(r,'image/png'));return bl?{data:new Uint8Array(await bl.arrayBuffer()),w,h}:null}
+// detail levels next to the model: the lighter versions, named so each engine recognises them
+async function xLods(tgt,lods){const LV=[.5,.25,.1],out=[];for(let i=0;i<lods;i++){E.shotInfo.textContent='Making the '+Math.round(LV[i]*100)+'% version…';await raf2();out.push(await xLighter(tgt,LV[i]))}return out}
+const xAnimOn=a=>a&&!E.lXAn.hidden&&E.sXAn.value=='1';
+
+// ---------- Unity ----------
+function xTar(ents){// ustar archive: [{name, data:Uint8Array|null (folder)}]
+ const enc=new TextEncoder(),parts=[];let n=0;const pad=x=>{const r=x%512;return r?512-r:0};
+ for(const e of ents){const h=new Uint8Array(512),put=(s,o,l)=>{const b=enc.encode(s);h.set(b.subarray(0,l),o)},oct=(v,l)=>v.toString(8).padStart(l-1,'0')+'\0',dir=!e.data;
+  put(e.name+(dir&&!e.name.endsWith('/')?'/':''),0,100);put(oct(dir?0o755:0o644,8),100,8);put(oct(0,8),108,8);put(oct(0,8),116,8);put(oct(dir?0:e.data.length,12),124,12);put(oct(Math.floor(Date.now()/1000),12),136,12);
+  h.fill(32,148,156);h[156]=dir?53:48;put('ustar\0',257,6);put('00',263,2);let sum=0;for(let i=0;i<512;i++)sum+=h[i];put(sum.toString(8).padStart(6,'0')+'\0 ',148,8);
+  parts.push(h);n+=512;if(!dir){parts.push(e.data);n+=e.data.length;const p=pad(e.data.length);if(p){parts.push(new Uint8Array(p));n+=p}}}
+ parts.push(new Uint8Array(1024));n+=1024;const out=new Uint8Array(n);let o=0;for(const p of parts){out.set(p,o);o+=p.length}return out}
+const uMeta=(guid,body)=>'fileFormatVersion: 2\nguid: '+guid+'\n'+body;
+const uTexMeta=(guid,{normal,srgb,alpha,size})=>uMeta(guid,'TextureImporter:\n  internalIDToNameTable: []\n  externalObjects: {}\n  serializedVersion: 12\n  mipmaps:\n    mipMapMode: 0\n    enableMipMap: 1\n    sRGBTexture: '+(srgb?1:0)+'\n  bumpmap:\n    convertToNormalMap: 0\n  isReadable: 0\n  maxTextureSize: '+size+'\n  textureSettings:\n    serializedVersion: 2\n    filterMode: 1\n    aniso: 1\n    mipBias: 0\n    wrapU: 0\n    wrapV: 0\n    wrapW: 0\n  nPOTScale: 1\n  alphaUsage: 1\n  alphaIsTransparency: '+(alpha?1:0)+'\n  textureType: '+(normal?1:0)+'\n  textureShape: 1\n  userData: \n  assetBundleName: \n  assetBundleVariant: \n');
+function uMat(name,shader,tex,flt,col,kw,queue,tag){const f=v=>(+v).toFixed(5).replace(/\.?0+$/,'')||'0';
+ return '%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!21 &2100000\nMaterial:\n  serializedVersion: 8\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: '+name+'\n  m_Shader: '+shader+'\n  m_Parent: {fileID: 0}\n  m_ModifiedSerializedProperties: 0\n'+
+ '  m_ShaderKeywords: '+kw.join(' ')+'\n  m_ValidKeywords:'+(kw.length?'\n'+kw.map(k=>'  - '+k).join('\n'):' []')+'\n  m_InvalidKeywords: []\n  m_LightmapFlags: 4\n  m_EnableInstancingVariants: 0\n  m_DoubleSidedGI: 0\n  m_CustomRenderQueue: '+queue+'\n  stringTagMap:'+(tag?'\n    RenderType: '+tag:' {}')+'\n  disabledShaderPasses: []\n  m_LockedProperties: \n  m_SavedProperties:\n    serializedVersion: 3\n    m_TexEnvs:\n'+
+ tex.map(([k,g])=>'    - '+k+':\n        m_Texture: '+(g?'{fileID: 2800000, guid: '+g+', type: 3}':'{fileID: 0}')+'\n        m_Scale: {x: 1, y: 1}\n        m_Offset: {x: 0, y: 0}').join('\n')+'\n    m_Ints: []\n    m_Floats:\n'+flt.map(([k,v])=>'    - '+k+': '+f(v)).join('\n')+'\n    m_Colors:\n'+col.map(([k,c])=>'    - '+k+': {r: '+f(c[0])+', g: '+f(c[1])+', b: '+f(c[2])+', a: '+f(c[3])+'}').join('\n')+'\n  m_BuildTextureStacks: []\n'}
+XENG.unity=async(tgt,base,lods,xs,anim)=>{const{gzipSync}=await import('three/addons/libs/fflate.module.js'),enc=new TextEncoder(),B=xSafe(base),dirA='Assets/'+B,cap=+E.sXTex.value||0,urp=E.sXPipe.value!='std',ents=[],addAsset=(path,data,meta,guid=xGuid())=>{ents.push({path,data:typeof data=='string'?enc.encode(data):data,meta,guid});return guid};
+ const folder=p=>addAsset(p,null,null);folder(dirA);folder(dirA+'/Materials');folder(dirA+'/Textures');
+ // detail levels: the model and its lighter versions side by side under one root, named _LOD0, _LOD1… so Unity builds a LOD Group
+ const lv=await xLods(tgt,lods),n0=tgt.name;let root=tgt,grp=null;
+ if(lv.length){grp=new THREE.Group();grp.name=B;grp.add(tgt);tgt.name=B+'_LOD0';lv.forEach((x,i)=>{x.name=B+'_LOD'+(i+1);grp.add(x)});grp.updateMatrixWorld(true);root=grp}
+ try{
+  // materials: unique names (Unity matches them by name), one Unity material each, its textures alongside
+  const ms=new Map,used=new Set;root.traverse(x=>{if(x.isMesh&&!x.userData.ov)[].concat(x.material).forEach(m=>{if(m&&!ms.has(m)){let b=xSafe(m.name||'Material'),k=b,i=2;while(used.has(k.toLowerCase()))k=b+'_'+(i++);used.add(k.toLowerCase());ms.set(m,k)}})});
+  const tx=new Map,tex=async(key,srcs,mode,o)=>{if(tx.has(key))return tx.get(key);const p=await xPng(srcs,mode,cap);if(!p){tx.set(key,null);return null}
+   const nm=xSafe(o.name)+'.png',g=addAsset(dirA+'/Textures/'+nm,p.data,null);ents[ents.length-1].meta=uTexMeta(g,{...o,size:Math.min(8192,Math.max(32,2**Math.ceil(Math.log2(Math.max(p.w,p.h)))))});tx.set(key,g);return g};
+  const rmap=new Map,lin=c=>{const x=c.clone();x.convertLinearToSRGB();return x};let ti=0;
+  for(const[m,name]of ms){E.shotInfo.textContent='Setting up the material '+name+'…';await raf2();
+   const t=m.map&&m.map.isTexture?m.map:null,cut=m.alphaTest>0,see=!cut&&!!m.transparent,c=lin(m.color||new THREE.Color(1,1,1)),op=m.transparent?m.opacity:1;
+   const base=t?await tex(t,[t],'rgba',{name:name+'_BaseColor',srgb:1,alpha:cut||see}):null,nor=m.normalMap?await tex(m.normalMap,[m.normalMap],'rgba',{name:name+'_Normal',normal:1}):null;
+   const mg=m.metalnessMap||m.roughnessMap?await tex('mg'+(ti++),[m.metalnessMap,m.roughnessMap,m.metalness??0,m.roughness??1],'mg',{name:name+'_MetallicSmoothness'}):null;
+   const ao=m.aoMap?await tex('ao'+m.aoMap.uuid,[m.aoMap],'ao',{name:name+'_Occlusion'}):null,em=m.emissiveMap?await tex(m.emissiveMap,[m.emissiveMap],'rgba',{name:name+'_Emission',srgb:1}):null;
+   const e=m.emissive?lin(m.emissive).multiplyScalar(m.emissiveIntensity??1):new THREE.Color(0,0,0),emis=em||e.r+e.g+e.b>0,ds=m.side===THREE.DoubleSide,kw=[],sm=1-(m.roughness??.5),met=m.metalness??0;
+   let txt;
+   if(urp){if(nor)kw.push('_NORMALMAP');if(mg)kw.push('_METALLICSPECGLOSSMAP');if(ao)kw.push('_OCCLUSIONMAP');if(emis)kw.push('_EMISSION');if(cut)kw.push('_ALPHATEST_ON');if(see)kw.push('_SURFACE_TYPE_TRANSPARENT');
+    txt=uMat(name,'{fileID: 4800000, guid: 933532a4fcc9baf4fa0491de14d08ed7, type: 3}',[['_BaseMap',base],['_BumpMap',nor],['_EmissionMap',em],['_MainTex',base],['_MetallicGlossMap',mg],['_OcclusionMap',ao],['_SpecGlossMap',null]],
+     [['_AlphaClip',cut?1:0],['_Blend',0],['_BumpScale',m.normalScale?m.normalScale.x:1],['_Cull',ds?0:2],['_Cutoff',cut?m.alphaTest:.5],['_DstBlend',see?10:0],['_DstBlendAlpha',see?10:0],['_EnvironmentReflections',1],['_Metallic',mg?1:met],['_OcclusionStrength',m.aoMapIntensity??1],['_QueueOffset',0],['_ReceiveShadows',1],['_Smoothness',mg?1:sm],['_SmoothnessTextureChannel',0],['_SpecularHighlights',1],['_SrcBlend',see?5:1],['_SrcBlendAlpha',1],['_Surface',see?1:0],['_WorkflowMode',1],['_ZWrite',see?0:1]],
+     [['_BaseColor',[c.r,c.g,c.b,op]],['_Color',[c.r,c.g,c.b,op]],['_EmissionColor',[e.r||(em?1:0),e.g||(em?1:0),e.b||(em?1:0),1]],['_SpecColor',[.2,.2,.2,1]]],kw,see?3000:cut?2450:-1,see?'Transparent':cut?'TransparentCutout':'')}
+   else{if(nor)kw.push('_NORMALMAP');if(mg)kw.push('_METALLICGLOSSMAP');if(emis)kw.push('_EMISSION');if(cut)kw.push('_ALPHATEST_ON');if(see)kw.push('_ALPHAPREMULTIPLY_ON');
+    txt=uMat(name,'{fileID: 46, guid: 0000000000000000f000000000000000, type: 0}',[['_BumpMap',nor],['_EmissionMap',em],['_MainTex',base],['_MetallicGlossMap',mg],['_OcclusionMap',ao]],
+     [['_BumpScale',m.normalScale?m.normalScale.x:1],['_Cutoff',cut?m.alphaTest:.5],['_DstBlend',see?10:0],['_GlossMapScale',1],['_Glossiness',sm],['_Metallic',met],['_Mode',see?3:cut?1:0],['_OcclusionStrength',m.aoMapIntensity??1],['_SrcBlend',see?1:1],['_ZWrite',see?0:1]],
+     [['_Color',[c.r,c.g,c.b,op]],['_EmissionColor',[e.r||(em?1:0),e.g||(em?1:0),e.b||(em?1:0),1]]],kw,see?3000:cut?2450:-1,see?'Transparent':cut?'TransparentCutout':'')}
+   const g=addAsset(dirA+'/Materials/'+name+'.mat',txt,null);ents[ents.length-1].meta=uMeta(g,'NativeFormatImporter:\n  externalObjects: {}\n  mainObjectFileID: 2100000\n  userData: \n  assetBundleName: \n  assetBundleVariant: \n');rmap.set(name,g)}
+  // the model, without textures inside (the materials above replace its own), and the importer settings that wire them up
+  E.shotInfo.textContent='Writing '+B+'.fbx…';await raf2();
+  const fbx=await xFBX(root,{mm:+E.sXUnit.value||1000,anim:FBXANIM&&xAnimOn(anim),tex:0,notex:1,names:ms,extras:E.sXCam.value=="1"?xExtras(xs):[]});
+  const col=E.sXCol.value=='mesh';
+  addAsset(dirA+'/'+B+'.fbx',fbx,null);const fg=ents[ents.length-1].guid;
+  ents[ents.length-1].meta=uMeta(fg,'ModelImporter:\n  serializedVersion: 22200\n  internalIDToNameTable: []\n  externalObjects:\n'+[...rmap].map(([n,g])=>'  - first:\n      type: UnityEngine:Material\n      assembly: UnityEngine.CoreModule\n      name: '+n+'\n    second: {fileID: 2100000, guid: '+g+', type: 2}').join('\n')+
+   '\n  materials:\n    materialImportMode: 2\n    materialName: 0\n    materialSearch: 1\n    materialLocation: 1\n  animations:\n    importAnimation: '+(xAnimOn(anim)?1:0)+'\n  meshes:\n    globalScale: 1\n    addColliders: '+(col?1:0)+'\n    importVisibility: 1\n    importBlendShapes: 1\n    importCameras: 1\n    importLights: 1\n    useFileScale: 1\n  tangentSpace:\n    normalSmoothAngle: 60\n    normalImportMode: 0\n    tangentImportMode: 3\n  importAnimation: '+(xAnimOn(anim)?1:0)+'\n  userData: \n  assetBundleName: \n  assetBundleVariant: \n')}
+ finally{if(grp){grp.remove(tgt);tgt.name=n0}}
+ // folders get their own meta; the package is a gzipped tar of <guid>/asset, asset.meta and pathname
+ const T=[];for(const e of ents){if(!e.meta)e.meta=uMeta(e.guid,'folderAsset: yes\nDefaultImporter:\n  externalObjects: {}\n  userData: \n  assetBundleName: \n  assetBundleVariant: \n');T.push({name:e.guid,data:null});if(e.data)T.push({name:e.guid+'/asset',data:e.data});T.push({name:e.guid+'/asset.meta',data:enc.encode(e.meta)},{name:e.guid+'/pathname',data:enc.encode(e.path)})}
+ return new Blob([gzipSync(xTar(T),{level:6})],{type:'application/octet-stream'})};
+
+// ---------- Unreal Engine ----------
+XENG.unreal=async(tgt,base,lods,xs,anim)=>{const B=xSafe(base),files=[],enc=new TextEncoder(),boxes=[];
+ // simple collision: a UCX_ box around each mesh, in the mesh's own space, which Unreal uses instead of the mesh itself
+ if(E.sXCol.value=='box')tgt.traverse(x=>{if(!x.isMesh||x.isSkinnedMesh||x.userData.ov||/^UCX_/.test(x.name))return;const g=x.geometry;g.computeBoundingBox();const bb=g.boundingBox;if(!bb||bb.isEmpty())return;
+  const n0=x.name,sz=bb.getSize(new THREE.Vector3()).max(new THREE.Vector3(1e-4,1e-4,1e-4)),b=new THREE.Mesh(new THREE.BoxGeometry(sz.x,sz.y,sz.z).translate(...bb.getCenter(new THREE.Vector3()).toArray()),new THREE.MeshBasicMaterial());
+  if(!x.name)x.name='Mesh_'+x.id;b.name='UCX_'+x.name+'_00';boxes.push([b,x,n0]);x.add(b)});
+ // Unreal works in centimetres with Z up and converts the axes itself, so the FBX is written in centimetres outright
+ const sc=(+E.sXUnit.value||1000)/10,opt=a=>({mm:+E.sXUnit.value||1000,sc,anim:FBXANIM&&a,tex:+E.sXTex.value||0,extras:[]});
+ try{E.shotInfo.textContent='Writing '+B+'.fbx…';await raf2();files.push({name:B+'.fbx',data:await xFBX(tgt,opt(xAnimOn(anim)))})}
+ finally{boxes.forEach(([b,x,n0])=>{x.remove(b);x.name=n0;b.geometry.dispose();b.material.dispose()})}
+ const lv=await xLods(tgt,lods);for(let i=0;i<lv.length;i++)files.push({name:B+'_LOD'+(i+1)+'.fbx',data:await xFBX(lv[i],{...opt(false),notex:1})});
+ files.push({name:'README.txt',data:enc.encode('Paradigm export for Unreal Engine\r\n\r\n'+B+'.fbx is in centimetres, Unreal\'s unit, so import it at scale 1.0.\r\n\r\n1. In the Content Browser choose Import and pick '+B+'.fbx.\r\n2. Leave "Import Uniform Scale" at 1.0. Turn on "Combine Meshes" for one Static Mesh, and "Build Nanite" for very dense models.\r\n3. Materials and textures come in from the file (their colour, normal, emission and transparency maps).\r\n'+(E.sXCol.value=='box'?'4. The UCX_ boxes become the mesh\'s simple collision automatically.\r\n':'')+(lv.length?'\r\nDetail levels: open the Static Mesh, then in LOD Settings set "Number of LODs" to '+(lv.length+1)+' and use "LOD Import" › "Import LOD Level N" with '+B+'_LOD1.fbx, _LOD2 and so on.\r\n':'')+(tgt.getObjectByProperty('isSkinnedMesh',true)?'\r\nAnimated models import as a Skeletal Mesh with its Skeleton and animations.\r\n':''))});
+ const F=files.map(q=>({name:q.name,blob:new Blob([q.data]),size:q.data.length,crc:crc32(q.data)}));return vZip(F)};
+
+// ---------- Blender ----------
+XENG.blender=async(tgt,base,lods,xs,anim)=>{const B=xSafe(base),enc=new TextEncoder(),files=[],{GLTFExporter}=await import('three/addons/exporters/GLTFExporter.js'),mt=+E.sXTex.value||0;
+ // the scene: the model plus the view's camera and lights (glTF's KHR_lights_punctual), which Blender's glTF importer reads
+ const sc=new THREE.Group();sc.name=B;const p0=tgt.parent,ex=E.sXCam.value=="1"?xExtras(xs):[],add=[];sc.add(tgt);
+ for(const e of ex){let o;if(e.kind=='camera'){o=C.clone(false);o.name=e.name;e.m.decompose(o.position,o.quaternion,o.scale);o.scale.set(1,1,1);if(o.isPerspectiveCamera)o.aspect=e.aspect;o.updateProjectionMatrix()}
+  else{o=new THREE.DirectionalLight(e.color,e.intensity);o.name=e.name;e.m.decompose(o.position,o.quaternion,o.scale);o.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,-1),e.dir);o.target.position.set(0,0,-1);o.add(o.target)}
+  sc.add(o);add.push(o)}
+ let glb;try{E.shotInfo.textContent='Writing '+B+'.glb…';await raf2();glb=await new GLTFExporter().parseAsync(sc,{binary:true,animations:xAnimOn(anim)?(act||[]).map(a=>a.getClip()):[],onlyVisible:false,...(mt?{maxTextureSize:mt}:{})})}
+ finally{sc.remove(tgt);if(p0)p0.add(tgt);add.forEach(o=>sc.remove(o))}
+ files.push({name:B+'.glb',data:new Uint8Array(glb)});
+ // the environment image, if one is in use
+ let hdr='';if(envCur&&HDRS[envCur]){try{const r=await vfetch('examples/textures/equirectangular/'+HDRS[envCur][0]+'.hdr');hdr=HDRS[envCur][0]+'.hdr';files.push({name:hdr,data:new Uint8Array(await r.arrayBuffer())})}catch(e){hdr=''}}
+ const sz=typeof ptSize=='function'?ptSize():null,bgc=new THREE.Color();try{bgc.setStyle(/^#|^rgb/.test(RIG.bg||'')?RIG.bg:'#202020')}catch(e){bgc.set(0x202020)}
+ const amb=hemi.color.clone().multiplyScalar(hemi.intensity/Math.PI),cfg={glb:B+'.glb',hdr,env_strength:+envI.toFixed(3),env_rotation:+(RIG.er||0),ambient:[amb.r,amb.g,amb.b].map(v=>+v.toFixed(4)),background:[bgc.r,bgc.g,bgc.b].map(v=>+v.toFixed(4)),show_background:!!(RIG.eb&&hdr),
+  exposure:+(RIG.ex||0),tone:RIG.tm||'none',samples:typeof ptN=='function'?ptN():256,resolution:sz?[sz[0],sz[1]]:[Math.round(stage.clientWidth*DPR()),Math.round(stage.clientHeight*DPR())],transparent:!!(E.cPtTr&&E.cPtTr.checked)};
+ files.push({name:'paradigm_setup.py',data:enc.encode(BLENDER_PY.replace('__CFG__',JSON.stringify(cfg,null,1)))});
+ files.push({name:'README.txt',data:enc.encode('Paradigm export for Blender\r\n\r\n'+B+'.glb holds the model'+(ex.length?', the camera and the lights':'')+', with Principled BSDF materials and animations, and opens on its own with File › Import › glTF 2.0.\r\n\r\nTo rebuild Paradigm\'s whole scene (environment, tone mapping, exposure and render settings) as well:\r\n1. Unzip this folder.\r\n2. In Blender, open the Scripting tab, choose Open, pick paradigm_setup.py and press Run Script (the play button).\r\n   Or from a terminal: blender --python paradigm_setup.py\r\n3. Press F12 to render with Cycles.\r\n\r\nWorks in Blender 3.6 and later.\r\n')});
+ const F=files.map(q=>({name:q.name,blob:new Blob([q.data]),size:q.data.length,crc:crc32(q.data)}));return vZip(F)};
+const BLENDER_PY=`# Paradigm scene setup for Blender 3.6 and later.
+# Run it from Blender's Scripting tab (Open, then Run Script) or with: blender --python paradigm_setup.py
+# It imports the model, camera and lights from the .glb next to it, then rebuilds Paradigm's environment,
+# tone mapping, exposure and render settings.
+import bpy, os, math, json
+
+CFG = json.loads(r"""__CFG__""")
+
+def here():
+    try:
+        t = bpy.context.space_data.text
+        if t and t.filepath:
+            return os.path.dirname(bpy.path.abspath(t.filepath))
+    except Exception:
+        pass
+    return os.path.dirname(os.path.abspath(__file__))
+
+HERE = here()
+scene = bpy.context.scene
+
+# start from an empty scene if this is Blender's default one (cube, light and camera)
+names = {o.name for o in bpy.data.objects}
+if names == {"Cube", "Light", "Camera"}:
+    for o in list(bpy.data.objects):
+        bpy.data.objects.remove(o, do_unlink=True)
+
+bpy.ops.import_scene.gltf(filepath=os.path.join(HERE, CFG["glb"]))
+cams = [o for o in bpy.context.selected_objects if o.type == "CAMERA"]
+if cams:
+    scene.camera = cams[0]
+
+# world: Paradigm's environment image, or its ambient light as a plain colour
+world = bpy.data.worlds.new("Paradigm")
+scene.world = world
+world.use_nodes = True
+nodes, links = world.node_tree.nodes, world.node_tree.links
+bg = next((n for n in nodes if n.type == "BACKGROUND"), None) or nodes.new("ShaderNodeBackground")
+out = next((n for n in nodes if n.type == "OUTPUT_WORLD"), None) or nodes.new("ShaderNodeOutputWorld")
+links.new(bg.outputs["Background"], out.inputs["Surface"])
+if CFG["hdr"] and os.path.exists(os.path.join(HERE, CFG["hdr"])):
+    env = nodes.new("ShaderNodeTexEnvironment")
+    env.image = bpy.data.images.load(os.path.join(HERE, CFG["hdr"]), check_existing=True)
+    coords, mapping = nodes.new("ShaderNodeTexCoord"), nodes.new("ShaderNodeMapping")
+    links.new(coords.outputs["Generated"], mapping.inputs["Vector"])
+    links.new(mapping.outputs["Vector"], env.inputs["Vector"])
+    # three.js and Blender start equirectangular images half a turn apart
+    mapping.inputs["Rotation"].default_value[2] = math.radians(CFG["env_rotation"]) + math.pi
+    links.new(env.outputs["Color"], bg.inputs["Color"])
+    bg.inputs["Strength"].default_value = CFG["env_strength"]
+else:
+    bg.inputs["Color"].default_value = (*CFG["ambient"], 1.0)
+    bg.inputs["Strength"].default_value = 1.0
+if not CFG["show_background"]:
+    # Paradigm's background colour stays a backdrop for the camera only; the world still lights the scene
+    try:
+        mix, light_path, plain = nodes.new("ShaderNodeMixShader"), nodes.new("ShaderNodeLightPath"), nodes.new("ShaderNodeBackground")
+        plain.inputs["Color"].default_value = (*CFG["background"], 1.0)
+        links.new(light_path.outputs["Is Camera Ray"], mix.inputs["Fac"])
+        links.new(bg.outputs["Background"], mix.inputs[1])
+        links.new(plain.outputs["Background"], mix.inputs[2])
+        links.new(mix.outputs["Shader"], out.inputs["Surface"])
+    except Exception as e:
+        print("Paradigm: background colour not set:", e)
+
+# colour: Paradigm's tone mapping and exposure
+views = {"agx": ["AgX", "Filmic"], "aces": ["Filmic", "AgX"], "neutral": ["Khronos PBR Neutral", "AgX", "Filmic"]}.get(CFG["tone"], ["Standard"])
+for v in views:
+    try:
+        scene.view_settings.view_transform = v
+        break
+    except TypeError:
+        pass
+scene.view_settings.exposure = CFG["exposure"]
+
+# rendering: Cycles at Paradigm's ray-traced still settings
+scene.render.engine = "CYCLES"
+scene.cycles.samples = int(CFG["samples"])
+scene.render.resolution_x, scene.render.resolution_y = int(CFG["resolution"][0]), int(CFG["resolution"][1])
+scene.render.resolution_percentage = 100
+scene.render.film_transparent = bool(CFG["transparent"])
+print("Paradigm: scene ready. Press F12 to render.")
+`;
+
+{const x0=xInfo;xInfo=function(){x0();const f=E.sXFmt.value;E.lXPipe.hidden=f!='unity';E.lXCam.hidden=!(f=='unity'||f=='blender');E.lXCol.hidden=!(f=='unity'||f=='unreal');
+ if(!E.lXCol.hidden&&E.sXCol.dataset.f!==f){E.sXCol.dataset.f=f;const keep=E.sXCol.value!='0';E.sXCol.innerHTML='<option value="0">None</option>'+(f=='unity'?'<option value="mesh">Mesh colliders on every mesh</option>':'<option value="box">Simple collision boxes (UCX_)</option>');if(keep)E.sXCol.selectedIndex=1}
+ if(XENG[f]){E.lXPack.hidden=true;E.lXLod.hidden=f=='blender';E.lXUnit.hidden=f=='blender';E.lXTex.hidden=false;E.lXAn.hidden=!act.length;
+  E.pX.textContent=E.pX.textContent.replace(/^undefined/,{unity:'A Unity package: in Unity choose Assets › Import Package › Custom Package. The model arrives with real Unity materials already set up, its textures, detail levels as a LOD Group, and colliders if you like.',
+   unreal:'A ZIP with the model as FBX in centimetres (Unreal’s unit), textures inside, optional collision boxes, detail levels as separate files, and a short how-to.',
+   blender:'A ZIP with the scene as glTF (model, camera and lights, Principled BSDF materials, animations), the environment image, and a script that rebuilds Paradigm’s world, tone mapping and render settings.'}[f])}}
+ E.sXFmt.onchange=xInfo}
 // one model in one format, as a list of files
 async function xFiles(o,f,nm,pack,anim){const L=async m=>await import('three/addons/exporters/'+m+'.js'),out=[];
  if(f=='glb'||f=='gltf'){const{GLTFExporter}=await L('GLTFExporter'),mt=+E.sXTex.value;const r=await new GLTFExporter().parseAsync(o,{binary:f=='glb',animations:anim&&E.sXAn.value=='1'?(act||[]).map(a=>a.getClip()):[],onlyVisible:false,...(mt?{maxTextureSize:mt}:{})});

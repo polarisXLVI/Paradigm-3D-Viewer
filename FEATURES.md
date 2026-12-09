@@ -1,4 +1,8 @@
-# Features (v8.08)
+# Features (v8.09)
+
+## New in v8.09
+- Export set up for Unity (package with URP or Built-in materials, LOD Group, colliders), Unreal Engine (FBX in centimetres, collision boxes, LOD files) and Blender (scene with camera and lights, environment, setup script).
+- FBX: shape keys and their animation, cameras and lights.
 
 ## New in v8.08
 - Fix: tooltips on the bottom tool bars open above them, without scrollbars.

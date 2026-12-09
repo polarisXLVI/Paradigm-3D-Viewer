@@ -2,6 +2,22 @@
 
 Format: newest first. Version rules are in the README.
 
+## v8.09 - 2026-12-09
+
+**Straight into Unity, Unreal Engine and Blender.** ([#150](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/150))
+
+### Added
+- **Export › 3D model › "Set up for an app"**: three new targets that arrive ready to use instead of a generic file to fix up.
+  - **Unity**: a `.unitypackage`. Import it (Assets › Import Package › Custom Package) and the model comes in with **real Unity materials already wired up**, for URP (Unity 6's default) or the Built-in pipeline. Colour, normal, metal and smoothness, occlusion, emission, cut-out and see-through surfaces are all set, and the textures are repacked the way Unity expects. Detail levels become a **LOD Group** on their own, colliders can be added to every mesh, and animations and shape keys come along.
+  - **Unreal Engine**: the model as FBX in **centimetres**, Unreal's unit, so it imports at scale 1.0. It can include **simple collision boxes** (UCX_) that Unreal uses automatically. Detail levels come as separate files, and a short how-to is included.
+  - **Blender**: the scene as glTF with the **view's camera and lights**, Principled BSDF materials and animations, plus the environment image. A one-click **setup script** rebuilds Paradigm's world, tone mapping, exposure and Cycles render settings, so pressing F12 renders the same shot.
+- **FBX gets shape keys, cameras and lights** ([#123](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/123)): morph targets as blend shapes with their animation, plus the view's camera and lights when asked. A face model with 52 shape keys and their animation came back complete.
+
+### Fixed
+- [#176](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/176) Export › 3D model showed the picture's size note ("3731 × 2160 px, PNG…") under its options.
+
+![Export set up for Unity: render pipeline, collision, camera and lights](docs/screenshots/v8.09-engine-export.png)
+
 ## v8.08 - 2026-12-09
 
 **No more scrollbars on the tool bar.**
