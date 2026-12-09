@@ -1,7 +1,7 @@
 // Paradigm service worker: lets the installed app open offline.
 // The page is fetched from the network first, so a new release shows as soon as you're online;
 // library files never change for a given path, so they are served from the cache.
-const VERSION = 'v8.09';
+const VERSION = 'v8.11';
 const CACHE = 'paradigm-' + VERSION;
 const CORE = [
   './', './index.html', './manifest.webmanifest',

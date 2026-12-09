@@ -2,7 +2,7 @@
 
 Where Paradigm is going, in the order it's planned. Every line links to a GitHub issue with the full checklist. Versions follow the project's rules: a fix or feature adds 0.01, and a design update or a new workspace starts a new major version (v7.00, v8.00, ...). The order can change; the issues are kept up to date.
 
-Last updated: 9 December 2026 (v8.09).
+Last updated: 9 December 2026 (v8.11).
 
 ## What Paradigm is
 
@@ -60,6 +60,8 @@ The workspaces themselves are tracked in [#18](https://github.com/polarisXLVI/Pa
 - v8.07: undo and redo buttons for touch screens ([#172](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/172))
 - v8.08: bottom tool bars without scrollbars ([#175](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/175))
 - v8.09: export set up for Unity, Unreal Engine and Blender ([#150](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/150)); FBX shape keys, cameras and lights
+- v8.10: checks before unpacking, a hostile-file test on every push, a tighter content policy ([#125](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/125))
+- v8.11: memory fully freed between models, detail chosen by measured speed ([#124](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/124))
 - v8.00 to v8.03: the Studio, optimisation, export, projects ([#101](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/101), [#121](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/121), [#123](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/123), [#120](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/120))
 - v7.12: Inspector freeze fixed ([#161](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/161))
 - v7.11: export icon, tidier phone layout, wrapped tooltips

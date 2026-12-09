@@ -2,6 +2,32 @@
 
 Format: newest first. Version rules are in the README.
 
+## v8.11 - 2026-12-09
+
+**Lighter on memory, smarter about speed.** ([#124](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/124))
+
+### Fixed
+- [#177](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/177) **Opening another model now frees all of the old one.** Before, its geometry was freed but its textures, materials and skeletons stayed on the graphics card. Swapping between the Mosasaurus, the fallen tree and the torus left 11 more textures behind every round (14, then 25, then 36). Now the textures, their decoded pictures and the skeletons' bone textures go too, and memory comes back to exactly the same numbers every round.
+
+### Improved
+- **Detail that adapts to your device's speed.** While you move the view and frames are slow, the automatic detail levels accept a coarser on-screen error, step by step up to 4×. As soon as frames are quick again they step back toward full detail. Your device's setting is remembered for next time, and exports always use full detail. On the test machine's software renderer, the 2.6-million-triangle fallen tree drew about 42,000 triangles while moving. Performance stats show the current "Detail tolerance" when it's above normal.
+
+## v8.10 - 2026-12-09
+
+**Hostile files, meet the bouncer.** ([#125](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/125))
+
+### Security
+- **Every model is checked before it's unpacked.** Paradigm reads the structure of GLB, glTF, FBX, 3MF and USDZ files, and the first bytes of every texture, before any parser runs. It refuses with a plain reason:
+  - cut-short or fake headers ("the file is cut short", "it isn't a GLB file")
+  - "bombs": tiny compressed data that would unpack to gigabytes ("its geometry would need 24 GB of memory once unpacked")
+  - textures too large to decode (a 100,000 × 100,000 picture)
+  - absurd scenes: 250,000 objects, objects nested 4,000 deep, or a tree that loops back on itself
+
+  Before, files like these could freeze or crash the tab.
+- **A hostile-file test runs on every push.** 25 broken and hostile files, from empty and random to bombs and names written as HTML, are opened in the latest version in Chromium. Each must be refused or opened safely, with the page responsive, no uncaught error and no code from the file running.
+- **A tighter content policy.** Inline styles are now forbidden: the page's style sheet is pinned by its fingerprint like the scripts, and its former inline styles became classes. `file:` is gone. Checked with screenshots of every workspace and tab against v8.09: identical, with no policy violations.
+- **Every outside request audited.** Paradigm only fetches its own files and reads the ones you open; nothing about your models is sent anywhere. Written up in [SECURITY.md](SECURITY.md).
+
 ## v8.09 - 2026-12-09
 
 **Straight into Unity, Unreal Engine and Blender.** ([#150](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/150))

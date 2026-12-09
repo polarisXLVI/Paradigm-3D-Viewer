@@ -14,6 +14,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
 | [#165](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/165) | Ray-traced stills never start on animated models | v6.17 to v7.12 | v8.00 | Fixed |
+| [#177](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/177) | Graphics memory not freed when another model opens (textures, skeletons) | up to v8.10 | v8.11 | Fixed |
 | [#176](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/176) | Export › 3D model shows the picture's size note | v7.06 to v8.08 | v8.09 | Fixed |
 | [#175](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/175) | Bottom tool bars show scrollbars when a button is hovered (Windows) | v6.00 to v8.07 | v8.08 | Fixed |
 | [#173](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/173) | Studio tool bar too wide on upright iPhones | v8.00 to v8.06 | v8.07 | Fixed |
@@ -82,6 +83,15 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 - **Cause:** the WebGPU ray tracer copies skinned meshes with three.js's `copy()`, which copies their children and turns each `userData` into JSON. The vertex dots that follow animated models (v6.17) keep a reference to their model in `userData`, which is circular, so the copy failed. The error was caught, but the progress bar stayed. The same JSON step also serialised Paradigm's detail levels and material notes whenever anything was copied.
 - **Fix (v8.00):** Paradigm's references on objects and materials are non-enumerable, so copies and exports skip them. A still that can't start closes its bar and says why.
 - **Verified:** WebGPU (software), Mosasaurus, 1080p with a transparent background: ray tracing starts ("Ray tracing · 0 of 64 · 1853 × 1080").
+
+---
+
+## #177: Graphics memory not freed when another model opens
+
+- **What happened:** swapping between the Mosasaurus, the fallen tree and the torus sample left 11 more textures on the graphics card each round (14, 25, 36), and one more for every animated model opened.
+- **Cause:** opening a model disposed the old model's geometry only. Its materials, its textures (and their decoded pictures, held as ImageBitmaps) and its skeletons (WebGL keeps each skeleton's bones in a texture) were left for the browser, which doesn't free graphics memory on its own.
+- **Fix (v8.11):** the old model's materials, textures and skeletons are disposed too, and decoded pictures are closed.
+- **Verified:** three rounds of Mosasaurus, fallen tree and torus: 7 geometries and 3 textures after every round, the same as at the start (v8.10: textures 14, 25, 36). The Mosasaurus opened three times running stays at 7 textures (v8.10: 7, 8, 9). Real models still open with their textures afterwards.
 
 ---
 

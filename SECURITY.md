@@ -40,6 +40,17 @@ From **v6.07 to v6.11** (the Studio):
 - **WebGPU uses the same rules (v6.16).** The WebGPU renderer is two more unchanged three.js r187 files, vendored, checksummed, pinned in the import map and compared with upstream like the rest. It generates its shaders inside the page from three.js's own code; no shader or script comes from anywhere else.
 - **Saved setups are plain settings.** They're stored in this browser (`localStorage`) and checked when read back: anything that isn't a complete, well-formed setup is ignored, and names are always shown as text.
 
+From **v8.10**:
+- **Checked before anything is unpacked.** Every GLB, glTF, FBX, 3MF and USDZ file, and every picture opened with a model, is inspected before a parser touches it. Paradigm refuses, with the reason:
+  - wrong or cut-short headers
+  - scenes whose geometry would unpack to more memory than the device can safely use (4 GB on computers, 1.5 GB on phones), including Draco, Meshopt and FBX "bombs" whose compressed data is tiny but declares gigabytes
+  - textures larger than 32,768 pixels a side or 280 million pixels (16,384 and 140 million on phones), read from the picture's first bytes before it's decoded
+  - more than 200,000 objects, objects nested more than 1,000 levels deep, or object trees that loop back on themselves
+  - 3MF and USDZ archives whose files would unpack past the memory limit
+- **Hostile files are tested on every push.** [`tools/hostile_test.py`](tools/hostile_test.py) makes 25 broken and hostile files (empty, noise, cut short, bombs, loops, oversized textures, lying STL and PLY counts, and names written as HTML) and opens each in the latest version in Chromium. The page must stay responsive, say what happened, raise no uncaught error, and never run code from the file. The files are generated during the test, so none is stored in the repository.
+- **A tighter content policy.** Inline styles are forbidden: the page's one style sheet is pinned by its SHA-256 hash like the scripts, and the markup's former `style` attributes became classes. `file:` is gone from the policy, since pages need a web server since v5.00. `tools/verify.py` checks every new page for both.
+- **Requests audited.** Every request Paradigm makes goes to its own site (its libraries, decoders, environments and sample models) or reads the files you open (`blob:` and `data:`). Nothing about your models is sent anywhere, and the content policy (`connect-src 'self' data: blob:`) would block it if it were.
+
 - **Fewer hand-made files.** v4.05 depended on four hand-converted `classic/` files that could only be reviewed by reading. v5.00 uses none.
 
 ### What this protects against, and what it doesn't
@@ -60,6 +71,6 @@ Their features are unchanged.
 
 ## Known limits
 
-- A malformed model can still make the tab slow or crash it, because files are parsed in the page. It cannot read your other data or reach other sites. Parsing in background workers is planned.
+- A malformed model can still make the tab slow or crash it, because GLB, glTF, FBX and the other scene formats are parsed in the page (OBJ, STL and PLY are read in a worker). The checks from v8.10 catch the common ways to do this before parsing starts. A file cannot read your other data or reach other sites.
 - GitHub Pages cannot send security headers, so the policy is set with a `<meta>` tag. Framing is blocked by a script check instead of `frame-ancestors`.
 - The Library is stored unencrypted in your browser's storage. Anyone with access to your browser profile on that device can open it. Every version of Paradigm on this site shares the same Library.
