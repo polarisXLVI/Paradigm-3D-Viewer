@@ -1,4 +1,7 @@
-# Features (v8.05)
+# Features (v8.06)
+
+## New in v8.06
+- Fixes: WebGPU view freezing with global illumination or reflections (#164), FBX cut-out materials (#171), header on laptops and tablets, iPad tab labels, messages behind the ray-tracing bar.
 
 ## New in v8.05
 - FBX export with skeletons, skinning and every animation.

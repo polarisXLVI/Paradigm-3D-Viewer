@@ -2,6 +2,24 @@
 
 Format: newest first. Version rules are in the README.
 
+## v8.06 - 2026-12-09
+
+**The frozen-view mystery, solved.** ([#164](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/164))
+
+### Fixed
+- [#164](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/164) **The view no longer freezes on WebGPU with global illumination or reflections on**, and ray-traced stills start again in those scenes. The error message added in v8.00 caught the culprit in the act:
+  - When frames got slow, Paradigm drew the scene for the effects at 80% size.
+  - The anti-aliasing that comes with those two effects kept copying the scene's depth at full size.
+  - WebGPU refused the copy, and every frame after it, so the view stayed on its last picture (often the previous model) and the ray tracer sat at "0 of 256".
+
+  With either effect on, the scene is now always drawn at full size. Reproduced with the exact error from the report, and confirmed gone.
+- [#171](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/171) **FBX: leaves and other cut-out materials keep their cut-out.** The colour texture is now also linked as the transparency map, as Blender's own exporter does, so leaf cards don't come out as solid squares in Blender, Maya or Unity. (Every texture was already in the file; Blender's Solid view just shows base colours, so switch to Material Preview to see them.)
+- [#168](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/168) **The header fits on laptops and tablets.** At 1024 pixels wide the Library, Shot, Full screen and Panel buttons were pushed off the right edge, and at 1280 "X-ray" broke onto two lines. Below 1440 pixels the workspaces you're not in show just their icons (the one you're in keeps its name), and below 1120 all of them do.
+- [#169](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/169) The "Materials" tab label in the Inspector was cut off on iPad in portrait.
+- [#170](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/170) Messages were hidden behind the ray-tracing bar while a still rendered; they now appear above it.
+
+![The header at 1280 (top) and 1024 pixels wide, with every button on screen](docs/screenshots/v8.06-header.png)
+
 ## v8.05 - 2026-12-09
 
 **FBX, now with skeletons and animation.** ([#123](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/123))
