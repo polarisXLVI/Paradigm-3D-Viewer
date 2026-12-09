@@ -2,7 +2,7 @@
 
 Where Paradigm is going, in the order it's planned. Every line links to a GitHub issue with the full checklist. Versions follow the project's rules: a fix or feature adds 0.01, and a design update or a new workspace starts a new major version (v7.00, v8.00, ...). The order can change; the issues are kept up to date.
 
-Last updated: 8 December 2026 (v7.12).
+Last updated: 8 December 2026 (v8.03).
 
 ## What Paradigm is
 
@@ -32,13 +32,13 @@ The workspaces themselves are tracked in [#18](https://github.com/polarisXLVI/Pa
 ## Then: the Library and projects
 
 6. **Asset management** ([#119](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/119)): recently opened, collections, tags, favourites, search, filters, sorting, renaming, notes, duplicate detection, bulk delete, storage usage, and backups. Done in v7.05.
-7. **`.paradigm` project files** ([#120](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/120)): a ZIP with a manifest, the models and every setting (scene, cameras, lighting, measurements, export choices), so you can close Paradigm and carry on later, or move a project to another computer. Done in v7.08 (one model per project for now).
+7. **`.paradigm` project files** ([#120](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/120)): a ZIP with a manifest, the models and every setting (scene, cameras, lighting, measurements, export choices), so you can close Paradigm and carry on later, or move a project to another computer. Done in v7.08 (one model per project for now). Several models, edits and saved views in v8.03.
 
-## Then: v8, the Studio (model editing)
+## Now: v8, the Studio (model editing)
 
-8. **Scene and objects** ([#101](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/101)): outliner, several models at once, selection, hide and isolate, transform gizmos, duplicate, group, rename, lock, reset, ground placement, alignment, snapping, and world and local space.
-9. **Editing and optimisation** ([#121](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/121)): decimation, simplification, normal repair, merge vertices, pivots, apply transforms, collision bounds, LODs, texture resizing and compression, mesh compression, with a side-by-side before-and-after comparison.
-10. **Model export** ([#123](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/123)): GLB, glTF, OBJ, STL, 3MF and USDZ, choosing original or optimised geometry, the whole scene or a selection, LODs, and embedded or separate textures. Done in v7.06 (plus PLY).
+8. **Scene and objects** ([#101](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/101)): outliner, several models at once, selection, hide and isolate, transform gizmos, duplicate, group, rename, lock, reset, ground placement, alignment, snapping, and world and local space. Done in v8.00.
+9. **Editing and optimisation** ([#121](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/121)): decimation, simplification, normal repair, merge vertices, pivots, apply transforms, collision bounds, LODs, texture resizing and compression, mesh compression, with a side-by-side before-and-after comparison. Done in v8.01 (texture compression to KTX2 and mesh compression still to come).
+10. **Model export** ([#123](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/123)): GLB, glTF, OBJ, STL, 3MF and USDZ, choosing original or optimised geometry, the whole scene or a selection, LODs, and embedded or separate textures. Done in v7.06 (plus PLY). Finished in v8.02 (FBX has no writer in three.js).
 
 ## Later
 
@@ -55,6 +55,7 @@ The workspaces themselves are tracked in [#18](https://github.com/polarisXLVI/Pa
 
 ## Done recently
 
+- v8.00 to v8.03: the Studio, optimisation, export, projects ([#101](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/101), [#121](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/121), [#123](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/123), [#120](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/120))
 - v7.12: Inspector freeze fixed ([#161](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/161))
 - v7.11: export icon, tidier phone layout, wrapped tooltips
 - v7.10: ray-traced stills at export sizes, transparent background ([#116](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/116))

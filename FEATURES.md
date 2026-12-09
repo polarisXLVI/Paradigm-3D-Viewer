@@ -1,4 +1,16 @@
-# Features (v7.12)
+# Features (v8.03)
+
+## New in v8.03
+- Saved views; projects keep an edited scene (several models, moves, groups, edits, hidden and locked objects).
+
+## New in v8.02
+- Export the selection only; glTF and OBJ (with MTL) as ZIPs of separate files; lighter detail levels.
+
+## New in v8.01
+- Optimise: simplify, merge vertices, normals, flip faces, pivot, apply transforms, collision box, shrink textures, with a side-by-side before and after.
+
+## New in v8.00
+- The Studio workspace: outliner, several models, selection, move/rotate/scale handles, hide, isolate, lock, rename, duplicate, group, align, ground, snapping, undo.
 
 ## New in v7.11
 - Export icon; tidier phone layout with one workspace button and a Persp/Ortho toggle.

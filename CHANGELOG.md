@@ -2,6 +2,62 @@
 
 Format: newest first. Version rules are in the README.
 
+## v8.03 - 2026-12-09
+
+**Projects remember your whole scene, and your favourite angles.** ([#120](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/120))
+
+### Added
+- **Saved views** (View › Camera): **Save this view** keeps the camera, lens and Persp or Ortho with a name. Tap one to fly there, double-click to rename. They're saved in projects.
+- **Projects keep the Studio's work.** When the scene has been edited (models added, objects moved, grouped, deleted or optimised), Save project stores the scene itself as one GLB inside the .paradigm file, with hidden and locked objects marked. Reopening it brings everything back as you left it, alongside the camera, lighting and settings.
+  - Tested by editing the 3MF truck (simplified, merged, flipped, baked, a collision box added, one part hidden and one locked), saving, reloading and reopening: the scene, the hidden part, the locked part and two saved views all came back.
+
+## v8.02 - 2026-12-09
+
+**Export exactly what you need.** Model export, finished ([#123](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/123)).
+
+### Added
+- **Export the selection only**: pick objects in the Studio, then choose Export › Selected objects. They keep their place in the scene.
+- **glTF and OBJ as a ZIP of separate files**: glTF as .gltf + .bin + texture images; **OBJ with its MTL materials** (colours, shininess, opacity, emission) and texture images (colour, normal, roughness, metalness, opacity, emissive, bump).
+- **Detail levels**: add two (50% and 25%) or three (also 10%) lighter versions next to the model, made with the same simplifier as the Studio, for games and the web. On the truck: 14.1 MB, 2.7 MB and 1.4 MB.
+- Exports always use the current geometry, including any Studio edits and optimisations.
+- FBX export isn't available (three.js has no FBX writer); GLB is the best choice for Unity, Unreal and Blender.
+
+![Export options](docs/screenshots/v8.02-export.png)
+
+## v8.01 - 2026-12-09
+
+**Repair and slim down, and see the difference first.** Editing and optimisation ([#121](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/121)).
+
+### Added
+- **Optimise** in the Studio works on the selection, or on everything when nothing is selected:
+  - **Simplify**, keeping a share of the triangles (5% to 95%). On the truck, 50% took it from 205,310 to 100,665 triangles, and only the vertices still in use are kept.
+  - **Merge vertices** that are identical or closer than a distance you choose: 615,930 to 484,738 vertices on the truck.
+  - **Recalculate normals**, **Flip faces**, **Re-centre pivot**, **Apply transforms**, **Add collision box**, and **Shrink textures** to 4096 to 512 px (kept in exports, unlike View's Texture size limit).
+- **Before and after**: Simplify and Merge show the original and the result side by side, with the same camera, and the triangle or vertex counts with the percentage saved. **Show differences** tints, in red, where the original sticks out from the result. Keep or Discard.
+- Everything is undoable. Multi-material meshes keep their materials, and animated meshes keep their skin.
+
+![Before and after a simplify](docs/screenshots/v8.01-compare.png)
+
+## v8.00 - 2026-12-09
+
+**Welcome to the Studio.** A fourth workspace for arranging and editing what you open ([#101](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/101)).
+
+### Added
+- **Studio** (the move icon, or press E):
+  - **Scene**: an outliner of every object as a tree, with show/hide and lock on each row. Double-click to rename. **Add model** brings another model into the scene, standing on the ground beside what's there.
+  - **Select** by tapping in the view or in Scene. Tap again for the part it belongs to. Shift adds to the selection.
+  - **Move, rotate and scale handles** (three.js's TransformControls), in world or local space, for one object or several at once. Exact values can be typed into **Position, Rotation and Scale**.
+  - **Hide, Isolate, Lock, Duplicate, Group, Ungroup, Select parent, Focus, Reset transform, Delete**.
+  - **Arrange**: put the selection on the ground, align objects by their min edge, centre or max edge on X, Y or Z, and **snap** moves, rotations and scaling to steps.
+  - **Undo and redo** for everything (Ctrl+Z, Ctrl+Shift+Z), plus Delete, Ctrl+D (duplicate), Ctrl+G (group), F (focus), H (hide), X (world or local) and Esc (clear the selection).
+- Edits change the objects themselves, so Export and project files carry them.
+- **Graphics problems are reported** ([#164](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/164)): if drawing fails, the WebGPU device reports an error, or the graphics card stops, Paradigm now says so, with the reason, instead of leaving a frozen picture.
+
+### Fixed
+- **Ray-traced stills never started on animated models** ([#165](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/165)). They stayed on "Preparing the scene…". Paradigm's own notes on objects are now kept out of copies and exports, and a still that can't start closes its bar and says why.
+
+![The Studio](docs/screenshots/v8.00-studio.png)
+
 ## v7.12 - 2026-12-08
 
 **No more freezes in the Inspector.** ([#161](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/161))

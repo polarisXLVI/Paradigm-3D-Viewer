@@ -13,6 +13,8 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#165](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/165) | Ray-traced stills never start on animated models | v6.17 to v7.12 | v8.00 | Fixed |
+| [#164](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/164) | View stays on the previous model after importing (WebGPU) | reported on v7.12 | | Open: reasons are now shown |
 | [#161](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/161) | Viewport freezes when switching to the Inspector or after exporting a picture | v7.02 to v7.11 | v7.12 | Fixed (Inspector); export guarded |
 | [#160](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/160) | Phones: header and view bar overcrowded; tab labels cut off | v6.00 to v7.10 | v7.11 | Fixed |
 | [#159](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/159) | Inspector: long tooltips cut off at the panel's edge | v6.00 to v7.10 | v7.11 | Fixed |
@@ -64,6 +66,22 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 - **Cause:** a v5.03 rule (#69) pinned the stats 30 px from the left on that side to clear the rounded corner. v5.05 added a right-hand position but the older, later rule still set the left one, so the bar spanned both. The slides started after the blur had cleared, so the layout seemed to move by itself.
 - **Fix:** the old rule now applies only to the vertex settings card. With Settings open, the stats drop below the pills. The slide-in animations are removed; only the blur remains.
 - **Verified:** in Chrome with simulated iPhone safe areas, both landscape sides, with Settings open and closed: the stats sit right of the pills and never overlap them.
+
+---
+
+## #165: Ray-traced stills never start on animated models
+
+- **What happened:** on the Mosasaurus with WebGPU, a ray-traced still stayed on "Preparing the scene…".
+- **Cause:** the WebGPU ray tracer copies skinned meshes with three.js's `copy()`, which copies their children and turns each `userData` into JSON. The vertex dots that follow animated models (v6.17) keep a reference to their model in `userData`, which is circular, so the copy failed. The error was caught, but the progress bar stayed. The same JSON step also serialised Paradigm's detail levels and material notes whenever anything was copied.
+- **Fix (v8.00):** Paradigm's references on objects and materials are non-enumerable, so copies and exports skip them. A still that can't start closes its bar and says why.
+- **Verified:** WebGPU (software), Mosasaurus, 1080p with a transparent background: ray tracing starts ("Ray tracing · 0 of 64 · 1853 × 1080").
+
+---
+
+## #164: View stays on the previous model after importing (WebGPU)
+
+- **What happened:** in a screen recording, the Porsche's name, counts and Lighting setup appeared, but the view kept showing the torus knot.
+- **Status:** open, not reproduced with the samples. v8.00 reports drawing errors, WebGPU errors and a lost device, with the reason, so the next occurrence says what failed.
 
 ---
 

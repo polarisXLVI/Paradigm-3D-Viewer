@@ -65,6 +65,10 @@ Version 0.0.28 of three-gpu-pathtracer is the first made for three.js r187. Its 
 
 `three-r187/examples/jsm/exporters/` holds three.js's GLTFExporter, OBJExporter, STLExporter, PLYExporter and USDZExporter from the r187 release, unchanged, used by Export › 3D model.
 
+### The Studio (from v8.00)
+
+`three-r187/examples/jsm/controls/TransformControls.js` is three.js's move, rotate and scale handles from the r187 release, unchanged, used by the Studio workspace. The Studio's simplifier is the vendored meshoptimizer, and Merge vertices uses three.js's `BufferGeometryUtils`, both already here.
+
 ### More formats (from v7.07)
 
 `three-r187/examples/jsm/loaders/` adds three.js's 3MFLoader, ColladaLoader (with `collada/ColladaParser.js` and `collada/ColladaComposer.js`) and USDLoader (with `usd/USDAParser.js`, `usd/USDCParser.js` and `usd/USDComposer.js`) from the r187 release, unchanged. They are fetched only when a 3MF, DAE or USD file is opened. The deprecated USDZLoader wrapper is not included; USDLoader reads USDZ, USDA and USDC.
@@ -448,6 +452,7 @@ The three files add up to 80 KB. They load from this folder, never from a font s
 | `three-r187/build/three.tsl.js` | `d8f3cdb8b85b799a5631bd9a8d77e185d88ce1eb1bb051f48b332728a5423e3f` |
 | `three-r187/build/three.webgpu.js` | `eafead3154ec06093f3108bddceab360f048a6fcebd7c085d5aae0ab5404bd25` |
 | `three-r187/examples/jsm/controls/OrbitControls.js` | `e7fca2fe9e7670a828af9b28084669a5909445b7f36f1f26cee9bf8f2961c32c` |
+| `three-r187/examples/jsm/controls/TransformControls.js` | `151befe25bb0d68626f9a6b033625b7b0cf6848e39ba71623b7bed8e3df565d6` |
 | `three-r187/examples/jsm/curves/NURBSCurve.js` | `f5aaeff3ed9b659c3d9c599878ede3106d93665e3243e502a09375f2edaed7fa` |
 | `three-r187/examples/jsm/curves/NURBSUtils.js` | `c6bd7c4137d585098923f189687898ea3e8762ea3ecbe255d749a56353894379` |
 | `three-r187/examples/jsm/exporters/GLTFExporter.js` | `569793baeba62baeb4ab0b3619b6b1495b45d4b2ba9690430497adb58307bdf2` |
