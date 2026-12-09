@@ -69,6 +69,7 @@ ADDED_IN = {
     # v6.19: live global illumination and reflections on WebGPU (#138)
     **{f'vendor/three-r187/examples/jsm/tsl/{m}.js': (6, 19) for m in ('display/SSGINode', 'display/SSRNode', 'display/TRAANode', 'display/boxBlur', 'display/ImportanceSampledEnvironment', 'utils/TAAUtils', 'utils/RNoise', 'utils/SpecularHelpers')},
     # v7.06: model export (#123)
+    'vendor/three-r187/examples/jsm/controls/TransformControls.js': (8, 0),
     **{f'vendor/three-r187/examples/jsm/loaders/{m}.js': (7, 7) for m in ('3MFLoader', 'ColladaLoader', 'USDLoader', 'usd/USDAParser', 'usd/USDCParser', 'usd/USDComposer', 'collada/ColladaParser', 'collada/ColladaComposer')},
     **{f'vendor/three-r187/examples/jsm/exporters/{m}.js': (7, 6) for m in ('GLTFExporter', 'OBJExporter', 'STLExporter', 'USDZExporter', 'PLYExporter')},
 }
