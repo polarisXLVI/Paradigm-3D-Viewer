@@ -51,6 +51,12 @@ From **v8.10**:
 - **A tighter content policy.** Inline styles are forbidden: the page's one style sheet is pinned by its SHA-256 hash like the scripts, and the markup's former `style` attributes became classes. `file:` is gone from the policy, since pages need a web server since v5.00. `tools/verify.py` checks every new page for both.
 - **Requests audited.** Every request Paradigm makes goes to its own site (its libraries, decoders, environments and sample models) or reads the files you open (`blob:` and `data:`). Nothing about your models is sent anywhere, and the content policy (`connect-src 'self' data: blob:`) would block it if it were.
 
+From **v8.13 to v8.15**:
+- **Three more libraries, held to the same rules.** The KTX2 (Basis Universal 2.50) and Draco (1.5.9) encoders for compressed export, and OpenCascade (occt-import-js 0.0.23) for STEP, IGES and BREP files, are vendored unchanged, checksummed, pinned in the page and compared with their official repositories at pinned commits on every push and weekly. Each is fetched only when it's first needed. The Meshopt encoder comes from the same meshoptimizer release as the simplifier and is pinned in the import map.
+- **Two workers, like the KTX2 transcoder's.** The KTX2 encoder and OpenCascade build functions at run time, which the page's policy forbids, so each runs in a worker served as a file from `vendor/` rather than a `blob:` URL. Each worker is the official library file, unchanged, with a short message handler after it, made by a script in `tools/` and rebuilt and compared byte for byte by the upstream check. The page fetches the worker and its WebAssembly against their pinned hashes before starting it and hands it the checked WebAssembly, so the worker loads nothing by itself. The CAD reader is closed after each file. The Draco encoder needs no such thing and runs on the page under its policy.
+- **CAD files and VRM avatars are checked too.** STEP, IGES and BREP files must start as their format does before OpenCascade sees them; VRM avatars go through the same glTF checks as GLB files, and their details (names, licences, links) are shown as text, with only `http` and `https` addresses made into links. The hostile-file test gained seven files for these.
+- **Exports checked in Blender (v8.13).** `tools/app_check.py` opens the exports in Blender and USD on every push. It's a correctness check rather than a security one, but it runs the Blender scene's setup script exactly as a user would, so a change that broke it would be caught.
+
 - **Fewer hand-made files.** v4.05 depended on four hand-converted `classic/` files that could only be reviewed by reading. v5.00 uses none.
 
 ### What this protects against, and what it doesn't
@@ -59,6 +65,7 @@ From **v8.10**:
 - **Protected:** a file and its checksum changed together in this repository. The upstream check compares with the official sources, which live outside it.
 - **Made visible, not prevented:** someone with full write access to this repository changing a page, its pinned hashes and the checks all at once. Branch protection with required checks, and two-factor authentication on accounts with write access, are the defence there. The live-site check and the pull-request history make such a change visible.
 - Import-map integrity is enforced by Chrome and Edge 127+, Safari 18+ and Firefox 138+; older browsers ignore it for the three.js modules (the decoder files are still checked).
+- The KTX2 encoder and CAD reader workers (v8.14, v8.15), like the KTX2 transcoder's, are checked when Paradigm fetches them, then started by the browser with a second request (from the same place, or the app's cache) that isn't hash-checked itself. The WebAssembly they run is handed over by the page after its check.
 - The service worker script (`app/sw.js`) can't carry an integrity hash, because browsers fetch it themselves. It only caches Paradigm's own files.
 
 ## Supported versions

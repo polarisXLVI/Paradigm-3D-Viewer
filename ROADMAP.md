@@ -2,7 +2,7 @@
 
 Where Paradigm is going, in the order it's planned. Every line links to a GitHub issue with the full checklist. Versions follow the project's rules: a fix or feature adds 0.01, and a design update or a new workspace starts a new major version (v7.00, v8.00, ...). The order can change; the issues are kept up to date.
 
-Last updated: 9 December 2026 (v8.12).
+Last updated: 10 December 2026 (v8.15).
 
 ## What Paradigm is
 
@@ -37,16 +37,16 @@ The workspaces themselves are tracked in [#18](https://github.com/polarisXLVI/Pa
 ## Now: v8, the Studio (model editing)
 
 8. **Scene and objects** ([#101](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/101)): outliner, several models at once, selection, hide and isolate, transform gizmos, duplicate, group, rename, lock, reset, ground placement, alignment, snapping, and world and local space. Done in v8.00.
-9. **Editing and optimisation** ([#121](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/121)): decimation, simplification, normal repair, merge vertices, pivots, apply transforms, collision bounds, LODs, texture resizing and compression, mesh compression, with a side-by-side before-and-after comparison. Done in v8.01 (texture compression to KTX2 and mesh compression still to come).
+9. **Editing and optimisation** ([#121](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/121)): decimation, simplification, normal repair, merge vertices, pivots, apply transforms, collision bounds, LODs, texture resizing and compression, mesh compression, with a side-by-side before-and-after comparison. Done in v8.01; texture compression to KTX2 and mesh compression (Meshopt and Draco) in v8.14.
 10. **Model export** ([#123](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/123)): GLB, glTF, OBJ, STL, 3MF and USDZ, choosing original or optimised geometry, the whole scene or a selection, LODs, and embedded or separate textures. Done in v7.06 (plus PLY). Finished in v8.02; FBX added in v8.04 and v8.05 with Paradigm's own writer.
 
 ## Later
 
-11. **File formats** ([#122](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/122)): 3MF, USD/USDZ, VRM, COLLADA, STEP/IGES and VDB, and folder import that finds every texture and dependency automatically. 3MF, USD/USDZ, COLLADA and folder import done in v7.07; VRM, STEP/IGES and VDB still to come.
+11. **File formats** ([#122](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/122)): 3MF, USD/USDZ, VRM, COLLADA, STEP/IGES and VDB, and folder import that finds every texture and dependency automatically. 3MF, USD/USDZ, COLLADA and folder import done in v7.07; STEP, IGES, BREP and VRM in v8.15; VDB still to come.
 12. **Lighting, advanced** ([#116](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/116)): beyond screen-space light (which comes with WebGPU, #138): light probes and baked lighting for whole scenes.
 13. **Your models on all your devices** ([#100](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/100)): optional and off by default, encrypted on your device before it leaves.
 14. **Rigging and animation** ([#99](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/99)): auto rigging, bones and an animation engine (to be scoped).
-15. **Native export to Unity, Unreal Engine and Blender** ([#150](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/150)), done in v8.09 (HDRP materials and checks inside each app still to come): send a model straight into each one, set up the way it expects: a Unity package with materials mapped to its Lit shaders, an Unreal-ready file with its units, axes and LODs, and a Blender scene with Principled BSDF materials, the Lighting setup, cameras and animation. Builds on Model export (#123) and project files (#120).
+15. **Native export to Unity, Unreal Engine and Blender** ([#150](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/150)), done in v8.09, and checked in Blender on every push from v8.13 (HDRP materials, and checks inside Unity and Unreal themselves, still to come): send a model straight into each one, set up the way it expects: a Unity package with materials mapped to its Lit shaders, an Unreal-ready file with its units, axes and LODs, and a Blender scene with Principled BSDF materials, the Lighting setup, cameras and animation. Builds on Model export (#123) and project files (#120).
 
 ## Always on
 
@@ -55,6 +55,9 @@ The workspaces themselves are tracked in [#18](https://github.com/polarisXLVI/Pa
 
 ## Done recently
 
+- v8.15: STEP, IGES and BREP from CAD, and VRM avatars ([#122](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/122))
+- v8.14: compressed export: KTX2 textures, Meshopt and Draco geometry ([#121](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/121))
+- v8.13: exports opened in Blender on every push, and the five bugs that found ([#181](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/181) to [#186](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/186))
 - v8.04 and v8.05: FBX export, with skeletons and animation ([#123](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/123))
 - v8.06: the WebGPU frozen-view fix ([#164](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/164)), FBX cut-outs, and layout fixes from a check at eight screen sizes
 - v8.07: undo and redo buttons for touch screens ([#172](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/172))

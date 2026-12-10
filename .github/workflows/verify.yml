@@ -6,6 +6,8 @@ name: Security checks
 #           official three.js and JSZip releases (an anchor outside this repository)
 # hostile   every push and pull request: broken and hostile model files opened in the latest version must be
 #           refused or opened safely, with no uncaught error and no code from the file running (tools/hostile_test.py)
+# apps      every push and pull request: exports opened in Blender (as a Python module) and checked with USD's validators;
+#           FBX, the Unreal and Unity FBX, USDZ and the Blender scene must arrive as the model looks on screen (tools/app_check.py)
 # live      after each GitHub Pages deployment, daily, and on demand: the live site serves
 #           exactly what is in main (catches tampering in the deployment step)
 on:
@@ -47,6 +49,25 @@ jobs:
           .venv/bin/python -m playwright install --with-deps chromium
       - name: Open broken and hostile files in the latest version
         run: .venv/bin/python tools/hostile_test.py app
+
+  apps:
+    if: github.event_name == 'push' || github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0, pinned to its exact commit
+        with:
+          persist-credentials: false
+      # Blender 5.3 as a Python module needs Python 3.13
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0, pinned to its exact commit
+        with:
+          python-version: '3.13'
+      - name: Install Playwright, Blender and USD (pinned versions)
+        run: |
+          python -m pip install --quiet playwright==1.55.0 bpy==5.3.1 usd-core==26.11
+          python -m playwright install --with-deps chromium
+      - name: Open the exports in Blender and USD
+        run: python tools/app_check.py app
 
   upstream:
     if: github.event_name != 'deployment_status'

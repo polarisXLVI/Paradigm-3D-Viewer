@@ -1,4 +1,14 @@
-# Features (v8.12)
+# Features (v8.15)
+
+## New in v8.15
+- STEP, IGES and BREP files from CAD programs open (OpenCascade, in the background), with part names, assembly structure and colours.
+- VRM avatars (1.0 and 0.x) open, with their details and terms of use in Model.
+
+## New in v8.14
+- Compressed GLB and glTF export: KTX2 textures (Basis ETC1S or UASTC), and Meshopt (lossless) or Draco geometry. Studio › Optimise › Export compressed.
+
+## New in v8.13
+- Exports opened in Blender 5.3 on every push. Fixes: animated models in FBX, Unity and Unreal exports; animated models in OBJ, STL, PLY, 3MF and USDZ; the Blender scene's environment and lights; sample units; the workspace button's colour.
 
 ## New in v8.12
 - Fix: the key light's shadow reaches its natural end at any light height.
