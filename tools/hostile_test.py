@@ -98,6 +98,21 @@ def files():
     # names that try to become HTML: must stay text
     d, p = triangle(XSS, XSS)
     out['xss-names.glb'] = glb(d, p)
+    # v8.15: CAD files and VRM avatars. CAD files that aren't, or that are cut off after their header, must be refused
+    # with a reason; a VRM avatar whose details are HTML and a javascript: link must show them as plain text
+    out['noise.step'] = noise
+    out['noise.igs'] = noise
+    out['noise.brep'] = noise
+    out['header-only.step'] = b'ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION((\'\'),\'2;1\');\n' + noise[:512]
+    out['iges-start-only.igs'] = (b' ' * 72 + b'S      1\n') + noise[:400]
+    d, p = triangle()
+    d['extensionsUsed'] = ['VRMC_vrm']
+    d['extensions'] = {'VRMC_vrm': {'specVersion': '1.0', 'meta': {'name': XSS, 'authors': [XSS], 'licenseUrl': 'javascript:window.__xss=3',
+                                                                    'avatarPermission': XSS, 'commercialUsage': 'corporation', 'version': XSS}}}
+    out['xss-avatar.vrm'] = glb(d, p)
+    d, p = triangle()
+    d['extensions'] = {'VRM': {'meta': {'title': XSS, 'author': XSS, 'licenseName': XSS, 'otherLicenseUrl': 'javascript:window.__xss=4'}}}
+    out['xss-avatar-0.vrm'] = glb(d, p)
     return out
 
 
@@ -150,7 +165,7 @@ def main():
                 pg.evaluate("w=>{const b=document.querySelector('.ws [data-w='+w+']');b&&b.click()}", ws)
                 pg.wait_for_timeout(400)
             alive = pg.evaluate('() => 1 + 1') == 2
-            xss = pg.evaluate("() => window.__xss || document.querySelectorAll('[onerror]').length")
+            xss = pg.evaluate("() => window.__xss || document.querySelectorAll('[onerror]').length || document.querySelectorAll('a[href^=\"javascript\"]').length")
             problems = []
             if not alive:
                 problems.append('page stopped responding')

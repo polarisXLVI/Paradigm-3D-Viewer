@@ -2,6 +2,56 @@
 
 Format: newest first. Version rules are in the README.
 
+## v8.15 - 2026-12-10
+
+**CAD files and VRM avatars open.** ([#122](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/122))
+
+### Added
+- **STEP, IGES and BREP**, the formats CAD programs save. OpenCascade, the engine behind FreeCAD, turns their exact surfaces into triangles in the background, in metres. Assemblies keep their part names and places, and parts and faces keep the colours the file gives them. CAD files are Z-up, so models are stood upright. The reader (7.6 MB) is fetched the first time you open a CAD file, checked against its pinned hash, and closed after each file, so the memory it used comes straight back.
+- **VRM avatars** (`.vrm`, VRM 1.0 and 0.x) open like any glTF model, with their skeleton, shape keys and textures. **Model** shows the avatar's details and its terms of use, which the author sets: who may use it, commercial use, violent, sexual, political and antisocial uses, credit, redistribution and changes. VRM 0.x avatars are turned to face the camera.
+
+### Security
+- Broken CAD files are refused before OpenCascade reads them ("it isn't a STEP file"); files that pass that first look but can't be read say so. The hostile-file test now also opens noise and cut-off STEP, IGES and BREP files, and VRM avatars whose details are HTML and `javascript:` links: they show as plain text, never as links.
+
+![A STEP assembly with its part colours, and a VRM avatar with its terms of use in Model](docs/screenshots/v8.15-cad-vrm.png)
+
+## v8.14 - 2026-12-10
+
+**Smaller files, lighter on the graphics card.** ([#121](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/121))
+
+### Added
+- **Export › 3D model › GLB and glTF can now compress:**
+  - **Textures as KTX2** (Basis Universal). They stay compressed on the graphics card: the Mosasaurus's three 2K textures went from about 67 MB of graphics memory to 17 MB, and they show without the pause JPEG and PNG need to decode. "Smallest" (ETC1S) is usually smaller than the JPEGs too (2.9 MB to 2.1 MB here); "Sharpest" (UASTC) is near the original but larger on disk.
+  - **Geometry with Meshopt**, lossless and the quickest to open: the Mosasaurus's geometry and animation went from 4.2 MB to 2.0 MB, every point exactly as before.
+  - **Geometry with Draco**, the smallest: 3.4 MB to 427 KB. It rounds positions to 1/16,000 of the model's size.
+  - After saving, the export window says what each part went from and to.
+- **Studio › Optimise › Export compressed…** opens the export with KTX2 and Meshopt chosen.
+
+### Checked
+- The Mosasaurus exported with every combination reopens in Paradigm and passes the Khronos glTF Validator with no errors. Meshopt files were decoded with the official meshoptimizer decoder and match the originals exactly; Draco files were decoded with Google's own decoder and match within its rounding, on the samples and on the Khronos Fox, BrainStem, Damaged Helmet and Alpha Blend test models.
+
+![Export › 3D model with KTX2 textures and Meshopt geometry, and what they saved](docs/screenshots/v8.14-compression.png)
+
+## v8.13 - 2026-12-10
+
+**Opened in Blender, for real.**
+
+Until now, Paradigm's exports for Blender, Unity and Unreal were checked by reading them back with three.js. v8.13 opens them in Blender 5.3 itself, and that found four bugs, all fixed.
+
+### Fixed
+- [#181](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/181) **Animated models no longer fall apart in Blender's FBX import.** The Mosasaurus came in as a few stretched shards. FBX stores each bone's mesh placement relative to the bone, not the world, and Blender rebuilds bones without the scale that skeletons under a scaled node carry. Now every point of an exported animated model lands exactly where Paradigm shows it (within 0.004% of its size), for FBX, the Unreal Engine export and the FBX inside the Unity package. Checked with the samples and the Khronos Fox, CesiumMan, BrainStem and RiggedFigure, and with the animations playing.
+- [#182](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/182) **OBJ, STL, PLY, 3MF and USDZ show animated models as you see them.** They came out in the bind pose (the Mosasaurus stood on its tail at a quarter of its size), and shape keys were ignored.
+- [#183](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/183) **The Blender scene matches Paradigm's lighting.** The environment was turned half a turn, and the wrong way when you turned it; the key light came in at 1/683 of its strength. "Match theme" also sends the theme's background colour now.
+- [#184](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/184) **The built-in samples export in metres.** Their FBX opened a thousand times too small. The units are now chosen for each model.
+- [#185](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/185) **The workspace button has one look in every workspace.** It turned purple in Lighting, Inspect and Studio, which on phones made it look like a second Open button.
+
+### Added
+- [#186](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/186) **Exports checked in Blender on every push.** A new check exports the samples and two test models, opens the FBX, Unreal, Unity and USDZ files in Blender and compares every point with the model as shown, runs the Blender scene's setup script, and runs USD's validators on the USDZ.
+
+![The same Mosasaurus FBX in Blender 5.3: v8.12 (left), v8.13 (right)](docs/screenshots/v8.13-blender.png)
+
+![The workspace button in v8.12 and v8.13, on a computer and a phone](docs/screenshots/v8.13-workspace-button.png)
+
 ## v8.12 - 2026-12-09
 
 **Long shadows, done right.**

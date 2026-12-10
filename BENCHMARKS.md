@@ -11,6 +11,24 @@ Real-device results, kept so each version can be compared with the last. Newest 
 
 A frame rate of 60 (or 120 on fast screens) usually means the screen's refresh rate is the limit, not the device. From v4.03, the **GPU time** row shows how long the graphics card itself takes per frame, where the browser allows it, and **GPU limit** estimates how fast it could go.
 
+## v8.14: compressed export
+
+Mosasaurus sample (67,434 triangles, three 2048 × 2048 textures, one animation), exported as GLB from the build machine (headless Chrome, software renderer), then reopened in Paradigm. Graphics memory is from Performance stats.
+
+| Export | File | Textures on the graphics card | Time to export |
+|---|---|---|---|
+| No compression | 7.3 MB | 67.0 MB | 7 s |
+| Meshopt geometry | 5.1 MB | 67.0 MB | 7 s |
+| Draco geometry | 4.3 MB | 67.0 MB | 7 s |
+| KTX2 ETC1S textures | 6.4 MB | 16.8 MB | 32 s |
+| KTX2 UASTC textures | 19.2 MB | 16.8 MB | 92 s |
+| KTX2 ETC1S and Meshopt | 4.3 MB | 16.8 MB | 32 s |
+
+What this showed:
+- KTX2 cuts texture memory to a quarter whichever mode is used; ETC1S also makes the file smaller than the JPEGs it replaces (2.9 MB of textures became 2.1 MB), UASTC larger (14.8 MB).
+- Meshopt halves the geometry and animation data (4.2 MB to 2.0 MB) and is lossless; Draco shrinks the geometry it compresses eightfold (3.4 MB to 427 KB), with rounding.
+- In the software renderer, frames with KTX2 textures took about 2 s instead of 0.13 s, because a software renderer unpacks compressed textures on every read. Graphics cards read them directly, which is the point of the format; this still needs measuring on the laptop and the iPhone.
+
 ## v6.25: overlapping meshes regrouped by place
 
 Headless Chrome on the build machine (software rendering, WebGL), 900 × 600. Triangles drawn per frame.

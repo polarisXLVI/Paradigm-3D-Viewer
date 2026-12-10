@@ -13,6 +13,11 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#185](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/185) | The workspace button turns purple in Lighting, Inspect and Studio | v6.00 to v8.12 | v8.13 | Fixed |
+| [#184](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/184) | Built-in samples export in millimetres by default; their FBX opens 1,000 times too small | v7.06 to v8.12 | v8.13 | Fixed |
+| [#183](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/183) | Blender setup script: environment half a turn out and turned the wrong way; key light almost off | v8.09 to v8.12 | v8.13 | Fixed |
+| [#182](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/182) | OBJ, STL, PLY, 3MF and USDZ exports of animated models come out in the bind pose | v7.06 to v8.12 | v8.13 | Fixed |
+| [#181](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/181) | Animated models fall apart in Blender when exported as FBX (also the Unity and Unreal exports) | v8.05 to v8.12 | v8.13 | Fixed |
 | [#165](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/165) | Ray-traced stills never start on animated models | v6.17 to v7.12 | v8.00 | Fixed |
 | [#179](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/179) | Key light shadow cut off with a straight edge when the light is low | v6.07 to v8.11 | v8.12 | Fixed |
 | [#177](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/177) | Graphics memory not freed when another model opens (textures, skeletons) | up to v8.10 | v8.11 | Fixed |
@@ -66,6 +71,50 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #185: The workspace button turns purple in Lighting, Inspect and Studio
+- **Found:** by the maintainer on iPhone (screen recording of v8.12).
+- **Symptoms:** the current workspace's button was neutral grey in View but solid purple in Lighting, Inspect and Studio. On phones it became a purple block beside the purple Open button and read like a second main action, and it changed style with every switch.
+- **Cause:** a v6 rule, from when the Lighting workspace (then called Studio) was a special mode, gave the other workspaces the accent colour. Later versions extended it to Inspect and Studio, on computers and phones.
+- **Fix:** one neutral style for the current workspace everywhere; purple stays for actions and chosen modes.
+- **Verified:** screenshots of all four workspaces in v8.12 and v8.13, on a 1280 px window and a 430 px phone, in the dark and light themes.
+
+---
+
+## #184: Built-in samples export in millimetres by default
+- **Found:** exporting the torus knot to FBX and opening it in Blender 5.3: 2.7 mm across instead of 2.7 m.
+- **Cause:** "The model's units are" defaulted to metres only for GLB, glTF, FBX and USDZ files. The samples have no file, so they got millimetres, and the choice was made once per session, so the first model's units stuck.
+- **Fix:** metres unless the model came from a 3D-printing format (STL, OBJ, PLY, 3MF), chosen again for each model.
+- **Verified:** the torus knot's FBX, Unreal FBX and Unity FBX open at its real size in Blender (tools/app_check.py).
+
+---
+
+## #183: Blender setup script: environment turned and key light almost off
+- **Found:** running the Blender export's setup script in Blender 5.3, and reading three.js's and Cycles' equirectangular code.
+- **Symptoms:** the environment faced the opposite way to Paradigm's and turned the other way with Environment turn; the key light arrived at strength 0.004.
+- **Cause:** the script added half a turn, but three.js and Blender read equirectangular pictures the same way once Blender's glTF importer has turned Y-up into Z-up (the centre faces +X in both, checked by rendering a marked picture in Cycles). three.js applies the turn as the inverse rotation, Blender's Mapping node as the direct one. Blender's glTF importer reads light strengths as lux and divides by 683.
+- **Fix:** no half turn, the turn negated, and lights imported as they are (`RAW`), with a fallback for older Blender. "Match theme" now sends the theme's background colour instead of dark grey.
+- **Verified:** in Blender 5.3 the key light has the same strength as in Paradigm, the camera frames the model as in the view, and the world's rotation follows the turn. Paradigm's own environment couldn't be drawn by the build machine's software renderer, so the direction is checked against three.js's shader code rather than a screenshot.
+
+---
+
+## #182: OBJ, STL, PLY, 3MF and USDZ exports of animated models come out in the bind pose
+- **Found:** comparing every export with the model on screen in Blender 5.3.
+- **Symptoms:** the Mosasaurus came out standing on its tail at a quarter of its size; the Triceratops stood upright; shape keys set on screen were lost.
+- **Cause:** three.js's exporters write each mesh's points as stored: for a skinned model that's the bind pose, and shape-key weights aren't applied.
+- **Fix:** for these formats each skinned or shape-keyed mesh is replaced, for the export only, by a copy with the bones and shape keys applied as the view draws them, normals included.
+- **Verified:** OBJ and USDZ match point for point (USDZ in Blender's USD importer), for the samples, the Khronos Fox, CesiumMan, BrainStem, RiggedFigure, Animated Morph Cube and Morph Stress Test, and two test models made by tools/app_check.py.
+
+---
+
+## #181: Animated models fall apart in Blender when exported as FBX
+- **Found:** opening Paradigm's exports in Blender 5.3 itself for the first time. v8.04 to v8.12 were checked with three.js's own FBX reader, which ignores the parts that were wrong.
+- **Symptoms:** animated models opened as a few stretched shards, or out of view. The FBX inside the Unity package and the Unreal Engine ZIP were the same files.
+- **Cause:** three faults in the skin data. Each bone's `Transform` was the mesh's place in the world, but FBX files store it relative to the bone (the FBX SDK converts it as it reads, and Blender reads and writes it that way). The skeleton holder's own bind place (`TransformAssociateModel`) was missing, so Blender scaled the mesh by the holder twice. And skeletons under a scaled node have a bind pose with scales the bone tree doesn't have; Blender rebuilds bones without scale, and meshes bound to shared bones in different poses (the Mosasaurus's tongue) clashed, since FBX keeps one bind place per bone.
+- **Fix:** `Transform` is written relative to the bone, the holder's bind place is written, and the bind pose is moved onto the bone tree as it is, with each point moved so that every importer's skinning puts it exactly where Paradigm draws it.
+- **Verified:** in Blender 5.3, every point of the FBX, Unreal FBX and Unity FBX of the samples, four Khronos skinned models and a skinned test model under a scaled node lands within 0.004% of the model’s size of where it is shown, and the Mosasaurus’s animation follows the glTF’s in Blender over its length, within the rounding of frames at 24 and 30 fps. One Khronos stress test with skeletons nested inside other skinned meshes (Recursive Skeletons) still doesn't survive; Blender's own FBX export of it doesn't either (see KNOWN_ISSUES.md).
 
 ---
 

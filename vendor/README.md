@@ -20,6 +20,9 @@ Earlier versions in `versions/` still load these libraries from CDNs and are kep
 | three-mesh-bvh | 0.10.0 (used from v6.21, for ray-traced stills on WebGPU) | https://github.com/gkjohnson/three-mesh-bvh, tag `v0.10.0` (commit `92072f8e98ca9756c16530934c5b5391351611c2`) | MIT ([`three-mesh-bvh-0.10.0/LICENSE`](three-mesh-bvh-0.10.0/LICENSE)) |
 | three-gpu-pathtracer | 0.0.30 (used from v6.21, for ray-traced stills on WebGPU) | https://github.com/gkjohnson/three-gpu-pathtracer, tag `v0.0.30` (commit `e8247313952f4a1bad7acdce49dbc853990297f3`) | MIT ([`three-gpu-pathtracer-0.0.30/LICENSE`](three-gpu-pathtracer-0.0.30/LICENSE)) |
 | HDR environments | 6 images at 1K (used from v6.09) | [Poly Haven](https://polyhaven.com/hdris), the copies in three.js tag `r187` (`examples/textures/equirectangular/`) | CC0 (public domain); see below |
+| Basis Universal | 2.50 (KTX2 encoder, used from v8.14) | https://github.com/BinomialLLC/basis_universal, tag `v2_50` (commit `9bebe16726b3a61c8c213eeee3b7cffb462ef34e`) | Apache 2.0 ([`basis_universal-2.50/LICENSE`](basis_universal-2.50/LICENSE)) |
+| Draco | 1.5.9 (encoder, used from v8.14) | https://github.com/google/draco, tag `1.5.9` (commit `554628821c3448319d7d4ae48db170b8c63e1aaf`) | Apache 2.0 ([`draco-1.5.9/LICENSE`](draco-1.5.9/LICENSE)) |
+| occt-import-js | 0.0.23 (OpenCascade for STEP, IGES and BREP, used from v8.15) | https://github.com/kovacsv/occt-import-js, tag `0.0.23` (commit `c2148e54b456b571238d35cac037d304053d64b2`) | LGPL 2.1 ([`occt-import-js-0.0.23/license.occt-import-js.txt`](occt-import-js-0.0.23/license.occt-import-js.txt)); OpenCascade: LGPL 2.1 with the OCCT exception ([`occt-import-js-0.0.23/license.occt.txt`](occt-import-js-0.0.23/license.occt.txt)) |
 | Inter | 4.0 (fonts, used from v6.00) | https://github.com/rsms/inter, release `v4.0` (Debian package `fonts-inter`) | SIL Open Font License 1.1 ([`inter-4/OFL.txt`](inter-4/OFL.txt)) |
 
 Each file was taken from the tag above. The 13 files that v3.02 and earlier loaded from CDNs (`cdn.jsdelivr.net/npm/three@0.128.0` and `cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1`) were checked byte for byte against those CDN copies, and all are identical.
@@ -130,15 +133,37 @@ python3 -m fontTools.subset Inter-Regular.otf --unicodes="U+0020-007E,U+00A0-00F
 
 The three files add up to 80 KB. They load from this folder, never from a font service, and the page shows the system font until they arrive.
 
+## Compressed export (from v8.14)
+
+Export › 3D model can compress GLB and glTF files (#121). Three libraries do the work, each fetched only the first time it's needed and checked against its pinned hash:
+- `meshoptimizer-1.3/meshopt_encoder.js`: the Meshopt encoder from the same meshoptimizer release as the simplifier (tag `v1.3`), unchanged, pinned in the import map. Lossless: every point comes back exactly.
+- `draco-1.5.9/draco_encoder_wrapper.js` and `draco_encoder.wasm`: Google's Draco encoder from tag `1.5.9`, unchanged. The wrapper is loaded as a script with its integrity hash; it builds no code at run time, so it runs on the page under its strict policy.
+- `basis_universal-2.50/basis_encoder.wasm` and `generated/basis_encoder_worker.js`: Basis Universal's KTX2 encoder from tag `v2_50`. The worker is the official `webgl/encoder/build/basis_encoder.js`, unchanged, followed by Paradigm's message handler, built by [`tools/make_basis_encoder_worker.py`](../tools/make_basis_encoder_worker.py). Like the KTX2 transcoder's worker it is a file rather than a `blob:` URL, because the encoder's bindings build functions at run time, which the page's policy forbids. The page fetches it against its pinned hash, then starts it (the browser's second request isn't hash-checked, as with the transcoder's worker), and sends it the WebAssembly, which the page has also checked. The upstream check rebuilds the worker from the official file and compares it byte for byte.
+
+Paradigm's own code, in the page, rewrites the GLB that three.js's GLTFExporter writes: KTX2 pictures with `KHR_texture_basisu`, Meshopt views with `EXT_meshopt_compression`, Draco primitives with `KHR_draco_mesh_compression`.
+
+## CAD files (from v8.15)
+
+STEP, IGES and BREP files (#122) are read by OpenCascade, compiled to WebAssembly by occt-import-js (tag `0.0.23`): `occt-import-js-0.0.23/occt-import-js.wasm` (7.6 MB, unchanged) and `generated/occt_worker.js`, the official `dist/occt-import-js.js`, unchanged, followed by Paradigm's message handler, built by [`tools/make_occt_worker.py`](../tools/make_occt_worker.py). occt-import-js ships a worker too, but it loads the WebAssembly by itself; Paradigm's handler takes it from the page, which fetches it against its pinned hash. Both are fetched only when a CAD file is opened, and the upstream check rebuilds the worker and compares it byte for byte. OpenCascade and occt-import-js are under the LGPL 2.1 (OpenCascade with its exception): they are used unchanged, as separate files, and can be swapped for another build of the same version.
+
+VRM avatars (also #122) need no library: a VRM file is a GLB, read by three.js's GLTFLoader, and Paradigm reads the VRM details itself.
+
 ## SHA-256 checksums
 
 | File | SHA-256 |
 |---|---|
+| `basis_universal-2.50/basis_encoder.wasm` | `48d4e39ccaa1e290a17d00c13b353a728227bb439108d5e6c944fe6ab80552db` |
+| `basis_universal-2.50/generated/basis_encoder_worker.js` | `0cea7e3032e31529eaa2b81990437cac3f359abbfa4ec6e3b0e06de633c15aa0` |
+| `draco-1.5.9/draco_encoder.wasm` | `89579de81b9d64cd1dc8accd57ab0c0793aa045fad851c97f465e99a5948c0fb` |
+| `draco-1.5.9/draco_encoder_wrapper.js` | `657b46870d43fa34ba81b524699559d4acebd4972251da026e11422991fe7563` |
 | `inter-4/Inter-Regular.woff` | `26720e5b42f0ae8b8428fd4caeef9d19777b26392436bb034bcf4afe9add49c2` |
 | `inter-4/Inter-SemiBold.woff` | `3377830ba06d14c9b3f6f1b654d6abe99466fb9c4b737c5a8a2a2a516fad8018` |
 | `inter-4/InterDisplay-SemiBold.woff` | `d832644238224e0952aee4c71172e38d6a0ea1fc372e82348433ebaf8cad807c` |
 | `jszip-3.10.1/jszip.min.js` | `acc7e41455a80765b5fd9c7ee1b8078a6d160bbbca455aeae854de65c947d59e` |
+| `meshoptimizer-1.3/meshopt_encoder.js` | `22c128be3e22b187e2d2661882fc62f51e995f409c0fe14c9f6358cfbaff1611` |
 | `meshoptimizer-1.3/meshopt_simplifier.js` | `c3098ee4cb4fc242b84f064c88898e76e44bf58b0e1f693507f323c08cdbb5ed` |
+| `occt-import-js-0.0.23/generated/occt_worker.js` | `f170775a5dc0a25ea92a4708d4e388ffe89744ddccf661701b93b6082d974095` |
+| `occt-import-js-0.0.23/occt-import-js.wasm` | `33391fc9d94ea5c869a6718488bf0a9a464222bac9bdc764dfe1690cef281952` |
 | `three-gpu-pathtracer-0.0.28/core/PathTracingRenderer.js` | `7b858e9d9cc4e0e2181b1d8c8ad5571e81fdca9ff4a78a662388a1accc4fa49e` |
 | `three-gpu-pathtracer-0.0.28/core/PathTracingSceneGenerator.js` | `b22494c75c8a8304795d1005d86ca9c43b60e31a095c79549f48c897c0265110` |
 | `three-gpu-pathtracer-0.0.28/core/WebGLPathTracer.js` | `3d0f8b8c47571d3af7717919097118663e70569e4510d4a0c27f975686b3247d` |

@@ -35,6 +35,11 @@ SOURCES = {
     # v6.21 (#138, step 4): the WebGPU path tracer and the three-mesh-bvh version it needs, used only on the WebGPU engine
     'three-mesh-bvh-0.10.0': ('https://github.com/gkjohnson/three-mesh-bvh.git', 'v0.10.0', '92072f8e98ca9756c16530934c5b5391351611c2', 'src/'),
     'three-gpu-pathtracer-0.0.30': ('https://github.com/gkjohnson/three-gpu-pathtracer.git', 'v0.0.30', 'e8247313952f4a1bad7acdce49dbc853990297f3', 'src/'),
+    # v8.14 (#121): the KTX2 (Basis Universal) and Draco encoders, for compressed GLB and glTF export
+    'basis_universal-2.50': ('https://github.com/BinomialLLC/basis_universal.git', 'v2_50', '9bebe16726b3a61c8c213eeee3b7cffb462ef34e', 'webgl/encoder/build/'),
+    'draco-1.5.9': ('https://github.com/google/draco.git', '1.5.9', '554628821c3448319d7d4ae48db170b8c63e1aaf', 'javascript/'),
+    # v8.15 (#122): OpenCascade, compiled by occt-import-js, for STEP, IGES and BREP files
+    'occt-import-js-0.0.23': ('https://github.com/kovacsv/occt-import-js.git', '0.0.23', 'c2148e54b456b571238d35cac037d304053d64b2', 'dist/'),
 }
 # Changed builds and the upstream files they were made from.
 DERIVED = {
@@ -51,9 +56,14 @@ GENERATED = {
     'three-r187/generated/worker/STLLoader.js': ['python3', 'tools/make_worker_loader.py', 'STLLoader'],
     'three-r187/generated/worker/PLYLoader.js': ['python3', 'tools/make_worker_loader.py', 'PLYLoader'],
 }
+# v8.14: the KTX2 encoder's worker is the official basis_encoder.js with Paradigm's message handler after it
+GENERATED['basis_universal-2.50/generated/basis_encoder_worker.js'] = ['python3', 'tools/make_basis_encoder_worker.py']
+GENERATED_FROM = {'basis_universal-2.50/generated/basis_encoder_worker.js': 'webgl/encoder/build/basis_encoder.js'}
+# v8.15: the STEP and IGES reader's worker is the official occt-import-js.js with Paradigm's message handler after it
+GENERATED['occt-import-js-0.0.23/generated/occt_worker.js'] = ['python3', 'tools/make_occt_worker.py']
+GENERATED_FROM['occt-import-js-0.0.23/generated/occt_worker.js'] = 'dist/occt-import-js.js'
 # three-mesh-bvh (v6.11): the repository keeps its casting code as templates and generates a direct and an "_indirect"
 # variant of each when it builds, so these are rebuilt from the official templates by tools/make_bvh_generated.py.
-GENERATED_FROM = {}
 for _t in ('core/cast/closestPointToGeometry', 'core/cast/intersectsGeometry', 'core/cast/raycast', 'core/cast/raycastFirst',
            'core/cast/refit', 'core/utils/iterationUtils'):
     for _v, _suffix in (('direct', ''), ('indirect', '_indirect')):
