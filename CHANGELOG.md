@@ -2,6 +2,13 @@
 
 Format: newest first. Version rules are in the README.
 
+## v8.20 - 2026-12-11
+
+**Grab a bone and pull.**
+
+### Fixed
+- [#221](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/221) **Dragging a bone turns the bone, not the view.** Press on any joint in the Rig tab and drag: after building, the bone swings to point at your pointer, like taking hold of its far end; while placing joints, the joint follows the pointer (and its mirror follows too). Before, the press went to the view, which spun around instead unless you hit the handle's rings exactly. Each drag is one undo step, and dragging anywhere else still turns the view.
+
 ## v8.19 - 2026-12-11
 
 **Bones.** The Studio gets a Rig tab: give a still model a skeleton, bend it, and send it to Blender, Unity or Unreal ready to animate.
