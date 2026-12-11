@@ -557,6 +557,9 @@ VRM avatars (also #122) need no library: a VRM file is a GLB, read by three.js's
 | `three-r187/examples/textures/equirectangular/quarry_01_1k.hdr` | `a3101f0ae89ed847dbed88da3ffa3ddb17b5acf8063099b26ceae08f640eea9b` |
 | `three-r187/examples/textures/equirectangular/venice_sunset_1k.hdr` | `0e72ed46b5316cb5fb67fc81ff85b024a09146fd89ef3811a8d2299647ada118` |
 | `three-r187/generated/basis_worker.js` | `a28fb722d2673693c04edc96ca252ee4056e01836e851f2927c578a671ceec66` |
+| `three-r187/generated/worker/FBXLoader.js` | `0c1b8ce4827b78dc83bf79e9a53283e6cefadd5524fe7322c55dc0cffff330c9` |
+| `three-r187/generated/worker/NURBSCurve.js` | `2aecfff2fab7c62d0201314c70b673f19b85bdd7efcefe210da03f40794b6b72` |
+| `three-r187/generated/worker/NURBSUtils.js` | `7cdc7e30fe65110f4ee9b1cb6453d4130effb399e8c80e5cd6f6accb127421e0` |
 | `three-r187/generated/worker/OBJLoader.js` | `88433ff1741cb2983c35c736e6cba468c49dfabb8af2028980c3ab3c4bcf6753` |
 | `three-r187/generated/worker/PLYLoader.js` | `00b00b6f1bf744cb01354a3d5f163ad732d6a57862817c96d63732cfb5e337b6` |
 | `three-r187/generated/worker/STLLoader.js` | `af384017ad8ac98e60defdb3631ac96bb445e60f66da8b479fe295be8b74923a` |

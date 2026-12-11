@@ -2,6 +2,47 @@
 
 Format: newest first. Version rules are in the README.
 
+## v8.19 - 2026-12-11
+
+**Bones.** The Studio gets a Rig tab: give a still model a skeleton, bend it, and send it to Blender, Unity or Unreal ready to animate.
+
+### Added
+- [#219](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/219) **Rig a model in the Studio.** Choose a shape, Person or Chain, and Place joints: Paradigm fits a skeleton's joints to the model (26 for a person, T-pose or arms down; as many as you like along a tail, rope or plant). Drag each joint to where the model bends. With mirroring on, moving a left elbow moves the right one too, and the spine stays in the middle. Build skeleton turns the joints into bones and works out how strongly each bone pulls each vertex, up to four bones per vertex, without one leg pulling the other. Then pick any bone, in the view or from a list, and turn it to see the model bend. Back to the rest pose undoes a pose in one go, and everything (moving joints, building, posing) can be undone. GLB, glTF, FBX, Unity, Unreal and Blender exports carry the skeleton and skin. It's the first half of [#99](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/99): automatic joints and animating come next.
+- **Pose any skeleton.** The Rig tab's bone list and the joints in the view work for models that arrive with a skeleton too.
+
+### Fixed
+- [#218](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/218) **Exports work again on the development builds.** A slip in v8.17 made every export stop with "Maximum call stack size exceeded". v8.17 and v8.18 were never on the live site.
+
+![A model rigged in the Studio and posed: arm raised, knee bent, with its bones drawn through it](docs/screenshots/v8.19-rig.png)
+
+## v8.18 - 2026-12-11
+
+**Big FBX files, no frozen screen.**
+
+### Added
+- [#214](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/214) **FBX files are read in the background.** Until now a big FBX froze Paradigm while it was read: almost 6 seconds for a 2.5 million-triangle tree. Binary FBX now goes to the same background reader as OBJ, STL and PLY, so the view, the progress card and the buttons keep working. The longest pause dropped from 1.2 s to 0.35 s on a truck, from 2.2 s to 0.5 s on the animated Triceratops, and from 5.9 s to 3.7 s on the tree, where what's left is mostly handing it to the graphics card. Everything comes through as before: textures, skeletons, 52 shape keys on a face, animations, cameras and lights, checked against the page reader on six files. ASCII FBX, and any file the background reader can't finish, is read on the page as before.
+- [#215](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/215) **The Studio tells you when a scene gets too heavy.** Add model now says when the scene passes about 8 million triangles on a computer or 2 million on a phone or tablet, and points to Optimise › Simplify.
+- [#217](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/217) **A storage test on every push.** `tools/storage_test.py` opens a model with the browser's storage full, then blocked, then normal, and checks that it always opens, says why it wasn't saved, and raises no error.
+
+### Fixed
+- [#216](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/216) **"Added …" stays on screen.** Adding a model with textures could replace the "Added" message, and its note on unit scaling, with "Opened …".
+
+![The tree FBX and the Triceratops FBX, both read in the background, in one Studio scene](docs/screenshots/v8.18-background-fbx.png)
+
+## v8.17 - 2026-12-11
+
+**A Studio scene that comes alive.**
+
+### Added
+- [#210](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/210) **Models you add play their own animations.** Add an animated model with Studio › Add model and it plays its first animation alongside the first model's, following Play, Pause and the speed setting. Video exports animate it too, and its animations go into GLB, glTF, FBX and the Blender export.
+
+### Fixed
+- [#211](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/211) **Added models come in at their real size.** STL, OBJ, PLY and 3MF are usually in millimetres, FBX in centimetres, and glTF and the rest in metres. A model added next to one in different units is now scaled to match, and Paradigm says so ("Its file is in millimetres, so it was scaled to match the first model"). Before, a millimetre part beside a model in metres came in 1000 times too big.
+- [#212](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/212) **A copy of an animated model is its own model.** Duplicate gave the copy the original's skeleton, so it moved with the original's bones. Now the copy gets its own skeleton and plays the same animation, in step. Copy a single animated mesh without its skeleton and you get a still copy in its current pose, and Paradigm says how to copy it animated.
+- [#213](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/213) **Show differences works on animated meshes.** After Simplify or Merge vertices, the red outline of the original now follows the skeleton, so differences show on animated models too.
+
+![Show differences on an animated mesh (left), and a scene with an added animated model, a millimetre STL and an animated copy (right)](docs/screenshots/v8.17-studio.png)
+
 ## v8.16 - 2026-12-11
 
 **Every corner checked.** A full audit of v8.15 (every workspace, tab, button, format, export and screen size, in nine viewports) turned up 20 problems. This version fixes all of them, and one more found along the way.

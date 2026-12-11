@@ -13,6 +13,12 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#218](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/218) | Every export fails in v8.17 and v8.18: "Maximum call stack size exceeded" | v8.17, v8.18 (dev only) | v8.19 | Fixed before release |
+| [#216](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/216) | Adding a model: "Opened …" replaces the "Added …" message | v8.17 | v8.18 | Fixed |
+| [#213](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/213) | Show differences isn't drawn for animated meshes | v8.01 to v8.16 | v8.17 | Fixed |
+| [#212](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/212) | A duplicated animated model moves with the original's skeleton | v8.00 to v8.16 | v8.17 | Fixed |
+| [#211](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/211) | Added models keep their own units | v8.00 to v8.16 | v8.17 | Fixed |
+| [#21](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/21) | Models with several texture files can't be fully textured | v1.01 to v2.00 | v2.01 | Fixed |
 | [#208](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/208) | The browser tab says Paradigm v6.20 in every version since v6.20 | v6.20 to v8.15 | v8.16 | Fixed |
 | [#207](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/207) | Effects switched on in Lighting keep applying in View with no sign | v8.15 and earlier | v8.16 | Fixed |
 | [#206](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/206) | iPad portrait: the closed panel can still be reached with Tab | v8.15 and earlier | v8.16 | Fixed |
@@ -87,7 +93,6 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#41](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/41) | Mobile layout: top bar wraps, controls too large, overlays collide, views bar cut off | v3.05 on phones (earlier versions similar) | v4.00 | Fixed |
 | [#38](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/38) | Face, vertex and edge counters show double the real numbers | v3.03, v3.04 (earlier very likely) | v3.05 | Fixed |
 | [#33](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/33) | Black screen when the browser drops the 3D view | v1.01 to v3.02 | v3.03 | Fixed |
-| [#21](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/21) | Models with several texture files can't be fully textured | v1.01 to v2.00 | v2.01 | Fixed |
 | [#22](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/22) | Clear in the Textures panel breaks the 3D view | v1.01 to v2.00 | v2.01 | Fixed |
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
@@ -272,6 +277,47 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 - **Cause:** Every texture was drawn to a canvas and saved as PNG, which is lossless and so stores JPEG artefacts at full cost.
 - **Fix (v8.16):** Textures that came in as JPEG (from glTF's own record of the type, or the file name) go out as JPEG at quality 92; PNG textures stay PNG, so transparency and normal maps stay exact.
 - **Verified:** The Alpha Blend test model's OBJ, FBX and Unreal exports went from 18.4 MB to 2.3 MB; the Damaged Helmet's OBJ textures come out as JPEG (2.5 MB in all).
+
+---
+
+## #218: Every export fails in v8.17 and v8.18: "Maximum call stack size exceeded"
+
+- **Found:** the apps check on every push (its export never finished on v8.17), and the v8.19 rigging tests.
+- **Cause:** v8.17 added `allClips()`, the first model's animations plus those of added models. The patch that switched every place collecting animations over to it also rewrote `allClips`'s own first term, so it called itself.
+- **Fix (v8.19):** its first term is the first model's animations again.
+- **Verified:** GLB and FBX exports of a rigged model download and reopen with their skeleton; the Torus knot exports as OBJ. v8.17 and v8.18 were never on the live site; their folders keep the bug.
+
+---
+
+## #216: Adding a model: "Opened …" replaces the "Added …" message
+
+- **Cause:** Add model goes through the same open as a new model, which ends by saying "Opened <name>." (v8.16, #192). For files whose textures take a moment, that came after the "Added …" message and replaced it, along with the note on unit scaling.
+- **Fix (v8.18):** an open that adds to the scene doesn't say "Opened"; it leaves the "Added …" message, and any warning about the scene's size.
+- **Verified:** the Triceratops FBX added to the tree FBX: the messages are "Added Sketchfab_Scene. It plays its own animation." and then the size warning on a touch device, with no "Opened" after them.
+
+---
+
+## #213: Show differences isn't drawn for animated meshes
+
+- **Cause:** the red outline of the original was a plain mesh, which can't follow a skeleton, so v8.01 skipped skinned meshes.
+- **Fix (v8.17):** for skinned meshes the outline is a skinned mesh bound to the same skeleton.
+- **Verified:** Simplify on the Triceratops, then Show differences: the outline is created for its skinned mesh and drawn with the animation.
+
+---
+
+## #212: A duplicated animated model moves with the original's skeleton
+
+- **Cause:** Duplicate used three.js's `clone()`, which gives a skinned mesh's copy the same skeleton object as the original.
+- **Fix (v8.17):** when the copy includes the skeleton, it's cloned with three.js's SkeletonUtils, so it gets its own bones, and it plays the original's running animation in step with its own mixer. A skinned mesh copied without its skeleton becomes a plain mesh in its current pose, and Paradigm says how to copy it animated.
+- **Verified:** the Mosasaurus added to the Triceratops scene and duplicated: four skeletons for five skinned meshes (the copy's are new), and the copy's bones move. Copying one skinned mesh alone gives a plain mesh and the message.
+
+---
+
+## #211: Added models keep their own units
+
+- **Cause:** Add model put the new model into the first model's space as is, so its raw numbers were read in the first model's units.
+- **Fix (v8.17):** each file type's usual units are applied (millimetres for STL, OBJ, PLY and 3MF, centimetres for FBX, metres for the rest), the same rule exports use, and Paradigm says when it scaled a model.
+- **Verified:** a 20 mm cube (binary STL) added to the Triceratops (GLB) comes in at a scale of 0.001, with the message.
 
 ---
 

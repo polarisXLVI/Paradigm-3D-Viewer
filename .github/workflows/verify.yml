@@ -6,6 +6,7 @@ name: Security checks
 #           official three.js and JSZip releases (an anchor outside this repository)
 # hostile   every push and pull request: broken and hostile model files opened in the latest version must be
 #           refused or opened safely, with no uncaught error and no code from the file running (tools/hostile_test.py)
+#           and a model opened with storage full or blocked must open and say why it wasn't saved (tools/storage_test.py)
 # apps      every push and pull request: exports opened in Blender (as a Python module) and checked with USD's validators;
 #           FBX, the Unreal and Unity FBX, USDZ and the Blender scene must arrive as the model looks on screen (tools/app_check.py)
 # live      after each GitHub Pages deployment, daily, and on demand: the live site serves
@@ -49,6 +50,8 @@ jobs:
           .venv/bin/python -m playwright install --with-deps chromium
       - name: Open broken and hostile files in the latest version
         run: .venv/bin/python tools/hostile_test.py app
+      - name: Open a model with the browser's storage full, then blocked
+        run: .venv/bin/python tools/storage_test.py app
 
   apps:
     if: github.event_name == 'push' || github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'

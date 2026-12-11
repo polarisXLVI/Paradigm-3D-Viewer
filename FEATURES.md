@@ -1,4 +1,15 @@
-# Features (v8.16)
+# Features (v8.19)
+
+## New in v8.19
+- Studio › Rig: give a model a skeleton. Place joints from a shape (a person, or a chain for tails, ropes and plants), drag them into place with left and right mirrored, and build the skeleton: bones, and skin weights worked out from each vertex's distance to the bones. Pose any bone in the view, go back to the rest pose, undo every step, and export it rigged to GLB, glTF, FBX, Unity, Unreal or Blender. Posing also works on skeletons that come with a model.
+
+## New in v8.18
+- Binary FBX files are read in the background, so the view keeps moving while big ones open (the longest pause on four test files dropped by 35 to 70%).
+- Studio: Add model warns when the scene gets heavier than the device handles smoothly (about 8 million triangles on a computer, 2 million on a phone or tablet).
+- A new test on every push opens a model with the browser's storage full, then blocked, and checks it still opens and says why it wasn't saved.
+
+## New in v8.17
+- Studio: added models play their animations and come in at their real size; copies of animated models have their own skeleton; Show differences on animated meshes.
 
 ## New in v8.16
 - A full audit of every workspace, format, export and screen size, and 21 fixes: missing linked files are never asked for over the network, exports keep JPEG textures as JPEG (up to 8 times smaller), vertex counts match across formats, white materials keep their shading, an "Effects on" chip outside Lighting, and layout fixes for iPad, foldables and landscape phones.
