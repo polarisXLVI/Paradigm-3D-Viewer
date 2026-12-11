@@ -201,12 +201,27 @@ def check_index():
     notes.append('home page matches the changelog')
 
 
+def check_labels(rel):
+    # v8.16: the browser tab title and both version labels name the page's own version. The tab title had read
+    # "Paradigm v6.20" since v6.20, and the phone header's label was left at v8.15 in the first v8.16 draft.
+    v = rel.replace(os.sep, '/').split('/')[1]
+    if tuple(int(x) for x in v[1:].split('.')) < (8, 16):
+        return
+    t = open(os.path.join(ROOT, rel), encoding='utf-8').read()
+    for what, pat in (('title', r'<title>Paradigm (v[\d.]+) '), ('header label', r'<small class="ver">(v[\d.]+)<'),
+                      ('phone header label', r'<small class="v2">Paradigm (v[\d.]+)<')):
+        m = re.search(pat, t)
+        if not m or m.group(1) != v:
+            problems.append(f'{rel}: the {what} says {m.group(1) if m else "nothing"}, not {v}')
+
+
 def main():
     check_vendor()
     pages = sorted(os.path.join('versions', v, 'index.html') for v in os.listdir(os.path.join(ROOT, 'versions'))
                    if os.path.exists(os.path.join(ROOT, 'versions', v, 'index.html')))
     for p in pages:
         check_page(p)
+        check_labels(p)
     notes.append(f'{len(pages)} versions checked')
     notes.append(f'{pinned_count[0]} in-page integrity hashes checked')
     check_app(pages)

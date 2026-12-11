@@ -1,4 +1,7 @@
-# Features (v8.15)
+# Features (v8.16)
+
+## New in v8.16
+- A full audit of every workspace, format, export and screen size, and 21 fixes: missing linked files are never asked for over the network, exports keep JPEG textures as JPEG (up to 8 times smaller), vertex counts match across formats, white materials keep their shading, an "Effects on" chip outside Lighting, and layout fixes for iPad, foldables and landscape phones.
 
 ## New in v8.15
 - STEP, IGES and BREP files from CAD programs open (OpenCascade, in the background), with part names, assembly structure and colours.

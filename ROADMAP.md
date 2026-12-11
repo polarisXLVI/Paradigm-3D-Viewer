@@ -2,7 +2,7 @@
 
 Where Paradigm is going, in the order it's planned. Every line links to a GitHub issue with the full checklist. Versions follow the project's rules: a fix or feature adds 0.01, and a design update or a new workspace starts a new major version (v7.00, v8.00, ...). The order can change; the issues are kept up to date.
 
-Last updated: 10 December 2026 (v8.15).
+Last updated: 11 December 2026 (v8.16).
 
 ## What Paradigm is
 
@@ -55,6 +55,7 @@ The workspaces themselves are tracked in [#18](https://github.com/polarisXLVI/Pa
 
 ## Done recently
 
+- v8.16: a full audit and 21 fixes ([#188](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/188) to [#208](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/208)); first stable release since v6.23
 - v8.15: STEP, IGES and BREP from CAD, and VRM avatars ([#122](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/122))
 - v8.14: compressed export: KTX2 textures, Meshopt and Draco geometry ([#121](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/121))
 - v8.13: exports opened in Blender on every push, and the five bugs that found ([#181](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/181) to [#186](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/186))

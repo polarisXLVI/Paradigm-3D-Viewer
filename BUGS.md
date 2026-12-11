@@ -13,6 +13,27 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#208](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/208) | The browser tab says Paradigm v6.20 in every version since v6.20 | v6.20 to v8.15 | v8.16 | Fixed |
+| [#207](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/207) | Effects switched on in Lighting keep applying in View with no sign | v8.15 and earlier | v8.16 | Fixed |
+| [#206](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/206) | iPad portrait: the closed panel can still be reached with Tab | v8.15 and earlier | v8.16 | Fixed |
+| [#205](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/205) | Lighting: picking an environment clears the status line | v8.15 and earlier | v8.16 | Fixed |
+| [#204](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/204) | Ray tracing: Save PNG gives no hint that the image is still noisy | v8.15 and earlier | v8.16 | Fixed |
+| [#203](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/203) | Video size says "Reduced from 3731 × 2160" when it went up to 3732 | v8.15 and earlier | v8.16 | Fixed |
+| [#202](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/202) | Vertex counts depend on the file format | v8.15 and earlier | v8.16 | Fixed |
+| [#201](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/201) | iPad landscape: the Inspector tab reads "Materi…" | v7.11 to v8.15 | v8.16 | Fixed |
+| [#200](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/200) | Library: Restore wraps, saved models come after the samples, arrows show with no results | v8.15 and earlier | v8.16 | Fixed |
+| [#199](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/199) | The Triceratops sample thumbnail has an old toolbar in it | v8.15 and earlier | v8.16 | Fixed |
+| [#198](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/198) | The same icon stands for different things | v8.15 and earlier | v8.16 | Fixed |
+| [#197](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/197) | Format lists are out of date after v8.15 | v8.15 and earlier | v8.16 | Fixed |
+| [#196](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/196) | The S key opens Lighting, and the shortcut list is incomplete | v8.15 and earlier | v8.16 | Fixed |
+| [#195](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/195) | Escape doesn't leave clean view while ray tracing, and the ray-tracing bar shows in it | v8.15 and earlier | v8.16 | Fixed |
+| [#194](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/194) | Studio: actions that need a selection do nothing without one | v8.15 and earlier | v8.16 | Fixed |
+| [#193](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/193) | Default lighting blows white materials out to flat white | v8.15 and earlier | v8.16 | Fixed |
+| [#192](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/192) | Most file opens give no confirmation, and the old model's message stays | v8.15 and earlier | v8.16 | Fixed |
+| [#191](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/191) | Foldables and landscape phones: the side panel covers the bottom toolbar | v8.15 and earlier | v8.16 | Fixed |
+| [#190](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/190) | iPad portrait: the panel's close button can't be tapped | v8.15 and earlier | v8.16 | Fixed |
+| [#189](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/189) | OBJ, FBX, Unity and Unreal exports re-save JPEG textures as PNG, about 8x larger | v8.15 and earlier | v8.16 | Fixed |
+| [#188](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/188) | A glTF with a missing .bin asks Paradigm's server for it by name | v8.15 and earlier | v8.16 | Fixed |
 | [#185](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/185) | The workspace button turns purple in Lighting, Inspect and Studio | v6.00 to v8.12 | v8.13 | Fixed |
 | [#184](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/184) | Built-in samples export in millimetres by default; their FBX opens 1,000 times too small | v7.06 to v8.12 | v8.13 | Fixed |
 | [#183](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/183) | Blender setup script: environment half a turn out and turned the wrong way; key light almost off | v8.09 to v8.12 | v8.13 | Fixed |
@@ -71,6 +92,195 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #208: The browser tab says Paradigm v6.20 in every version since v6.20
+- **Found:** while fixing the v8.15 audit findings.
+- **Symptoms:** The browser tab, history and bookmarks named v6.20 whatever version was open.
+- **Cause:** Each version is copied from the one before, and the `<title>` was never part of the version bump; nothing checked it.
+- **Fix (v8.16):** The title names the version again, and `tools/verify.py` now fails if the title or either version label in the header doesn't match the page's folder.
+- **Verified:** Verify.py passes on v8.16 and flags a deliberately stale title.
+
+---
+
+## #207: Effects switched on in Lighting keep applying in View with no sign
+- **Found:** the v8.15 audit.
+- **Symptoms:** Bloom, ambient occlusion and the other effects stayed on in View, Studio and the Inspector, where no control shows them; bloom turned a white floor into a glow.
+- **Cause:** Effects are part of the Lighting setup, which applies everywhere, but their controls are only in Lighting › Render.
+- **Fix (v8.16):** Outside Lighting, an "Effects on" chip shows whenever an effect is on; tapping it opens Lighting › Render.
+- **Verified:** Turning bloom on in Lighting and switching to View shows the chip; tapping it opens Lighting with the panel open.
+
+---
+
+## #206: iPad portrait: the closed panel can still be reached with Tab
+- **Found:** the v8.15 audit.
+- **Symptoms:** With the panel closed, Tab moved focus into its hidden controls, and screen readers read them.
+- **Cause:** On tablets a closed panel is only slid off screen, so it stays in the page.
+- **Fix (v8.16):** A closed panel is made inert.
+- **Verified:** 41 presses of Tab with the panel closed on iPad portrait never reach it.
+
+---
+
+## #205: Lighting: picking an environment clears the status line
+- **Found:** the v8.15 audit.
+- **Symptoms:** "Loading the … environment…" was replaced by an empty status line once it loaded, so nothing confirmed it.
+- **Cause:** The success handler cleared the message.
+- **Fix (v8.16):** It says "The … environment is on."
+- **Verified:** Choosing Venice sunset shows the message once it has loaded.
+
+---
+
+## #204: Ray tracing: Save PNG gives no hint that the image is still noisy
+- **Found:** the v8.15 audit.
+- **Symptoms:** Save PNG was offered from the first pass (5 of 64) with nothing saying the picture would keep clearing up.
+- **Cause:** The button had one label throughout.
+- **Fix (v8.16):** It reads "Save now", with a tip explaining the grain, until the last pass, then "Save PNG".
+- **Verified:** The label and tip change as expected while ray tracing.
+
+---
+
+## #203: Video size says "Reduced from 3731 × 2160" when it went up to 3732
+- **Found:** the v8.15 audit.
+- **Symptoms:** The export window said the video had been reduced to fit the device when its width had gone up by one pixel.
+- **Cause:** Video sizes are rounded to even numbers for the encoder, and any change in size was described as a reduction.
+- **Fix (v8.16):** A real reduction says "Reduced … to fit this device"; rounding says "Rounded … to even numbers, which video needs".
+- **Verified:** The 1280 × 741 view now reads "Rounded from 3731 × 2160 to even numbers".
+
+---
+
+## #202: Vertex counts depend on the file format
+- **Found:** the v8.15 audit.
+- **Symptoms:** FBX, OBJ and STL models showed 3 vertices per triangle (the Samba dancer: 165,960 vertices for 55,320 triangles), and glTF models counted points twice along texture seams, so the same model gave different numbers in different formats.
+- **Cause:** The count was the number of points stored, and those formats store each triangle's corners separately.
+- **Fix (v8.16):** Points at the same place count once, in the pill and in Model. Edges are counted the same way. This reuses the typed-array hash the edge count already ran, so it adds one pass over each mesh.
+- **Verified:** The built-in torus knot and its STL export both read 7,040 vertices and 21,120 edges; the Samba FBX reads 27,850.
+
+---
+
+## #201: iPad landscape: the Inspector tab reads "Materi…"
+- **Found:** the v8.15 audit.
+- **Symptoms:** The Materials tab label was cut off at 1180 × 820.
+- **Cause:** The #169 fix (10 px labels) applied below 900 px wide, but in a side pane the tabs are just as narrow on wider screens.
+- **Fix (v8.16):** Tab labels are 10 px in any settings pane docked beside the model.
+- **Verified:** No tab label is cut at iPad landscape, iPad portrait or the foldable size.
+
+---
+
+## #200: Library: Restore wraps, saved models come after the samples, arrows show with no results
+- **Found:** the v8.15 audit.
+- **Symptoms:** At 1280 px Restore wrapped onto its own line away from Back up; your own models came after six samples; the scroll arrows stayed when a search found nothing.
+- **Cause:** The bar wrapped each button on its own, samples were added before your models, and the arrows were always shown.
+- **Fix (v8.16):** Back up and Restore wrap together, your models come first, and the arrows show only when the row overflows.
+- **Verified:** At 1280 px the two buttons share a row, the first card is the saved model, and the arrows hide with no matches.
+
+---
+
+## #199: The Triceratops sample thumbnail has an old toolbar in it
+- **Found:** the v8.15 audit.
+- **Symptoms:** The Library card showed an old Persp, Ortho, Front… toolbar across the model.
+- **Cause:** The thumbnail was captured with the interface showing.
+- **Fix (v8.16):** A new thumbnail rendered in clean view.
+- **Verified:** Checked by eye.
+
+---
+
+## #198: The same icon stands for different things
+- **Found:** the v8.15 audit.
+- **Symptoms:** Inspector › Materials and View › Batch export had the same icon; so did the Studio workspace, Studio's Object tab and the Move tool.
+- **Cause:** Icons were reused as tabs were added.
+- **Fix (v8.16):** New icons for Materials (a material ball), Object (a cube) and the Studio workspace (shapes).
+- **Verified:** Every tab and workspace icon is now distinct.
+
+---
+
+## #197: Format lists are out of date after v8.15
+- **Found:** the v8.15 audit.
+- **Symptoms:** "No 3D model found" left out STEP, IGES, BREP, VRM, USDA and USDC, and the home screen left out BREP.
+- **Cause:** Each message had its own copy of the list.
+- **Fix (v8.16):** One list for every message, and the home screen updated.
+- **Verified:** Opening a text file names every format.
+
+---
+
+## #196: The S key opens Lighting, and the shortcut list is incomplete
+- **Found:** the v8.15 audit.
+- **Symptoms:** S opened Lighting, and the key list in Model left out E, I, Ctrl+S and Ctrl+Z.
+- **Cause:** S was Lighting's key when Lighting was called Studio, and the list wasn't updated as workspaces were added.
+- **Fix (v8.16):** S does nothing; the list names every key.
+- **Verified:** Pressing S in View stays in View.
+
+---
+
+## #195: Escape doesn't leave clean view while ray tracing, and the ray-tracing bar shows in it
+- **Found:** the v8.15 audit. (The audit first said Escape never left clean view; it does, except while ray tracing.)
+- **Symptoms:** While ray tracing, Escape stopped the render instead of leaving clean view, and the ray-tracing bar stayed on screen in clean view.
+- **Cause:** The ray tracer's own Escape handler ran first, and the bar wasn't in clean view's list of hidden things.
+- **Fix (v8.16):** In clean view Escape leaves clean view first; the bar is hidden there and comes back when you leave. The exit button's tip mentions Esc.
+- **Verified:** Ray tracing in clean view: the bar is hidden; Escape leaves clean view and the bar returns.
+
+---
+
+## #194: Studio: actions that need a selection do nothing without one
+- **Found:** the v8.15 audit. (The audit listed the Object tab's buttons; those are hidden until something is selected, so the real gaps were the ones below.)
+- **Symptoms:** Duplicate and Group by shortcut (Ctrl+D, Ctrl+G) and Put on the ground did nothing with nothing selected; Add collision box gave no message.
+- **Cause:** They returned silently when there was nothing to act on.
+- **Fix (v8.16):** They say what to select first; Add collision box says what it added and that Ctrl+Z removes it.
+- **Verified:** Each shows its message with nothing selected.
+
+---
+
+## #193: Default lighting blows white materials out to flat white
+- **Found:** the v8.15 audit.
+- **Symptoms:** White materials showed as pure 255 white with no shading (a USDA cube, the FBX bunny).
+- **Cause:** Standard lighting adds a key light, ambient light and the environment, which together light a white surface past 1, and Standard had no tone mapping, so it clipped.
+- **Fix (v8.16):** Standard uses neutral tone mapping (Khronos PBR Neutral), which leaves colours below the highlights as they are and rolls the highlights off. Setups saved as Standard by older versions get it too; custom setups keep theirs. Tone mapping in WebGL is done in the material shaders, so it costs nothing measurable.
+- **Verified:** The USDA cube has no pixels at 255 any more.
+
+---
+
+## #192: Most file opens give no confirmation, and the old model's message stays
+- **Found:** the v8.15 audit.
+- **Symptoms:** Only Draco and linked-file opens said "Opened…"; after opening an STL the previous model's message stayed.
+- **Cause:** The message was only shown when there was something extra to say.
+- **Fix (v8.16):** Every open says "Opened <name>."
+- **Verified:** All 27 open cases in the audit say what opened.
+
+---
+
+## #191: Foldables and landscape phones: the side panel covers the bottom toolbar
+- **Found:** the v8.15 audit.
+- **Symptoms:** With the panel open, Turntable video and Shot were hidden, and the view buttons and Lighting presets ran under or off the panel's edge.
+- **Cause:** Beside a docked pane, the bottom bars kept their full width and were clipped by the model's area.
+- **Fix (v8.16):** Beside a docked pane the bars scroll and Lighting's bar shortens its labels (as on landscape phones); bars with more to scroll fade at that edge; on landscape phones the presets stop at the panel.
+- **Verified:** Screenshots at 673 × 841 and 844 × 390 in View, Studio and Lighting: Turntable, Shot and Video all show, and nothing runs under the panel.
+
+---
+
+## #190: iPad portrait: the panel's close button can't be tapped
+- **Found:** the v8.15 audit.
+- **Symptoms:** In View, Studio and the Inspector, tapping the X did nothing at 820 × 1180.
+- **Cause:** The faces, vertices and edges row stretches across the view on tablets and phones, and its empty part lay over the close button.
+- **Fix (v8.16):** Only the pills and presets themselves take taps.
+- **Verified:** A touch tap on the X closes the panel in all three workspaces.
+
+---
+
+## #189: OBJ, FBX, Unity and Unreal exports re-save JPEG textures as PNG, about 8x larger
+- **Found:** the v8.15 audit.
+- **Symptoms:** The Alpha Blend test model (2.3 MB GLB) exported to 18.4 MB, almost all PNG textures.
+- **Cause:** Every texture was drawn to a canvas and saved as PNG, which is lossless and so stores JPEG artefacts at full cost.
+- **Fix (v8.16):** Textures that came in as JPEG (from glTF's own record of the type, or the file name) go out as JPEG at quality 92; PNG textures stay PNG, so transparency and normal maps stay exact.
+- **Verified:** The Alpha Blend test model's OBJ, FBX and Unreal exports went from 18.4 MB to 2.3 MB; the Damaged Helmet's OBJ textures come out as JPEG (2.5 MB in all).
+
+---
+
+## #188: A glTF with a missing .bin asks Paradigm's server for it by name
+- **Found:** the v8.15 audit.
+- **Symptoms:** Opening a .gltf without its .bin requested the .bin (and any missing textures) from the site Paradigm is served from, then showed the loader's raw error.
+- **Cause:** Files the model links to that weren't opened with it were passed on unchanged, so the browser fetched them relative to the page; the content policy allows Paradigm's own site.
+- **Fix (v8.16):** Missing linked files are never fetched: they fail on the device, and Paradigm names the files to open with the model.
+- **Verified:** No request leaves the page for the missing files; the hostile-file test now includes a glTF with a private file name and fails if that name reaches the site.
 
 ---
 

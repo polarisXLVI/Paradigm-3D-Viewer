@@ -2,6 +2,39 @@
 
 Format: newest first. Version rules are in the README.
 
+## v8.16 - 2026-12-11
+
+**Every corner checked.** A full audit of v8.15 (every workspace, tab, button, format, export and screen size, in nine viewports) turned up 20 problems. This version fixes all of them, and one more found along the way.
+
+### Fixed: privacy and files
+- [#188](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/188) **A glTF opened without its .bin no longer asks the website for it.** The loader requested the missing file from the site Paradigm is served from, which sent its name to the server. Missing files are now never fetched over the network, and Paradigm says plainly which files to open with the model. The hostile-file test now fails if any name from a file reaches the site.
+- [#189](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/189) **OBJ, FBX, Unity and Unreal exports are up to 8 times smaller.** JPEG textures were re-saved as PNG: a 2.3 MB model became an 18.4 MB export. Textures that came in as JPEG now go out as JPEG; PNG textures stay PNG. The Alpha Blend test model's OBJ, FBX and Unreal exports went from 18.4 MB to 2.3 MB.
+- [#202](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/202) **The same model shows the same vertex and edge counts in every format.** FBX, OBJ and STL store each triangle's corners separately, so the Samba dancer read 165,960 vertices as FBX. Points at the same place now count once: 27,850.
+
+### Fixed: what you see
+- [#193](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/193) **White materials keep their shading.** Standard lighting now uses neutral tone mapping, which leaves colours as they are and only rolls off the brightest parts, instead of clipping white to a flat 255.
+- [#192](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/192) **Every file you open says so.** Only some formats did; the rest left the previous model's message on screen.
+- [#197](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/197) **Format lists are complete again:** STEP, IGES, BREP, VRM, USDA and USDC were missing from messages and the home screen.
+- [#198](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/198) **One icon, one meaning.** Inspector › Materials has a material-ball icon, Studio's Object tab a cube, and the Studio workspace its own shapes icon. Each used to share its icon with something else.
+- [#199](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/199) **The Triceratops sample has a clean thumbnail.** An old toolbar was baked into it.
+- [#203](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/203) **Video sizes say "Rounded to even numbers"** when that's what happened, instead of "Reduced" for a size that went up by a pixel.
+- [#204](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/204) **Ray tracing's save button says "Save now"** until the last pass is done, so it's clear the picture is still clearing up.
+- [#205](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/205) **Lighting says when an environment has loaded.**
+- [#207](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/207) **An "Effects on" chip** appears outside Lighting when bloom, ambient occlusion or other effects are on. Tap it to go straight to Lighting › Render.
+- [#208](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/208) **The browser tab shows the right version.** It had said "v6.20" since v6.20. A new check in `tools/verify.py` keeps them in step from now on.
+
+### Fixed: layout, touch and keyboard
+- [#190](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/190) **iPad portrait: the panel's close button works again.** The row of faces, vertices and edges pills lay invisibly over it.
+- [#191](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/191) **Foldables and landscape phones:** the bottom bars no longer run under the side panel. The Lighting bar shortens its labels so Turntable, Shot and Video all fit, and bars that scroll fade at the edge to show there's more.
+- [#201](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/201) **iPad landscape and foldables: "Materials" isn't cut off** in the Inspector's tabs.
+- [#206](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/206) **A closed panel can't be reached with Tab** or by screen readers.
+- [#200](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/200) **Library:** your saved models come before the samples, Back up and Restore stay together, and the scroll arrows only show when there's more to scroll to.
+- [#194](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/194) **Studio actions that need a selection say so.** Duplicate, Group (and their shortcuts) and Put on the ground did nothing with nothing selected. Add collision box now says what it added and how to undo it.
+- [#195](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/195) **Escape leaves clean view even while ray tracing.** It used to stop the render instead. The ray-tracing bar is hidden in clean view and comes back when you leave.
+- [#196](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/196) **S no longer opens Lighting**: it was left over from when Lighting was called Studio. The shortcut list now includes E, I, Ctrl+S, Ctrl+Z and Esc.
+
+![v8.16 on a foldable: the Lighting bar fits beside the panel, and the Effects on chip in View](docs/screenshots/v8.16-audit.png)
+
 ## v8.15 - 2026-12-10
 
 **CAD files and VRM avatars open.** ([#122](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/122))
