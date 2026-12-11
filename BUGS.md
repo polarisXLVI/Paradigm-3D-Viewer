@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#224](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/224) | Models added in the Studio get no detail levels | v8.00 to v8.21 | v8.22 | Fixed |
 | [#221](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/221) | Rig: pressing on a bone and dragging turns the view instead of the bone | v8.19 | v8.20 | Fixed |
 | [#218](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/218) | Every export fails in v8.17 and v8.18: "Maximum call stack size exceeded" | v8.17, v8.18 (dev only) | v8.19 | Fixed before release |
 | [#216](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/216) | Adding a model: "Opened …" replaces the "Added …" message | v8.17 | v8.18 | Fixed |
@@ -278,6 +279,14 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 - **Cause:** Every texture was drawn to a canvas and saved as PNG, which is lossless and so stores JPEG artefacts at full cost.
 - **Fix (v8.16):** Textures that came in as JPEG (from glTF's own record of the type, or the file name) go out as JPEG at quality 92; PNG textures stay PNG, so transparency and normal maps stay exact.
 - **Verified:** The Alpha Blend test model's OBJ, FBX and Unreal exports went from 18.4 MB to 2.3 MB; the Damaged Helmet's OBJ textures come out as JPEG (2.5 MB in all).
+
+---
+
+## #224: Models added in the Studio get no detail levels
+
+- **Cause:** detail levels were built only when a model was opened (`lodBuild` from `show`); Add model goes through `addObj`, which never asked for them. A second big model was always drawn at full detail.
+- **Fix (v8.22):** `addObj` builds levels for the added model. The build doesn't cancel the first model's, skips meshes that already have levels, and counts the whole scene towards the 300,000-triangle threshold.
+- **Verified:** the 2.7 million-triangle Fallen tree added to the truck FBX gets levels for its 35 meshes; in v8.21 it got none.
 
 ---
 

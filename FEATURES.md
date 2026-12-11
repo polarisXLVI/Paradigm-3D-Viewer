@@ -1,4 +1,8 @@
-# Features (v8.21)
+# Features (v8.22)
+
+## New in v8.22
+- Models added in the Studio get automatic detail levels too, so scenes of several big models stay smooth.
+- Scenes heavier than the device draws smoothly start with lighter detail far from the camera (close-ups stay sharp), and Paradigm says so.
 
 ## New in v8.21
 - Edges and vertices are counted in the background, exactly at every size, and opening a model no longer waits for the count.
