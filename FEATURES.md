@@ -1,4 +1,7 @@
-# Features (v8.20)
+# Features (v8.21)
+
+## New in v8.21
+- Edges and vertices are counted in the background, exactly at every size, and opening a model no longer waits for the count.
 
 ## New in v8.20
 - Rig: press on a joint and drag. While placing joints it moves the joint; after building it swings the bone to point at the pointer. The view no longer turns underneath.

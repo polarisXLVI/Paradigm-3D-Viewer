@@ -20,8 +20,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FULL = r"""
 (()=>{const quota=()=>new DOMException('The quota has been exceeded.','QuotaExceededError');
  for(const m of ['put','add']){const o=IDBObjectStore.prototype[m];IDBObjectStore.prototype[m]=function(){
-  // the write is queued, then the transaction fails as a full disk makes it fail
-  const r=o.apply(this,arguments),t=this.transaction;setTimeout(()=>{try{t.abort()}catch(e){}},0);
+  // the write is queued, then the transaction fails at once, as a full disk makes it fail (aborting later races the commit)
+  const r=o.apply(this,arguments),t=this.transaction;try{t.abort()}catch(e){}
   Object.defineProperty(t,'error',{get:quota});Object.defineProperty(r,'error',{get:quota});return r}}
  const s=Storage.prototype.setItem;Storage.prototype.setItem=function(){throw quota()}})();
 """
