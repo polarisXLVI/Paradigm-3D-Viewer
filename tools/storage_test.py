@@ -67,6 +67,8 @@ def main():
             pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
             # WebGL keeps the software renderer quick; the Library is on, so opening a model saves it
             pg.add_init_script("try{localStorage.setItem('paradigm.engine','webgl');localStorage.setItem('paradigm.save','1')}catch(e){}")
+            # every message Paradigm shows, however briefly (a later one can replace it within a fraction of a second)
+            pg.add_init_script("window.__said=[];addEventListener('DOMContentLoaded',()=>{const h=document.getElementById('hint');if(h)new MutationObserver(()=>{const t=h.textContent.trim();if(t&&window.__said[window.__said.length-1]!==t)window.__said.push(t)}).observe(h,{childList:true,characterData:true,subtree:true})})")
             if case == 'full':
                 pg.add_init_script(FULL)
             if case == 'blocked':
@@ -78,9 +80,7 @@ def main():
             said, opened = [], False
             for i in range(240):  # up to a minute
                 pg.wait_for_timeout(250)
-                t = pg.evaluate("()=>document.getElementById('hint').textContent.trim()")
-                if t and t not in said:
-                    said.append(t)
+                said = pg.evaluate("()=>window.__said.slice()")
                 opened = opened or any(x.startswith('Opened') for x in said)
                 if opened and (any(want in x for x in said) if want else i > 24):
                     break
@@ -96,7 +96,7 @@ def main():
                 problems.append('no message about storage')
             if want is None and any('Library' in x and "Couldn" in x for x in said):
                 problems.append('a storage message with nothing wrong')
-            print(('FAIL ' if problems else 'ok   ') + case.ljust(8) + (' | '.join(problems) or ' / '.join(said))[:220])
+            print(('FAIL ' if problems else 'ok   ') + case.ljust(8) + (' | '.join(problems) + (' (said: ' + ' / '.join(said) + ')' if problems else '') or ' / '.join(said))[:600])
             if problems:
                 fails.append(case)
             ctx.close()
