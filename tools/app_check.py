@@ -7,7 +7,7 @@ Needs Playwright for Python with Chromium, Blender as a Python module and Pixar'
 (bpy 5.3 needs Python 3.13.)
 
 For each model (the samples in samples/, the built-in torus knot, and two small test models made here: a skinned arm
-under a scaled node, and a shape-keyed box) Paradigm exports, with the animation paused:
+under a scaled node, a shape-keyed box, and a plain pole rigged in Paradigm's Studio and bent (v8.20)) Paradigm exports, with the animation paused:
   - OBJ, which is plain points in the pose on screen: the reference
   - FBX, the Unreal Engine ZIP's FBX (centimetres) and the FBX inside the Unity package, each opened in Blender with
     Blender's own FBX importer, animation off: every point must land where the reference has it (Blender reads all three
@@ -172,6 +172,36 @@ def shape_model():
     return glb(doc, bf.b)
 
 
+
+def pole_model():
+    """A plain pole in 24 rings with no skeleton: the test rigs it in Paradigm's Studio (v8.19) and bends it."""
+    P, I = box(.15, 2, .15, 24, 0)
+    bf = Buf()
+    pos = bf.add(struct.pack('<%df' % (3 * len(P)), *[c for p in P for c in p]), 5126, 'VEC3', len(P), [-.15, 0, -.15], [.15, 2, .15], 34962)
+    idx = bf.add(struct.pack('<%dH' % len(I), *I), 5123, 'SCALAR', len(I), target=34963)
+    doc = {'asset': {'version': '2.0'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'name': 'Pole', 'mesh': 0}],
+           'meshes': [{'name': 'Pole', 'primitives': [{'attributes': {'POSITION': pos}, 'indices': idx}]}],
+           'buffers': [{'byteLength': len(bf.b) + (-len(bf.b)) % 4}], 'bufferViews': bf.views, 'accessors': bf.acc}
+    return glb(doc, bf.b)
+
+
+def rig_here(pg):
+    """Studio › Rig: a six-joint chain, built, and one bone turned 40° with the Object fields, so exports carry a posed skin."""
+    pg.evaluate("()=>document.querySelector('.ws [data-w=edit]').click()")
+    pg.wait_for_timeout(800)
+    pg.evaluate("""()=>{document.getElementById('tRig').click();const t=document.getElementById('rgT');t.value='c';t.dispatchEvent(new Event('change'));
+      const n=document.getElementById('rgN');n.value='6';document.getElementById('rgStart').click()}""")
+    pg.wait_for_timeout(1500)
+    pg.evaluate("()=>document.getElementById('rgBuild').click()")
+    pg.wait_for_timeout(1500)
+    pg.evaluate("""()=>{const b=document.getElementById('rgBone');b.value='2';b.dispatchEvent(new Event('change'));
+      const i=document.querySelector('#obBox .xyz[data-k=rotation] input[data-i="2"]');i.value='40';i.dispatchEvent(new Event('change'))}""")
+    pg.wait_for_timeout(800)
+    said = pg.evaluate("()=>document.getElementById('hint').textContent")
+    if 'Skeleton built' not in said and 'pose' not in said.lower():
+        print('       rigging said: ' + said)
+
+
 # ---------- comparing ----------
 def obj_points(path):
     """Each object's points from an OBJ, turned Z-up as Blender reads it."""
@@ -255,7 +285,7 @@ def main():
     for n in sorted(os.listdir(os.path.join(ROOT, 'samples'))):
         if n.endswith('.glb') and n != 'fallen-tree.glb':  # the 2.7-million-triangle tree is too slow for every push
             models.append((n, os.path.join(ROOT, 'samples', n)))
-    for n, data in (('skinned-arm.glb', rig_model()), ('shape-key-box.glb', shape_model())):
+    for n, data in (('skinned-arm.glb', rig_model()), ('shape-key-box.glb', shape_model()), ('rigged-in-paradigm.glb', pole_model())):
         p = os.path.join(tmp, n)
         open(p, 'wb').write(data)
         models.append((n, p))
@@ -281,6 +311,8 @@ def main():
                     if pg.evaluate("()=>(document.getElementById('fn').textContent||'').includes(%s)" % json.dumps(name)):
                         break
                 pg.wait_for_timeout(1500)
+            if name == 'rigged-in-paradigm.glb':
+                rig_here(pg)
             # pause any animation, so every export shows the same moment
             pg.evaluate("()=>{const t=document.getElementById('tAnimation');if(t&&!t.hidden)document.getElementById('bPlay').click()}")
             pg.wait_for_timeout(500)
