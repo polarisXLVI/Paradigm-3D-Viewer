@@ -2,6 +2,19 @@
 
 Format: newest first. Version rules are in the README.
 
+## v8.19 - 2026-12-11
+
+**Bones.** The Studio gets a Rig tab: give a still model a skeleton, bend it, and send it to Blender, Unity or Unreal ready to animate.
+
+### Added
+- [#219](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/219) **Rig a model in the Studio.** Choose a shape, Person or Chain, and Place joints: Paradigm fits a skeleton's joints to the model (26 for a person, T-pose or arms down; as many as you like along a tail, rope or plant). Drag each joint to where the model bends. With mirroring on, moving a left elbow moves the right one too, and the spine stays in the middle. Build skeleton turns the joints into bones and works out how strongly each bone pulls each vertex, up to four bones per vertex, without one leg pulling the other. Then pick any bone, in the view or from a list, and turn it to see the model bend. Back to the rest pose undoes a pose in one go, and everything (moving joints, building, posing) can be undone. GLB, glTF, FBX, Unity, Unreal and Blender exports carry the skeleton and skin. It's the first half of [#99](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/99): automatic joints and animating come next.
+- **Pose any skeleton.** The Rig tab's bone list and the joints in the view work for models that arrive with a skeleton too.
+
+### Fixed
+- [#218](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/218) **Exports work again on the development builds.** A slip in v8.17 made every export stop with "Maximum call stack size exceeded". v8.17 and v8.18 were never on the live site.
+
+![A model rigged in the Studio and posed: arm raised, knee bent, with its bones drawn through it](docs/screenshots/v8.19-rig.png)
+
 ## v8.18 - 2026-12-11
 
 **Big FBX files, no frozen screen.**

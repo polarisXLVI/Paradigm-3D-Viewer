@@ -2,7 +2,7 @@
 
 Where Paradigm is going, in the order it's planned. Every line links to a GitHub issue with the full checklist. Versions follow the project's rules: a fix or feature adds 0.01, and a design update or a new workspace starts a new major version (v7.00, v8.00, ...). The order can change; the issues are kept up to date.
 
-Last updated: 11 December 2026 (v8.18).
+Last updated: 11 December 2026 (v8.19).
 
 ## What Paradigm is
 
@@ -45,7 +45,7 @@ The workspaces themselves are tracked in [#18](https://github.com/polarisXLVI/Pa
 11. **File formats** ([#122](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/122)): 3MF, USD/USDZ, VRM, COLLADA, STEP/IGES and VDB, and folder import that finds every texture and dependency automatically. 3MF, USD/USDZ, COLLADA and folder import done in v7.07; STEP, IGES, BREP and VRM in v8.15; VDB still to come.
 12. **Lighting, advanced** ([#116](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/116)): beyond screen-space light (which comes with WebGPU, #138): light probes and baked lighting for whole scenes.
 13. **Your models on all your devices** ([#100](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/100)): optional and off by default, encrypted on your device before it leaves.
-14. **Rigging and animation** ([#99](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/99)): auto rigging, bones and an animation engine (to be scoped).
+14. **Rigging and animation** ([#99](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/99)): auto rigging, bones and an animation engine. Rigging by hand is done in v8.19 ([#219](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/219)): place joints from a person or chain shape, build a skeleton and skin, pose and export. Still to come: recognising what a model is and placing joints automatically, painting weights, single joints and fingers, and animating.
 15. **Native export to Unity, Unreal Engine and Blender** ([#150](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/150)), done in v8.09, and checked in Blender on every push from v8.13 (HDRP materials, and checks inside Unity and Unreal themselves, still to come): send a model straight into each one, set up the way it expects: a Unity package with materials mapped to its Lit shaders, an Unreal-ready file with its units, axes and LODs, and a Blender scene with Principled BSDF materials, the Lighting setup, cameras and animation. Builds on Model export (#123) and project files (#120).
 
 ## Always on

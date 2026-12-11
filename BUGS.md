@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#218](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/218) | Every export fails in v8.17 and v8.18: "Maximum call stack size exceeded" | v8.17, v8.18 (dev only) | v8.19 | Fixed before release |
 | [#216](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/216) | Adding a model: "Opened …" replaces the "Added …" message | v8.17 | v8.18 | Fixed |
 | [#213](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/213) | Show differences isn't drawn for animated meshes | v8.01 to v8.16 | v8.17 | Fixed |
 | [#212](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/212) | A duplicated animated model moves with the original's skeleton | v8.00 to v8.16 | v8.17 | Fixed |
@@ -276,6 +277,15 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 - **Cause:** Every texture was drawn to a canvas and saved as PNG, which is lossless and so stores JPEG artefacts at full cost.
 - **Fix (v8.16):** Textures that came in as JPEG (from glTF's own record of the type, or the file name) go out as JPEG at quality 92; PNG textures stay PNG, so transparency and normal maps stay exact.
 - **Verified:** The Alpha Blend test model's OBJ, FBX and Unreal exports went from 18.4 MB to 2.3 MB; the Damaged Helmet's OBJ textures come out as JPEG (2.5 MB in all).
+
+---
+
+## #218: Every export fails in v8.17 and v8.18: "Maximum call stack size exceeded"
+
+- **Found:** the apps check on every push (its export never finished on v8.17), and the v8.19 rigging tests.
+- **Cause:** v8.17 added `allClips()`, the first model's animations plus those of added models. The patch that switched every place collecting animations over to it also rewrote `allClips`'s own first term, so it called itself.
+- **Fix (v8.19):** its first term is the first model's animations again.
+- **Verified:** GLB and FBX exports of a rigged model download and reopen with their skeleton; the Torus knot exports as OBJ. v8.17 and v8.18 were never on the live site; their folders keep the bug.
 
 ---
 
