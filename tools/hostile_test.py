@@ -113,6 +113,14 @@ def files():
     d, p = triangle()
     d['extensions'] = {'VRM': {'meta': {'title': XSS, 'author': XSS, 'licenseName': XSS, 'otherLicenseUrl': 'javascript:window.__xss=4'}}}
     out['xss-avatar-0.vrm'] = glb(d, p)
+    # v8.16 (#188): a glTF whose buffer and texture are in files that weren't opened with it. Paradigm must say what's
+    # missing and must never ask the website for them, since that would send the file names to the server
+    d, p = triangle()
+    d['buffers'][0]['uri'] = 'private-name-buffer.bin'
+    d['images'] = [{'uri': 'private-name-texture.png'}]
+    d['textures'] = [{'source': 0}]
+    d['materials'][0]['pbrMetallicRoughness'] = {'baseColorTexture': {'index': 0}}
+    out['missing-files.gltf'] = json.dumps(d).encode()
     return out
 
 
@@ -148,6 +156,8 @@ def main():
             pg = ctx.new_page()
             errs = []
             pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
+            leaks = []
+            pg.on('request', lambda r: 'private-name' in r.url and leaks.append(r.url))
             pg.add_init_script("try{localStorage.setItem('paradigm.engine','webgl');localStorage.setItem('paradigm.save','0')}catch(e){}")
             pg.goto(url)
             pg.wait_for_selector('#bHomeX', timeout=90000)
@@ -175,6 +185,8 @@ def main():
                 problems.append('uncaught error: ' + errs[0])
             if xss:
                 problems.append('code from the file ran')
+            if leaks:
+                problems.append('a name from the file was sent to the site: ' + leaks[0])
             if must_open and said.startswith('Could not open'):
                 problems.append('a real model was refused')
             print(('FAIL ' if problems else 'ok   ') + ('(real) ' if must_open else '') + name.ljust(24) + (' | '.join(problems) or said)[:150])
