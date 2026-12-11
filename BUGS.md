@@ -33,6 +33,9 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#191](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/191) | Foldables and landscape phones: the side panel covers the bottom toolbar | v8.15 and earlier | v8.16 | Fixed |
 | [#190](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/190) | iPad portrait: the panel's close button can't be tapped | v8.15 and earlier | v8.16 | Fixed |
 | [#189](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/189) | OBJ, FBX, Unity and Unreal exports re-save JPEG textures as PNG, about 8x larger | v8.15 and earlier | v8.16 | Fixed |
+| [#213](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/213) | Show differences isn't drawn for animated meshes | v8.01 to v8.16 | v8.17 | Fixed |
+| [#212](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/212) | A duplicated animated model moves with the original's skeleton | v8.00 to v8.16 | v8.17 | Fixed |
+| [#211](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/211) | Added models keep their own units | v8.00 to v8.16 | v8.17 | Fixed |
 | [#188](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/188) | A glTF with a missing .bin asks Paradigm's server for it by name | v8.15 and earlier | v8.16 | Fixed |
 | [#185](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/185) | The workspace button turns purple in Lighting, Inspect and Studio | v6.00 to v8.12 | v8.13 | Fixed |
 | [#184](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/184) | Built-in samples export in millimetres by default; their FBX opens 1,000 times too small | v7.06 to v8.12 | v8.13 | Fixed |
@@ -272,6 +275,30 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 - **Cause:** Every texture was drawn to a canvas and saved as PNG, which is lossless and so stores JPEG artefacts at full cost.
 - **Fix (v8.16):** Textures that came in as JPEG (from glTF's own record of the type, or the file name) go out as JPEG at quality 92; PNG textures stay PNG, so transparency and normal maps stay exact.
 - **Verified:** The Alpha Blend test model's OBJ, FBX and Unreal exports went from 18.4 MB to 2.3 MB; the Damaged Helmet's OBJ textures come out as JPEG (2.5 MB in all).
+
+---
+
+## #213: Show differences isn't drawn for animated meshes
+
+- **Cause:** the red outline of the original was a plain mesh, which can't follow a skeleton, so v8.01 skipped skinned meshes.
+- **Fix (v8.17):** for skinned meshes the outline is a skinned mesh bound to the same skeleton.
+- **Verified:** Simplify on the Triceratops, then Show differences: the outline is created for its skinned mesh and drawn with the animation.
+
+---
+
+## #212: A duplicated animated model moves with the original's skeleton
+
+- **Cause:** Duplicate used three.js's `clone()`, which gives a skinned mesh's copy the same skeleton object as the original.
+- **Fix (v8.17):** when the copy includes the skeleton, it's cloned with three.js's SkeletonUtils, so it gets its own bones, and it plays the original's running animation in step with its own mixer. A skinned mesh copied without its skeleton becomes a plain mesh in its current pose, and Paradigm says how to copy it animated.
+- **Verified:** the Mosasaurus added to the Triceratops scene and duplicated: four skeletons for five skinned meshes (the copy's are new), and the copy's bones move. Copying one skinned mesh alone gives a plain mesh and the message.
+
+---
+
+## #211: Added models keep their own units
+
+- **Cause:** Add model put the new model into the first model's space as is, so its raw numbers were read in the first model's units.
+- **Fix (v8.17):** each file type's usual units are applied (millimetres for STL, OBJ, PLY and 3MF, centimetres for FBX, metres for the rest), the same rule exports use, and Paradigm says when it scaled a model.
+- **Verified:** a 20 mm cube (binary STL) added to the Triceratops (GLB) comes in at a scale of 0.001, with the message.
 
 ---
 

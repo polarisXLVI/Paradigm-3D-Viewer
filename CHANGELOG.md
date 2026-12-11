@@ -2,6 +2,20 @@
 
 Format: newest first. Version rules are in the README.
 
+## v8.17 - 2026-12-11
+
+**A Studio scene that comes alive.**
+
+### Added
+- [#210](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/210) **Models you add play their own animations.** Add an animated model with Studio › Add model and it plays its first animation alongside the first model's, following Play, Pause and the speed setting. Video exports animate it too, and its animations go into GLB, glTF, FBX and the Blender export.
+
+### Fixed
+- [#211](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/211) **Added models come in at their real size.** STL, OBJ, PLY and 3MF are usually in millimetres, FBX in centimetres, and glTF and the rest in metres. A model added next to one in different units is now scaled to match, and Paradigm says so ("Its file is in millimetres, so it was scaled to match the first model"). Before, a millimetre part beside a model in metres came in 1000 times too big.
+- [#212](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/212) **A copy of an animated model is its own model.** Duplicate gave the copy the original's skeleton, so it moved with the original's bones. Now the copy gets its own skeleton and plays the same animation, in step. Copy a single animated mesh without its skeleton and you get a still copy in its current pose, and Paradigm says how to copy it animated.
+- [#213](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/213) **Show differences works on animated meshes.** After Simplify or Merge vertices, the red outline of the original now follows the skeleton, so differences show on animated models too.
+
+![Show differences on an animated mesh (left), and a scene with an added animated model, a millimetre STL and an animated copy (right)](docs/screenshots/v8.17-studio.png)
+
 ## v8.16 - 2026-12-11
 
 **Every corner checked.** A full audit of v8.15 (every workspace, tab, button, format, export and screen size, in nine viewports) turned up 20 problems. This version fixes all of them, and one more found along the way.
