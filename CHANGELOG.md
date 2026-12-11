@@ -2,6 +2,20 @@
 
 Format: newest first. Version rules are in the README.
 
+## v8.18 - 2026-12-11
+
+**Big FBX files, no frozen screen.**
+
+### Added
+- [#214](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/214) **FBX files are read in the background.** Until now a big FBX froze Paradigm while it was read: almost 6 seconds for a 2.5 million-triangle tree. Binary FBX now goes to the same background reader as OBJ, STL and PLY, so the view, the progress card and the buttons keep working. The longest pause dropped from 1.2 s to 0.35 s on a truck, from 2.2 s to 0.5 s on the animated Triceratops, and from 5.9 s to 3.7 s on the tree, where what's left is mostly handing it to the graphics card. Everything comes through as before: textures, skeletons, 52 shape keys on a face, animations, cameras and lights, checked against the page reader on six files. ASCII FBX, and any file the background reader can't finish, is read on the page as before.
+- [#215](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/215) **The Studio tells you when a scene gets too heavy.** Add model now says when the scene passes about 8 million triangles on a computer or 2 million on a phone or tablet, and points to Optimise › Simplify.
+- [#217](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/217) **A storage test on every push.** `tools/storage_test.py` opens a model with the browser's storage full, then blocked, then normal, and checks that it always opens, says why it wasn't saved, and raises no error.
+
+### Fixed
+- [#216](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/216) **"Added …" stays on screen.** Adding a model with textures could replace the "Added" message, and its note on unit scaling, with "Opened …".
+
+![The tree FBX and the Triceratops FBX, both read in the background, in one Studio scene](docs/screenshots/v8.18-background-fbx.png)
+
 ## v8.17 - 2026-12-11
 
 **A Studio scene that comes alive.**

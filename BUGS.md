@@ -13,6 +13,11 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#216](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/216) | Adding a model: "Opened …" replaces the "Added …" message | v8.17 | v8.18 | Fixed |
+| [#213](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/213) | Show differences isn't drawn for animated meshes | v8.01 to v8.16 | v8.17 | Fixed |
+| [#212](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/212) | A duplicated animated model moves with the original's skeleton | v8.00 to v8.16 | v8.17 | Fixed |
+| [#211](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/211) | Added models keep their own units | v8.00 to v8.16 | v8.17 | Fixed |
+| [#21](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/21) | Models with several texture files can't be fully textured | v1.01 to v2.00 | v2.01 | Fixed |
 | [#208](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/208) | The browser tab says Paradigm v6.20 in every version since v6.20 | v6.20 to v8.15 | v8.16 | Fixed |
 | [#207](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/207) | Effects switched on in Lighting keep applying in View with no sign | v8.15 and earlier | v8.16 | Fixed |
 | [#206](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/206) | iPad portrait: the closed panel can still be reached with Tab | v8.15 and earlier | v8.16 | Fixed |
@@ -33,9 +38,6 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#191](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/191) | Foldables and landscape phones: the side panel covers the bottom toolbar | v8.15 and earlier | v8.16 | Fixed |
 | [#190](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/190) | iPad portrait: the panel's close button can't be tapped | v8.15 and earlier | v8.16 | Fixed |
 | [#189](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/189) | OBJ, FBX, Unity and Unreal exports re-save JPEG textures as PNG, about 8x larger | v8.15 and earlier | v8.16 | Fixed |
-| [#213](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/213) | Show differences isn't drawn for animated meshes | v8.01 to v8.16 | v8.17 | Fixed |
-| [#212](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/212) | A duplicated animated model moves with the original's skeleton | v8.00 to v8.16 | v8.17 | Fixed |
-| [#211](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/211) | Added models keep their own units | v8.00 to v8.16 | v8.17 | Fixed |
 | [#188](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/188) | A glTF with a missing .bin asks Paradigm's server for it by name | v8.15 and earlier | v8.16 | Fixed |
 | [#185](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/185) | The workspace button turns purple in Lighting, Inspect and Studio | v6.00 to v8.12 | v8.13 | Fixed |
 | [#184](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/184) | Built-in samples export in millimetres by default; their FBX opens 1,000 times too small | v7.06 to v8.12 | v8.13 | Fixed |
@@ -90,7 +92,6 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#41](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/41) | Mobile layout: top bar wraps, controls too large, overlays collide, views bar cut off | v3.05 on phones (earlier versions similar) | v4.00 | Fixed |
 | [#38](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/38) | Face, vertex and edge counters show double the real numbers | v3.03, v3.04 (earlier very likely) | v3.05 | Fixed |
 | [#33](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/33) | Black screen when the browser drops the 3D view | v1.01 to v3.02 | v3.03 | Fixed |
-| [#21](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/21) | Models with several texture files can't be fully textured | v1.01 to v2.00 | v2.01 | Fixed |
 | [#22](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/22) | Clear in the Textures panel breaks the 3D view | v1.01 to v2.00 | v2.01 | Fixed |
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
@@ -275,6 +276,14 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 - **Cause:** Every texture was drawn to a canvas and saved as PNG, which is lossless and so stores JPEG artefacts at full cost.
 - **Fix (v8.16):** Textures that came in as JPEG (from glTF's own record of the type, or the file name) go out as JPEG at quality 92; PNG textures stay PNG, so transparency and normal maps stay exact.
 - **Verified:** The Alpha Blend test model's OBJ, FBX and Unreal exports went from 18.4 MB to 2.3 MB; the Damaged Helmet's OBJ textures come out as JPEG (2.5 MB in all).
+
+---
+
+## #216: Adding a model: "Opened …" replaces the "Added …" message
+
+- **Cause:** Add model goes through the same open as a new model, which ends by saying "Opened <name>." (v8.16, #192). For files whose textures take a moment, that came after the "Added …" message and replaced it, along with the note on unit scaling.
+- **Fix (v8.18):** an open that adds to the scene doesn't say "Opened"; it leaves the "Added …" message, and any warning about the scene's size.
+- **Verified:** the Triceratops FBX added to the tree FBX: the messages are "Added Sketchfab_Scene. It plays its own animation." and then the size warning on a touch device, with no "Opened" after them.
 
 ---
 

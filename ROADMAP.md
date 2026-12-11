@@ -2,7 +2,7 @@
 
 Where Paradigm is going, in the order it's planned. Every line links to a GitHub issue with the full checklist. Versions follow the project's rules: a fix or feature adds 0.01, and a design update or a new workspace starts a new major version (v7.00, v8.00, ...). The order can change; the issues are kept up to date.
 
-Last updated: 11 December 2026 (v8.17).
+Last updated: 11 December 2026 (v8.18).
 
 ## What Paradigm is
 
@@ -51,7 +51,7 @@ The workspaces themselves are tracked in [#18](https://github.com/polarisXLVI/Pa
 ## Always on
 
 - **Performance** ([#124](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/124)): more work in background workers, adaptive quality, texture and graphics memory tracking, detail chosen by device speed, and lighter previews for very heavy models. Measured on real devices in [BENCHMARKS.md](BENCHMARKS.md).
-- **Security** ([#125](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/125)): pinned dependencies and automated integrity checks (done), plus tests with broken and hostile models, resource limits, more parsers moved out of the page, an audit of every outside request, a tighter content policy, and storage-failure tests. See [SECURITY.md](SECURITY.md).
+- **Security** ([#125](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/125)): pinned dependencies and automated integrity checks (done), plus tests with broken and hostile models, resource limits, more parsers moved out of the page, an audit of every outside request, a tighter content policy, and storage-failure tests (added in v8.18). See [SECURITY.md](SECURITY.md).
 
 ## Done recently
 

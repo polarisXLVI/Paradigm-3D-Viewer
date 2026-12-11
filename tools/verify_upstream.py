@@ -55,6 +55,9 @@ GENERATED = {
     'three-r187/generated/worker/OBJLoader.js': ['python3', 'tools/make_worker_loader.py', 'OBJLoader'],
     'three-r187/generated/worker/STLLoader.js': ['python3', 'tools/make_worker_loader.py', 'STLLoader'],
     'three-r187/generated/worker/PLYLoader.js': ['python3', 'tools/make_worker_loader.py', 'PLYLoader'],
+    'three-r187/generated/worker/FBXLoader.js': ['python3', 'tools/make_worker_loader.py', 'FBXLoader'],
+    'three-r187/generated/worker/NURBSCurve.js': ['python3', 'tools/make_worker_loader.py', 'NURBSCurve'],
+    'three-r187/generated/worker/NURBSUtils.js': ['python3', 'tools/make_worker_loader.py', 'NURBSUtils'],
 }
 # v8.14: the KTX2 encoder's worker is the official basis_encoder.js with Paradigm's message handler after it
 GENERATED['basis_universal-2.50/generated/basis_encoder_worker.js'] = ['python3', 'tools/make_basis_encoder_worker.py']

@@ -1,4 +1,9 @@
-# Features (v8.17)
+# Features (v8.18)
+
+## New in v8.18
+- Binary FBX files are read in the background, so the view keeps moving while big ones open (the longest pause on four test files dropped by 35 to 70%).
+- Studio: Add model warns when the scene gets heavier than the device handles smoothly (about 8 million triangles on a computer, 2 million on a phone or tablet).
+- A new test on every push opens a model with the browser's storage full, then blocked, and checks it still opens and says why it wasn't saved.
 
 ## New in v8.17
 - Studio: added models play their animations and come in at their real size; copies of animated models have their own skeleton; Show differences on animated meshes.
