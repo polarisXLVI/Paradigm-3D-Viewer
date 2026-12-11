@@ -1,4 +1,10 @@
-# Features (v8.19)
+# Features (v8.21)
+
+## New in v8.21
+- Edges and vertices are counted in the background, exactly at every size, and opening a model no longer waits for the count.
+
+## New in v8.20
+- Rig: press on a joint and drag. While placing joints it moves the joint; after building it swings the bone to point at the pointer. The view no longer turns underneath.
 
 ## New in v8.19
 - Studio › Rig: give a model a skeleton. Place joints from a shape (a person, or a chain for tails, ropes and plants), drag them into place with left and right mirrored, and build the skeleton: bones, and skin weights worked out from each vertex's distance to the bones. Pose any bone in the view, go back to the rest pose, undo every step, and export it rigged to GLB, glTF, FBX, Unity, Unreal or Blender. Posing also works on skeletons that come with a model.

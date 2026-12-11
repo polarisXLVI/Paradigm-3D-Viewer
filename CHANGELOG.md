@@ -2,6 +2,27 @@
 
 Format: newest first. Version rules are in the README.
 
+## v8.21 - 2026-12-11
+
+**Open first, count after.**
+
+### Changed
+- [#222](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/222) **Big models are ready sooner.** Counting a model's edges and vertices (the chips at the top left) used to be the last step of opening, run in small slices on the page with the progress card up. It now runs in the background reader while you're already looking at the model; the chips show … for a moment, then the numbers. On the 2.7 million-triangle Fallen tree, the model was ready in 19 seconds instead of 47 on the test machine, and the tree FBX in 15 instead of 21. Counts are now exact at every size (very large single meshes used to show an estimate) and match v8.20 on every model tested.
+- The Lighting panel no longer promises ray-traced stills on WebGPU as "coming next": they arrived in v6.21.
+
+### Tests
+- The Blender check on every push now also rigs a plain pole in the Studio, bends it, and checks that FBX, the Unreal and Unity FBX, USDZ and the Blender scene all arrive bent the same way.
+- The storage test fakes a full disk the way a browser reports it, so it no longer depends on timing.
+
+![The Fallen tree opened, with its exact counts](docs/screenshots/v8.21-counts.png)
+
+## v8.20 - 2026-12-11
+
+**Grab a bone and pull.**
+
+### Fixed
+- [#221](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/221) **Dragging a bone turns the bone, not the view.** Press on any joint in the Rig tab and drag: after building, the bone swings to point at your pointer, like taking hold of its far end; while placing joints, the joint follows the pointer (and its mirror follows too). Before, the press went to the view, which spun around instead unless you hit the handle's rings exactly. Each drag is one undo step, and dragging anywhere else still turns the view.
+
 ## v8.19 - 2026-12-11
 
 **Bones.** The Studio gets a Rig tab: give a still model a skeleton, bend it, and send it to Blender, Unity or Unreal ready to animate.
