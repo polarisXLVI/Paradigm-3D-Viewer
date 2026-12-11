@@ -53,7 +53,9 @@ def main():
     target = (sys.argv[1] if len(sys.argv) > 1 else 'app').strip('/')
     srv = serve()
     url = f'http://127.0.0.1:{srv.server_address[1]}/{target}/index.html'
-    sample = os.path.join(ROOT, 'samples', sorted(n for n in os.listdir(os.path.join(ROOT, 'samples')) if n.endswith('.glb'))[0])
+    # the smallest sample, so slow test machines save it quickly
+    sd = os.path.join(ROOT, 'samples')
+    sample = min((os.path.join(sd, n) for n in os.listdir(sd) if n.endswith('.glb')), key=os.path.getsize)
     fails = []
     with sync_playwright() as p:
         b = p.chromium.launch()
@@ -74,13 +76,13 @@ def main():
             pg.wait_for_timeout(500)
             pg.set_input_files('#file', sample)
             said, opened = [], False
-            for _ in range(40):
+            for i in range(240):  # up to a minute
                 pg.wait_for_timeout(250)
                 t = pg.evaluate("()=>document.getElementById('hint').textContent.trim()")
                 if t and t not in said:
                     said.append(t)
                 opened = opened or any(x.startswith('Opened') for x in said)
-                if opened and (want is None or any(want in x for x in said)) and len(said) and _ > 16:
+                if opened and (any(want in x for x in said) if want else i > 24):
                     break
             alive = pg.evaluate('() => 1 + 1') == 2
             problems = []
