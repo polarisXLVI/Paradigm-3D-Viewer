@@ -2,6 +2,25 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.00 - 2026-12-14
+
+**A Studio that feels like home.** On a computer, the Studio now looks and works like the 3D software you already know.
+
+### Changed
+- [#233](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/233) **The Studio desk.** Open the Studio on a computer screen and it's laid out the way Maya, Blender and 3ds Max are:
+  - **Menu bar** along the top: File, Edit, Create, Select, Modify, Display, Rig, Animate, Render, Windows and Help, with keyboard shortcuts shown and anything you can't use right now greyed out. The workspace switch sits at its right.
+  - **Status line**: open, save, undo, redo, snap, world or local handles, and Export.
+  - **Shelf**: the Studio's tabs (Scene, Object, Arrange, Optimise, Rig and, new, Animate), each with a row of tool buttons for what that tab does.
+  - **Tool box and Outliner** on the left. The Outliner has a search box that opens the tree to whatever matches.
+  - **Channel Box** on the right: name, position, rotation and scale of the selection, with the tab's settings below. While you scrub an animation it follows the selected bone.
+  - **The viewport** gets its own View, Shading and Show menus, and says which camera you're looking through.
+  - **Timeline** along the bottom, with frame numbers, the keys marked, the current frame, start, previous key, play, next key and end, the length, the frame rate and loop. While you animate, a **dope sheet** shows every key and lights up the ones where the selected bone moves. A **help line** says what the current tool does.
+  - **Maya keys**: Q select, W move, E rotate, R scale, S keys the pose, comma and full stop step between keys, Space plays.
+  
+  It's built from the Studio's own controls, moved into place, so everything does exactly what it did; leave the Studio, or make the window narrow, and they go back. Phones and tablets keep the Studio they had.
+
+![The Studio desk while animating a rigged soldier](docs/screenshots/v9.00-studio.png)
+
 ## v8.25 - 2026-12-14
 
 **Joints that find their own way.**
