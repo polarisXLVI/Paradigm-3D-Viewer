@@ -2,6 +2,21 @@
 
 Format: newest first. Version rules are in the README.
 
+## v8.22 - 2026-12-11
+
+**Big scenes, smoothly.**
+
+### Added
+- [#225](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/225) **A lighter start for scenes too heavy for the device.** Past about 8 million triangles on a computer, or 2 million on a phone or tablet, parts far from the camera now start with lighter detail, while close-ups stay sharp. Paradigm says so, and turning off Automatic detail levels in Display gives full detail everywhere. The automatic tuning still adjusts detail as you move, and opening another model goes back to normal.
+
+### Fixed
+- [#224](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/224) **Added models get detail levels.** Only the model you opened had automatic detail levels; a big model added in the Studio was always drawn in full. Now each added model gets its own, without restarting the first model's: the Fallen tree added to a scene gets levels for all 35 of its meshes.
+
+### Measured
+- Reading glTF in the background (#124) was measured and set aside: on the 2.7 million-triangle Fallen tree, reading the file takes about 0.3 s of the page's time; nearly all the rest is sending it to the graphics card and drawing it, which a background reader can't do.
+
+![The Fallen tree on a touch device, opened with lighter far detail](docs/screenshots/v8.22-heavy.png)
+
 ## v8.21 - 2026-12-11
 
 **Open first, count after.**
