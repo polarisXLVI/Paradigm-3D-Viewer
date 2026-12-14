@@ -2,6 +2,24 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.03 - 2026-12-14
+
+**Make the model's own animations yours.**
+
+### Added
+- [#239](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/239) **Edit the animations a model came with.** Studio › Animate now lists every animation in the file, not just the ones made here. Pick one and its keys appear on the timeline and in the dope sheet:
+  - **Pose and Key it, delete keys, rename it, change its length**, with undo and redo, like an animation of your own.
+  - **It plays exactly as the file has it until you change something.** Keys land on every moment the file keys a bone (or 30 a second for very dense motion capture). On the test triceratops all six animations, converted, match three.js's own player within 0.001, far too little to see.
+  - **Nothing else in it is lost.** Scale, shape keys and other objects the animation moves are kept and go out with the edited version.
+  - **Every export that carries animation takes the edited one.** An edited triceratops animation came back from GLB with the same length and tracks.
+
+### Fixed
+- [#240](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/240) **Models with a skeleton move, scale and frame properly.** Such a model is drawn where its bones are, so moving or scaling the mesh itself did nothing you could see, while its box flew off or grew to many times the model's size. Picking that mesh now picks the group that holds it and its skeleton, so they move together, and the box is worked out from where the vertices really are. On a test figure the box is now within 0.01 of the model's true size and place after a move, a turn and a scale.
+- **Scrubbing an animation with scale keys no longer throws the bones apart.** Moving the time in Animate set anything that wasn't a turn as a position; it now sets each key the way the player does.
+- [#241](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/241) **Export works when a texture file is missing.** A model opened without its pictures (a .dae without its .jpg) stopped GLB, glTF and USDZ exports with "No valid image data". The missing texture is now left out, and everything else, animation included, is exported.
+
+![Editing the triceratops' own Idle animation in the Studio](docs/screenshots/v9.03-animate.png)
+
 ## v9.02 - 2026-12-14
 
 **Nothing on top of anything.**

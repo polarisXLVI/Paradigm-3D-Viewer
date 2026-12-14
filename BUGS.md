@@ -13,6 +13,8 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#241](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/241) | Export fails when a texture file is missing | all with glTF export | v9.03 | Fixed |
+| [#240](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/240) | Models with a skeleton: the box goes wrong, and moving the mesh does nothing | all with the Studio | v9.03 | Fixed |
 | [#237](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/237) | Vertex and edge settings slide under the shape chips in the Studio; other floating pieces overlap on tablets and phones | v9.00, v9.01 (desk); older on tablets and phones | v9.02 | Fixed |
 | [#224](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/224) | Models added in the Studio get no detail levels | v8.00 to v8.21 | v8.22 | Fixed |
 | [#221](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/221) | Rig: pressing on a bone and dragging turns the view instead of the bone | v8.19 | v8.20 | Fixed |
@@ -100,6 +102,22 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #241: Export fails when a texture file is missing
+- **Found:** by the export check on the Stormtrooper .dae opened without its texture.
+- **Cause:** a texture whose picture never loaded has no image, and three.js's glTF and USDZ writers stop the whole export when they meet one.
+- **Fix (v9.03):** before writing, such textures are taken off the materials, and put back afterwards.
+- **Verified:** the Stormtrooper without its .jpg exports to GLB with its animation, and reopens with the same length and tracks.
+
+---
+
+## #240: Models with a skeleton: the box goes wrong, and moving the mesh does nothing
+- **Found:** by the maintainer (screenshot: a figure scaled in the Studio with a box many times its size).
+- **Cause:** a mesh with a skeleton is drawn where its bones put it, and its own transform doesn't move it. Moving, turning or scaling the mesh in the Studio changed only that transform, so the model stayed put while three.js's box (kept from the first time it was asked, and turned with the mesh) moved and grew.
+- **Fix (v9.03):** picking such a mesh picks the nearest group holding the mesh and its skeleton, so a move takes the bones along. The box of a mesh with a skeleton is worked out from where its vertices are in the world (up to 30,000 of them), again whenever its bones move.
+- **Verified:** a rigged figure moved, turned 35° and scaled 1.5×: in v9.02 the model didn't move and the box ran from 1.98 high to 1.15 deep beyond it; in v9.03 the model moves and the box matches it within 0.01. The triceratops' box after a move matches its vertices exactly.
 
 ---
 
