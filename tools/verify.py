@@ -217,7 +217,7 @@ def check_labels(rel):
 
 def main():
     check_vendor()
-    pages = sorted(os.path.join('versions', v, 'index.html') for v in os.listdir(os.path.join(ROOT, 'versions'))
+    pages = sorted(os.path.join('versions', v, 'index.html') for v in os.listdir(os.path.join(ROOT, 'versions')) if re.fullmatch(r'v\d+\.\d+', v)
                    if os.path.exists(os.path.join(ROOT, 'versions', v, 'index.html')))
     for p in pages:
         check_page(p)

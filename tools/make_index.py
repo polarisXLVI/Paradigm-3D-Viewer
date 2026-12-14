@@ -146,7 +146,7 @@ document.getElementById('dx').onclick=()=>D.close();D.addEventListener('click',e
 
 
 def build():
-    vers = sorted((v for v in os.listdir(os.path.join(ROOT, 'versions')) if os.path.exists(os.path.join(ROOT, 'versions', v, 'index.html'))), key=key, reverse=True)
+    vers = sorted((v for v in os.listdir(os.path.join(ROOT, 'versions')) if re.fullmatch(r'v\d+\.\d+', v) and os.path.exists(os.path.join(ROOT, 'versions', v, 'index.html'))), key=key, reverse=True)
     stable = [l.strip() for l in open(os.path.join(ROOT, 'tools', 'stable.txt'), encoding='utf-8') if l.strip() and not l.startswith('#')]
     log = entries()
     items, temps = [], []

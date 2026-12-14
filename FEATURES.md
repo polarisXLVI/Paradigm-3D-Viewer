@@ -2,6 +2,7 @@
 
 ## New in v9.00
 - Rig › Paint weights: paint how strongly each bone holds the skin, on a red-to-blue heat map, with Add, Remove and Smooth brushes, brush size and strength, left and right mirrored, and undo. Every vertex keeps adding up to 100%, and the weights go out with every rigged export.
+- Animate can edit the animations a model came with as well as your own: their keys show on the timeline and dope sheet, they play exactly as before until changed, and the edited version goes out with every export that carries animation.
 - On a computer screen the Studio is laid out like Maya, Blender and 3ds Max: a menu bar, a status line, shelf tabs with tool buttons, the tool box and Outliner (with search) on the left, the Channel Box and the tab's settings on the right, the viewport's own View, Shading and Show menus, and a timeline with a dope sheet and a help line along the bottom. Q W E R pick the tools, S keys the pose, comma and full stop step between keys, Space plays. Animate has its own tab. Phones and tablets keep the Studio as it was.
 
 ## New in v8.25
