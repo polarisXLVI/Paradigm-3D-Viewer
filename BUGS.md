@@ -110,8 +110,8 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 ## #248: Rig: hips and thigh joints placed far too high
 - **Found:** by the maintainer (screenshot: Hips and UpLeg at the navel on a man in shorts).
 - **Cause:** fitting used only the model's corner points. Shorts made of a few big faces have no corners in the middle, so the first "empty" height below the waist was the top of the shorts, and that was taken as the crotch. The thigh joints were then put 2% of the height below it, where a body's hip joints are about 5% above.
-- **Fix (v9.06):** the surface is sampled evenly by area (up to 150,000 points); the crotch is the first height, looking down from the waist, where the middle isn't closed front and back; the hip joints go 4.5% of the height above it and the pelvis 7%.
-- **Verified:** a box-built figure (legs end at 47% of its height): Hips 60% → 55%, thighs 56% → 52.5%. The armoured test figure, against its hand-made rig, in a T-pose and with arms 40° and 70° down: all joints average 3.1–3.5% of its height off; its arms 1.7–2.6%.
+- **Fix (v9.06):** the surface is sampled evenly by area (up to 150,000 points); the crotch is the height with the most downward-facing surface in the middle between 30% and 64% of the height (falling back to the first height, looking down from the waist, where the middle isn't closed front and back); the hip joints go 4.5% of the height above it, the pelvis 7%, and the knees 60% of the way up to it.
+- **Verified:** the reported man_base_mesh.glb: Hips 60% → 54% of the height (waistband), thighs 56% → 52%, knees 30% → 28%. A box-built figure (legs end at 47% of its height): Hips 60% → 55%, thighs 56% → 52.5%. The armoured test figure, against its hand-made rig, in a T-pose and with arms 40° and 70° down: all joints average 2.5–3% of its height off.
 
 ---
 

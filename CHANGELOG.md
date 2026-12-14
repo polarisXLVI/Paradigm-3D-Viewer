@@ -9,11 +9,11 @@ Format: newest first. Version rules are in the README.
 ### Fixed
 - [#248](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/248) **The hips and thigh joints no longer sit at the navel.** The auto rigger looked only at a model's corner points, and plainly built parts such as a pair of shorts have big faces with few corners, so their middle looked empty and the top of the shorts was taken for the gap between the legs. Now:
   - **The whole surface is read**, spread evenly by area, so big faces count as much as detailed ones. This helps every joint the rigger fits, not only the hips.
-  - **The gap between the legs** is where the middle stops being closed front and back, so a plate or cloth hanging between the legs doesn't pull it down.
-  - **The hip joints sit above that gap, as in a body**, about 5% of the height up, with the pelvis just above them. Before, they were placed below it.
-  - On a plain box-built figure the hips moved from 60% of its height (well up the belly) to 55%, just above where its legs meet the body at 47%. On the armoured test figure, every joint is now on average about 3% of its height from a hand-made rig, in every pose.
+  - **The crotch is found from underneath:** it's where the surface between the legs faces down (the underside of the body, or of a pair of shorts), so thighs that touch below it can't hide it. A model with no such surface falls back to the gap between the legs.
+  - **The hip joints sit above the crotch, as in a body**, about 5% of the height up, with the pelvis just above them; before, they were placed below it. The knees are placed 60% of the way up to the crotch instead of 52%, which put them down the shins.
+  - On the man in shorts that showed the problem, the hips moved from 60% of his height (at the navel) to 54% (at the waistband), the thigh joints from 56% to 52% (inside the shorts, at the hip joints) and the knees onto his knees. On a plain box-built figure, the hips moved from 60% to 55%, just above where its legs meet the body at 47%. On the armoured test figure, every joint is now on average 2.5–3% of its height from a hand-made rig, in every pose.
 
-![Before and after on a plain box-built figure](docs/screenshots/v9.06-hips.png)
+![Before and after on the man in shorts](docs/screenshots/v9.06-hips.png)
 
 ## v9.05 - 2026-12-14
 
