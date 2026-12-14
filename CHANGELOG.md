@@ -2,6 +2,16 @@
 
 Format: newest first. Version rules are in the README.
 
+## v8.23 - 2026-12-14
+
+**Open the download, not the folder.**
+
+### Added
+- [#227](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/227) **Open .zip files and Unity packages.** Drop a Sketchfab download, or Paradigm's own glTF, OBJ, Blender, Unreal or detail-level export, straight onto Paradigm: it unpacks on your device and opens the model with its textures, skeleton and animations, as if you'd dropped the folder. Unity packages open the same way. Archives are checked before anything is unpacked: one that would need more than the browser can hold, or holds over 5,000 files, is refused with a message, and an archive inside an archive stays packed. Seven hostile archives (a 4 GB zip bomb, 6,000 entries, noise, a path that climbs out of its folder, a zip inside a zip, and broken Unity packages) are now part of the test on every push. Found by the audit, which tried to reopen every export.
+- A folder or archive with a model's own detail levels (name_lod1.glb …) no longer says it holds several models.
+
+![A Sketchfab-style .zip opened in one go, with its textures](docs/screenshots/v8.23-zip.png)
+
 ## v8.22 - 2026-12-11
 
 **Big scenes, smoothly.**

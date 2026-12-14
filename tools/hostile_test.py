@@ -121,6 +121,29 @@ def files():
     d['textures'] = [{'source': 0}]
     d['materials'][0]['pbrMetallicRoughness'] = {'baseColorTexture': {'index': 0}}
     out['missing-files.gltf'] = json.dumps(d).encode()
+    # v8.23 (#227): archives. A .zip whose directory says it unpacks to 4 GB, one with 6,000 entries, one that's only noise,
+    # one with a path that climbs out of its folder, a .zip inside a .zip, and Unity packages that are noise or claim 4 GB
+    out['zip-bomb.zip'] = out['zip-bomb.3mf'].replace(b'3D/3dmodel.model', b'big/model123.glb')
+    many = b''
+    cen = b''
+    for i in range(6000):
+        nm = ('f%d.obj' % i).encode()
+        cen += struct.pack('<IHHHHHHIIIHHHHHII', 0x02014B50, 20, 20, 0, 0, 0, 0, zlib.crc32(b''), 0, 0, len(nm), 0, 0, 0, 0, 0, len(many)) + nm
+        many += struct.pack('<IHHHHHIIIHH', 0x04034B50, 20, 0, 0, 0, 0, zlib.crc32(b''), 0, 0, len(nm), 0) + nm
+    out['many-files.zip'] = many + cen + struct.pack('<IHHHHIIH', 0x06054B50, 0, 0, 6000, 6000, len(cen), len(many), 0)
+    out['noise.zip'] = b'PK\x03\x04' + noise
+    def stored(entries):
+        loc = cen = b''
+        for nm, data in entries:
+            nm = nm.encode()
+            c = zlib.crc32(data)
+            cen += struct.pack('<IHHHHHHIIIHHHHHII', 0x02014B50, 20, 20, 0, 0, 0, 0, c, len(data), len(data), len(nm), 0, 0, 0, 0, 0, len(loc)) + nm
+            loc += struct.pack('<IHHHHHIIIHH', 0x04034B50, 20, 0, 0, 0, 0, c, len(data), len(data), len(nm), 0) + nm + data
+        return loc + cen + struct.pack('<IHHHHIIH', 0x06054B50, 0, 0, len(entries), len(entries), len(cen), len(loc), 0)
+    out['climbing-path.zip'] = stored([('../../outside/evil.gltf', out['missing-files.gltf'])])
+    out['zip-in-zip.zip'] = stored([('inner.zip', out['zip-bomb.zip'])])
+    out['noise.unitypackage'] = b'\x1f\x8b' + noise
+    out['claims-4gb.unitypackage'] = b'\x1f\x8b\x08\x00' + noise[:200] + struct.pack('<II', 0, 0xFFFFFFF0)
     return out
 
 
