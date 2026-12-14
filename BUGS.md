@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#237](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/237) | Vertex and edge settings slide under the shape chips in the Studio; other floating pieces overlap on tablets and phones | v9.00, v9.01 (desk); older on tablets and phones | v9.02 | Fixed |
 | [#224](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/224) | Models added in the Studio get no detail levels | v8.00 to v8.21 | v8.22 | Fixed |
 | [#221](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/221) | Rig: pressing on a bone and dragging turns the view instead of the bone | v8.19 | v8.20 | Fixed |
 | [#218](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/218) | Every export fails in v8.17 and v8.18: "Maximum call stack size exceeded" | v8.17, v8.18 (dev only) | v8.19 | Fixed before release |
@@ -99,6 +100,15 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #237: Vertex and edge settings slide under the shape chips in the Studio
+- **Found:** by the maintainer (screenshot), then by a new overlap check in the audit.
+- **Symptoms:** In the Studio on a computer screen, turning on Vertices or Edges opened the Vertex size and colour panel with its top 26 px under the Faces, Vertices and Edges chips. The overlap check found three more: on an iPad held upright, the Lighting presets row ran under the open Lighting panel; on a phone held sideways, a tall vertex panel ran over the Studio's tool bar at the bottom; and on phones the Studio's floating undo and redo sat half under the settings sheet. The desk's workspace buttons also stuck 1 px above the window.
+- **Cause:** The vertex panel was placed at a fixed height chosen for the chips' usual place; the Studio desk (v9.00) moves the chips down for its menu bar. The presets row, the vertex panel's height and the floating undo and redo never checked what else was on screen.
+- **Fix (v9.02):** The vertex panel sits under the chips wherever they are and stops (and scrolls) above any bar at the bottom; the chips and presets stop where an open side panel starts; the phone undo and redo hide while the sheet covers them. These are rechecked whenever the layout, workspace, window or panel changes.
+- **Verified:** A new check looks, in every workspace, tab, Studio menu, the export dialog and the main menu, with Vertices and Edges on and off, for any control covered by something else and any two floating pieces on top of each other, at nine screen sizes from a 1920 px monitor to an iPhone SE. v9.01 had overlaps at five of the sizes; v9.02 has none (the phone settings sheet covering the bottom bar is by design).
 
 ---
 

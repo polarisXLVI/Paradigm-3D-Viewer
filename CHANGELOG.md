@@ -2,6 +2,20 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.02 - 2026-12-14
+
+**Nothing on top of anything.**
+
+### Fixed
+- [#237](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/237) **The vertex and edge settings no longer slide under the chips.** In the Studio on a computer, turning on Vertices or Edges opened the Vertex size and colour panel with its top tucked under the Faces, Vertices and Edges chips. It now sits neatly under them, wherever they are.
+- **Three more overlaps, found by a new check.** Paradigm's audit now hunts for any button covered by something else and any two floating pieces on top of each other, in every workspace, tab and menu, at nine screen sizes. It found, and this fixes:
+  - on an iPad held upright, the Lighting presets ran under the Lighting panel; they now stop at its edge and scroll;
+  - on a phone held sideways, a tall vertex panel ran over the Studio's tool bar; it now stops above it and scrolls;
+  - on phones, the Studio's floating undo and redo peeked out from under the settings sheet; they now step aside while the sheet is up.
+- The workspace buttons on the Studio's menu bar fit inside it instead of poking 1 px above the window.
+
+![The vertex settings sitting under the shape chips in the Studio](docs/screenshots/v9.02-overlap.png)
+
 ## v9.01 - 2026-12-14
 
 **Paint the skin where it should bend.**
