@@ -2,6 +2,17 @@
 
 Format: newest first. Version rules are in the README.
 
+## v8.25 - 2026-12-14
+
+**Joints that find their own way.**
+
+### Added
+- [#231](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/231) **Joints fitted to the model.** Place joints now looks at the model's own shape: it finds the gap between the thighs for the hips, the middle of each leg for the knees and feet, the furthest-forward point for the toes, arms held out for the shoulders, elbows and hands, and the middle of the head and neck. On a soldier model the joints land inside the legs, at the knees and at the waist, where the plain shape had a leg outside the body. Fit can be turned off for the plain shape.
+- **Fingers.** Tick Fingers and each hand gets a thumb and four fingers of three bones each, named as Mixamo names them, so they map onto Unity and Unreal hands. On the soldier, the fingers take over 5,000 vertices from the palm.
+- **One joint at a time.** Add a joint puts a new joint after the selected one (halfway to the next, or past the end); Remove joint takes one out and joins its children to its parent. With mirroring on, the other side changes too, and both can be undone. Four legs, wings or a tail on a person start here.
+
+![Joints fitted to a soldier model, with fingers](docs/screenshots/v8.25-fit.png)
+
 ## v8.24 - 2026-12-14
 
 **Make it move.**
