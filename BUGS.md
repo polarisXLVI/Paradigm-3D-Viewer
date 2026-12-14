@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#243](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/243) | Rig: the view keeps turning with the mouse after clicking a joint | v8.19 to v9.03 | v9.04 | Fixed |
 | [#241](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/241) | Export fails when a texture file is missing | all with glTF export | v9.03 | Fixed |
 | [#240](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/240) | Models with a skeleton: the box goes wrong, and moving the mesh does nothing | all with the Studio | v9.03 | Fixed |
 | [#237](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/237) | Vertex and edge settings slide under the shape chips in the Studio; other floating pieces overlap on tablets and phones | v9.00, v9.01 (desk); older on tablets and phones | v9.02 | Fixed |
@@ -102,6 +103,14 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #243: Rig: the view keeps turning with the mouse after clicking a joint
+- **Found:** by the maintainer (video).
+- **Cause:** while placing joints, the release of every short click on the view was stopped from going further, so the Studio's own click handling wouldn't undo the joint pick. The view's orbit listens for releases on the whole page; it never heard this one, so it thought the button was still down and turned with every mouse move.
+- **Fix (v9.04):** the release is no longer stopped (the joint pick doesn't need it to be). As a safety net, the orbit ends whenever the mouse moves with no button down, a pointer is cancelled, or the window loses focus.
+- **Verified:** clicking a joint, then empty space, dragging a joint, dragging each handle, and clicking just beside a joint, each followed by a mouse move with no button held: v9.03 turned the view after a joint click then empty space; v9.04 never does. Holding the button still turns it, and clicking a joint still selects it.
 
 ---
 

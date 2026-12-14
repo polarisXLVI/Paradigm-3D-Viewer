@@ -2,6 +2,18 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.04 - 2026-12-14
+
+**Joints your size, and a view that lets go.**
+
+### Added
+- [#244](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/244) **Joint size.** A new slider in Rig sets how big the joints are drawn, from 20% to 300%. Turn it down to work between fingers or around a face without the joints piling on top of each other; turn it up to find them on a big model. Paradigm remembers your choice, and it never changes the skeleton itself.
+
+### Fixed
+- [#243](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/243) **The view no longer keeps turning after you click a joint.** While placing joints, clicking a joint and then clicking off it left the view spinning with the mouse, button or not. Placing joints was keeping the click's release to itself, so the view never heard the button come up. It now always does, and as a safety net the view stops turning whenever the mouse moves with no button held, a touch is cancelled or the window loses focus. Clicking joints, dragging joints, dragging the handles and clicking next to a joint were each followed by a mouse move with no button held, and the view stayed still every time.
+
+![Joints at 40% on a figure in the Studio](docs/screenshots/v9.04-joints.png)
+
 ## v9.03 - 2026-12-14
 
 **Make the model's own animations yours.**
