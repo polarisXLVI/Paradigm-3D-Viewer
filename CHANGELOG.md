@@ -2,6 +2,23 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.01 - 2026-12-14
+
+**Paint the skin where it should bend.**
+
+### Added
+- [#235](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/235) **Weight painting.** Once a model has a skeleton, press Paint weights (in the Rig tab, its shelf, or Rig › Paint weights) and the model turns into a heat map of the chosen bone's hold on the skin: red moves fully with the bone, blue not at all. Drag over the model to paint:
+  - **Add** pulls the skin towards the bone, **Remove** lets it go, and **Smooth** evens out the weights under the brush to soften hard creases.
+  - **Brush size and strength** have their own sliders, and a ring on the model shows where the brush will land.
+  - **Mirror**: with mirroring on, painting the left forearm paints the right one too (on a test figure, 613 → 877 on the left and 613 → 877 on the right).
+  - **Every vertex still adds up to 100%.** Weight taken from one bone goes to the others in proportion, and weight removed goes to the bone's parent, so nothing is left hanging. Out of 19,368 vertices on the test figure, none were off after painting.
+  - **Undo and redo** every stroke. Pick another bone under Pose, or by its joint in the view, to paint that one; drag off the model and the view turns as usual.
+  - The painted weights go out with GLB, glTF, FBX, Unity, Unreal and Blender exports, and come back exactly when reopened.
+
+  Leave the Rig tab, take a snapshot or save, and the model's own materials come straight back.
+
+![Painting the left forearm's weights on a person model](docs/screenshots/v9.01-paint.png)
+
 ## v9.00 - 2026-12-14
 
 **A Studio that feels like home.** On a computer, the Studio now looks and works like the 3D software you already know.
