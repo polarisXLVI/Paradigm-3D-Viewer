@@ -2,6 +2,19 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.05 - 2026-12-14
+
+**An auto rigger that looks before it places.**
+
+### Improved
+- [#246](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/246) **The arms are found wherever they are.** The rigger used to guess the shoulders' height from where the hands were, so a model in an A-pose got its shoulders and elbows at the waist. Now it reads the model:
+  - **The neck** is the narrowest part between the head and the body, and **the shoulders** sit where the outline widens sharply below it.
+  - **Each arm is traced** from the shoulder to the farthest point of the hand, through the middle of the arm, whether it's held out, angled down or hanging. **The wrist** goes at the narrowest point towards the hand and **the elbow** halfway along, each in the middle of the arm.
+  - Measured against a hand-made rig, on a figure in a T-pose and posed with its arms 40° and 70° down: the arm joints are now 2–3% of the body's height from where they should be on average, against 4%, 15% and 11% before (24% at worst).
+- **Recognise automatically**, the new first Shape, works out whether the model is a person: one that stands, with two legs and a gap between them, and a head narrower than its shoulders. People get a person's joints; anything else gets a chain along its length. It says which it picked. Person and Chain are still there to choose yourself.
+
+![Before and after on the same figure with its arms held down](docs/screenshots/v9.05-rig.png)
+
 ## v9.04 - 2026-12-14
 
 **Joints your size, and a view that lets go.**

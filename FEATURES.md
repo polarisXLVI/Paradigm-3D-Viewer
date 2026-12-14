@@ -1,6 +1,7 @@
 # Features (v9.00)
 
 ## New in v9.00
+- Rig › Recognise automatically: tells a person from other things, finds the neck and shoulders from the outline, and traces each arm to its hand in any pose (T-pose, A-pose or hanging) to place the elbow and wrist.
 - Rig › Joint size: draw the joints from 20% to 300% of their usual size, remembered between visits.
 - Rig › Paint weights: paint how strongly each bone holds the skin, on a red-to-blue heat map, with Add, Remove and Smooth brushes, brush size and strength, left and right mirrored, and undo. Every vertex keeps adding up to 100%, and the weights go out with every rigged export.
 - Animate can edit the animations a model came with as well as your own: their keys show on the timeline and dope sheet, they play exactly as before until changed, and the edited version goes out with every export that carries animation.
