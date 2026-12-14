@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#248](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/248) | Rig: hips and thigh joints placed far too high | v8.25 to v9.05 | v9.06 | Fixed |
 | [#243](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/243) | Rig: the view keeps turning with the mouse after clicking a joint | v8.19 to v9.03 | v9.04 | Fixed |
 | [#241](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/241) | Export fails when a texture file is missing | all with glTF export | v9.03 | Fixed |
 | [#240](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/240) | Models with a skeleton: the box goes wrong, and moving the mesh does nothing | all with the Studio | v9.03 | Fixed |
@@ -103,6 +104,14 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #248: Rig: hips and thigh joints placed far too high
+- **Found:** by the maintainer (screenshot: Hips and UpLeg at the navel on a man in shorts).
+- **Cause:** fitting used only the model's corner points. Shorts made of a few big faces have no corners in the middle, so the first "empty" height below the waist was the top of the shorts, and that was taken as the crotch. The thigh joints were then put 2% of the height below it, where a body's hip joints are about 5% above.
+- **Fix (v9.06):** the surface is sampled evenly by area (up to 150,000 points); the crotch is the first height, looking down from the waist, where the middle isn't closed front and back; the hip joints go 4.5% of the height above it and the pelvis 7%.
+- **Verified:** a box-built figure (legs end at 47% of its height): Hips 60% → 55%, thighs 56% → 52.5%. The armoured test figure, against its hand-made rig, in a T-pose and with arms 40° and 70° down: all joints average 3.1–3.5% of its height off; its arms 1.7–2.6%.
 
 ---
 

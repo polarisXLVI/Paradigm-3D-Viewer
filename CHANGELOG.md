@@ -2,6 +2,19 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.06 - 2026-12-14
+
+**Hips where hips go.**
+
+### Fixed
+- [#248](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/248) **The hips and thigh joints no longer sit at the navel.** The auto rigger looked only at a model's corner points, and plainly built parts such as a pair of shorts have big faces with few corners, so their middle looked empty and the top of the shorts was taken for the gap between the legs. Now:
+  - **The whole surface is read**, spread evenly by area, so big faces count as much as detailed ones. This helps every joint the rigger fits, not only the hips.
+  - **The gap between the legs** is where the middle stops being closed front and back, so a plate or cloth hanging between the legs doesn't pull it down.
+  - **The hip joints sit above that gap, as in a body**, about 5% of the height up, with the pelvis just above them. Before, they were placed below it.
+  - On a plain box-built figure the hips moved from 60% of its height (well up the belly) to 55%, just above where its legs meet the body at 47%. On the armoured test figure, every joint is now on average about 3% of its height from a hand-made rig, in every pose.
+
+![Before and after on a plain box-built figure](docs/screenshots/v9.06-hips.png)
+
 ## v9.05 - 2026-12-14
 
 **An auto rigger that looks before it places.**
