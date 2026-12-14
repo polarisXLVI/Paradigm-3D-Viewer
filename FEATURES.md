@@ -1,4 +1,7 @@
-# Features (v8.22)
+# Features (v8.23)
+
+## New in v8.23
+- Open a .zip or a Unity package: the model inside opens with its textures and other files, as if you'd dropped the folder. That covers Sketchfab downloads and Paradigm's own glTF, OBJ, Blender, Unreal and detail-level exports. Archives are checked for size before anything is unpacked.
 
 ## New in v8.22
 - Models added in the Studio get automatic detail levels too, so scenes of several big models stay smooth.
