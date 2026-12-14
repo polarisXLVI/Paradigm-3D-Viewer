@@ -1,4 +1,7 @@
-# Features (v8.25)
+# Features (v9.00)
+
+## New in v9.00
+- On a computer screen the Studio is laid out like Maya, Blender and 3ds Max: a menu bar, a status line, shelf tabs with tool buttons, the tool box and Outliner (with search) on the left, the Channel Box and the tab's settings on the right, the viewport's own View, Shading and Show menus, and a timeline with a dope sheet and a help line along the bottom. Q W E R pick the tools, S keys the pose, comma and full stop step between keys, Space plays. Animate has its own tab. Phones and tablets keep the Studio as it was.
 
 ## New in v8.25
 - Rig: with Fit on, Paradigm finds the hips, knees, feet, shoulders, elbows, hands, neck and head in the model's own shape. Fingers adds a thumb and four fingers to each hand. Add a joint and Remove joint change the skeleton one joint at a time, mirrored, with undo.
