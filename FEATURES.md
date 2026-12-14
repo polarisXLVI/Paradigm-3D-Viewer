@@ -1,4 +1,7 @@
-# Features (v8.24)
+# Features (v8.25)
+
+## New in v8.25
+- Rig: with Fit on, Paradigm finds the hips, knees, feet, shoulders, elbows, hands, neck and head in the model's own shape. Fingers adds a thumb and four fingers to each hand. Add a joint and Remove joint change the skeleton one joint at a time, mirrored, with undo.
 
 ## New in v8.24
 - Studio › Rig › Animate: make an animation by keying poses at moments on a time strip. Paradigm moves smoothly between keys; scrub, step from key to key, play and loop it, and undo any change. The animation joins the model's own in View › Animation and goes out with GLB, glTF, FBX, Unity, Unreal and Blender exports.
