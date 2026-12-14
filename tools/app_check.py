@@ -7,7 +7,7 @@ Needs Playwright for Python with Chromium, Blender as a Python module and Pixar'
 (bpy 5.3 needs Python 3.13.)
 
 For each model (the samples in samples/, the built-in torus knot, and two small test models made here: a skinned arm
-under a scaled node, a shape-keyed box, and a plain pole rigged in Paradigm's Studio and bent (v8.20)) Paradigm exports, with the animation paused:
+under a scaled node, a shape-keyed box, and a plain pole rigged in Paradigm's Studio, bent and animated (v8.20, v8.24)) Paradigm exports, with the animation paused:
   - OBJ, which is plain points in the pose on screen: the reference
   - FBX, the Unreal Engine ZIP's FBX (centimetres) and the FBX inside the Unity package, each opened in Blender with
     Blender's own FBX importer, animation off: every point must land where the reference has it (Blender reads all three
@@ -196,6 +196,12 @@ def rig_here(pg):
     pg.wait_for_timeout(1500)
     pg.evaluate("""()=>{const b=document.getElementById('rgBone');b.value='2';b.dispatchEvent(new Event('change'));
       const i=document.querySelector('#obBox .xyz[data-k=rotation] input[data-i="2"]');i.value='40';i.dispatchEvent(new Event('change'))}""")
+    pg.wait_for_timeout(800)
+    # v8.24: an animation made here: that pose keyed at 0 s, the next bone turned too and keyed at 1 s, then back to 0 s,
+    # so the exports carry a made animation and show its first moment, which is what Blender shows on its first frame
+    pg.evaluate("""()=>{const c=id=>document.getElementById(id).click(),T=t=>{const s=document.getElementById('anT');s.value=t;s.dispatchEvent(new Event('input'))};
+      c('anNew');c('anKey');T(1);const b=document.getElementById('rgBone');b.value='3';b.dispatchEvent(new Event('change'));
+      const i=document.querySelector('#obBox .xyz[data-k=rotation] input[data-i="0"]');i.value='30';i.dispatchEvent(new Event('change'));c('anKey');T(0)}""")
     pg.wait_for_timeout(800)
     said = pg.evaluate("()=>document.getElementById('hint').textContent")
     if 'Skeleton built' not in said and 'pose' not in said.lower():
