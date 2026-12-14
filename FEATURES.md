@@ -1,4 +1,7 @@
-# Features (v8.23)
+# Features (v8.24)
+
+## New in v8.24
+- Studio › Rig › Animate: make an animation by keying poses at moments on a time strip. Paradigm moves smoothly between keys; scrub, step from key to key, play and loop it, and undo any change. The animation joins the model's own in View › Animation and goes out with GLB, glTF, FBX, Unity, Unreal and Blender exports.
 
 ## New in v8.23
 - Open a .zip or a Unity package: the model inside opens with its textures and other files, as if you'd dropped the folder. That covers Sketchfab downloads and Paradigm's own glTF, OBJ, Blender, Unreal and detail-level exports. Archives are checked for size before anything is unpacked.

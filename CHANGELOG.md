@@ -2,6 +2,15 @@
 
 Format: newest first. Version rules are in the README.
 
+## v8.24 - 2026-12-14
+
+**Make it move.**
+
+### Added
+- [#229](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/229) **Animate in the Studio.** The Rig tab now has Animate. Choose New, pose the model, and press Key the pose; move along the time strip, pose it again, and key again. Paradigm moves smoothly from key to key, so two or three poses are enough for a wave, a step or a nod. Drag the time to see any moment, jump from key to key, delete a key, Play it (looping if you like), and undo anything. Each key holds the turn of every bone, and the place of the top one, so a character can bob as well as swing its arms. The animation joins the model's own in View › Animation and goes out with GLB, glTF, FBX, Unity, Unreal and Blender exports: on a test figure the arm reads 0°, −30°, −60°, −30° and 0° at each half-second, here and after reopening the GLB and FBX. The Blender check on every push now animates the pole it rigs and checks every export in Blender. That completes the second half of [#99](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/99) (rigging and animating by hand).
+
+![A figure rigged and animated in the Studio, mid-move, with its keys on the time strip](docs/screenshots/v8.24-animate.png)
+
 ## v8.23 - 2026-12-14
 
 **Open the download, not the folder.**
