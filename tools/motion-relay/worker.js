@@ -7,9 +7,9 @@
 //   REPO          e.g. polarisXLVI/Paradigm-Motions
 //   ORIGIN        the site allowed to send, e.g. https://polarisxlvi.github.io
 const MAX_BYTES = 600_000, MAX_FRAMES = 601;
-const json = (status, body, origin) => new Response(JSON.stringify(body), { status, headers: {
-  'Content-Type': 'application/json', 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'POST',
-  'Access-Control-Allow-Headers': 'Content-Type', 'Vary': 'Origin' } });
+const cors = origin => ({ 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'POST',
+  'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400', 'Vary': 'Origin' });
+const json = (status, body, origin) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', ...cors(origin) } });
 const num = x => typeof x === 'number' && Number.isFinite(x) && Math.abs(x) < 100;
 function check(m) {
   if (!m || m.v !== 1 || typeof m.id !== 'string' || !/^m[a-z0-9]{6,24}$/.test(m.id)) return 'bad id or version';
@@ -21,7 +21,8 @@ function check(m) {
 export default {
   async fetch(req, env) {
     const origin = env.ORIGIN || 'https://polarisxlvi.github.io';
-    if (req.method === 'OPTIONS') return json(204, null, origin);
+    // the browser's check before sending: an empty answer (a 204 can't carry a body)
+    if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(origin) });
     if (req.method !== 'POST') return json(405, { error: 'POST only' }, origin);
     if (req.headers.get('Origin') !== origin) return json(403, { error: 'origin not allowed' }, origin);
     const text = await req.text();
