@@ -2,6 +2,17 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.13 - 2026-12-15
+
+**The Animator starts learning from everyone.**
+
+### Added
+- [#261](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/261) **Shared motions now reach Paradigm's motion collection.** With **Share what's learned** on, each motion read from a video goes through the motion relay into Paradigm's own collection, where it can teach the ready-made animations how people really move.
+  - **Only the movement is sent:** 33 body points per frame, how far the feet leave the ground, and the frame rate. No video, picture, file name or anything about the device.
+  - **Nothing is lost offline.** A motion that can't be sent (no connection, or the relay is busy) waits on the device and goes the next time Paradigm opens or the connection comes back. Motions queued in v9.12 are sent the first time v9.13 opens.
+  - **Turning Share off stops sending at once**, including anything still waiting.
+  - The page's security policy allows only Paradigm's site and this one relay, and the relay accepts only well-formed motions from Paradigm's own site.
+
 ## v9.12 - 2026-12-15
 
 **Show it a video, and it moves like that.**
