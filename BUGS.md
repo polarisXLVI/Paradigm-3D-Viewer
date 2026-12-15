@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#275](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/275) | Dinosaurs not recognised; several figures rigged as one | all with rigging | v9.18 | Fixed |
 | [#273](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/273) | Four-legged animals move wrongly | v9.08 to v9.16 | v9.17 | Fixed |
 | [#266](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/266) | Ready-made animations fold up Mixamo characters | v9.07 to v9.14 | v9.15 | Fixed |
 | [#263](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/263) | Motion relay: shared motions can't be sent (preflight fails) | v9.13 relay | relay update (v9.14) | Fixed |
@@ -109,6 +110,14 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #275: Dinosaurs not recognised; several figures rigged as one
+- **Found:** by the maintainer, with a recording of jwe2_indominus_rex_lux.glb, where a second body stayed behind while the other one animated.
+- **Cause:** the file holds two dinosaurs side by side, and the rigger treated all four parts as one long object, giving them a chain of joints. A single two-legged animal with a tail wasn't recognised either (only people and four-legged animals were).
+- **Fix (v9.18):** a new recognition and fitting for two-legged animals with a tail, with Walk, Run and Idle for them. Separate figures are found by their parts' overlap: with nothing selected Paradigm asks which one to rig, and with one part clicked it rigs every part of that figure.
+- **Verified:** with nothing selected, the file reports 2 figures. With the grey one clicked, it is recognised as two-legged, 19 joints are fitted, all 3 of its parts are skinned, and it walks, runs and idles (docs/screenshots/v9.18-dinosaur.png).
 
 ---
 
