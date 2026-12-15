@@ -2,6 +2,21 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.17 - 2026-12-15
+
+**Four-legged animals that move like animals.**
+
+### Fixed
+- [#273](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/273) **Dogs (and every four-legged animal) rebuilt from how they really move.** Before, the paws swung stiff, the body stayed flat and still, a walk took giant strides, and Run was a trot. Now, from veterinary gait studies, animators' notes on quadrupeds and a slow-motion dog run:
+  - **Paws fold.** As a fore paw lifts it folds back at the wrist (up to 120° in a gallop), and a hind paw folds at the hock, then each lands flat. Elbows bend backwards and knees forwards, as a dog's do.
+  - **Walk:** one paw at a time in a dog's order (left hind, left fore, right hind, right fore), about two thirds of the stride on the ground, shorter strides, the hips and shoulders rolling over the planted legs, the back bending a little side to side, and the head nodding as each fore paw lands.
+  - **Trot (new, animals):** opposite corners together, a little under half the stride on the ground, the back steady and the head level.
+  - **Run is now a gallop**, the rotary gallop dogs use: hind, hind, fore, fore. Then comes a gathered flight with the back arched and all four legs under the body, and a push into a stretched-out flight with the back extended. The body rises and falls twice a stride, and the head and tail counter the back.
+  - **Idle:** the weight shifts from side to side, the chest breathes, the tail wags (faster, then slower), and the head looks one way and then the other.
+- **A video of an animal is no longer read as a broken person.** The movement reader recognises people only. On a dog it guesses, unsure of nearly every point, and the result was nonsense that got kept and shared. Now Paradigm checks how sure the reader is and says it couldn't find a person instead.
+
+![The dog's new gallop and walk](docs/screenshots/v9.17-dog.png)
+
 ## v9.16 - 2026-12-15
 
 **Animations that flow into each other, and an Animator that keeps learning.**
