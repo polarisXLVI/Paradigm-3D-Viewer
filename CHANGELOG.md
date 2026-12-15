@@ -2,6 +2,34 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.10 - 2026-12-15
+
+**The animator, rebuilt to move like a body.**
+
+### Fixed
+- [#255](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/255) **Ready-made animations no longer look mechanical.** Before, every joint swung on its own sine wave at the same moment, feet slid and floated, nothing carried weight, and the two sides moved as mirror images. They're rebuilt on the principles of animation and on how bodies really move:
+  - **Feet are placed, not swung.** Each foot follows the path a real foot takes: planted, heel rising as it rolls over the toes, an arc through the air, toes up, heel strike. The legs reach it with IK, so planted feet stay put and knees bend as much as they need to.
+  - **The pelvis carries the weight.** It rises over the planted foot and dips after each contact, shifts over the standing leg, drops on the swinging side and twists with the stride, while the chest twists the other way.
+  - **Overlap and follow-through:** the arms swing a beat behind the shoulders, the forearms and hands a beat behind the arms, a tail a beat behind each segment before it. The head steadies itself and keeps looking where it's going.
+  - **Ease in and out everywhere.** The jump has anticipation (a crouch with the arms swung back), a drive up, a real arc through the air, a squash on landing and a settle. The wave dips before it rises and the hand trails the forearm.
+  - **No more mirror-image "twins":** Idle stands with its weight on one leg, breathes, sways in a slow figure of eight and glances to one side; the two arms hang a little differently.
+  - Animals get the same treatment: legs by IK, footfalls one at a time in a walk and in diagonal pairs in a trot, the back flexing, the head nodding and the tail following through.
+- **Smoother playback:** poses are worked out 30 times a second and kept as keys, so they play the same in every app the animation is exported to.
+
+![A walk and a jump from the side, made in one click](docs/screenshots/v9.10-animator.png)
+
+## v9.09 - 2026-12-15
+
+**Walking somewhere.**
+
+### Added
+- [#253](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/253) **Walk and Run can move forward.** Tick **Walk and Run move forward** under the ready-made animations, and Walk makes four steps' worth of walking (4 s) and Run six cycles (about 4 s) that travel across the ground instead of staying on the spot. Each is named "Walk forward" or "Run forward".
+  - **The ground covered matches the steps.** Each cycle moves the hips by one stride, worked out from the length of the legs: as the hip passes over a planted foot, it travels twice the leg length times the sine of the swing. On the man in shorts the planted foot stays within 1% of his height of where it landed while he walks over it. He covers 3.1 times his height in 4 seconds, a normal walking pace.
+  - **It works for animals too:** each leg of a four-legged animal plants once per cycle, so its stride is worked out per leg.
+  - **These play once** rather than looping, because a loop would jump back to the start. Everything else about them is ordinary keys to change.
+
+![The man in shorts walking forward, eight moments of one take](docs/screenshots/v9.09-forward.png)
+
 ## v9.08 - 2026-12-15
 
 **Four legs good.**
