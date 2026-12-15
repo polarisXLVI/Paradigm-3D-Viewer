@@ -2,6 +2,20 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.14 - 2026-12-15
+
+**Video motions that loop forever and walk somewhere.**
+
+### Added
+- [#264](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/264) **Seamless loops.** With **Loop a video's movement** on (the default), Paradigm finds the repeating part of what it read: two moments, at least half a second apart, where the body is in the same pose *and moving the same way*, so a walk joins up left foot to left foot, never left to right. It takes the longest stretch that matches, trims to it and bends the end onto the start a little at a time, so the seam can't be seen (on the test walk, every joint at the end is within 0.1° of the start). Motions with nothing that repeats, like a single jump, play once, and Paradigm says so.
+- [#265](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/265) **Walking across the ground.** With **Walks move forward** on, a motion from a video travels, and the ground it covers comes from the feet: while a foot is down it stays where it is and the body moves over it, and in the air it keeps its speed. It works even when the video doesn't show the ground being covered: a treadmill, a walk on the spot, or a camera that follows the person.
+  - **Which foot is down** is the one near the ground that's moving backwards under the body (a swinging foot moves forwards), with a little stickiness so it doesn't flicker at the changeover.
+  - **It heads the way it faces.** One camera can't judge depth well, so a walk filmed at an angle can come out heading off diagonally. The whole body (feet and all) is turned to face the way it went, so it walks straight and the feet stay planted.
+  - **With both on**, the cycle repeats to about 4 seconds of walking forward, one cycle after another with no seams. On the test walk the planted foot's slide fell from 17% of the body's height per step (on the spot) to about 6%.
+- The **Walk and Run move forward** option is now **Walks move forward** and covers both the ready-made walks and motions from videos.
+
+![A walk read from a video, looped and walking forward](docs/screenshots/v9.14-walk-forward.png)
+
 ## v9.13 - 2026-12-15
 
 **The Animator starts learning from everyone.**
