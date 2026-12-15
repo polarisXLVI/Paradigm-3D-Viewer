@@ -2,6 +2,18 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.09 - 2026-12-15
+
+**Walking somewhere.**
+
+### Added
+- [#253](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/253) **Walk and Run can move forward.** Tick **Walk and Run move forward** under the ready-made animations, and Walk makes four steps' worth of walking (4 s) and Run six cycles (about 4 s) that travel across the ground instead of staying on the spot. Each is named "Walk forward" or "Run forward".
+  - **The ground covered matches the steps.** Each cycle moves the hips by one stride, worked out from the length of the legs: as the hip passes over a planted foot, it travels twice the leg length times the sine of the swing. On the man in shorts the planted foot stays within 1% of his height of where it landed while he walks over it. He covers 3.1 times his height in 4 seconds, a normal walking pace.
+  - **It works for animals too:** each leg of a four-legged animal plants once per cycle, so its stride is worked out per leg.
+  - **These play once** rather than looping, because a loop would jump back to the start. Everything else about them is ordinary keys to change.
+
+![The man in shorts walking forward, eight moments of one take](docs/screenshots/v9.09-forward.png)
+
 ## v9.08 - 2026-12-15
 
 **Four legs good.**
