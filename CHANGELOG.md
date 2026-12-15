@@ -7,7 +7,7 @@ Format: newest first. Version rules are in the README.
 **Four legs good.**
 
 ### Added
-- [#252](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/252) **Animals get their own skeleton.** Rig has a new Shape, **Animal (four legs)**, and **Recognise automatically** picks it for a model that's longer than it is tall and stands on four separate legs: two in front, two behind, with nothing under the middle of the belly.
+- [#252](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/252) **Animals get their own skeleton.** Rig has a new Shape, **Animal (four legs)**, and **Recognise automatically** picks it for a model that's longer than it is tall and stands on four separate legs: two in front, two behind, with nothing under the middle of the belly, a body well off the ground, and a body rather than a board on top. A car, a truck and a table aren't taken for animals.
   - **The body runs along the model's longest side**, and the head is the end that rises higher. The spine goes through the middle of the body from the hips (over the back legs) to the chest (over the front legs), then the neck and head on to the front tip.
   - **A tail** is added when the model reaches well past its back legs.
   - **Each leg** gets a top inside the body, a knee, an ankle and a toe, in the middle of the leg at each height.
