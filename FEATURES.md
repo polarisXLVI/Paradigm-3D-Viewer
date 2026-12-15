@@ -2,6 +2,7 @@
 
 ## New in v9.00
 - Rig › Recognise automatically: tells a person from other things, finds the neck and shoulders from the outline, and traces each arm to its hand in any pose (T-pose, A-pose or hanging) to place the elbow and wrist.
+- Rig › Animal (four legs): spine, neck, head, tail and four legs fitted to the model; Recognise automatically picks it for four-legged models; Idle, Walk (one foot at a time), Run (a trot) and Sway for animals.
 - Rig › Joint size: draw the joints from 20% to 300% of their usual size, remembered between visits.
 - Rig › Paint weights: paint how strongly each bone holds the skin, on a red-to-blue heat map, with Add, Remove and Smooth brushes, brush size and strength, left and right mirrored, and undo. Every vertex keeps adding up to 100%, and the weights go out with every rigged export.
 - Animate › Make it: one-click Idle, Walk, Run, Wave and Jump for a person and Sway for any skeleton, fitted to the skeleton's size, facing and rest pose, as ordinary keys you can change.
