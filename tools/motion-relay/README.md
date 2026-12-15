@@ -10,6 +10,8 @@ the queue on each device and are sent once it is.
 
 From v9.13 the relay runs at `https://paradigm-motions.cycaphelia.workers.dev` and sharing is on ([#261](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/261)) It files motions in the private repository `polarisXLVI/Motion-relay`. Checked end to end from the live site on 15 December 2026: a test motion sent from the app was filed as `motions/2026-12/mtestmxo9y3xd.json`.
 
+From v9.16, `.github/workflows/learn.yml` in Paradigm's repository reads the motions every Monday and teaches them to the ready-made animations (`tools/learn.py`), opening a pull request with the next version. It needs the repository secret `MOTIONS_TOKEN`: a fine-grained token with read-only Contents access to the motions repository.
+
 ## Setting it up (once)
 
 1. Create a repository for the motions, for example `polarisXLVI/Paradigm-Motions` (private or public).

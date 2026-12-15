@@ -2,6 +2,22 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.16 - 2026-12-15
+
+**Animations that flow into each other, and an Animator that keeps learning.**
+
+### Added
+- [#271](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/271) **Sequences.** Under Animate, add animations to a sequence (set how many times each plays) and press **Make the sequence**. They become one animation: Idle, then a walk, then a run, with no cuts.
+  - **Each blends into the next.** As one ends the next begins, and for the **Blend** time (0.4 s to start with) every joint eases from one to the other, so the body changes gait instead of snapping.
+  - **The ground covered carries on.** A walk picks up from where the one before it stopped, a walk played twice keeps going instead of jumping back, and while one hands over to the next the hips move at a blend of the two speeds. On the test (Idle, Walk forward, Run forward, 13.8 s), the joints never turn faster at a hand-over than within the animations themselves, and the hips never move more than 12% faster.
+  - It works with every animation: the ready-made ones, motions learned from videos, and ones that came with the model. The result is ordinary keys, ready to change or export.
+- [#270](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/270) **The motion collection teaches the ready-made animations.** Every Monday, a GitHub Action reads the motions people shared from **From a video** and measures each one: how long a stride takes, how long each foot is down, how far the feet travel, how much the hips rise and fall, the arm swing, elbow bend, lean and pelvis turn. It sorts them into walks, runs and idles (a jump or a dance teaches nothing here yet) and takes the median over each kind.
+  - When the collection holds at least three of a kind and they disagree with Walk or Run, it moves those settings **part of the way** towards them, never more than a quarter at a time and never outside sensible limits. Then it makes the next version and opens a pull request with a report of every motion and every change, for the maintainer to review.
+  - **Corrected for the camera.** One camera squashes depth, so strides and arm swings towards it look shorter. The study was calibrated by filming Paradigm's own Walk (whose settings are known) and measuring it the same way: measured that way, Walk comes back unchanged.
+  - The app reads the learned settings from the version it was built with, so old versions never change. Today's settings are the ones above, as nothing has been learned yet ([learned/REPORT.md](learned/REPORT.md)).
+
+![A sequence of Idle, Walk forward and Run forward](docs/screenshots/v9.16-sequence.png)
+
 ## v9.15 - 2026-12-15
 
 **The Animator studied real motion capture.**

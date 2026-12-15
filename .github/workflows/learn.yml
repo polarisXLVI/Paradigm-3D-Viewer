@@ -1,0 +1,49 @@
+name: Learn from the motion collection
+
+# Every Monday (and on demand): read the motions people shared from Animate › From a video (the motions repository the
+# relay files them in), measure them with tools/learn.py, and if they teach the ready-made animations something, make the
+# next version with tools/release_learned.py and open a pull request into dev for the maintainer to review.
+# Needs the repository secret MOTIONS_TOKEN: a fine-grained token with read-only Contents access to the motions repository.
+on:
+  schedule:
+    - cron: '41 2 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  learn:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0, pinned to its exact commit
+        with:
+          ref: dev
+      - name: Fetch the motion collection
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          repository: polarisXLVI/Motion-relay
+          token: ${{ secrets.MOTIONS_TOKEN }}
+          path: motion-collection
+          persist-credentials: false
+      - name: Measure the motions
+        run: |
+          python3 tools/learn.py motion-collection/motions | tee learn.log
+          rm -rf motion-collection
+      - name: Make the next version and open a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! grep -q 'setting(s) changed' learn.log || grep -q '; 0 setting(s) changed' learn.log; then echo "Nothing new to learn."; exit 0; fi
+          if [ -n "$(gh pr list --state open --json headRefName --jq '.[]|select(.headRefName|startswith("learn/"))|.headRefName')" ]; then
+            echo "Last time's pull request is still open; review that one first."; exit 0; fi
+          v=$(python3 tools/release_learned.py | tail -1)
+          python3 tools/verify.py
+          b="learn/$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$b"; git add -A learned versions/$v app index.html README.md CHANGELOG.md
+          git commit -m "$v: ready-made animations tuned from the motion collection"
+          git push origin "$b"
+          gh pr create --base dev --head "$b" --title "$v: learned from the motion collection" \
+            --body "$(printf 'The weekly study of the shared motions found something to learn. What was measured and what changed:\n\n'; cat learned/REPORT.md)"
