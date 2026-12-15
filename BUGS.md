@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#255](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/255) | Ready-made animations look unnatural | v9.07 to v9.09 | v9.10 | Fixed |
 | [#248](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/248) | Rig: hips and thigh joints placed far too high | v8.25 to v9.05 | v9.06 | Fixed |
 | [#243](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/243) | Rig: the view keeps turning with the mouse after clicking a joint | v8.19 to v9.03 | v9.04 | Fixed |
 | [#241](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/241) | Export fails when a texture file is missing | all with glTF export | v9.03 | Fixed |
@@ -104,6 +105,14 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #255: Ready-made animations look unnatural
+- **Found:** by the maintainer (screen recording).
+- **Cause:** each joint was turned by its own sine wave, all in step; feet weren't placed (so they slid and floated), the hips didn't carry weight, keys were linear between few poses, and left and right mirrored each other.
+- **Fix (v9.10):** a new generator: foot paths from the phases of a real gait reached with two-bone leg IK; pelvis height, side shift, drop and twist from the stance; counter-rotation in the spine; arms, forearms and hands lagging (overlap); head held steady; eased curves through key poses; anticipation, a ballistic arc and landing squash in the jump; an asymmetric idle. Sampled at 30 frames a second.
+- **Verified:** filmed frame by frame from the front and side on the reported man and on a box-built dog: planted feet stay still, knees and elbows bend the right way, and nothing passes through the body.
 
 ---
 
