@@ -2,6 +2,24 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.12 - 2026-12-15
+
+**Show it a video, and it moves like that.**
+
+### Added
+- [#259](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/259) **Animate from a video.** In Animate, press **From a video…** and choose a clip of a person moving (up to 30 seconds): a dance, a walk, a jump, a wave, a reference you filmed yourself. Paradigm studies it and the skeleton does the same thing.
+  - **It reads the whole body in 3D.** Google's MediaPipe Pose finds 33 points on the person in every frame (up to 20 a second), with depth, right here in the browser. The video never leaves your device.
+  - **It cleans up what it reads.** Left and right are kept the right way round (pose readers often swap them when someone is side-on), frames where the person was lost are filled in, the jitter is smoothed out, and the whole clip is turned so the person faces forwards, so a walk filmed from the side still walks forwards.
+  - **It moves the skeleton the way the body moved.** The pelvis and chest turn and tip as theirs do and the spine shares the turn between them; the head follows the neck; every arm and leg points the way theirs does. The feet stay on the floor, so a crouch lowers the hips, and they leave it in a jump.
+  - **It works on any person's skeleton**, whatever its size or proportions and whichever way its bones are named. On the test clips (a walk, a wave and a jump filmed from three-quarters) the hips and spine land within 3 to 8° of the original and the limbs within 4 to 20°, and the jump takes off and lands on the right frames.
+  - **Everything it learns is kept.** Each motion goes in **Learned from your videos** at the bottom of the ready-made animations, on this device, ready to put on any other model in one click (**Remove motion** deletes one).
+  - **It can help the Animator improve.** With **Share what's learned** on, the movement alone (33 points a frame, no picture, no file name) is queued for Paradigm's motion collection, which will grow the ready-made animations. The collection's relay (`tools/motion-relay`) is ready; until it's switched on, shared motions wait on the device.
+  - The pose reader is vendored and pinned like every other library (15 MB, downloaded only the first time a video is read), and the browser checks every file of it before it runs.
+
+![A jump filmed from three-quarters, and the same jump learned from the video](docs/screenshots/v9.12-video-jump.png)
+
+![A wave learned from a video of one model, put on another](docs/screenshots/v9.12-from-video.png)
+
 ## v9.11 - 2026-12-15
 
 **Older glTF files open again.**

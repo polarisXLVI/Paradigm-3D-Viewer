@@ -46,7 +46,7 @@ def check_vendor():
             problems.append(f'vendor/{rel}: SHA-256 is {got}, vendor/README.md records {want}')
     for d, _, files in os.walk(os.path.join(ROOT, 'vendor')):
         for f in files:
-            if f.endswith(('.js', '.wasm', '.woff', '.woff2', '.hdr')):
+            if f.endswith(('.js', '.wasm', '.woff', '.woff2', '.hdr', '.data', '.tflite', '.binarypb')):
                 rel = os.path.relpath(os.path.join(d, f), os.path.join(ROOT, 'vendor')).replace(os.sep, '/')
                 if rel not in recorded:
                     problems.append(f'vendor/{rel}: no checksum recorded in vendor/README.md')
@@ -121,9 +121,10 @@ def check_page(rel):
     for script in re.findall(r'<script>(.*?)</script>', t, re.S):
         named = re.search(r'vendor/(three-r\d+)/', script)
         lib = named.group(1) if named else 'three-r128'
-        # v8.14 and v8.15 add the KTX2 and Draco encoders, OpenCascade (STEP and IGES) and three-vrm, pinned the same way
-        for f, h in re.findall(r"['\"]((?:three-r\d+|jszip-[0-9.]+|meshoptimizer-[0-9.]+|basis_universal-[0-9.]+|draco-[0-9.]+|occt-import-js-[0-9.]+|three-vrm-[0-9.]+)/[^'\"]+|(?:examples|classic|build|generated)/[^'\"]+)['\"]\s*[:,]\s*['\"]sha384-([A-Za-z0-9+/=]+)['\"]", script):
-            pin_ok(rel, f, 'vendor/' + (f if f.startswith(('three-r', 'jszip-', 'meshoptimizer-', 'basis_universal-', 'draco-', 'occt-import-js-', 'three-vrm-')) else lib + '/' + f), h)
+        # v8.14 and v8.15 add the KTX2 and Draco encoders, OpenCascade (STEP and IGES) and three-vrm, pinned the same way;
+        # v9.12 adds MediaPipe Pose (animating from a video)
+        for f, h in re.findall(r"['\"]((?:three-r\d+|jszip-[0-9.]+|meshoptimizer-[0-9.]+|basis_universal-[0-9.]+|draco-[0-9.]+|occt-import-js-[0-9.]+|three-vrm-[0-9.]+|mediapipe-pose-[0-9.]+)/[^'\"]+|(?:examples|classic|build|generated)/[^'\"]+)['\"]\s*[:,]\s*['\"]sha384-([A-Za-z0-9+/=]+)['\"]", script):
+            pin_ok(rel, f, 'vendor/' + (f if f.startswith(('three-r', 'jszip-', 'meshoptimizer-', 'basis_universal-', 'draco-', 'occt-import-js-', 'three-vrm-', 'mediapipe-pose-')) else lib + '/' + f), h)
     # import maps (v5.00 and later): every module they pin must match, and every vendored module must be pinned
     for body in re.findall(r'<script type="importmap">(.*?)</script>', t, re.S):
         imap = json.loads(body)
