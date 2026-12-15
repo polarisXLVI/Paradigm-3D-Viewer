@@ -2,6 +2,17 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.11 - 2026-12-15
+
+**Older glTF files open again.**
+
+### Fixed
+- [#256](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/256) **Files with specular-glossiness materials open.** Many older glTF and GLB files (from older exporters and plenty of Sketchfab downloads) describe their materials as specular-glossiness (KHR_materials_pbrSpecularGlossiness), which three.js no longer reads, so Paradigm refused them. Each such material is now translated into a modern one:
+  - the **diffuse** colour and picture become its colour;
+  - the **specular** colour and picture become its specular colour;
+  - **glossiness** becomes roughness, worked out pixel by pixel from the specular-glossiness picture (roughness = 1 − glossiness), so it looks the same with either graphics engine.
+  - Exports keep the look: a test box exported to GLB came back with its colour, specular and roughness pictures, and USDZ exports too.
+
 ## v9.10 - 2026-12-15
 
 **The animator, rebuilt to move like a body.**

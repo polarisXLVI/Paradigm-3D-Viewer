@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#256](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/256) | glTF files with specular-glossiness materials don't open | all | v9.11 | Fixed |
 | [#255](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/255) | Ready-made animations look unnatural | v9.07 to v9.09 | v9.10 | Fixed |
 | [#248](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/248) | Rig: hips and thigh joints placed far too high | v8.25 to v9.05 | v9.06 | Fixed |
 | [#243](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/243) | Rig: the view keeps turning with the mouse after clicking a joint | v8.19 to v9.03 | v9.04 | Fixed |
@@ -105,6 +106,14 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #256: glTF files with specular-glossiness materials don't open
+- **Found:** by the maintainer ("this model needs KHR_materials_pbrSpecularGlossiness, which Paradigm does not support yet").
+- **Cause:** three.js dropped this older material extension, and Paradigm refuses files that require an extension it can't read.
+- **Fix (v9.11):** a loader plugin turns each specular-glossiness material into a physical material: diffuse → colour, specular → specular colour, and a roughness picture made from the glossiness in the specular-glossiness picture's alpha (1 − glossiness × factor).
+- **Verified:** a box using only this material type opens with its colour, specular and roughness pictures (roughness 255 → 126 → 0 across a glossiness ramp), and survives GLB and USDZ export; the GLB reopens with all three.
 
 ---
 
