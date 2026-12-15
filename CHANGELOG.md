@@ -2,6 +2,17 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.18 - 2026-12-15
+
+**Dinosaurs (and birds) get legs, a tail and a walk.**
+
+### Fixed
+- [#275](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/275) **Two-legged animals with a tail are recognised.** A dinosaur or a bird is neither a person nor four-legged, so Rig › Recognise automatically gave it a plain chain. Now it's recognised when the body is longer than it is tall, stands on two legs side by side under the middle, clears the ground between them, and reaches out both ways from there: a head one way and a tail the other. It gets a skeleton fitted to its shape: hips, a three-part back, neck, head, a four-part tail, and legs with the knee forwards and the ankle off the ground (these animals stand on their toes). A new **Shape › Animal (two legs and a tail)** choice does the same by hand.
+  - **Walk and Run** for them: the body stays level and swings over each planted leg, the tail swings against it, the head bobs, and the paws fold as they lift. **Idle** breathes, shifts its weight and sways its tail slowly. Mirroring and weights work across the body, as for the other animals.
+- **A file with several figures side by side is no longer rigged as one.** jwe2_indominus_rex_lux.glb holds two Indominus rexes (brown and grey), and both were rigged as one long object. Now Paradigm says how many figures there are and asks you to click one. It then rigs every part of that one together (the grey one is three parts: body, glow and detail), so none of its parts is left behind when it moves.
+
+![A two-legged dinosaur, recognised and walking](docs/screenshots/v9.18-dinosaur.png)
+
 ## v9.17 - 2026-12-15
 
 **Four-legged animals that move like animals.**
