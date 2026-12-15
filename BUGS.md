@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#273](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/273) | Four-legged animals move wrongly | v9.08 to v9.16 | v9.17 | Fixed |
 | [#266](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/266) | Ready-made animations fold up Mixamo characters | v9.07 to v9.14 | v9.15 | Fixed |
 | [#263](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/263) | Motion relay: shared motions can't be sent (preflight fails) | v9.13 relay | relay update (v9.14) | Fixed |
 | [#256](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/256) | glTF files with specular-glossiness materials don't open | all | v9.11 | Fixed |
@@ -111,7 +112,13 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 ---
 
-## #266: Ready-made animations fold up Mixamo characters
+## #273: Four-legged animals move wrongly
+- **Found:** by the maintainer, with screen recordings of a dog's Walk and Run and a slow-motion dog run for reference: "quadripedal animations look REALLY wrong".
+- **Cause:** the animal gaits were built like a person's walk on four legs. The paws stayed stiff, the body stayed flat and still, the walk's stride was too long, and Run was a trot, while a running dog gallops. Separately, the movement reader (MediaPipe Pose) guesses a person on an animal, and the result was kept.
+- **Fix (v9.17):** the gaits were rebuilt from veterinary gait studies and animators' notes on quadrupeds. Paws fold at the wrist and hock. Walk uses a dog's lateral order, Trot was added, and Run became a rotary gallop with back flexion and extension. The head and tail counter the back, and the idle wags its tail. A video the reader is unsure of throughout is refused.
+- **Verified:** side-on filmstrips of the dog's walk and gallop (docs/screenshots/v9.17-dog.png), and the regression tests.
+
+---## #266: Ready-made animations fold up Mixamo characters
 - **Found:** by Claude, studying the maintainer's Mixamo reference animations: Run, Idle and Jump crumpled the X Bot character.
 - **Cause:** Mixamo FBX files carry an empty copy of each bone, hanging from it with the same name. Keys are matched to bones by name, so the copy's identity rotation overwrote the real bone's and the limbs pointed up.
 - **Fix (v9.15):** a bone with the same name as the bone it hangs from (and no bones below it) is renamed with `_end`. A Mixamo spine without a Chest also uses its top spine bone as the chest.
