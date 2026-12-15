@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#266](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/266) | Ready-made animations fold up Mixamo characters | v9.07 to v9.14 | v9.15 | Fixed |
 | [#263](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/263) | Motion relay: shared motions can't be sent (preflight fails) | v9.13 relay | relay update (v9.14) | Fixed in the relay code; the running Worker needs the new code |
 | [#256](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/256) | glTF files with specular-glossiness materials don't open | all | v9.11 | Fixed |
 | [#255](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/255) | Ready-made animations look unnatural | v9.07 to v9.09 | v9.10 | Fixed |
@@ -107,6 +108,14 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #266: Ready-made animations fold up Mixamo characters
+- **Found:** by Claude, studying the maintainer's Mixamo reference animations: Run, Idle and Jump crumpled the X Bot character.
+- **Cause:** Mixamo FBX files carry an empty copy of each bone, hanging from it with the same name. Keys are matched to bones by name, so the copy's identity rotation overwrote the real bone's and the limbs pointed up.
+- **Fix (v9.15):** a bone with the same name as the bone it hangs from (and no bones below it) is renamed with `_end`. A Mixamo spine without a Chest also uses its top spine bone as the chest.
+- **Verified:** on the X Bot, Run, Idle and Jump measure like a body again (knees 4–110°, thighs swinging forwards and back, arms down at the sides), and the dog, the man and the soldier are unchanged.
 
 ---
 

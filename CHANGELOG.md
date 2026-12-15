@@ -2,6 +2,24 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.15 - 2026-12-15
+
+**The Animator studied real motion capture.**
+
+### Fixed
+- [#266](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/266) **Mixamo characters no longer crumple.** Making Run, Idle or Jump on a Mixamo character folded its legs and arms up over its body. Mixamo's FBX files carry an empty copy of every bone, hanging from it with the same name, and keys are matched to bones by name, so each copy's "no turn" landed on the real bone. The copy now gets a name of its own, and ready-made animations, motions from videos and edited animations all play properly on Mixamo characters.
+- **Mixamo-style spines get the full upper-body motion.** A spine named Spine, Spine1, Spine2 (no Chest) lost the chest's counter-twist and lean. Its top bone now does the chest's work.
+
+### Changed
+- [#268](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/268) **Run, Idle and Jump, tuned from reference motion capture.** Paradigm measured four reference animations (a slow run, a fast run, a standing idle and a jump) the same way as its own on the same skeleton: bounce, sway, lean, how long each foot is down, knee and elbow angles, how the arms are carried, crouch depth and jump height. Then it moved its own toward them:
+  - **Run:** more bounce and sway, a real forward lean (about 15°, the references 17–20°), knees kept soft when the foot lands, elbows held higher and opening and closing with each swing (55° of movement, before 8°), and feet down a little longer.
+  - **Idle:** six seconds instead of four, knees softly bent (19°, as in the reference), arms a little further from the body, elbows easing with the breath, and hardly any hip turn.
+  - **Jump:** a crouch nearly twice as deep, twice the height (0.6 of a leg length), longer in the air, a deeper tuck, and more lean into the take-off and the landing.
+  - A dog model was checked too: it is recognised as a four-legged animal, rigged with legs, spine, neck and tail, and walks and idles properly.
+  - The references were studied, not added to Paradigm: only the measurements went into the animations.
+
+![The tuned Run and Jump on a Mixamo character](docs/screenshots/v9.15-studied.png)
+
 ## v9.14 - 2026-12-15
 
 **Video motions that loop forever and walk somewhere.**
