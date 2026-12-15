@@ -2,6 +2,22 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.07 - 2026-12-15
+
+**From a skeleton to a walk in one click.**
+
+### Added
+- [#250](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/250) **Ready-made animations.** Studio › Animate has a new list above the controls: pick one and press **Make it**.
+  - **Idle** (3 s): breathing, a slow look around, and weight shifting from foot to foot.
+  - **Walk** (1 s) and **Run** (0.66 s): legs stride with the knees bending as they swing through, feet roll heel to toe, arms swing against the legs, and the hips bob and twist. Both loop seamlessly.
+  - **Wave** (2 s): the right hand raised and waving.
+  - **Jump** (1.3 s): crouch, swing the arms, take off, land, and stand up again.
+  - **Sway** (2 s): a gentle wave down every bone, for any skeleton at all (a tail, a plant, a chain).
+- **Each one is fitted to your skeleton.** Paradigm reads which way the model faces (from where the toes point), how big it is, and how its arms rest: a T-pose's or an A-pose's arms are brought down to the sides first. When it crouches, the hips drop by just the amount that keeps the feet on the ground, worked out from the length of the legs. It works with skeletons made in Rig and with imported ones that use the usual bone names (Mixamo's and most game rigs').
+- **The result is ordinary keys.** It shows on the timeline and dope sheet like an animation of your own: change a pose, add or delete keys, rename it, and export it with the model.
+
+![A walk and a wave made in one click on a man in an A-pose](docs/screenshots/v9.07-animate.png)
+
 ## v9.06 - 2026-12-14
 
 **Hips where hips go.**
