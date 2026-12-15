@@ -14,7 +14,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
 | [#266](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/266) | Ready-made animations fold up Mixamo characters | v9.07 to v9.14 | v9.15 | Fixed |
-| [#263](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/263) | Motion relay: shared motions can't be sent (preflight fails) | v9.13 relay | relay update (v9.14) | Fixed in the relay code; the running Worker needs the new code |
+| [#263](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/263) | Motion relay: shared motions can't be sent (preflight fails) | v9.13 relay | relay update (v9.14) | Fixed |
 | [#256](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/256) | glTF files with specular-glossiness materials don't open | all | v9.11 | Fixed |
 | [#255](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/255) | Ready-made animations look unnatural | v9.07 to v9.09 | v9.10 | Fixed |
 | [#248](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/248) | Rig: hips and thigh joints placed far too high | v8.25 to v9.05 | v9.06 | Fixed |
@@ -123,7 +123,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 - **Found:** by Claude, testing the live site against the running relay: "Failed to fetch".
 - **Cause:** the relay answered the browser's preflight check (OPTIONS) with a 204 that carried a body, which a Cloudflare Worker refuses to build, so the check failed and nothing could be sent. Motions stayed safely queued on each device.
 - **Fix:** the preflight gets an empty 204 with the CORS headers (`tools/motion-relay/worker.js`).
-- **Verified:** the relay run locally answers the preflight 204 with the site allowed, files a well-formed motion (200) and refuses a GET (405).
+- **Verified:** the relay run locally answers the preflight 204 with the site allowed, files a well-formed motion (200) and refuses a GET (405). Then on the running Worker (15 Dec, after setting its `REPO` to the actual repository, `polarisXLVI/Motion-relay`): a test motion sent from the live site came back 200 and was filed in the repository.
 
 ---
 

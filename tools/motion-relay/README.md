@@ -8,7 +8,7 @@ A static site can't hold a GitHub token safely, so the motions go through this s
 files each motion in a GitHub repository as `motions/YYYY-MM/<id>.json`. Until the relay is running, motions wait in
 the queue on each device and are sent once it is.
 
-From v9.13 the relay runs at `https://paradigm-motions.cycaphelia.workers.dev` and sharing is on ([#261](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/261)).
+From v9.13 the relay runs at `https://paradigm-motions.cycaphelia.workers.dev` and sharing is on ([#261](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/261)) It files motions in the private repository `polarisXLVI/Motion-relay`. Checked end to end from the live site on 15 December 2026: a test motion sent from the app was filed as `motions/2026-12/mtestmxo9y3xd.json`.
 
 ## Setting it up (once)
 
