@@ -2,6 +2,20 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.08 - 2026-12-15
+
+**Four legs good.**
+
+### Added
+- [#252](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/252) **Animals get their own skeleton.** Rig has a new Shape, **Animal (four legs)**, and **Recognise automatically** picks it for a model that's longer than it is tall and stands on four separate legs: two in front, two behind, with nothing under the middle of the belly.
+  - **The body runs along the model's longest side**, and the head is the end that rises higher. The spine goes through the middle of the body from the hips (over the back legs) to the chest (over the front legs), then the neck and head on to the front tip.
+  - **A tail** is added when the model reaches well past its back legs.
+  - **Each leg** gets a top inside the body, a knee, an ankle and a toe, in the middle of the leg at each height.
+  - **Mirror left and right** and the skin weights keep the two sides apart, along whichever way the animal lies.
+- **Ready-made animations for animals.** **Idle** breathes, looks around and swishes the tail. **Walk** moves one foot at a time (back, front, other back, other front). **Run** is a trot, with opposite corners together. The back sways, the head bobs and the tail follows. **Sway** works too; Wave and Jump stay for people.
+
+![A box-built dog given an animal's skeleton, then a walk](docs/screenshots/v9.08-animal.png)
+
 ## v9.07 - 2026-12-15
 
 **From a skeleton to a walk in one click.**
