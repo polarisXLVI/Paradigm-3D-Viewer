@@ -23,6 +23,7 @@ Earlier versions in `versions/` still load these libraries from CDNs and are kep
 | Basis Universal | 2.50 (KTX2 encoder, used from v8.14) | https://github.com/BinomialLLC/basis_universal, tag `v2_50` (commit `9bebe16726b3a61c8c213eeee3b7cffb462ef34e`) | Apache 2.0 ([`basis_universal-2.50/LICENSE`](basis_universal-2.50/LICENSE)) |
 | Draco | 1.5.9 (encoder, used from v8.14) | https://github.com/google/draco, tag `1.5.9` (commit `554628821c3448319d7d4ae48db170b8c63e1aaf`) | Apache 2.0 ([`draco-1.5.9/LICENSE`](draco-1.5.9/LICENSE)) |
 | occt-import-js | 0.0.23 (OpenCascade for STEP, IGES and BREP, used from v8.15) | https://github.com/kovacsv/occt-import-js, tag `0.0.23` (commit `c2148e54b456b571238d35cac037d304053d64b2`) | LGPL 2.1 ([`occt-import-js-0.0.23/license.occt-import-js.txt`](occt-import-js-0.0.23/license.occt-import-js.txt)); OpenCascade: LGPL 2.1 with the OCCT exception ([`occt-import-js-0.0.23/license.occt.txt`](occt-import-js-0.0.23/license.occt.txt)) |
+| MediaPipe Pose | 0.5.1675469404 (finds a person's body in a video, used from v9.12) | npm package `@mediapipe/pose` version `0.5.1675469404` (https://registry.npmjs.org/@mediapipe/pose/-/pose-0.5.1675469404.tgz) | Apache 2.0 ([`mediapipe-pose-0.5.1675469404/LICENSE`](mediapipe-pose-0.5.1675469404/LICENSE)) |
 | Inter | 4.0 (fonts, used from v6.00) | https://github.com/rsms/inter, release `v4.0` (Debian package `fonts-inter`) | SIL Open Font License 1.1 ([`inter-4/OFL.txt`](inter-4/OFL.txt)) |
 
 Each file was taken from the tag above. The 13 files that v3.02 and earlier loaded from CDNs (`cdn.jsdelivr.net/npm/three@0.128.0` and `cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1`) were checked byte for byte against those CDN copies, and all are identical.
@@ -148,6 +149,12 @@ STEP, IGES and BREP files (#122) are read by OpenCascade, compiled to WebAssembl
 
 VRM avatars (also #122) need no library: a VRM file is a GLB, read by three.js's GLTFLoader, and Paradigm reads the VRM details itself.
 
+## Animating from a video (from v9.12)
+
+Animate from a video (#257) finds a person's body in each frame with Google's MediaPipe Pose, from the npm package `@mediapipe/pose` `0.5.1675469404`, unchanged: `pose.js`, the SIMD WebAssembly build (`pose_solution_simd_wasm_bin.js` and `.wasm`), its packed assets (`pose_solution_packed_assets_loader.js` and `.data`), the graph (`pose_web.binarypb`) and the full landmark model (`pose_landmark_full.tflite`). The package's non-SIMD build and its lite and heavy models are left out. The package has no licence file of its own (its `package.json` says Apache-2.0), so `LICENSE` is the Apache 2.0 text.
+
+Every one of these files is pinned in the page with a SHA-384 hash. The model files are fetched with that integrity check and handed to MediaPipe from memory, and the scripts MediaPipe adds to the page are given their hash before they load, so the browser refuses a changed copy. They are loaded only when someone animates from a video.
+
 ## SHA-256 checksums
 
 | File | SHA-256 |
@@ -160,6 +167,13 @@ VRM avatars (also #122) need no library: a VRM file is a GLB, read by three.js's
 | `inter-4/Inter-SemiBold.woff` | `3377830ba06d14c9b3f6f1b654d6abe99466fb9c4b737c5a8a2a2a516fad8018` |
 | `inter-4/InterDisplay-SemiBold.woff` | `d832644238224e0952aee4c71172e38d6a0ea1fc372e82348433ebaf8cad807c` |
 | `jszip-3.10.1/jszip.min.js` | `acc7e41455a80765b5fd9c7ee1b8078a6d160bbbca455aeae854de65c947d59e` |
+| `mediapipe-pose-0.5.1675469404/pose.js` | `fcb703afcce65d0a1c540f6a70c3bb45fc84521498c21a9d4160265dde648ab4` |
+| `mediapipe-pose-0.5.1675469404/pose_landmark_full.tflite` | `e9a5c5cb17f736fafd4c2ec1da3b3d331d6edbe8a0d32395855aeb2cdfd64b9f` |
+| `mediapipe-pose-0.5.1675469404/pose_solution_packed_assets.data` | `a63c614bef30d35947f13be361820b1e4e3bec9cfeebf4d11216a18373108e85` |
+| `mediapipe-pose-0.5.1675469404/pose_solution_packed_assets_loader.js` | `d7aa29b7d8e11b5c97a58d719e982dd15c2de72995d95112d60492b854840a36` |
+| `mediapipe-pose-0.5.1675469404/pose_solution_simd_wasm_bin.js` | `3983d1dca31d945d81abb70b18dd61f28ef4736e112463d7cfb1cbadef588127` |
+| `mediapipe-pose-0.5.1675469404/pose_solution_simd_wasm_bin.wasm` | `195a929430e2ce130b3efb82e64ba27c8e68cb0f6bad870b715688060ea6f7e2` |
+| `mediapipe-pose-0.5.1675469404/pose_web.binarypb` | `dc8efd1c2d62007b34278467407fda5f70847f41310e0e39f0f59fc17b1d01f7` |
 | `meshoptimizer-1.3/meshopt_encoder.js` | `22c128be3e22b187e2d2661882fc62f51e995f409c0fe14c9f6358cfbaff1611` |
 | `meshoptimizer-1.3/meshopt_simplifier.js` | `c3098ee4cb4fc242b84f064c88898e76e44bf58b0e1f693507f323c08cdbb5ed` |
 | `occt-import-js-0.0.23/generated/occt_worker.js` | `f170775a5dc0a25ea92a4708d4e388ffe89744ddccf661701b93b6082d974095` |
