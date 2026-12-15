@@ -383,3 +383,5 @@ Everything below is carried over from earlier versions.
 ## Interface
 - Works on desktop, iPhone and Android. Light, dark or system theme.
 - Keyboard shortcuts: R reset, W shading, G grid, A rotate, M measure, O ortho, 1 to 4 views, Space play or pause, L Lighting, I Inspector.
+
+- glTF/GLB: older specular-glossiness materials (KHR_materials_pbrSpecularGlossiness) open, translated to modern materials.
