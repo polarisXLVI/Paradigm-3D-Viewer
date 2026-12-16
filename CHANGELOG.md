@@ -2,6 +2,21 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.32 - 2026-12-16
+
+**Smoother, looser walks, an elephant's stride, and animations that learn.**
+
+### Fixed
+- [#309](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/309) **No more pop as a foot leaves the ground.** At the end of each step the leg was asked to reach further than it could; it stopped dead at full stretch, dragging the foot up along the straight leg, and the foot snapped back the moment it lifted. Legs now ease in to full stretch (soft reach, as games do), the walk carries its hips a little lower and takes a slightly shorter step so the knee is never locked at heel strike, and the swing eases along a sine so the knee doesn't whip. The sharpest change of speed in a walking foot fell from 3.0 times its usual to 1.0; in a run from 2.4 to 0.65.
+- [#309](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/309) **Looser arms.** The arms swing further forward than back and drift in as they come forward; the elbows bend more (learned from real walks: about 40°, against Paradigm's 12°) and lag the shoulder; the hands trail; the shoulders roll.
+
+### Added
+- [#311](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/311) **Every animation is checked before you see it.** On top of v9.28's check of each joint, the paths of the hands, feet, head and tail tips are measured; where one suddenly changes speed, the joints that carry it are eased and the path measured again. A loop whose last pose doesn't meet its first is joined. A jump's take-off and landing are left sharp, as they should be.
+- [#311](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/311) **Paradigm learns from the animations you open.** When a model arrives with a person's walk or run, Paradigm replays it in memory and measures it (stride time, how long each foot stays down, stride length for the leg, the hips' bob, the arm swing, the elbow bend), and the Walk and Run it makes move towards what it has seen, within sensible limits. What's learned stays on this device. Measured on three.js's Xbot, the learned run matches Paradigm's own within a few percent.
+- [#310](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/310) **An elephant walks like an elephant.** When the pictures show an elephant or a hippo, Walk is slow and heavy: a stride every 2.9 s (measured from an elephant walk-cycle reference), three feet down most of the time, feet barely lifted and legs hardly folded.
+
+![Motion-path pops, v9.29 against v9.32](docs/screenshots/v9.32-smooth-paths.png)
+
 ## v9.31 - 2026-12-16
 
 **Paradigm looks before it rigs.**

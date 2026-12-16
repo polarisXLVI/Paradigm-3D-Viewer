@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#309](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/309) | Walks are stiff and the feet pop at lift-off | v9.31 and earlier | v9.32 | Fixed |
 | [#315](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/315) | A person standing sideways in the file is not recognised (Spider-Gwen rigged as a chain) | v9.30 | v9.31 | Fixed |
 | [#301](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/301) | A motion from a video breaks the model: the back of the head is left behind | v9.25 and earlier | v9.31 | Fixed |
 | [#312](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/312) | Bird rig: joints don't mirror (fixed); a bird flying upright gets its wings rooted at the hips | v9.29 and earlier | v9.30 (mirroring) | Mirroring fixed; wing fit open |
@@ -119,6 +120,14 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #309: Walks are stiff and the feet pop at lift-off
+- **Found:** by the maintainer, with a screen recording of a man's Walk: stiff, bent arms, a rigid upper body and kinked motion paths.
+- **Cause:** at the end of each step the planted foot was further behind the hips than the leg could reach. The leg solver stopped at full stretch, so for several frames the foot was dragged along the straight leg instead of staying where it should be, then snapped back the moment it lifted. The walk also landed each heel with the leg locked straight, and its swing eased in and out on a cubic, so the knee whipped to a stop. The arms barely bent (12° at the elbow).
+- **Fix (v9.32):** soft reach (the leg eases in to full stretch, so the foot never jumps), hips carried 3% lower with a larger bob and a slightly shorter step, the swing eased along a sine, and livelier arms (more swing forwards than back, elbows bending about 20° and lagging the shoulder, hands trailing, shoulders rolling).
+- **Verified:** the sharpest change of speed, as a multiple of the usual: walking foot 3.0 to 1.0, toes 3.2 to 1.1, knee 3.9 to 2.0; running foot 2.4 to 0.65, knee 1.9 to 1.2. The hands and head were already smooth (under 0.5) and still are.
 
 ---
 
