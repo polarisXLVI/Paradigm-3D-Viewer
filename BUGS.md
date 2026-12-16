@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#304](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/304) | Rig: a T-pose's arms traced down the body; recognition from shape alone | v9.26 and earlier | v9.27 | Fixed; to confirm on the reported model |
 | [#301](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/301) | A video motion tips the head down, showing parts of a model that don't follow the head | v9.25 and earlier | v9.26 | Fixed (motion); model check pending |
 | [#300](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/300) | Delete key flickers while an animation plays | v9.25 and earlier | v9.26 | Fixed |
 | [#296](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/296) | Turning on the spot: the feet slide round | v9.19 to v9.24 | v9.25 | Fixed |
@@ -114,6 +115,14 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #304: Rig: a T-pose's arms traced down the body; recognition from shape alone
+- **Found:** by the maintainer, with a screenshot of a Spider-Gwen model in a T-pose: the arm joints ran down the sides of the body.
+- **Cause:** the hand was searched for only up to just above the shoulder line, so arms held out at or slightly above shoulder height were missed and the farthest point lower down (the hip) was taken as the hand. Recognise automatically used only the model's shape, which also misreads models in a flight or running pose (the three.js Horse and Parrot read as chains).
+- **Fix (v9.27):** the hand is searched for up to well above the shoulders (keeping clear of the head); when the arms stretch out sideways, the shoulder line moves up to where they leave the body. Recognition reads the file's own names first (file name, stored title, part, material and bone names), with a word list for people, four-legged animals, two-legged animals, birds and chains, and the T-pose and A-pose words.
+- **Verified:** a T-pose mannequin named "spider_gwen_spider_man_t-pose" reads as "a person in a T-pose" with its arms traced along the arms; the three.js Horse and Parrot, which read as chains from their shape, read as a four-legged animal and a bird from their names; a person saved lying down gets the stand-it-up tip. The reported model itself still needs checking.
 
 ---
 

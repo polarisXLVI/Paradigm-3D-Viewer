@@ -2,6 +2,16 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.27 - 2026-12-16
+
+**Paradigm reads the label before it rigs.**
+
+### Improved
+- [#304](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/304) **Recognise automatically now reads what a model says about itself.** Before guessing from the shape, Paradigm reads the file's name, the title stored inside it (Sketchfab and other sites store one), and the names of its parts, materials and bones. A word that names a kind of creature decides what to rig: "Gwen", "Spider-Man", "soldier" or "Michelle" for a person, "horse" or "dog" for a four-legged animal, "T-rex" for two legs and a tail, "parrot" or "eagle" for a bird (rigged as two legs and a tail until wings come). "T-pose" and "A-pose" are read too, and the message says how the model was recognised and what its shape alone suggested. Spider-Man and Spider-Gwen stay people, not spiders. Everything comes from the file, on your device: nothing is looked up online. A person lying down (a file saved with Z up, say) gets a tip to stand it up first.
+- [#304](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/304) **Arms held out are found in more models.** A T-pose whose hands sit a little above the shoulders could have its arms traced down the sides of the body. The arm search now reaches above the shoulder line, and when the arms stretch out sideways the shoulders are placed where the arms leave the body.
+
+![A T-pose recognised from its file name, and a person lying down](docs/screenshots/v9.27-recognise.png)
+
 ## v9.26 - 2026-12-16
 
 **Hands that talk: fingers from video.**
