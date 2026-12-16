@@ -8,7 +8,10 @@ relay files each one as a JSON file in the motions repository. This script reads
   1. measures each one the way Paradigm's own animations are measured: how long a stride takes, how long each foot is
      down, how far the feet travel under the body, how much the hips rise and fall, how far the arms swing, how bent the
      elbows are, the forward lean and the pelvis's turn;
-  2. sorts them into walks, runs and idles (a jump, a wave or a dance teaches nothing here and is left out);
+  2. sorts them into walks, runs, idles and jumps (a wave or a dance teaches nothing here and is left out); an idle
+     is measured for how far the weight sits over one leg, how much the body sways and how slowly, how much the knees
+     ease and how far the hips drop to one side; a jump for how deep it crouches, how high and how long it flies, how
+     deep it lands and how far it leans in (v9.24, #294);
   3. takes the median of each measure over every walk (or run, or idle), so a few odd clips can't pull it far;
   4. moves the ready-made animation's settings part of the way towards it, never more than a quarter at a time and never
      outside sensible limits, and only once there are at least MIN_MOTIONS of that kind.
@@ -32,10 +35,18 @@ MIN_MOTIONS = 3
 DEFAULTS = {
     'walk': {'T': 1.1, 'b': .62, 'S': 1.5, 'va': .018, 'rot': 6, 'lean': 3, 'arm': 16, 'elb': 9},
     'run': {'T': .7, 'b': .44, 'S': 2.5, 'va': .05, 'rot': 9, 'lean': 26, 'arm': 40, 'elb': 86},
+    # v9.24 (#294): Idle (sway time, weight over one leg, sway, knee ease, hip drop; lengths in leg lengths)
+    'idle': {'T': 6, 'side': .018, 'sway': .006, 'sink': .022, 'tilt': 4},
+    # and Jump (crouch and landing depth, flight height in leg lengths, flight time in s, lean in degrees)
+    'jump': {'crouch': .4, 'h': .58, 'air': .62, 'land': .36, 'lean': 48},
 }
 # never outside these, whatever the collection says
+KLIMITS = {'idle': {'T': (3, 10), 'side': (0, .06), 'sway': (0, .03), 'sink': (0, .08), 'tilt': (0, 10)},
+           'jump': {'crouch': (.15, .6), 'h': (.2, 1.2), 'air': (.35, 1.0), 'land': (.1, .55), 'lean': (15, 70)}}
 LIMITS = {'T': (.4, 1.6), 'b': (.3, .72), 'S': (.8, 3.2), 'va': (.005, .09), 'rot': (2, 18), 'lean': (-5, 35), 'arm': (5, 60), 'elb': (0, 110)}
 # a single camera's squash, measured on Paradigm's own Walk filmed at three-quarters (true / measured)
+# idles and jumps are measured upright and in time, which one camera sees well: no correction
+CAL_K = {'idle': {}, 'jump': {}}
 CAL = {'T': 1.0, 'b': 1.05, 'S': 1.69, 'va': .66, 'rot': .6, 'lean': .74, 'arm': 2.87, 'elb': 1.0}
 # the elbow setting is the bend added to arms that already hang a little bent, so it's the measured bend less that
 OFFSET = {'elb': -15.2}
@@ -61,11 +72,11 @@ def ang(a, b, c):
     return math.degrees(math.acos(max(-1, min(1, d))))
 
 
-def period(xs, fps):
-    """the time a cycle takes: the first strong peak of the autocorrelation, between 0.4 and 2.5 s"""
+def period(xs, fps, lo=.4, hi=2.5):
+    """the time a cycle takes: the first strong peak of the autocorrelation, between lo and hi seconds (0.4 and 2.5)"""
     n = len(xs); m = sum(xs) / n; v = sum((x - m) ** 2 for x in xs) / n or 1e-12
     best, lag_best = 0, None
-    for lag in range(max(2, int(.4 * fps)), min(n - 4, int(2.5 * fps)) + 1):
+    for lag in range(max(2, int(lo * fps)), min(n - 4, int(hi * fps)) + 1):
         c = sum((xs[i] - m) * (xs[i + lag] - m) for i in range(n - lag)) / ((n - lag) * v)
         if c > best + .02:
             best, lag_best = c, lag
@@ -98,15 +109,32 @@ def measure(m):
         d = sub(pt(f, L_HIP), pt(f, R_HIP)); return math.degrees(math.atan2(-d[2], d[0]))
     yw = [yaw(f) for f in P]
     act = statistics.pstdev([a - b for a, b in zip(lz, rz)]) / leg
+    # an idle: the feet's middle under the hips (the body's own frame is centred between the hips), and the hips' tilt
+    am = [(pt(f, L_AN)[0] + pt(f, R_AN)[0]) / 2 for f in P]
+    hh_all = [-min(a, b) for a, b in zip(ly, ry)]
+    roll = [abs(math.degrees(math.atan2(pt(f, L_HIP)[1] - pt(f, R_HIP)[1], abs(pt(f, L_HIP)[0] - pt(f, R_HIP)[0]) or 1e-9))) for f in P]
+    Ti, _ = period(am, fps, 2, 10) if len(P) > 4 * fps else (None, 0)
+    idle = {'T': Ti, 'side': abs(statistics.mean(am)) / leg, 'sway': statistics.pstdev(am) / leg * math.sqrt(2),
+            'sink': max(0, 1 - statistics.median(hh_all) / leg), 'tilt': statistics.mean(roll)}
+    # a jump: standing hip height before it, the lowest before take-off and after landing, the flight
+    up_ = [i for i, a in enumerate(AIR) if a > .02]
+    jump = None
+    if up_:
+        i0, i1 = up_[0], up_[-1]
+        stand = statistics.median(hh_all[:max(1, i0 // 3)] or hh_all)
+        pre, post = hh_all[:i0] or [stand], hh_all[i1 + 1:] or [stand]
+        jump = {'crouch': max(0, stand - min(pre)) / leg, 'h': max(AIR) + .05, 'air': (i1 - i0 + 2) / fps,
+                'land': max(0, stand - min(post)) / leg, 'lean': max([0] + [lean(f) for f in P[:i0]])}
     return {'leg': leg, 'fps': fps, 'n': len(P), 'secs': (len(P) - 1) / fps, 'duty': duty, 'exc': exc, 'T': T, 'conf': conf,
             'bob': bob, 'armRange': max(arm) - min(arm), 'elb': elb, 'lean': statistics.mean(map(lean, P)),
-            'yawRange': max(yw) - min(yw), 'activity': act, 'air': max(AIR) if AIR else 0}
+            'yawRange': max(yw) - min(yw), 'activity': act, 'air': max(AIR) if AIR else 0,
+            'idle': idle, 'jump': jump}
 
 
 def kind(x):
-    """walk, run, idle, or other (a jump, a wave, a dance: nothing to learn here yet)"""
+    """walk, run, idle, jump, or other (a wave, a dance: nothing to learn here yet)"""
     if x['air'] > .12:
-        return 'other'
+        return 'jump' if x['jump'] and x['jump']['air'] < 1.2 and x['exc'] < .3 else 'other'
     if x['activity'] < .04 and x['exc'] < .15:
         return 'idle'
     if x['T'] is None or x['exc'] < .3:
@@ -123,10 +151,10 @@ def settings(x):
             'arm': x['armRange'] / 2, 'elb': x['elb']}
 
 
-def step(cur, want, k):
+def step(cur, want, k, lim=None):
     """want is the calibrated measure. Part of the way, at most a quarter of the current value (or of the limit's span for small ones), within the limits"""
-    lo, hi = LIMITS[k]
-    if abs(want - cur) <= max(abs(cur) * .03, (LIMITS[k][1] - LIMITS[k][0]) * .01):
+    lo, hi = (lim or LIMITS)[k]
+    if abs(want - cur) <= max(abs(cur) * .03, (hi - lo) * .01):
         return cur                                                       # close enough already: leave it
     target = cur + .5 * (want - cur)
     room = max(abs(cur) * .25, (hi - lo) * .05)
@@ -144,7 +172,7 @@ def main():
         prev = json.load(open(os.path.join(OUT, 'presets.json')))
     except Exception:
         prev = {}
-    rows, by = [], {'walk': [], 'run': [], 'idle': [], 'other': []}
+    rows, by = [], {'walk': [], 'run': [], 'idle': [], 'jump': [], 'other': []}
     for p in files:
         try:
             m = json.load(open(p))
@@ -169,16 +197,33 @@ def main():
                     changes.append((k, p, cur[p], new[p], meds[p]))
             cur = new
         out[k] = cur
+    # v9.24: idles and jumps, each measure from its own part of the reading (an idle too short to time keeps its time)
+    for k in ('idle', 'jump'):
+        cur = dict(DEFAULTS[k]); cur.update(prev.get(k, {}))
+        if len(by[k]) >= need:
+            new = dict(cur)
+            for p in DEFAULTS[k]:
+                vals = [x[k][p] for x in by[k] if x[k] and x[k].get(p) is not None]
+                if len(vals) >= need:
+                    med = statistics.median(vals) * CAL_K[k].get(p, 1)
+                    new[p] = step(cur[p], med, p, KLIMITS[k])
+                    if abs(new[p] - cur[p]) > 1e-9:
+                        changes.append((k, p, cur[p], new[p], med))
+            cur = new
+        out[k] = cur
     os.makedirs(OUT, exist_ok=True)
     json.dump(out, open(os.path.join(OUT, 'presets.json'), 'w'), indent=1)
     names = {'T': 'stride time (s)', 'b': 'share of the stride a foot is down', 'S': 'stride length (leg lengths)', 'va': 'hip rise and fall (leg lengths)',
-             'rot': 'pelvis turn (°)', 'lean': 'forward lean (°)', 'arm': 'arm swing (°)', 'elb': 'elbow bend (°)'}
+             'rot': 'pelvis turn (°)', 'lean': 'forward lean (°)', 'arm': 'arm swing (°)', 'elb': 'elbow bend (°)',
+             'side': 'weight over one leg (leg lengths)', 'sway': 'sway (leg lengths)', 'sink': 'knee ease (leg lengths)', 'tilt': 'hip drop (°)',
+             'crouch': 'crouch depth (leg lengths)', 'h': 'flight height (leg lengths)', 'air': 'flight time (s)', 'land': 'landing depth (leg lengths)'}
     rep = ['# What the motion collection taught the Animator', '',
-           f"{out['made']}: {len(files)} motions read: {out['counts']['walk']} walks, {out['counts']['run']} runs, {out['counts']['idle']} idles and {out['counts']['other']} others (jumps, waves, dances and the like, which teach nothing here yet).", '',
+           f"{out['made']}: {len(files)} motions read: {out['counts']['walk']} walks, {out['counts']['run']} runs, {out['counts']['idle']} idles, {out['counts']['jump']} jumps and {out['counts']['other']} others (waves, dances and the like, which teach nothing here yet).", '',
            f'A kind of movement changes the ready-made animations only once the collection holds at least {need} of it, and each setting moves at most a quarter of the way at a time, within sensible limits.', '']
     if changes:
         rep += ['## Changes', '', '| Animation | Setting | Was | Now | The collection says |', '|---|---|---|---|---|']
-        rep += [f'| {k.title()} | {names[p]} | {a:g} | {b:g} | {m:.3g} |' for k, p, a, b, m in changes]
+        nm = lambda k, p: 'sway time (s)' if (k, p) == ('idle', 'T') else 'lean into the crouch (°)' if (k, p) == ('jump', 'lean') else names[p]
+        rep += [f'| {k.title()} | {nm(k, p)} | {a:g} | {b:g} | {m:.3g} |' for k, p, a, b, m in changes]
     else:
         rep += ['No changes this time.']
     rep += ['', '## Motions', '', '| File | Kind | Measured |', '|---|---|---|'] + [f'| `{a}` | {b} | {c} |' for a, b, c in rows]

@@ -2,6 +2,15 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.24 - 2026-12-16
+
+**Idle and Jump learn from real people too.**
+
+### Improved
+- [#295](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/295) **The motion collection now teaches Idle and Jump**, not just Walk and Run. Every week Paradigm studies the movements people share from their videos. Standing still, it measures how far the weight sits over one leg, how much and how slowly the body sways, how much the knees ease and how far the hips drop. Jumping, it measures how deep the crouch goes, how high and how long the flight lasts, how deep the landing sinks and how far the body leans into the crouch. Once at least three idles (or jumps) are in, the ready-made Idle and Jump move part of the way towards what real people do, with the same safeguards as Walk and Run (at most a quarter of the way at a time, always within sensible limits). A learned jump keeps its timing natural: a shorter flight makes a shorter jump, not a faster one.
+
+![A jump with learned settings, shown with its motion paths](docs/screenshots/v9.24-learned-jump.png)
+
 ## v9.23 - 2026-12-16
 
 **Shape the motion by hand: editable curves, natural knees, every path draggable.**
