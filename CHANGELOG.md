@@ -2,6 +2,19 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.23 - 2026-12-16
+
+**Shape the motion by hand: editable curves, natural knees, every path draggable.**
+
+### Added
+- [#291](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/291) **Edit the curves.** On the Curves panel the keys are now handles. Drag a key's dot up or down to change that turn (or move) right there, and watch the model follow. Drag it sideways to slide the whole key to another moment (it snaps to frames and stays between its neighbours). Tap a key, then choose how it moves into the next one under **Into next key**: **Straight** (evenly, as before), **Smooth** (eases out and in, like a real body), or **Hold** (stays put, then snaps). **All keys** sets every key at once. The in-betweens are written into the animation, so it plays and exports exactly as you see it. Every change is one undo step.
+- [#293](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/293) **Drag any path, not just bones.** Doors, wheels, props: anything a file animates now has a path you can grab. Pull a dot and its position keys change there, easing in on either side just like bones. Under **Every bone and moving part**, a rigged model's animated objects are traced alongside its bones too.
+
+### Improved
+- [#292](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/292) **Knees and elbows bend the right way.** Dragging a hand or foot now bends its limb with a proper two-bone reach that keeps the elbow or knee pointing the way it already pointed, so even a big pull keeps the leg looking like a leg.
+
+![Editing curves with smooth and held keys](docs/screenshots/v9.23-edit-curves.png)
+
 ## v9.22 - 2026-12-16
 
 **Grab the path, change the move.**

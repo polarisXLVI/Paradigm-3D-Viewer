@@ -8,6 +8,8 @@
 - Animate › Make it: one-click Idle, Walk, Run, Wave and Jump for a person and Sway for any skeleton, fitted to the skeleton's size, facing and rest pose, as ordinary keys you can change.
 - Animate › From a video: reads a person’s movement from a video in the browser (MediaPipe Pose, 33 body points a frame) and puts it on any person’s skeleton: body turns, limbs, feet on the floor and jumps. Learned motions are kept on the device for any model and are shared (movement only, while Share is on) to Paradigm’s motion collection to improve the Animator (v9.13).
 - Animate › Curves: how a bone turns (or moves) over the whole animation, keys as dots, tap to go to a moment (v9.20).
+- Animate › Curves editing: drag a key up or down to change it, sideways to move it in time; each key moves into the next Straight, Smooth or Hold (v9.23).
+- Animate › Motion paths: drag the path of any part a file animates, not only bones; a dragged hand or foot keeps its elbow or knee pointing the way it did (v9.23).
 - Animate › Ghost frames: see-through copies a few frames before and after, how many and how far apart you choose (v9.20).
 - Animate › Motion paths: the route of the hips, hands and feet (or the bones you pick) through the animation, a dot per frame and a bigger one per key; tap a dot to go to that moment (v9.21).
 - Animate › Motion paths: trace every bone and moving part, any dot size, also for animations that came with the file; drag a dot to change the movement there, easing into the moments around it (v9.22).
