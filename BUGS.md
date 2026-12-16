@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#312](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/312) | Bird rig: joints don't mirror (fixed); a bird flying upright gets its wings rooted at the hips | v9.29 and earlier | v9.30 (mirroring) | Mirroring fixed; wing fit open |
 | [#305](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/305) | Generated gallop (and other quick gaits) pop | v9.27 and earlier | v9.28 | Fixed |
 | [#304](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/304) | Rig: a T-pose's arms traced down the body; recognition from shape alone | v9.26 and earlier | v9.27 | Fixed; to confirm on the reported model |
 | [#301](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/301) | A video motion tips the head down, showing parts of a model that don't follow the head | v9.25 and earlier | v9.26 | Fixed (motion); model check pending |
@@ -116,6 +117,15 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #312: Bird rig: joints don't mirror, and a bird flying upright gets its wings rooted at the hips
+- **Found:** by the maintainer, with a screen recording of a red bird modelled in flight.
+- **Cause (mirroring):** moving a joint mirrors it only for the shapes listed in the mirroring check: Person, Animal (four legs) and Animal (two legs and a tail). Bird (wings), added in v9.29, wasn't in the list.
+- **Fix (v9.30):** birds and the new Fish or sea mammal shape mirror too.
+- **Verified:** on a secretary bird, raising the left wing's wrist moved the right wrist by the same amount (0.05 of the model's height); before, it didn't move.
+- **Still open:** the flying-bird fit assumes the body is level, so a bird flying upright gets its spine bunched along a diagonal and each wing rooted beside the hips instead of at the shoulder. Next: find the body line from the bird's plane of symmetry and root the wings on the upper back.
 
 ---
 
