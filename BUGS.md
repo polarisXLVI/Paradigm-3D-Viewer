@@ -13,6 +13,8 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#315](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/315) | A person standing sideways in the file is not recognised (Spider-Gwen rigged as a chain) | v9.30 | v9.31 | Fixed |
+| [#301](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/301) | A motion from a video breaks the model: the back of the head is left behind | v9.25 and earlier | v9.31 | Fixed |
 | [#312](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/312) | Bird rig: joints don't mirror (fixed); a bird flying upright gets its wings rooted at the hips | v9.29 and earlier | v9.30 (mirroring) | Mirroring fixed; wing fit open |
 | [#305](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/305) | Generated gallop (and other quick gaits) pop | v9.27 and earlier | v9.28 | Fixed |
 | [#304](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/304) | Rig: a T-pose's arms traced down the body; recognition from shape alone | v9.26 and earlier | v9.27 | Fixed; to confirm on the reported model |
@@ -117,6 +119,22 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #315: A person standing sideways in the file is not recognised (Spider-Gwen rigged as a chain)
+- **Found:** testing the full Spider-Gwen model the maintainer sent.
+- **Cause:** the person test looks for two legs and two arms side by side across the model's width (x). Spider-Gwen faces along x in her file, so her legs and T-pose arms run along z. v9.29 hid this by reading "gwen" from the file name; v9.30 stopped reading names (#308).
+- **Fix (v9.31):** the test is also tried across z. A person found that way is turned a quarter to face the front while the joints are placed, which way being the one that puts the toes in front, and the joints are turned back with the same mirror axis.
+- **Verified:** Spider-Gwen gets 26 joints with her knees bending forwards; the people, animals and sea creatures tested before are unchanged.
+
+---
+
+## #301: A motion from a video breaks the model: the back of the head is left behind
+- **Found:** by the maintainer, with a screen recording of a video-referenced motion on Spider-Gwen.
+- **Cause:** each point of the surface follows the bones nearest to it. The neck's bone runs from the base of the neck up to the head joint, inside the head, so a hood, hair or the back of a large skull was nearer the neck than the head's own bone. When the head turned, those parts stayed with the neck.
+- **Fix (v9.31):** the head takes everything above the neck joint within its reach (as wide as the head is tall, a little more), blending in from the neck joint to the head joint so there's no seam. Shoulders are out of its reach and stay as they were.
+- **Verified:** on Spider-Gwen, of the surface above her neck, 70% now follows the head fully (28% before) and most of the rest blends between neck and head; with the head turned 50°, her whole hood turns with it.
 
 ---
 

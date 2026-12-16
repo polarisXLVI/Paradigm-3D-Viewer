@@ -2,6 +2,21 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.31 - 2026-12-16
+
+**Paradigm looks before it rigs.**
+
+### Improved
+- [#308](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/308) **Recognise automatically looks at the model.** Before placing joints, Paradigm takes four pictures of the model (front, sides and back, on plain grey) and recognises what's in them on this device, with two small open picture models (MobileNetV2 and NanoDet from OpenCV Zoo) running in onnxruntime-web. Each view is judged on its own and the clearest one counts. When the pictures are sure it's a fish, a bird or a four-legged animal and the shape doesn't agree, the pictures win; otherwise the shape decides. Nothing is sent anywhere, and the first time takes a few seconds while the 32 MB of picture models load. A galloping horse and a flying stork, which the shape alone took for chains, are now rigged as a four-legged animal and a bird.
+- [#314](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/314) **Fish swim like the real thing.** Swim's wave is now learned from a hand-animated guppy: it reaches the tail only half a beat after the head, so the body bends in a long C instead of an eel's S, and the tail sweeps much wider (about a sixth of a shark's length, a quarter of a guppy's) with the fin trailing behind.
+
+### Fixed
+- [#315](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/315) **A person standing sideways in the file is recognised again.** Spider-Gwen faces sideways in her file, with her arms out along the depth. v9.30 rigged her as a chain once names were no longer read. Paradigm now finds a sideways person, turns them to face the front while placing the joints (whichever way puts the toes in front, so the knees bend forwards), and turns the joints back.
+- [#301](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/301) **The back of the head turns with the head.** A hood, hair or a large skull was pulled by the neck bone (it runs up into the head), so when the head turned the back of it stayed behind. Now the head takes everything above the neck within its reach, blending in smoothly from the neck joint to the head joint. On Spider-Gwen, 70% of what's above her neck follows the head fully, up from 28%.
+- **A model with its own morph animation is rigged at its true size.** A galloping horse's box spans every frame of its gallop, so its joints were spread far beyond its body. Joints and pictures now go by the surface itself.
+
+![Recognised in pictures: a horse and a stork that the shape alone took for chains, and Spider-Gwen standing sideways in her file](docs/screenshots/v9.31-recognise-pictures.png)
+
 ## v9.30 - 2026-12-16
 
 **Into the water: sharks, fish and dolphins swim.**
