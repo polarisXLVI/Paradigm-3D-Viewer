@@ -2,6 +2,16 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.28 - 2026-12-16
+
+**Every animation gets checked for pops before you see it.**
+
+### Improved
+- [#305](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/305) **Animations check themselves.** Everything Paradigm makes (Idle, Walk, Run, Gallop, Trot, Jump, Wave, a motion from a video, a sequence, a path to follow) is now studied before it's kept. For every bone, each key is compared with the smooth halfway turn between the keys either side. Keys that jump well beyond what's normal for that bone (a paw that flicks, a knee that snaps) are eased towards their neighbours until none stands out, and the hips' rise and fall is checked the same way, across the loop seam too. The message says how many jumps were smoothed and where, or that none were found.
+- [#305](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/305) **A smoother gallop, trot and run.** Quick gaits now get at least 36 keys a stride (a fox's gallop takes 0.42 s and had only 13), and as a paw leaves the ground its tilt carries on into the swing and the fold eases in, instead of jumping 18° and folding up to 120° in a frame or two. The largest jump in any bone fell from 94° to 7° in a fox's Gallop, from 38° to 8° in its Trot, from 25° to 9° in a person's Run, and from 36° to 8° in a Jump.
+
+![A fox's Gallop: motion paths before (left) and after](docs/screenshots/v9.28-smooth-gallop.png)
+
 ## v9.27 - 2026-12-16
 
 **Paradigm reads the label before it rigs.**

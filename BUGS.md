@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#305](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/305) | Generated gallop (and other quick gaits) pop | v9.27 and earlier | v9.28 | Fixed |
 | [#304](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/304) | Rig: a T-pose's arms traced down the body; recognition from shape alone | v9.26 and earlier | v9.27 | Fixed; to confirm on the reported model |
 | [#301](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/301) | A video motion tips the head down, showing parts of a model that don't follow the head | v9.25 and earlier | v9.26 | Fixed (motion); model check pending |
 | [#300](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/300) | Delete key flickers while an animation plays | v9.25 and earlier | v9.26 | Fixed |
@@ -115,6 +116,14 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #305: Generated gallop (and other quick gaits) pop
+- **Found:** by the maintainer, with a screen recording of a dog's Gallop.
+- **Cause:** two things. A quick gait was keyed at 30 frames a second however short its stride, so a fox's 0.42 s gallop had 13 keys and a paw folding 120° moved tens of degrees between keys; and as a paw left the ground its tilt jumped from -18° to 0 while the fold started at full speed. Nothing checked an animation for such jumps after it was made.
+- **Fix (v9.28):** quick gaits get at least 36 keys a stride; the swing's tilt continues from the toe-off and its fold eases in and out; and every generated animation is checked bone by bone against the smooth path between neighbouring keys, with keys that jump well beyond the bone's usual movement eased towards their neighbours (across the loop seam too), and the hips' positions checked the same way.
+- **Verified:** the largest deviation from a smooth path, in degrees: fox Gallop 94 to 7, Trot 38 to 8, Walk 16 to 8, Idle 2 to 2 (nothing to fix); a person's Walk 11 to 7, Run 25 to 9, Jump 36 to 8. The feet's movement on the ground is unchanged within a percent of the height.
 
 ---
 
