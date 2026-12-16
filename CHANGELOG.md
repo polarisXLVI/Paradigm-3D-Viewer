@@ -2,6 +2,16 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.22 - 2026-12-16
+
+**Grab the path, change the move.**
+
+### Added
+- [#289](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/289) **Drag a motion path to animate.** Grab any dot on a path and pull it: the body part follows your finger at that moment. Drag the hips and the whole body shifts; drag a hand, foot or any other bone and the limb above it bends to reach. Let go and the pose is keyed there, with the change easing into the moments either side, so even dense animations from files and videos stay smooth with no pops. Choose how far it eases (only that moment, 0.1, 0.25 or 0.5 s) under **Drag**. Each drag is one undo step, and a quick tap still jumps to that moment.
+- [#288](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/288) **Motion paths for everything.** **Trace** now offers **Every bone and moving part** as well as hips, hands and feet. Paths also show for animations that came with the file straight away, without opening them for editing first (the first drag or tap opens one for you). In files whose animation moves objects rather than bones, the moving parts are traced. A **Dot size** slider makes the dots bigger or smaller, and they're round now. Paradigm remembers whether paths are on, and these settings, next time.
+
+![Dragging a hand's motion path](docs/screenshots/v9.22-drag-motion-path.png)
+
 ## v9.21 - 2026-12-16
 
 **Trace the move: motion paths drawn right in the view.**
