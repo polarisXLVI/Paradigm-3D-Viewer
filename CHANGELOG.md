@@ -2,6 +2,17 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.20 - 2026-12-16
+
+**See the movement: curves, ghost frames, and every message kept.**
+
+### Added
+- [#281](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/281) **Animation curves.** Under Animate, **Curves** opens how a bone turns over the whole animation: x, y and z as red, green and blue curves, the keys as dots, and the playhead as a line. Tick **Position** to see where it moves instead (for the hips, say). The bone that moves most is shown first, or the one picked in the view. Pick any other from the list. Tap or drag along the curves to go to that moment, and the line under them gives the exact values there. A pop shows as a sudden jump, and a hold as a flat stretch.
+- [#282](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/282) **Ghost frames** (onion skinning). Turn on **Ghost frames** and see-through copies of the model show a few frames before (blue) and after (green) the moment you're on, fainter the further away they are. You choose how many ghosts (1 to 5 each way) and how many frames apart (1 to 30). They follow every change of time and every new key, pause while playing, and wrap round a looping animation. Each ghost is the real skinned shape at that moment, so the spacing of a movement shows as you pose.
+- [#283](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/283) **Message log.** Every message Paradigm shows along the bottom of the view is kept, newest first and timed, to read again after it fades. Open it with **Message log** in Settings (or **Help › Message log** in the Studio desk), **Copy** them all, or **Clear** them. The last 300 are kept on this device, through reloads, and never leave it.
+
+![Curves, ghost frames and the message log](docs/screenshots/v9.20-curves-ghosts-log.png)
+
 ## v9.19 - 2026-12-16
 
 **Walk anywhere: curves, circles, a path you draw, turns that carry on.**

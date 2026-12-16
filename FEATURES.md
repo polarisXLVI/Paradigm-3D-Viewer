@@ -7,6 +7,9 @@
 - Rig › Paint weights: paint how strongly each bone holds the skin, on a red-to-blue heat map, with Add, Remove and Smooth brushes, brush size and strength, left and right mirrored, and undo. Every vertex keeps adding up to 100%, and the weights go out with every rigged export.
 - Animate › Make it: one-click Idle, Walk, Run, Wave and Jump for a person and Sway for any skeleton, fitted to the skeleton's size, facing and rest pose, as ordinary keys you can change.
 - Animate › From a video: reads a person’s movement from a video in the browser (MediaPipe Pose, 33 body points a frame) and puts it on any person’s skeleton: body turns, limbs, feet on the floor and jumps. Learned motions are kept on the device for any model and are shared (movement only, while Share is on) to Paradigm’s motion collection to improve the Animator (v9.13).
+- Animate › Curves: how a bone turns (or moves) over the whole animation, keys as dots, tap to go to a moment (v9.20).
+- Animate › Ghost frames: see-through copies a few frames before and after, how many and how far apart you choose (v9.20).
+- Message log (Settings, or Help in the Studio desk): every message shown, newest first, kept on the device (v9.20).
 - Animate › Follow it: lays any animation that covers ground along a curve, circle, S-bend or a path drawn on the floor, facing the way it goes, or turns one on the spot; sequences carry each piece's turn into the next (v9.19).
 - Two-legged animals with a tail (v9.18): dinosaurs and birds are recognised and rigged (hips, back, neck, head, tail, toe-standing legs) and get Walk, Run and Idle. A file holding several figures rigs the one you click, every part of it.
 - Four-legged animals (v9.17): Walk in a dog's lateral order, Trot in diagonal pairs, Run as a rotary gallop with the back arching and stretching, and an Idle with a wagging tail; fore paws fold at the wrist and hind paws at the hock.
