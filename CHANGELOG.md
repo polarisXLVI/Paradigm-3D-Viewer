@@ -2,6 +2,15 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.21 - 2026-12-16
+
+**Trace the move: motion paths drawn right in the view.**
+
+### Added
+- [#286](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/286) **Motion paths.** Under Animate, turn on **Motion paths** and the route each body part takes through the whole animation is drawn in the view, from where it starts (faint) to where it ends (strong). A dot marks every frame, so close dots show where a move eases in or slows down and wide gaps show where it's fast; bigger dots mark the keys, and a ring shows where it is now. With nothing picked, the hips, hands and feet (an animal's paws) are traced; pick bones in the view to trace those instead, up to eight. **Tap any dot to go straight to that moment** and pose from there. The paths redraw as you key, change the animation or pick other bones, so you can watch an arc smooth out or a foot stop sliding as you work.
+
+![Motion paths for a walk](docs/screenshots/v9.21-motion-path.png)
+
 ## v9.20 - 2026-12-16
 
 **See the movement: curves, ghost frames, and every message kept.**

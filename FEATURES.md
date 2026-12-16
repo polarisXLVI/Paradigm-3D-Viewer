@@ -9,6 +9,7 @@
 - Animate › From a video: reads a person’s movement from a video in the browser (MediaPipe Pose, 33 body points a frame) and puts it on any person’s skeleton: body turns, limbs, feet on the floor and jumps. Learned motions are kept on the device for any model and are shared (movement only, while Share is on) to Paradigm’s motion collection to improve the Animator (v9.13).
 - Animate › Curves: how a bone turns (or moves) over the whole animation, keys as dots, tap to go to a moment (v9.20).
 - Animate › Ghost frames: see-through copies a few frames before and after, how many and how far apart you choose (v9.20).
+- Animate › Motion paths: the route of the hips, hands and feet (or the bones you pick) through the animation, a dot per frame and a bigger one per key; tap a dot to go to that moment (v9.21).
 - Message log (Settings, or Help in the Studio desk): every message shown, newest first, kept on the device (v9.20).
 - Animate › Follow it: lays any animation that covers ground along a curve, circle, S-bend or a path drawn on the floor, facing the way it goes, or turns one on the spot; sequences carry each piece's turn into the next (v9.19).
 - Two-legged animals with a tail (v9.18): dinosaurs and birds are recognised and rigged (hips, back, neck, head, tail, toe-standing legs) and get Walk, Run and Idle. A file holding several figures rigs the one you click, every part of it.
