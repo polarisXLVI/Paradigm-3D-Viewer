@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#280](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/280) | Animate panel: a long motion name pushes Make it off the edge | v9.07 to v9.18 | v9.19 | Fixed |
 | [#275](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/275) | Dinosaurs not recognised; several figures rigged as one | all with rigging | v9.18 | Fixed |
 | [#273](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/273) | Four-legged animals move wrongly | v9.08 to v9.16 | v9.17 | Fixed |
 | [#266](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/266) | Ready-made animations fold up Mixamo characters | v9.07 to v9.14 | v9.15 | Fixed |
@@ -110,6 +111,14 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #280: Animate panel: a long motion name pushes Make it off the edge
+- **Found:** by the maintainer, in a screenshot of the Channel Box with a sideways scrollbar.
+- **Cause:** the list of ready-made animations had no rule letting it shrink, so it grew as wide as its longest entry (a motion learned from a video, "From Slow Motion Dog Run Lian M (360p)").
+- **Fix (v9.19):** the list shrinks to fit and cuts long names short, like the other lists in the panel, and the From a video and Remove motion buttons wrap their text.
+- **Verified:** with a long learned-motion name in the list, at 1440 px in the Studio desk, v9.18 ran 218 px past the panel's edge, and v9.19 fits with no sideways scroll.
 
 ---
 

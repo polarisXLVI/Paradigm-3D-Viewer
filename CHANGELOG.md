@@ -2,6 +2,25 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.19 - 2026-12-16
+
+**Walk anywhere: curves, circles, a path you draw, turns that carry on.**
+
+### Added
+- [#277](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/277) **Follow a path.** Under Animate, pick a path and press **Follow it**: **Curve left or right**, **Circle**, **S-bend**, or **Draw on the floor…** (tap points on the floor from the feet outwards, then press Done). It works with any animation that covers ground: a ready-made walk or run, a motion from a video, a sequence. The ground it covers is laid along the path, so every step stays the same length, and the body turns to face the way it goes.
+  - **Never tighter than a body can step round.** A path bends no tighter than a radius of about a leg and a half, so a short walk goes part of the way round a circle instead of spinning. On the test walk, the planted foot slips about 3% of the body's height per step round a 90° curve, and about 1% along a drawn path.
+  - **Turn on the spot** (left, right, or all the way round) turns an animation that stays put, easing in and out.
+- [#278](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/278) **Sequences that turn.** Each piece carries on facing the way the one before had turned to: a walk round a curve and then a run makes the run carry on round the corner. A turning piece played several times keeps turning from where it got to.
+- [#279](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/279) **The gallop leaves the ground.** Wherever no paw is down (the long gathered flight and the short stretched one), the body rises and the lifted paws rise with it, tucked under, instead of reaching down for the ground. On the test dog, all four paws are clear of the ground for a quarter of each stride and rise more than twice as high.
+- **Arms for dinosaurs.** Two-legged animals get shoulders, elbows and hands where they have small arms. The arms swing a little against the legs in a walk or run, and ease with the breath at rest. On the test Indominus, 25 joints are fitted, up from 19.
+
+### Fixed
+- [#280](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/280) **The Animate panel stays inside its edges.** The list of ready-made animations grew as wide as its longest name (a long motion learned from a video, say), pushing **Make it** off the edge and adding a sideways scrollbar. Now the list shrinks to fit and cuts a long name short with "…", and the other buttons there wrap rather than overflow.
+
+![Following a path](docs/screenshots/v9.19-path.png)
+
+![The gallop's flight](docs/screenshots/v9.19-flight.png)
+
 ## v9.18 - 2026-12-15
 
 **Dinosaurs (and birds) get legs, a tail and a walk.**
