@@ -123,8 +123,8 @@ def check_page(rel):
         lib = named.group(1) if named else 'three-r128'
         # v8.14 and v8.15 add the KTX2 and Draco encoders, OpenCascade (STEP and IGES) and three-vrm, pinned the same way;
         # v9.12 adds MediaPipe Pose (animating from a video)
-        for f, h in re.findall(r"['\"]((?:three-r\d+|jszip-[0-9.]+|meshoptimizer-[0-9.]+|basis_universal-[0-9.]+|draco-[0-9.]+|occt-import-js-[0-9.]+|three-vrm-[0-9.]+|mediapipe-(?:pose|hands)-[0-9.]+)/[^'\"]+|(?:examples|classic|build|generated)/[^'\"]+)['\"]\s*[:,]\s*['\"]sha384-([A-Za-z0-9+/=]+)['\"]", script):
-            pin_ok(rel, f, 'vendor/' + (f if f.startswith(('three-r', 'jszip-', 'meshoptimizer-', 'basis_universal-', 'draco-', 'occt-import-js-', 'three-vrm-', 'mediapipe-pose-', 'mediapipe-hands-')) else lib + '/' + f), h)
+        for f, h in re.findall(r"['\"]((?:three-r\d+|jszip-[0-9.]+|meshoptimizer-[0-9.]+|basis_universal-[0-9.]+|draco-[0-9.]+|occt-import-js-[0-9.]+|three-vrm-[0-9.]+|mediapipe-(?:pose|hands)-[0-9.]+|onnxruntime-web-[0-9.]+|opencv-zoo-[0-9]+)/[^'\"]+|(?:examples|classic|build|generated)/[^'\"]+)['\"]\s*[:,]\s*['\"]sha384-([A-Za-z0-9+/=]+)['\"]", script):
+            pin_ok(rel, f, 'vendor/' + (f if f.startswith(('three-r', 'jszip-', 'meshoptimizer-', 'basis_universal-', 'draco-', 'occt-import-js-', 'three-vrm-', 'mediapipe-pose-', 'mediapipe-hands-', 'onnxruntime-web-', 'opencv-zoo-')) else lib + '/' + f), h)
     # import maps (v5.00 and later): every module they pin must match, and every vendored module must be pinned
     for body in re.findall(r'<script type="importmap">(.*?)</script>', t, re.S):
         imap = json.loads(body)

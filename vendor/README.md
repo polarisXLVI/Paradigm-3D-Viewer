@@ -23,6 +23,8 @@ Earlier versions in `versions/` still load these libraries from CDNs and are kep
 | Basis Universal | 2.50 (KTX2 encoder, used from v8.14) | https://github.com/BinomialLLC/basis_universal, tag `v2_50` (commit `9bebe16726b3a61c8c213eeee3b7cffb462ef34e`) | Apache 2.0 ([`basis_universal-2.50/LICENSE`](basis_universal-2.50/LICENSE)) |
 | Draco | 1.5.9 (encoder, used from v8.14) | https://github.com/google/draco, tag `1.5.9` (commit `554628821c3448319d7d4ae48db170b8c63e1aaf`) | Apache 2.0 ([`draco-1.5.9/LICENSE`](draco-1.5.9/LICENSE)) |
 | occt-import-js | 0.0.23 (OpenCascade for STEP, IGES and BREP, used from v8.15) | https://github.com/kovacsv/occt-import-js, tag `0.0.23` (commit `c2148e54b456b571238d35cac037d304053d64b2`) | LGPL 2.1 ([`occt-import-js-0.0.23/license.occt-import-js.txt`](occt-import-js-0.0.23/license.occt-import-js.txt)); OpenCascade: LGPL 2.1 with the OCCT exception ([`occt-import-js-0.0.23/license.occt.txt`](occt-import-js-0.0.23/license.occt.txt)) |
+| onnxruntime-web | 1.31.1 (runs the picture models that recognise what a model is, used from v9.31) | npm package `onnxruntime-web` version `1.31.1` (https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.31.1.tgz, integrity `sha512-5GeH+bWQ+HxM10z7erGlsWqryrwMbSvm/1tkIsKTT48g0fI19VXVVC435t4t7VsPdSQeS7NmuZPXrQ73k82URw==`): `dist/ort.wasm.bundle.min.mjs` and `dist/ort-wasm-simd-threaded.wasm` | MIT ([`onnxruntime-web-1.31.1/LICENSE`](onnxruntime-web-1.31.1/LICENSE), from https://github.com/microsoft/onnxruntime) |
+| OpenCV Zoo models | NanoDet-Plus (2022 Nov, finds people and animals) and MobileNetV2 (2022 Apr, names what a picture shows), used from v9.31 | https://github.com/opencv/opencv_zoo: `models/object_detection_nanodet/object_detection_nanodet_2022nov.onnx` and `models/image_classification_mobilenet/image_classification_mobilenetv2_2022apr.onnx` | Apache 2.0 ([`opencv-zoo-2022/LICENSE`](opencv-zoo-2022/LICENSE)) |
 | MediaPipe Hands | 0.4.1675469240 (finds a hand's 21 points in a video, used from v9.26) | npm package `@mediapipe/hands` version `0.4.1675469240` (https://registry.npmjs.org/@mediapipe/hands/-/hands-0.4.1675469240.tgz, integrity sha512-GxoZvL1mmhJxFxjuyj7vnC++JIuInGznHBin5c7ZSq/RbcnGyfEcJrkM/bMu5K1Mz/2Ko+vEX6/+wewmEHPrHg==) | Apache 2.0 ([`mediapipe-hands-0.4.1675469240/LICENSE`](mediapipe-hands-0.4.1675469240/LICENSE)) |
 | MediaPipe Pose | 0.5.1675469404 (finds a person's body in a video, used from v9.12) | npm package `@mediapipe/pose` version `0.5.1675469404` (https://registry.npmjs.org/@mediapipe/pose/-/pose-0.5.1675469404.tgz) | Apache 2.0 ([`mediapipe-pose-0.5.1675469404/LICENSE`](mediapipe-pose-0.5.1675469404/LICENSE)) |
 | Inter | 4.0 (fonts, used from v6.00) | https://github.com/rsms/inter, release `v4.0` (Debian package `fonts-inter`) | SIL Open Font License 1.1 ([`inter-4/OFL.txt`](inter-4/OFL.txt)) |
@@ -174,6 +176,12 @@ The files are pinned and loaded the same way as Pose's, only when someone animat
 | `inter-4/Inter-SemiBold.woff` | `3377830ba06d14c9b3f6f1b654d6abe99466fb9c4b737c5a8a2a2a516fad8018` |
 | `inter-4/InterDisplay-SemiBold.woff` | `d832644238224e0952aee4c71172e38d6a0ea1fc372e82348433ebaf8cad807c` |
 | `jszip-3.10.1/jszip.min.js` | `acc7e41455a80765b5fd9c7ee1b8078a6d160bbbca455aeae854de65c947d59e` |
+| `onnxruntime-web-1.31.1/LICENSE` | `2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c` |
+| `onnxruntime-web-1.31.1/ort-wasm-simd-threaded.wasm` | `4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d` |
+| `onnxruntime-web-1.31.1/ort.wasm.bundle.min.mjs` | `51bd7168175767324ab0acfcfc4ca94a096a3826e3ebac9ccc4f195eb865f8dd` |
+| `opencv-zoo-2022/LICENSE` | `c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4` |
+| `opencv-zoo-2022/image_classification_mobilenetv2_2022apr.onnx` | `c0c3f76d93fa3fd6580652a45618618a220fced18babf65774ed169de0432ad5` |
+| `opencv-zoo-2022/object_detection_nanodet_2022nov.onnx` | `4b82da9944b88577175ee23a459dce2e26e6e4be573def65b1055dc2d9720186` |
 | `mediapipe-hands-0.4.1675469240/hand_landmark_full.tflite` | `8c026882c9ec059ce0f8e75266bee5a9a23c341a40e0000df755374d3d1b9b68` |
 | `mediapipe-hands-0.4.1675469240/hands.binarypb` | `ab76c4215fca99cc2db1b5885cb8398d210e59ebe685245f72e692b4b58421e4` |
 | `mediapipe-hands-0.4.1675469240/hands.js` | `a68b21c9553d614384f7f459622e46e02e3c9cfdf7392915a2fa1d615e338473` |
