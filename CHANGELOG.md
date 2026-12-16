@@ -2,6 +2,25 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.30 - 2026-12-16
+
+**Into the water: sharks, fish and dolphins swim.**
+
+### Added
+- [#310](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/310) **Rig › Shape › Fish or sea mammal.** A spine from the snout to the tip of the tail (11 joints) and a joint for each front fin. Paradigm finds the head (the thicker end: a body is deepest a third of the way back and narrows to a thin stalk before the tail) and how the tail beats: side to side when the tail fin is taller than it is wide (fish and sharks), up and down when the flukes are wider than they are tall (dolphins and whales). Recognise automatically picks it for a long, streamlined shape.
+- [#310](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/310) **Animate › Swim.** A wave runs down the body and grows towards the tail. A shark sways its head a little, holds still just behind it, then sweeps harder and harder to the tail, a beat every 2 seconds. A dolphin keeps its head level and beats up and down from the back third, the flukes leading, a beat every second. Both are timed from reference videos. The front fins make a small, slow stroke.
+
+### Improved
+- [#308](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/308) **No more guessing from names.** Recognise automatically no longer reads the file's name, its title or its parts' names (a "tiger_shark" was rigged as a four-legged tiger, and most models aren't named at all). It goes by the shape for now; recognising a model from pictures of it comes next.
+- [#310](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/310) **Elephants and other animals with a trunk or a low tail are recognised as four-legged.** Only the two biggest groups of contact with the ground, the front legs and the hind legs, are taken as legs; a trunk or tusks reaching down in front no longer count as another pair.
+- **Birds are recognised by shape:** a two-legged animal whose sides spread far out (wings, even half open) gets a bird's rig with wings rather than a dinosaur's arms.
+- **A person's head is measured from the middle of the top only**, so a T-pose with the hands raised a touch above it is no longer taken for something with a very wide head.
+
+### Fixed
+- [#312](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/312) **A bird's joints mirror again.** With Mirror left and right on, moving one wing joint now moves its partner (fins too). Mirroring only worked for people and four- and two-legged animals.
+
+![A tiger shark sweeping its tail side to side (top) and a bottlenose dolphin beating its flukes up and down (bottom)](docs/screenshots/v9.30-swim.png)
+
 ## v9.29 - 2026-12-16
 
 **Birds take flight: wings, Flap and Glide.**
