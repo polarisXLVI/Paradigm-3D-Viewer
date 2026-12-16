@@ -2,6 +2,16 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.29 - 2026-12-16
+
+**Birds take flight: wings, Flap and Glide.**
+
+### Added
+- [#306](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/306) **Rig a bird with wings.** Rig › Shape now has **Bird (wings)**, and Recognise automatically picks it for a model named as a bird (parrot, eagle, stork, secretary bird…). The bird's length is found from its mirror symmetry, so a bird with its wings out (wider than it is long) still gets its body running head to tail. A standing bird gets legs, body, neck, head and tail as before. Each wing gets four joints: the shoulder where it leaves the body, the elbow, the wrist and the tip of its farthest feather, whether the wing is folded, half open or raised. A bird in flight (no legs on the ground) gets a body line from tail to head and its wings traced out along their middle.
+- [#306](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/306) **Flap and Glide** under Animate. Flap is the downstroke with the wing spread and the upstroke folded back at the wrist, the tip trailing, while the body rises on each beat and the head stays steady. Glide holds the wings out with a slow bank from side to side and the tail steering. Each wing joint is placed by where it should be in the body's own frame, so a wing folded at rest opens out to fly. Both loop and are checked for pops like every other animation.
+
+![A secretary bird rigged with wings, and two moments of its Flap](docs/screenshots/v9.29-bird-wings.png)
+
 ## v9.28 - 2026-12-16
 
 **Every animation gets checked for pops before you see it.**
