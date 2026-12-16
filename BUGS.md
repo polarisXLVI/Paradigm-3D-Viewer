@@ -13,6 +13,10 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#305](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/305) | Generated gallop (and other quick gaits) pop | v9.27 and earlier | v9.28 | Fixed |
+| [#304](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/304) | Rig: a T-pose's arms traced down the body; recognition from shape alone | v9.26 and earlier | v9.27 | Fixed; to confirm on the reported model |
+| [#301](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/301) | A video motion tips the head down, showing parts of a model that don't follow the head | v9.25 and earlier | v9.26 | Fixed (motion); model check pending |
+| [#300](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/300) | Delete key flickers while an animation plays | v9.25 and earlier | v9.26 | Fixed |
 | [#296](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/296) | Turning on the spot: the feet slide round | v9.19 to v9.24 | v9.25 | Fixed |
 | [#280](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/280) | Animate panel: a long motion name pushes Make it off the edge | v9.07 to v9.18 | v9.19 | Fixed |
 | [#275](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/275) | Dinosaurs not recognised; several figures rigged as one | all with rigging | v9.18 | Fixed |
@@ -112,6 +116,38 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #305: Generated gallop (and other quick gaits) pop
+- **Found:** by the maintainer, with a screen recording of a dog's Gallop.
+- **Cause:** two things. A quick gait was keyed at 30 frames a second however short its stride, so a fox's 0.42 s gallop had 13 keys and a paw folding 120° moved tens of degrees between keys; and as a paw left the ground its tilt jumped from -18° to 0 while the fold started at full speed. Nothing checked an animation for such jumps after it was made.
+- **Fix (v9.28):** quick gaits get at least 36 keys a stride; the swing's tilt continues from the toe-off and its fold eases in and out; and every generated animation is checked bone by bone against the smooth path between neighbouring keys, with keys that jump well beyond the bone's usual movement eased towards their neighbours (across the loop seam too), and the hips' positions checked the same way.
+- **Verified:** the largest deviation from a smooth path, in degrees: fox Gallop 94 to 7, Trot 38 to 8, Walk 16 to 8, Idle 2 to 2 (nothing to fix); a person's Walk 11 to 7, Run 25 to 9, Jump 36 to 8. The feet's movement on the ground is unchanged within a percent of the height.
+
+---
+
+## #304: Rig: a T-pose's arms traced down the body; recognition from shape alone
+- **Found:** by the maintainer, with a screenshot of a Spider-Gwen model in a T-pose: the arm joints ran down the sides of the body.
+- **Cause:** the hand was searched for only up to just above the shoulder line, so arms held out at or slightly above shoulder height were missed and the farthest point lower down (the hip) was taken as the hand. Recognise automatically used only the model's shape, which also misreads models in a flight or running pose (the three.js Horse and Parrot read as chains).
+- **Fix (v9.27):** the hand is searched for up to well above the shoulders (keeping clear of the head); when the arms stretch out sideways, the shoulder line moves up to where they leave the body. Recognition reads the file's own names first (file name, stored title, part, material and bone names), with a word list for people, four-legged animals, two-legged animals, birds and chains, and the T-pose and A-pose words.
+- **Verified:** a T-pose mannequin named "spider_gwen_spider_man_t-pose" reads as "a person in a T-pose" with its arms traced along the arms; the three.js Horse and Parrot, which read as chains from their shape, read as a four-legged animal and a bird from their names; a person saved lying down gets the stand-it-up tip. The reported model itself still needs checking.
+
+---
+
+## #301: A video motion tips the head down, showing parts of a model that don't follow the head
+- **Found:** by the maintainer, with a screen recording: a walk read from a reference clip left the back of the head and an ear behind while the face tipped down and away.
+- **Cause:** two things together. The movement reader places a person's ears about 20° in front of their shoulders even when they look straight ahead, and Paradigm turned the head to match, so every video motion tipped the head down. On the reported model, part of the head (hair and an ear) doesn't follow the Head bone, which the ready-made animations hide because they barely move the head.
+- **Fix (v9.26):** the head's tilt is measured from the person's own usual tilt over the clip (at most 25° is taken off), and the head turns at most 60° from the chest. The model's own head weights still need checking with the model file.
+- **Verified:** the same reference clip on Michelle: the Head bone leans 19° to 27° from upright in v9.25 (22° on average) and 9° to 17° in v9.26 (12° on average); the chest is unchanged.
+
+---
+
+## #300: Delete key flickers while an animation plays
+- **Found:** by the maintainer.
+- **Cause:** the Delete key button is enabled whenever the playhead sits on a key, and that was checked on every frame of playback, so it switched on and off as keys went by (its shelf button followed it).
+- **Fix (v9.26):** it stays off for as long as an animation plays, with "Pause to delete a key" as its tip, and is checked again on pause.
+- **Verified:** a Walk on the Xbot model, sampled 40 times while playing: the button was enabled in 22 of them in v9.25 and in none in v9.26; paused on a key, it is enabled.
 
 ---
 

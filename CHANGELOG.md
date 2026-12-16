@@ -2,6 +2,49 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.29 - 2026-12-16
+
+**Birds take flight: wings, Flap and Glide.**
+
+### Added
+- [#306](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/306) **Rig a bird with wings.** Rig › Shape now has **Bird (wings)**, and Recognise automatically picks it for a model named as a bird (parrot, eagle, stork, secretary bird…). The bird's length is found from its mirror symmetry, so a bird with its wings out (wider than it is long) still gets its body running head to tail. A standing bird gets legs, body, neck, head and tail as before. Each wing gets four joints: the shoulder where it leaves the body, the elbow, the wrist and the tip of its farthest feather, whether the wing is folded, half open or raised. A bird in flight (no legs on the ground) gets a body line from tail to head and its wings traced out along their middle.
+- [#306](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/306) **Flap and Glide** under Animate. Flap is the downstroke with the wing spread and the upstroke folded back at the wrist, the tip trailing, while the body rises on each beat and the head stays steady. Glide holds the wings out with a slow bank from side to side and the tail steering. Each wing joint is placed by where it should be in the body's own frame, so a wing folded at rest opens out to fly. Both loop and are checked for pops like every other animation.
+
+![A secretary bird rigged with wings, and two moments of its Flap](docs/screenshots/v9.29-bird-wings.png)
+
+## v9.28 - 2026-12-16
+
+**Every animation gets checked for pops before you see it.**
+
+### Improved
+- [#305](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/305) **Animations check themselves.** Everything Paradigm makes (Idle, Walk, Run, Gallop, Trot, Jump, Wave, a motion from a video, a sequence, a path to follow) is now studied before it's kept. For every bone, each key is compared with the smooth halfway turn between the keys either side. Keys that jump well beyond what's normal for that bone (a paw that flicks, a knee that snaps) are eased towards their neighbours until none stands out, and the hips' rise and fall is checked the same way, across the loop seam too. The message says how many jumps were smoothed and where, or that none were found.
+- [#305](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/305) **A smoother gallop, trot and run.** Quick gaits now get at least 36 keys a stride (a fox's gallop takes 0.42 s and had only 13), and as a paw leaves the ground its tilt carries on into the swing and the fold eases in, instead of jumping 18° and folding up to 120° in a frame or two. The largest jump in any bone fell from 94° to 7° in a fox's Gallop, from 38° to 8° in its Trot, from 25° to 9° in a person's Run, and from 36° to 8° in a Jump.
+
+![A fox's Gallop: motion paths before (left) and after](docs/screenshots/v9.28-smooth-gallop.png)
+
+## v9.27 - 2026-12-16
+
+**Paradigm reads the label before it rigs.**
+
+### Improved
+- [#304](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/304) **Recognise automatically now reads what a model says about itself.** Before guessing from the shape, Paradigm reads the file's name, the title stored inside it (Sketchfab and other sites store one), and the names of its parts, materials and bones. A word that names a kind of creature decides what to rig: "Gwen", "Spider-Man", "soldier" or "Michelle" for a person, "horse" or "dog" for a four-legged animal, "T-rex" for two legs and a tail, "parrot" or "eagle" for a bird (rigged as two legs and a tail until wings come). "T-pose" and "A-pose" are read too, and the message says how the model was recognised and what its shape alone suggested. Spider-Man and Spider-Gwen stay people, not spiders. Everything comes from the file, on your device: nothing is looked up online. A person lying down (a file saved with Z up, say) gets a tip to stand it up first.
+- [#304](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/304) **Arms held out are found in more models.** A T-pose whose hands sit a little above the shoulders could have its arms traced down the sides of the body. The arm search now reaches above the shoulder line, and when the arms stretch out sideways the shoulders are placed where the arms leave the body.
+
+![A T-pose recognised from its file name, and a person lying down](docs/screenshots/v9.27-recognise.png)
+
+## v9.26 - 2026-12-16
+
+**Hands that talk: fingers from video.**
+
+### Added
+- [#299](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/299) **Hands and fingers from video.** Animate › From a video now reads each hand too: the palm turns and every finger bends the way the person's do, on any skeleton with finger bones (Rig › Person › Fingers, or a Mixamo-style rig). A hand is small in a video of a whole body, so Paradigm cuts a square around each wrist the body reader found, enlarges it and reads the hand close up with Google's MediaPipe Hands (21 points a hand, in 3D). The hand found must sit at that wrist, so a left hand can't land on the right arm. On a squat video the hands were read in 75% and 89% of the frames, and short gaps are filled. Like the body, the video never leaves your device, and hand movements aren't shared. Untick **Read the hands and fingers too** to skip it, since it makes reading slower.
+
+### Fixed
+- [#301](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/301) **Video motions no longer tip the head down.** The body reader puts the ears about 20° in front of the shoulders even when someone looks straight ahead, so every motion from a video looked at the floor, and on models where part of the head doesn't follow the Head bone that part was left behind. The head's tilt is now measured from the person's own usual tilt (up to 25° is taken off), and the head can turn at most 60° from the chest. On the reported walking reference, the head now leans about 12° from upright on average, down from about 22°.
+- [#300](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/300) **Delete key no longer flickers during playback.** It used to switch on each time the playhead crossed a key. It now stays off the whole time an animation plays, along with its button on the shelf, and says why.
+
+![A squat read from video: the hands hang open, then clasp in front](docs/screenshots/v9.26-hands-from-video.png)
+
 ## v9.25 - 2026-12-16
 
 **Turning on the spot, step by step.**
