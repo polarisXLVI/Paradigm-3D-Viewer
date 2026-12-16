@@ -13,6 +13,8 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#301](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/301) | A video motion tips the head down, showing parts of a model that don't follow the head | v9.25 and earlier | v9.26 | Fixed (motion); model check pending |
+| [#300](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/300) | Delete key flickers while an animation plays | v9.25 and earlier | v9.26 | Fixed |
 | [#296](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/296) | Turning on the spot: the feet slide round | v9.19 to v9.24 | v9.25 | Fixed |
 | [#280](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/280) | Animate panel: a long motion name pushes Make it off the edge | v9.07 to v9.18 | v9.19 | Fixed |
 | [#275](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/275) | Dinosaurs not recognised; several figures rigged as one | all with rigging | v9.18 | Fixed |
@@ -112,6 +114,22 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #301: A video motion tips the head down, showing parts of a model that don't follow the head
+- **Found:** by the maintainer, with a screen recording: a walk read from a reference clip left the back of the head and an ear behind while the face tipped down and away.
+- **Cause:** two things together. The movement reader places a person's ears about 20° in front of their shoulders even when they look straight ahead, and Paradigm turned the head to match, so every video motion tipped the head down. On the reported model, part of the head (hair and an ear) doesn't follow the Head bone, which the ready-made animations hide because they barely move the head.
+- **Fix (v9.26):** the head's tilt is measured from the person's own usual tilt over the clip (at most 25° is taken off), and the head turns at most 60° from the chest. The model's own head weights still need checking with the model file.
+- **Verified:** the same reference clip on Michelle: the Head bone leans 19° to 27° from upright in v9.25 (22° on average) and 9° to 17° in v9.26 (12° on average); the chest is unchanged.
+
+---
+
+## #300: Delete key flickers while an animation plays
+- **Found:** by the maintainer.
+- **Cause:** the Delete key button is enabled whenever the playhead sits on a key, and that was checked on every frame of playback, so it switched on and off as keys went by (its shelf button followed it).
+- **Fix (v9.26):** it stays off for as long as an animation plays, with "Pause to delete a key" as its tip, and is checked again on pause.
+- **Verified:** a Walk on the Xbot model, sampled 40 times while playing: the button was enabled in 22 of them in v9.25 and in none in v9.26; paused on a key, it is enabled.
 
 ---
 

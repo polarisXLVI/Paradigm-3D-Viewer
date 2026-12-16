@@ -2,6 +2,19 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.26 - 2026-12-16
+
+**Hands that talk: fingers from video.**
+
+### Added
+- [#299](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/299) **Hands and fingers from video.** Animate › From a video now reads each hand too: the palm turns and every finger bends the way the person's do, on any skeleton with finger bones (Rig › Person › Fingers, or a Mixamo-style rig). A hand is small in a video of a whole body, so Paradigm cuts a square around each wrist the body reader found, enlarges it and reads the hand close up with Google's MediaPipe Hands (21 points a hand, in 3D). The hand found must sit at that wrist, so a left hand can't land on the right arm. On a squat video the hands were read in 75% and 89% of the frames, and short gaps are filled. Like the body, the video never leaves your device, and hand movements aren't shared. Untick **Read the hands and fingers too** to skip it, since it makes reading slower.
+
+### Fixed
+- [#301](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/301) **Video motions no longer tip the head down.** The body reader puts the ears about 20° in front of the shoulders even when someone looks straight ahead, so every motion from a video looked at the floor, and on models where part of the head doesn't follow the Head bone that part was left behind. The head's tilt is now measured from the person's own usual tilt (up to 25° is taken off), and the head can turn at most 60° from the chest. On the reported walking reference, the head now leans about 12° from upright on average, down from about 22°.
+- [#300](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/300) **Delete key no longer flickers during playback.** It used to switch on each time the playhead crossed a key. It now stays off the whole time an animation plays, along with its button on the shelf, and says why.
+
+![A squat read from video: the hands hang open, then clasp in front](docs/screenshots/v9.26-hands-from-video.png)
+
 ## v9.25 - 2026-12-16
 
 **Turning on the spot, step by step.**
