@@ -22,7 +22,7 @@ def main():
     cur = latest(); a, b = map(int, cur[1:].split('.'))
     new = f'v{a + 1}.00' if b == 99 else f'v{a}.{b + 1:02d}'
     learned = json.load(open(os.path.join(ROOT, 'learned', 'presets.json')))
-    block = json.dumps({k: learned[k] for k in ('walk', 'run') if k in learned}, separators=(',', ':'))
+    block = json.dumps({k: learned[k] for k in ('walk', 'run', 'idle', 'jump') if k in learned}, separators=(',', ':'))
     shutil.copytree(os.path.join(V, cur), os.path.join(V, new))
     p = os.path.join(V, new, 'index.html'); s = open(p, encoding='utf-8').read()
     s, n = re.subn(r'/\*LEARNED\*/.*?/\*LEARNED\*/', lambda m: '/*LEARNED*/' + block + '/*LEARNED*/', s, count=1, flags=re.S)
@@ -46,7 +46,7 @@ def main():
     c = os.path.join(ROOT, 'CHANGELOG.md'); t = open(c, encoding='utf-8').read()
     first = re.search(r'^## v', t, re.M).start()
     entry = (f"## {new} - {datetime.date.today().isoformat()}\n\n**Learned from the motion collection.**\n\n### Changed\n"
-             f"- **Ready-made animations, tuned from {learned['motions']} shared motions** ({learned['counts']['walk']} walks, {learned['counts']['run']} runs). "
+             f"- **Ready-made animations, tuned from {learned['motions']} shared motions** ({learned['counts']['walk']} walks, {learned['counts']['run']} runs, {learned['counts'].get('idle', 0)} idles, {learned['counts'].get('jump', 0)} jumps). "
              "Each setting moved at most a quarter of the way towards what the collection measured, within sensible limits "
              "([learned/REPORT.md](learned/REPORT.md) has every motion and measure).\n\n" + table + "\n\n")
     open(c, 'w', encoding='utf-8').write(t[:first] + entry + t[first:])
