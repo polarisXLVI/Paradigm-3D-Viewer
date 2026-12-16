@@ -2,6 +2,15 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.25 - 2026-12-16
+
+**Turning on the spot, step by step.**
+
+### Fixed
+- [#296](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/296) **Feet no longer slide when turning on the spot.** **Turn left**, **Turn right** and **Turn round** used to swivel the whole body about the hips with the feet stuck to the floor, so the feet skated round. Now the feet stay planted and step round in turn: the foot on the side it's turning towards goes first, lifting, swinging round and setting down a little ahead of the body, then the other follows (for a four-legged animal, one diagonal pair and then the other). A quarter turn takes two steps a foot, a half turn four. Between steps a planted foot doesn't move at all, and the legs bend to reach it. Measured on an idle turned a quarter: the feet slid 0.11 of the body's height before, 0.01 now. An animation whose feet already step (a walk in place) keeps its own steps.
+
+![Turning round on the spot, one foot stepping](docs/screenshots/v9.25-turn-steps.png)
+
 ## v9.24 - 2026-12-16
 
 **Idle and Jump learn from real people too.**

@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#296](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/296) | Turning on the spot: the feet slide round | v9.19 to v9.24 | v9.25 | Fixed |
 | [#280](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/280) | Animate panel: a long motion name pushes Make it off the edge | v9.07 to v9.18 | v9.19 | Fixed |
 | [#275](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/275) | Dinosaurs not recognised; several figures rigged as one | all with rigging | v9.18 | Fixed |
 | [#273](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/273) | Four-legged animals move wrongly | v9.08 to v9.16 | v9.17 | Fixed |
@@ -111,6 +112,14 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #296: Turning on the spot: the feet slide round
+- **Found:** listed as a known issue since v9.19 (Animate › Turn left, Turn right, Turn round).
+- **Cause:** the turn rotated the whole skeleton about the hips, key by key, so feet planted on the floor were carried round with it.
+- **Fix (v9.25):** after the body is turned, every key is posed again: each foot stays where it was set down, and the feet step round in turn (a diagonal pair at a time for four-legged animals), lifted and swung to a spot a little ahead of the body; the legs bend to reach with a two-bone reach that keeps the knee pointing the way it did.
+- **Verified:** an Idle turned a quarter, a quarter the other way and a half: the planted feet slid 0.11, 0.11 and 0.25 of the body's height in v9.24, and 0.01, 0.01 and 0.02 in v9.25, with each foot lifted for about 60 frames.
 
 ---
 
