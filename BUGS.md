@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#324](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/324) | After Simplify › Keep, the edges and vertices stay on the model and can't be turned off | v9.36 and earlier | v9.37 | Fixed |
 | [#322](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/322) | A guppy's fins and tail are missing with WebGPU | v9.35 and earlier (WebGPU) | v9.36 | Fixed |
 | [#319](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/319) | The view freezes after Recognise automatically or after opening a model with WebGPU | v9.31 (recognition), earlier (thumbnails) | v9.34 (recognition), v9.35 (opening) | Fixed |
 | [#309](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/309) | Walks are stiff and the feet pop at lift-off | v9.31 and earlier | v9.32 | Fixed |
@@ -122,6 +123,14 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #324: After Simplify › Keep, the edges and vertices stay on the model and can't be turned off
+- **Found:** by the maintainer, with a screen recording: Edges on during the Simplify comparison, Keep, then Edges off; the edge lines stayed.
+- **Cause:** the overlay of dots and lines is built once per model and kept in a list that the Vertices and Edges buttons show and hide. The tools that change a model's shape (Simplify and Merge vertices when kept, Add model, and others) build the overlay again by starting a new list, but never took the old dots and lines off the model, so they stayed visible and no button reached them any more. Undo and Redo of those tools swapped the shape without rebuilding the overlay, so it showed the other shape.
+- **Fix (v9.37):** building the overlay first removes and disposes the previous one; Undo and Redo of shape changes rebuild it.
+- **Verified:** on an elephant, Edges on, Simplify to 70 %, Keep: v9.36 had 10 edge wireframes on screen (two sets) and 5 left after Edges off; v9.37 has 5, and none after Edges off.
 
 ---
 

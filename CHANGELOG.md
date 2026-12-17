@@ -2,6 +2,13 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.37 - 2026-12-17
+
+### Fixed
+- [#324](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/324) **Edges and vertices turn off again after Simplify.** Keeping a simplified (or merged) model built the vertex and edge overlay again but left the old one on the model, where it stayed visible and no longer followed the Vertices and Edges buttons. The old overlay is now taken off first, and Undo and Redo of those tools rebuild it for the shape that's shown.
+
+![v9.36: after Simplify › Keep, turning Edges off leaves the old edges; v9.37: they go](docs/screenshots/v9.37-edges-after-simplify.png)
+
 ## v9.36 - 2026-12-17
 
 **Fins are back.**
