@@ -2,6 +2,14 @@
 
 Format: newest first. Version rules are in the README.
 
+## v10.01 - 2026-12-17
+
+### Fixed
+- [#338](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/338) **Gallop: planted paws stay on the ground, and the pops at each footfall are gone.** Two causes. A paw pushing back at the end of its stride, with the body high between strides, couldn't reach the ground and hung in the air while it pushed: now the hips come down just enough for every planted paw to reach, and a planted paw is placed exactly. And each paw swung a third of a stride past where it lands, then came back through the air to land, hitting the ground at a different speed from the one it was planted at: now the swing leaves and lands at half the planted paw's speed and reaches only a little past its landing spot. On the test fox: the hind paws are flat on the ground through the whole push (they were up to 0.43 of a leg's length off it), and the worst jolt in the paws' paths is down from 1.6 to 1.1 to 1.3 (1 is perfectly smooth). Walk and Trot are unchanged.
+
+![A fox's left hind paw through one gallop, v10.00 and v10.01](docs/screenshots/v10.01-gallop-paw.png)
+![The v10.01 gallop, eight moments of one stride](docs/screenshots/v10.01-gallop.png)
+
 ## v10.00 - 2026-12-17
 
 **Design update: a tidier panel, controls from the app you already use, and a trunk that swings.**

@@ -1,3 +1,9 @@
+## [#338](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/338) Gallop pops, and the hind paws leave the ground while they push back
+- **Reported:** 17 Dec 2026, with a screen recording of a dog's gallop.
+- **Causes:** (1) with the body raised between strides, a paw near the end of its push was asked to reach further than its leg could; the soft reach (#309, #335) then held it short, in the air. (2) The swing added a forward reach of 0.3 of a stride length (0.18 for the fore paws) on top of the swing, so each paw overshot its landing spot by about a full step, came back through the air, and landed at a speed unlike the planted paw's.
+- **Fix (v10.01):** the hips are lowered just enough for every planted (or landing, or just lifting) paw to reach 95% of its leg; a planted paw gets almost no soft zone. The gallop swing is a Hermite curve leaving and landing at half the planted speed.
+- **Checked:** fox gallop, left hind paw: flat on the ground through the stance (was up to 0.43 leg off it), worst path jolt 1.6 → 1.1 to 1.3. Walk and Trot unchanged (paws within 0.02 leg of the ground while pushing).
+
 ## [#336](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/336) Opened models stop being added to the Library (WebGPU)
 - **Reported:** 17 Dec 2026, with a screen recording: the cardinal and the Daimler armoured car opened, but neither appeared in the Library.
 - **Affected:** v9.35 to v9.40, with the WebGPU engine (the default where the browser has it). Screenshots and other captures on WebGPU failed too.
@@ -28,6 +34,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#338](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/338) | Gallop pops, and the hind paws leave the ground while they push back | v9.19 and later | v10.01 | Fixed |
 | [#336](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/336) | Opened models stop being added to the Library (WebGPU) | v9.35 to v9.40 (WebGPU) | v10.00 | Fixed |
 | [#335](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/335) | Walk: the knee flicks just before the heel lands | v9.32 and earlier | v10.00 | Fixed |
 | [#312](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/312) | An upright flying bird's wing joints start at its rump | v9.29 and later | v10.00 | Fixed |
