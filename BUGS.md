@@ -1,3 +1,8 @@
+## [#359](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/359) Gaps in the settings panel
+- **Reported:** 17 Dec 2026, with screenshots of the Textures and Controls tabs.
+- **Cause:** the tab icons wrap at a fixed size, leaving the second row part-empty; lists marked to be at most 62% wide (.zs3) stopped short of the v10.00 control column, cutting their text.
+- **Fix (v11.03):** tab buttons grow to share each row; lists fill their column.
+
 ## [#357](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/357) The browser's right-click menu and text highlighting appear over the app
 - **Reported:** 17 Dec 2026, with screenshots: right-clicking Paradigm's menu opened the browser's own menu on top of it, and dragging highlighted the Outliner's text.
 - **Fix (v11.02):** the browser's context menu is blocked everywhere except text fields and the message log; interface text can't be selected (user-select: none), except fields and the log.
@@ -54,6 +59,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#359](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/359) | Gaps in the settings panel (tab row, lists) | v10.00 and later | v11.03 | Fixed |
 | [#357](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/357) | The browser's right-click menu and text highlighting appear over the app | all | v11.02 | Fixed |
 | [#356](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/356) | Tooltips and labels cut off at panel edges | v10.00 and later | v11.02 | Fixed |
 | [#342](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/342) | Walk along a path: the body doesn't turn to face where it's going | v9.x and later | v10.03 | Fixed |

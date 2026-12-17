@@ -2,6 +2,16 @@
 
 Format: newest first. Version rules are in the README.
 
+## v11.03 - 2026-12-17
+
+### Changed
+- [#360](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/360) **Controls in their own window.** A gear beside the workspace switch (to its right in View, Lighting and Inspect, to its left in Studio's top bar) opens Controls in a separate pop-up, wider than the panel, so every action's name fits. Esc, ✕ or a click outside closes it. The Controls tab has left the settings panel.
+
+### Fixed
+- [#359](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/359) **No gaps in the settings panel.** The panel's tab icons share each row's width, so the second row no longer leaves an empty space, and lists (Channel, Apply to and the rest) fill their column instead of stopping short and cutting off their text.
+
+![The gear and the Controls window in View and in Studio, and the Textures panel](docs/screenshots/v11.03-controls-gear.png)
+
 ## v11.02 - 2026-12-17
 
 ### Fixed
