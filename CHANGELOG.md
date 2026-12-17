@@ -2,6 +2,13 @@
 
 Format: newest first. Version rules are in the README.
 
+## v11.01 - 2026-12-17
+
+### Changed
+- [#354](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/354) **A slim Studio shelf.** The shelf under the top bar is one line of small buttons, each icon beside its name, 34 px tall instead of 56, so the view gets another 22 px.
+
+![The slim shelf](docs/screenshots/v11.01-shelf.png)
+
 ## v11.00 - 2026-12-17
 
 **Design update: a cleaner Studio, rounded everywhere, your own controls and right-click menus.**
