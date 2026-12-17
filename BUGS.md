@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#319](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/319) | The view freezes after Recognise automatically (and sometimes after opening a model) with WebGPU | v9.31 (recognition), earlier (thumbnails) | v9.34 | Fixed |
 | [#309](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/309) | Walks are stiff and the feet pop at lift-off | v9.31 and earlier | v9.32 | Fixed |
 | [#315](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/315) | A person standing sideways in the file is not recognised (Spider-Gwen rigged as a chain) | v9.30 | v9.31 | Fixed |
 | [#301](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/301) | A motion from a video breaks the model: the back of the head is left behind | v9.25 and earlier | v9.31 | Fixed |
@@ -120,6 +121,14 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #319: The view freezes after Recognise automatically (and sometimes after opening a model) with WebGPU
+- **Found:** by the maintainer, with a screen recording on WebGPU: after opening a guppy the view kept showing the previous model (the stats said 0 triangles drawn), and after Place joints on a tiger shark the joints never appeared and dragging didn't move the view.
+- **Cause:** a picture of the view in WebGPU is drawn into a picture target and read back from the graphics card. The first read-back from a new target could wait for ever. Until it finished, picture-taking stayed switched on and the renderer stayed aimed at the target, so every frame was drawn off-screen. v9.31's Recognise automatically takes pictures of the model before placing joints, and opening a model takes a library thumbnail, so either could freeze the view.
+- **Fix (v9.34):** recognition uses a small WebGL renderer of its own, with its own camera and canvas, made for the moment and thrown away; the view's renderer and camera aren't touched. Every other picture of the view (thumbnails, exports) is given 3 s to read back, is drawn and read once more if it doesn't, and is then given up, so picture-taking always switches off again.
+- **Verified:** reproduced on v9.32 with WebGPU in a test browser (after Place joints, picture-taking stayed on and the renderer stayed aimed at the picture); on v9.34 it switches off and the view keeps drawing through a drag. Recognition still gets 10 of 12 test models right.
 
 ---
 
