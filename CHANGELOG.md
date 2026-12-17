@@ -2,6 +2,14 @@
 
 Format: newest first. Version rules are in the README.
 
+## v11.02 - 2026-12-17
+
+### Fixed
+- [#356](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/356) **Nothing is cut off any more.** Tooltips now float above everything and stay inside the window, so a panel's edge can't cut one off (the Appearance tab's was). I checked every panel tab in every workspace, on a computer and a phone, for text that didn't fit, and shortened the labels that were cut short. The longer wording moved into their tooltips: Moving quality, Messages, Speed (12 s), Use for this model, Walks move forward, Loop video movement, Read hands and fingers, Share what's learned, Blend (seconds), and the Controls list's names.
+- [#357](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/357) **No browser menu or text highlighting over the app.** The browser's own right-click menu (Back, Reload, Save as, Inspect…) no longer opens over Paradigm's menus or anywhere in the app. Dragging the mouse no longer highlights interface text. Text fields and the message log still allow selecting, copying and pasting.
+
+![A tooltip inside the window](docs/screenshots/v11.02-tooltip.png)
+
 ## v11.01 - 2026-12-17
 
 ### Changed
