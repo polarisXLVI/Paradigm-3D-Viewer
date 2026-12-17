@@ -1,3 +1,9 @@
+## [#342](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/342) Walk along a path: the body doesn't turn to face where it's going
+- **Reported:** 17 Dec 2026, with a screen recording: Gwen's walk followed the S-bend but kept facing one way.
+- **Cause:** the walk in the recording was "Walk forward (curve left) (S-bend)": the S-bend was laid over a walk that had already been bent along the curve-left path. The path's distance and the body's turn were measured from the bent walk, so they didn't match: the hips faced up to 40° away from where they were going. Separately, "Turn on the spot" with a walk that moves forward kept the forward steps with the body held still, so it slid backwards 0.66 m as it turned.
+- **Fix (v10.03):** a path is always laid along the straight walk it came from (remembered by name), and its name no longer stacks. Turning on the spot with a moving walk first makes the same walk on the spot.
+- **Checked:** person and fox, all path options (curve left and right, circle left and right, S-bend, drawn path, turns left, right and round): the hips face within 4° of the way they go on average (11° at most, the walk's own hip swing); turns move 0.
+
 ## [#340](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/340) Gallop: the body jumps upwards at frame 21
 - **Reported:** 17 Dec 2026, with a screenshot of the dog at frame 21 (of 25, 60 fps) and the kinked motion paths.
 - **Cause:** the rise during each flight was a half sine, which starts at full speed, so the body changed from sinking to rising between two frames (head path jolt 2.2). A flight one frame long gave a small blip. The v10.01 hip lowering (#338), worked out frame by frame, wobbled by a few millimetres.
@@ -40,6 +46,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#342](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/342) | Walk along a path: the body doesn't turn to face where it's going | v9.x and later | v10.03 | Fixed |
 | [#340](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/340) | Gallop: the body jumps upwards at frame 21 | v9.19 and later | v10.02 | Fixed |
 | [#338](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/338) | Gallop pops, and the hind paws leave the ground while they push back | v9.19 and later | v10.01 | Fixed |
 | [#336](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/336) | Opened models stop being added to the Library (WebGPU) | v9.35 to v9.40 (WebGPU) | v10.00 | Fixed |
