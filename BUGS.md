@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#331](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/331) | "All versions" opens a 404 page | v8.x and later | v9.40 (site) | Fixed |
 | [#328](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/328) | The elephant looks like it is walking backwards | v9.30 and later | v9.38 | Fixed |
 | [#326](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/326) | Generated rigs and animations aren't symmetrical (dolphin front fins) | v9.30 and later | v9.38 | Fixed |
 | [#324](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/324) | After Simplify › Keep, the edges and vertices stay on the model and can't be turned off | v9.36 and earlier | v9.37 | Fixed |
@@ -125,6 +126,14 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #331: "All versions" opens a 404 page
+- **Found:** by the maintainer, with a screen recording: menu › All versions from v9.34 opened GitHub's "404 File not found".
+- **Cause:** the link goes to `/versions/`, a folder with one sub-folder per version but no page of its own.
+- **Fix (v9.40):** the home-page builder also writes `versions/index.html`, which forwards to the list of versions on the home page. As the link's address didn't change, it works from every version, old ones included.
+- **Verified:** `versions/index.html` is built with the home page and points at its Versions list.
 
 ---
 
