@@ -2,6 +2,18 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.38 - 2026-12-17
+
+**Symmetrical, and facing the right way.**
+
+### Fixed
+- [#326](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/326) **Animations are symmetrical.** A dolphin's Swim stroked one front fin 9° and the other 1°: the extra up-and-down sway was added to both fins the same way instead of mirrored. Now both move alike. And with Mirror left and right on, freshly fitted joints are made exact mirror images (each pair averaged across the model's middle, joints down the middle put on it, a part found on one side given its twin): a secretary bird's legs were 26% uneven, now 0.
+- [#328](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/328) **An elephant no longer walks backwards.** The head end of a four-legged animal was taken to be the end that reaches highest; an elephant's front is mostly trunk and tusks, hanging low, so its rump got the head joints, its trunk the tail joints, and Walk ran backwards. Paradigm now also weighs how much of the body sticks out past each pair of legs (a head and neck are far bulkier than a tail). A fox and a horse are unchanged.
+
+![A dolphin's front-fin tips through one Swim: uneven in v9.37, matched in v9.38](docs/screenshots/v9.38-symmetric-fins.png)
+
+![The elephant's joints in v9.37 (head on the rump) and v9.38 (head down the trunk)](docs/screenshots/v9.38-elephant-head.png)
+
 ## v9.37 - 2026-12-17
 
 ### Fixed
