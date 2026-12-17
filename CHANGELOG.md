@@ -2,6 +2,13 @@
 
 Format: newest first. Version rules are in the README.
 
+## v10.04 - 2026-12-17
+
+### Changed
+- [#344](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/344) **Following a path is switched off for now.** The path list (Curve left, Circle, S-bend, Draw on the floor, Turn on the spot…) and its Follow it button are gone from Studio › Animate until they're wanted again. Walks already laid along a path still play, and the code is kept so it can be turned back on.
+
+![Studio › Animate without the path row](docs/screenshots/v10.04-no-path.png)
+
 ## v10.03 - 2026-12-17
 
 ### Fixed
