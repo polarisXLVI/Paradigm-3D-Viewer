@@ -2,6 +2,13 @@
 
 Format: newest first. Version rules are in the README.
 
+## v10.05 - 2026-12-17
+
+### Changed
+- [#346](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/346) **Auto rig: one button rigs the model.** Place joints and Build skeleton are now one Auto rig button, in the Rig shelf along the top and in the panel, and in the Rig menu. It finds the joints and builds the skeleton in one go. Pressed while joints are already placed, it just builds. Add joint and Remove joint stay in the shelf, but with no pause between placing and building they only come into play if joints are left placed.
+
+![The Rig shelf and panel with Auto rig](docs/screenshots/v10.05-auto-rig.png)
+
 ## v10.04 - 2026-12-17
 
 ### Changed
