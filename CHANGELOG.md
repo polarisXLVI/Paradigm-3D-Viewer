@@ -2,6 +2,15 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.35 - 2026-12-17
+
+**Opening a model with WebGPU shows it again.**
+
+### Fixed
+- [#319](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/319) **The view froze when a model was opened (WebGPU).** Opening a model saves it to the library with a small thumbnail. three.js's WebGPU renderer, after drawing a picture through its tone-mapping pass, keeps the picture as its current target; Paradigm switched the picture off but not that, so from then on every frame was drawn into the 320 × 240 thumbnail and the view stayed on the old model (the counters showed the new one). Found by running a diagnostic copy on the maintainer's own computer. Paradigm now puts the renderer's target back after every picture, and never draws an ordinary frame into a picture's target. Pictures also queue one at a time, each with its own target.
+
+![v9.34 with WebGPU, after opening a Mosasaurus: still the torus knot. v9.35: the Mosasaurus](docs/screenshots/v9.35-open-no-freeze.png)
+
 ## v9.34 - 2026-12-17
 
 **No more frozen view.**

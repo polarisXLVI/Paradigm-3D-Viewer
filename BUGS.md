@@ -13,7 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
-| [#319](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/319) | The view freezes after Recognise automatically (and sometimes after opening a model) with WebGPU | v9.31 (recognition), earlier (thumbnails) | v9.34 | Fixed |
+| [#319](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/319) | The view freezes after Recognise automatically or after opening a model with WebGPU | v9.31 (recognition), earlier (thumbnails) | v9.34 (recognition), v9.35 (opening) | Fixed |
 | [#309](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/309) | Walks are stiff and the feet pop at lift-off | v9.31 and earlier | v9.32 | Fixed |
 | [#315](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/315) | A person standing sideways in the file is not recognised (Spider-Gwen rigged as a chain) | v9.30 | v9.31 | Fixed |
 | [#301](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/301) | A motion from a video breaks the model: the back of the head is left behind | v9.25 and earlier | v9.31 | Fixed |
@@ -129,6 +129,8 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 - **Cause:** a picture of the view in WebGPU is drawn into a picture target and read back from the graphics card. The first read-back from a new target could wait for ever. Until it finished, picture-taking stayed switched on and the renderer stayed aimed at the target, so every frame was drawn off-screen. v9.31's Recognise automatically takes pictures of the model before placing joints, and opening a model takes a library thumbnail, so either could freeze the view.
 - **Fix (v9.34):** recognition uses a small WebGL renderer of its own, with its own camera and canvas, made for the moment and thrown away; the view's renderer and camera aren't touched. Every other picture of the view (thumbnails, exports) is given 3 s to read back, is drawn and read once more if it doesn't, and is then given up, so picture-taking always switches off again.
 - **Verified:** reproduced on v9.32 with WebGPU in a test browser (after Place joints, picture-taking stayed on and the renderer stayed aimed at the picture); on v9.34 it switches off and the view keeps drawing through a drag. Recognition still gets 10 of 12 test models right.
+- **Still froze on opening a model (v9.34, reported again):** reproduced on the maintainer's computer (Intel graphics, WebGPU) with a diagnostic copy. After the library thumbnail, the renderer's current target was the thumbnail's 320 × 240 picture: three.js's WebGPU renderer, when it draws to an output target through its tone-mapping pass, ends by making that output target its current target, and switching the output target off doesn't undo it. Every later frame went into the thumbnail; drawing a frame by hand didn't reach the screen either, until the target was cleared.
+- **Fix (v9.35):** after every picture the renderer's own target is put back as it was, and an ordinary frame never draws into a picture's target. Verified on the same computer: opening a Mosasaurus from the home screen shows it at once, and Recognise automatically on a 2.7-million-face tree places its joints in 6 s with the view live throughout.
 
 ---
 
