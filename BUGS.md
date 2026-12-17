@@ -1,3 +1,8 @@
+## [#362](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/362) The Effects chip switches to Lighting without the blur
+- **Reported:** 17 Dec 2026, with a screen recording.
+- **Cause:** v11.00's blur (#348) was only on the workspace buttons and the E key; the Effects chip, and the L and I keys, called the switch directly.
+- **Fix (v11.04):** every switch goes through the blur, then does what the chip asks (opens Lighting › Render). Also fixed: since v11.03 the Controls gear sat next to the workspace switch when entering Studio, so leaving Studio put the switch back at the far right of the top bar.
+
 ## [#359](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/359) Gaps in the settings panel
 - **Reported:** 17 Dec 2026, with screenshots of the Textures and Controls tabs.
 - **Cause:** the tab icons wrap at a fixed size, leaving the second row part-empty; lists marked to be at most 62% wide (.zs3) stopped short of the v10.00 control column, cutting their text.
@@ -59,6 +64,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#362](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/362) | The Effects chip (and L, I keys) switch without the blur | v11.00 to v11.03 | v11.04 | Fixed |
 | [#359](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/359) | Gaps in the settings panel (tab row, lists) | v10.00 and later | v11.03 | Fixed |
 | [#357](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/357) | The browser's right-click menu and text highlighting appear over the app | all | v11.02 | Fixed |
 | [#356](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/356) | Tooltips and labels cut off at panel edges | v10.00 and later | v11.02 | Fixed |

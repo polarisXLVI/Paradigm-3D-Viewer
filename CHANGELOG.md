@@ -2,6 +2,17 @@
 
 Format: newest first. Version rules are in the README.
 
+## v11.04 - 2026-12-17
+
+### Changed
+- [#363](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/363) **Quieter menus, and one style for the switches.** File, Edit and the other menu names are fainter until you point at them. The workspace switch (View, Lighting, Inspect, Studio) uses the same style as Solid / Wire / X-ray / Normals, with the current one filled in the accent colour. Studio's tabs sit in one rounded group, and the open tab is raised with an edge.
+
+### Fixed
+- [#362](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/362) **Every way into or out of Studio blurs.** The Effects on chip in Studio switched to Lighting without the blur; so did the L and I keys. All of them go through the blur now.
+- Leaving Studio after opening the Controls gear (v11.03) moved the workspace switch to the far right of the top bar; it goes back to its place beside the file name.
+
+![Studio's top bar, and the View workspace's](docs/screenshots/v11.04-top.png)
+
 ## v11.03 - 2026-12-17
 
 ### Changed
