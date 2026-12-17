@@ -2,6 +2,17 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.33 - 2026-12-17
+
+**Learning from more rigs, and walks tuned to motion capture.**
+
+### Improved
+- [#311](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/311) **Learning reads more skeletons.** Paradigm now recognises a person's legs and arms in other naming styles (Blender's `thigh.L`, `shin.L`, `forearm.L`; Unreal's `thigh_l`, `calf_l`, `lowerarm_l`; `UpperLeg.L`, `LowerArm.R`...), and learns from a clip that is exactly one stride long (most are) by comparing it with itself going round. Tested on three.js's Xbot, Soldier and RobotExpressive.
+- **Walk and Run tuned towards motion capture.** Measured on Xbot's and Soldier's walks and runs: the walk is a little quicker (1.05 s a stride) with softer elbows (28°); the run bends its elbows more (90°) and spends less time on the ground.
+- **Credits.** [CREDITS.md](CREDITS.md) lists the models Paradigm was tuned on or tested with, their authors and licences. Models whose authors opt out of AI use (Sketchfab's NoAI tag) aren't studied.
+
+![What Paradigm measured on three.js's Xbot, Soldier and RobotExpressive, and its Walk and Run settings](docs/screenshots/v9.33-learned.png)
+
 ## v9.32 - 2026-12-16
 
 **Smoother, looser walks, an elephant's stride, and animations that learn.**
