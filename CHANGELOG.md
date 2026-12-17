@@ -2,6 +2,21 @@
 
 Format: newest first. Version rules are in the README.
 
+## v11.06 - 2026-12-17
+
+### Added
+- [#368](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/368) **Drive: a car's wheels turn.** Studio › Animate › Drive (cars: the wheels turn), then Make it. The wheels are found by shape, with no skeleton and no part names needed: round parts standing on the ground (tyres), with the rim, hub and bolts inside each one. Each wheel gets its own pivot at its centre (pieces that share a part with the body are split off), and turns about its own axle: two turns in a two-second loop, kept with the model and exported with it. Tested on a 213,000-triangle concept car: 4 wheels found, each turning in place. A car whose wheels are fused into the body, in one piece with it, isn't recognised yet.
+- [#370](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/370) **Right-click menus on touch screens.** Press and hold on the view (or on an Outliner row) for half a second to open the same menu a right click opens, with finger-sized rows. The finger lifting afterwards doesn't tap what's under the menu.
+- [#371](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/371) **Flying birds get legs.** A bird modelled in flight with its feet showing gets short legs (hip, knee, foot, toe), found where the body below the hips splits into two with nothing in the middle. The cardinal now gets 26 joints instead of 18.
+
+### Fixed
+- [#369](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/369) **The torus knot sample is no longer rigged as a person.** On a WebGPU machine the pictures read the knot as a person and Auto rig gave it arms and legs. When the shape itself looks like a chain, the pictures now have to be very sure (85% instead of 60%) before it becomes a person. The other test models are unchanged.
+- The Controls gear is hidden on touch-only screens, where mouse and key settings don't apply, which gives the phone header room for the file name. A list that shares its row with a slider (Tools › cross-section) gets the wider share, so its text isn't cut short.
+
+![Drive: the concept car's four wheels, each on its own pivot](docs/screenshots/v11.06-drive.png)
+![Press and hold on a phone](docs/screenshots/v11.06-long-press.png)
+![The cardinal's new legs](docs/screenshots/v11.06-bird-legs.png)
+
 ## v11.05 - 2026-12-17
 
 ### Changed
