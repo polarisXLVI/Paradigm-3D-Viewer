@@ -1,3 +1,11 @@
+## [#357](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/357) The browser's right-click menu and text highlighting appear over the app
+- **Reported:** 17 Dec 2026, with screenshots: right-clicking Paradigm's menu opened the browser's own menu on top of it, and dragging highlighted the Outliner's text.
+- **Fix (v11.02):** the browser's context menu is blocked everywhere except text fields and the message log; interface text can't be selected (user-select: none), except fields and the log.
+
+## [#356](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/356) Tooltips and labels cut off at panel edges
+- **Reported:** 17 Dec 2026, with a screenshot of the Appearance tab's tooltip clipped by the Studio panel (whose rounded card clips what overflows it, since v11.00).
+- **Fix (v11.02):** tooltips are one floating element above everything, placed under (or above) the control and kept inside the window. A scan of every panel tab, in every workspace, at 1600 px and on a phone, found labels cut short by the v10.00 layout; they were shortened, with the full wording in their tooltips.
+
 ## [#342](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/342) Walk along a path: the body doesn't turn to face where it's going
 - **Reported:** 17 Dec 2026, with a screen recording: Gwen's walk followed the S-bend but kept facing one way.
 - **Cause:** the walk in the recording was "Walk forward (curve left) (S-bend)": the S-bend was laid over a walk that had already been bent along the curve-left path. The path's distance and the body's turn were measured from the bent walk, so they didn't match: the hips faced up to 40° away from where they were going. Separately, "Turn on the spot" with a walk that moves forward kept the forward steps with the body held still, so it slid backwards 0.66 m as it turned.
@@ -46,6 +54,8 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#357](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/357) | The browser's right-click menu and text highlighting appear over the app | all | v11.02 | Fixed |
+| [#356](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/356) | Tooltips and labels cut off at panel edges | v10.00 and later | v11.02 | Fixed |
 | [#342](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/342) | Walk along a path: the body doesn't turn to face where it's going | v9.x and later | v10.03 | Fixed |
 | [#340](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/340) | Gallop: the body jumps upwards at frame 21 | v9.19 and later | v10.02 | Fixed |
 | [#338](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/338) | Gallop pops, and the hind paws leave the ground while they push back | v9.19 and later | v10.01 | Fixed |
