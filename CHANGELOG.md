@@ -2,6 +2,14 @@
 
 Format: newest first. Version rules are in the README.
 
+## v11.05 - 2026-12-17
+
+### Changed
+- [#365](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/365) **Manual rigging is back, beside Auto rig.** Auto rig still places the joints and builds the skeleton in one go. Place joints is back too, for when you want to step in: the joints stay in place so you can drag them, Add joint and Remove joint work, then Build skeleton. Both ways are in the Rig shelf, the panel and the Rig menu. (Add joint and Remove joint were greyed out in v10.05 to v11.04 because Auto rig built straight away, so joints were never left in place to edit.)
+- [#366](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/366) **The workspace switch is back at the right end of the top bar,** with the Controls gear after it, in View, Lighting and Inspect on a computer. In Studio it stays in the top bar's right end, with the gear before it.
+
+![The Rig shelf with Auto rig and the manual steps, and the top bar's right end](docs/screenshots/v11.05-rig-and-top.png)
+
 ## v11.04 - 2026-12-17
 
 ### Changed
