@@ -11,7 +11,7 @@
 - Controls (v11.00; own window from the gear beside the workspaces since v11.03): rebind any of 24 actions to one or two keys and choose the drags that turn, pan and zoom, starting from Paradigm, Blender or Maya; clashes flagged; kept as Custom.
 - Right-click menus (v11.00): object, scene and view menus in the view; object menu in the Outliner.
 - Studio (v11.00): one top bar with the menus, tabs and workspaces; rounded cards; a blur when switching to or from Studio.
-- Rig › Auto rig (v10.05): one button, in the Rig shelf and the panel, places the joints and builds the skeleton.
+- Rig › Auto rig (v10.05): one button places the joints and builds the skeleton; Place joints, Add / Remove joint and Build skeleton stay for doing it by hand (v11.05).
 - Settings › Controls › Mouse and keys (v10.00): Paradigm, Blender or Maya / 3ds Max / Unity (Alt + click) navigation and keys, remembered on the device.
 - Rig: an elephant's trunk gets its own joint chain and swings in Idle, Walk and Run (v10.00).
 - A consistent settings panel on every screen size: one control height, label and control columns, equal-width button rows, folded help text (v10.00).
