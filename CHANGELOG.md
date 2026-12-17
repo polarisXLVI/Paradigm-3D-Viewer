@@ -2,6 +2,13 @@
 
 Format: newest first. Version rules are in the README.
 
+## v10.03 - 2026-12-17
+
+### Fixed
+- [#342](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/342) **Following a path: the body turns to face where it's going.** If you picked a path for a walk that had already been laid along one (an S-bend over a curve-left walk, say), the new path bent the bent walk again. The body slid sideways round the bends, facing up to 40° away from its direction, and the result kept both names. Now a walk laid along a path remembers the straight walk it came from, and every new path starts from that. "Turn on the spot" with a walk that moves forward also slid backwards as it turned; it now turns that walk on the spot. Checked on a person and a fox, for every option: Curve left and right, Circle left and right, S-bend, a drawn path, Turn left, Turn right and Turn round. On the paths, the hips face within 4° of the way they're going on average (11° at most, which is the walk's own hip swing). The turns stay on the spot.
+
+![Top view of the hips' path and the way they face, v10.02 and v10.03](docs/screenshots/v10.03-path-facing.png)
+
 ## v10.02 - 2026-12-17
 
 ### Fixed
