@@ -2,6 +2,16 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.34 - 2026-12-17
+
+**No more frozen view.**
+
+### Fixed
+- [#319](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/319) **The view no longer freezes after Recognise automatically or after opening a model (WebGPU).** Taking a picture of the view in WebGPU means reading it back from the graphics card, and the first read-back from a new picture could wait for ever; while it waited, every frame went into the picture instead of onto the screen. Recognise automatically took its pictures that way (v9.31), and so does the library's thumbnail when a model opens. Now recognition takes its pictures with a small renderer of its own that never touches the view, and any picture of the view that takes more than 3 s is tried once more and then given up, so the view always comes back.
+- **Recognition is steadier.** Its pictures are shrunk smoothly for the picture models (the browser's default was jagged), there are two closer side views as well as the four around the model, and a model is only called a person from its pictures if it also stands taller than it is long (a galloping horse looked like a person to the people finder).
+
+![v9.32 with WebGPU: the joints never appear and the view stops responding; v9.34: the joints are placed and the view keeps drawing](docs/screenshots/v9.34-no-freeze.png)
+
 ## v9.33 - 2026-12-17
 
 **Learning from more rigs, and walks tuned to motion capture.**
