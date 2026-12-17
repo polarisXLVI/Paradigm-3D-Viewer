@@ -13,6 +13,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#322](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/322) | A guppy's fins and tail are missing with WebGPU | v9.35 and earlier (WebGPU) | v9.36 | Fixed |
 | [#319](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/319) | The view freezes after Recognise automatically or after opening a model with WebGPU | v9.31 (recognition), earlier (thumbnails) | v9.34 (recognition), v9.35 (opening) | Fixed |
 | [#309](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/309) | Walks are stiff and the feet pop at lift-off | v9.31 and earlier | v9.32 | Fixed |
 | [#315](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/315) | A person standing sideways in the file is not recognised (Spider-Gwen rigged as a chain) | v9.30 | v9.31 | Fixed |
@@ -121,6 +122,14 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #322: A guppy's fins and tail are missing with WebGPU
+- **Found:** by the maintainer, with a screen recording of guppy.glb (Sketchfab) in v9.34 with WebGPU: no fins or tail in Solid, faint in X-ray, present in Normals.
+- **Cause:** the fins' and tail's materials are alpha-masked with a cut-off of 1.0, meaning "keep only what is fully opaque". three.js's WebGL engine keeps a pixel whose alpha equals the cut-off; its WebGPU engine drops it, so with WebGPU every pixel of those materials was cut away. The geometry was always there.
+- **Fix (v9.36):** a material cut out at 0.99 or above is given glTF's default cut-off, 0.5, when a model is opened or added. In WebGL it looks the same as before; in WebGPU the fins appear.
+- **Verified:** with WebGPU on the maintainer's computer (a diagnostic copy of v9.36): the guppy's fins and tail fan show; in WebGL they look as they did.
 
 ---
 
