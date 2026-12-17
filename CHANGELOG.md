@@ -2,6 +2,25 @@
 
 Format: newest first. Version rules are in the README.
 
+## v11.00 - 2026-12-17
+
+**Design update: a cleaner Studio, rounded everywhere, your own controls and right-click menus.**
+
+### Changed
+- [#350](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/350) **One bar at the top of Studio, as in Blender.** The Studio tabs (Scene, Object, Arrange, Optimise, Rig, Animate) sit in the menu row, and the second row (open, save, undo, redo, snap, handles, export) is gone, giving the view about 70 px more height. Open, save and export are in File and the Scene shelf, undo and redo in Edit (Ctrl+Z, Ctrl+Shift+Z), and Snap and World / Local are in the view's own bar, beside the file's name. Redundant buttons are gone: Undo and Redo from the Scene shelf, and from the panel any button the shelf above already shows (Add model, Auto rig, Cancel, Add and Remove joint, Rest pose, Paint weights…). On narrower screens the workspace names shrink to icons.
+- [#349](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/349) **No sharp corners.** The Studio's areas are rounded cards with a small gap between them, and every button, field, list, menu, tooltip and picture is rounded.
+- [#348](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/348) **Switching to or from Studio blurs out and back in,** so the layout change reads as one move. Turned off when the system asks for reduced motion.
+
+### Added
+- [#351](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/351) **Change any control (Settings › Controls).** Start from Paradigm, Blender or Maya / 3ds Max / Unity, then rebind any of 24 actions (views, frame, tools, delete, duplicate, hide, shading, play, key) to one or two keys each, and choose which drag (with Alt, Shift or Ctrl if you like) turns, pans and zooms. Tap a key, press the new one; Backspace clears it, Esc keeps it. Two actions on one key, or one drag on two moves, are flagged. A changed set is kept on this device as Custom.
+- [#352](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/352) **Right-click menus.** A right click (not a drag) on the view opens a menu: for the object under the pointer in Studio (selected first: frame, hide, isolate, duplicate, group, lock, reset, delete), for the scene on empty space (add model, show all, select nothing), and for the view everywhere (frame all, reset, front, right, top, orthographic, shading, play). A right click in the Outliner opens the menu for that object. Each item shows its key in your controls; arrow keys and Enter work in it.
+
+![Studio's top in v10.05 and v11.00](docs/screenshots/v11.00-top.png)
+![Right-click menu on an object](docs/screenshots/v11.00-right-click.png)
+![Settings › Controls with a custom set and a key clash flagged](docs/screenshots/v11.00-controls.png)
+![The blur between workspaces](docs/screenshots/v11.00-blur.png)
+![Studio at 1280 px wide](docs/screenshots/v11.00-studio-1280.png)
+
 ## v10.05 - 2026-12-17
 
 ### Changed
