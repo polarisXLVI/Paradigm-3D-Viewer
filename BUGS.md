@@ -1,3 +1,8 @@
+## [#369](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/369) Auto rig: the torus knot sample is rigged as a person
+- **Found:** 17 Dec 2026, in the smoke test on the maintainer's machine (WebGPU). Headless (WebGL) the same model got a chain.
+- **Cause:** a person is chosen from the pictures when the people finder is at least 60% sure, nothing looks like an animal, the model is taller than long, and its shape is a person's or a chain. A torus knot's pictures crossed 60% on that machine.
+- **Fix (v11.06):** when the shape is a chain, the pictures must be 85% sure. Person, four-legged and bird test models are unchanged.
+
 ## [#362](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/362) The Effects chip switches to Lighting without the blur
 - **Reported:** 17 Dec 2026, with a screen recording.
 - **Cause:** v11.00's blur (#348) was only on the workspace buttons and the E key; the Effects chip, and the L and I keys, called the switch directly.
@@ -64,6 +69,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#369](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/369) | Auto rig: the torus knot sample is rigged as a person | v9.31 and later (WebGPU machines) | v11.06 | Fixed |
 | [#362](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/362) | The Effects chip (and L, I keys) switch without the blur | v11.00 to v11.03 | v11.04 | Fixed |
 | [#359](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/359) | Gaps in the settings panel (tab row, lists) | v10.00 and later | v11.03 | Fixed |
 | [#357](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/357) | The browser's right-click menu and text highlighting appear over the app | all | v11.02 | Fixed |
