@@ -2,6 +2,14 @@
 
 Format: newest first. Version rules are in the README.
 
+## v10.02 - 2026-12-17
+
+### Fixed
+- [#340](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/340) **Gallop: no more jump upwards at frame 21.** The body lifted off for the gathered leap along a curve that starts at full speed, so it went from sinking to rising between two frames. A one-frame "leap" earlier in the stride did the same on a small scale, and the hip lowering added in v10.01 jittered a few millimetres from frame to frame. Now the leap starts and ends gently (smoothed over about a tenth of the stride), a flight too short to see adds nothing, and the hip lowering is worked out for the whole stride first and then smoothed. On the dog from the report, the worst jolt in the head's path went from 2.2 to 1.1, and the worst in the paws' paths from 1.6 to 1.0 (1 is perfectly smooth). The paws stay on the ground while they push. Trot also got smoother (1.4 to 1.06); Walk is unchanged.
+
+![The dog's hips and head through one gallop, v10.01 and v10.02 (frame 21 marked)](docs/screenshots/v10.02-gallop-lift.png)
+![The v10.02 gallop, frames 17 to 24](docs/screenshots/v10.02-gallop-dog.png)
+
 ## v10.01 - 2026-12-17
 
 ### Fixed

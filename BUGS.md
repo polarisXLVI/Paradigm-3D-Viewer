@@ -1,3 +1,9 @@
+## [#340](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/340) Gallop: the body jumps upwards at frame 21
+- **Reported:** 17 Dec 2026, with a screenshot of the dog at frame 21 (of 25, 60 fps) and the kinked motion paths.
+- **Cause:** the rise during each flight was a half sine, which starts at full speed, so the body changed from sinking to rising between two frames (head path jolt 2.2). A flight one frame long gave a small blip. The v10.01 hip lowering (#338), worked out frame by frame, wobbled by a few millimetres.
+- **Fix (v10.02):** the flight rise is a squared sine, blurred over about a tenth of the stride; flights shorter than about a twentieth of the stride add nothing; the hip lowering is computed for every frame first, widened, then blurred.
+- **Checked:** dog gallop: head jolt 2.2 → 1.1, paws 1.6 → 1.0, planted paws on the ground; fox gallop and trot smoother; walk unchanged.
+
 ## [#338](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/338) Gallop pops, and the hind paws leave the ground while they push back
 - **Reported:** 17 Dec 2026, with a screen recording of a dog's gallop.
 - **Causes:** (1) with the body raised between strides, a paw near the end of its push was asked to reach further than its leg could; the soft reach (#309, #335) then held it short, in the air. (2) The swing added a forward reach of 0.3 of a stride length (0.18 for the fore paws) on top of the swing, so each paw overshot its landing spot by about a full step, came back through the air, and landed at a speed unlike the planted paw's.
@@ -34,6 +40,7 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#340](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/340) | Gallop: the body jumps upwards at frame 21 | v9.19 and later | v10.02 | Fixed |
 | [#338](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/338) | Gallop pops, and the hind paws leave the ground while they push back | v9.19 and later | v10.01 | Fixed |
 | [#336](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/336) | Opened models stop being added to the Library (WebGPU) | v9.35 to v9.40 (WebGPU) | v10.00 | Fixed |
 | [#335](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/335) | Walk: the knee flicks just before the heel lands | v9.32 and earlier | v10.00 | Fixed |
