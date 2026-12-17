@@ -2,6 +2,23 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.40 - 2026-12-17
+
+### Added
+- [#327](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/327) **Studio › Rig › Remove skeleton.** Takes a model's skeleton off, whether Paradigm built it or it came with the file: skinned meshes become ordinary meshes in their rest shape (each vertex where the skeleton drew it, so a file whose bones are scaled a hundredfold against its mesh keeps its size), anything hung on a bone stays where it is, and animations that only moved those bones go too. One step, undoable; then rig it again from scratch.
+
+### Fixed
+- [#331](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/331) **"All versions" no longer opens a 404 page.** The menu's link (in every version, old ones included) goes to `/versions/`, which had no page. It now forwards to the list of versions on the home page.
+
+![Remove skeleton: Xbot and the guppy back to ordinary meshes, in their rest shape and size](docs/screenshots/v9.40-remove-skeleton.png)
+
+## v9.39 - 2026-12-17
+
+### Removed
+- [#330](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/330) **Animate › Sway.** It looked wrong on most skeletons. The other ready-made animations are unchanged: Idle, Walk, Run, Wave, Jump, Trot, Flap, Glide and Swim.
+
+![The Animate list without Sway](docs/screenshots/v9.39-no-sway.png)
+
 ## v9.38 - 2026-12-17
 
 **Symmetrical, and facing the right way.**

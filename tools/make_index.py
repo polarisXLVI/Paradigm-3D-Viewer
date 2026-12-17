@@ -123,7 +123,7 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#000
 .df{display:flex;gap:16px;flex-wrap:wrap;padding:12px 18px 16px;border-top:1px solid var(--line)}
 </style></head><body><main>
 <img src="brand/mark.svg" width="64" height="64" alt="" style="display:block;margin-bottom:12px"><h1>Paradigm 3D Viewer</h1><p><a class="open" href="app/">Open the app</a></p><p>Always the latest version, and installable on your phone, tablet or computer. Or choose a version below; older versions stay available. Stable releases are the tested ones; the versions between them are builds released for testing.</p>
-<div class="bar"><h2>Versions</h2><label class="sw"><input type="checkbox" id="only" role="switch">Stable releases only</label></div>
+<div class="bar"><h2 id="versions">Versions</h2><label class="sw"><input type="checkbox" id="only" role="switch">Stable releases only</label></div>
 <ul class="vl" id="vl">
 @ITEMS@
 </ul>
@@ -175,4 +175,12 @@ def build():
 if __name__ == '__main__':
     page = build()
     open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(page)
+    # v9.40 (#331): /versions/ itself had no page, so the menu's "All versions" link (in every version) opened GitHub's 404.
+    # It now forwards to the list of versions on the home page.
+    open(os.path.join(ROOT, 'versions', 'index.html'), 'w', encoding='utf-8').write(
+        '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Paradigm versions</title>'
+        '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'">'
+        '<meta http-equiv="refresh" content="0; url=../#versions"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<style>body{font:15px system-ui,sans-serif;background:#0d0f14;color:#e6e6ef;display:grid;place-items:center;min-height:90vh}a{color:#9d8bff}</style></head>'
+        '<body><p>Every version of Paradigm is listed on the <a href="../#versions">home page</a>.</p></body></html>\n')
     print('index.html built')
