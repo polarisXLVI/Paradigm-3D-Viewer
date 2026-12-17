@@ -13,6 +13,8 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#328](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/328) | The elephant looks like it is walking backwards | v9.30 and later | v9.38 | Fixed |
+| [#326](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/326) | Generated rigs and animations aren't symmetrical (dolphin front fins) | v9.30 and later | v9.38 | Fixed |
 | [#324](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/324) | After Simplify › Keep, the edges and vertices stay on the model and can't be turned off | v9.36 and earlier | v9.37 | Fixed |
 | [#322](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/322) | A guppy's fins and tail are missing with WebGPU | v9.35 and earlier (WebGPU) | v9.36 | Fixed |
 | [#319](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/319) | The view freezes after Recognise automatically or after opening a model with WebGPU | v9.31 (recognition), earlier (thumbnails) | v9.34 (recognition), v9.35 (opening) | Fixed |
@@ -123,6 +125,22 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 | [#23](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/23) | OBJ + MTL fails: `setMaterialOptions is not a function` | v2.01 dev build | v2.01 | Fixed before release |
 | [#24](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/24) | Viewer fails to start: `mk` declared twice | v2.00 dev build | v2.00 | Fixed before release |
 | [#11](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/11) | Camera moves when changing focal length | v1.02 | v2.00 | Fixed |
+
+---
+
+## #328: The elephant looks like it is walking backwards
+- **Found:** by the maintainer, with a screen recording of an elephant's Walk.
+- **Cause:** the four-legged fit takes the head end to be the end whose last fifth reaches highest (a head is carried above the rump). An elephant's front fifth is mostly trunk and tusks, hanging low, so the rump won: the head joints went on the rump, the tail joints down the trunk, and every gait ran towards the tail.
+- **Fix (v9.38):** a second cue, how much of the body sticks out past each pair of legs (head and neck against the tail). When the two cues disagree, bulk wins if it is at least twice as much on one side.
+- **Verified:** the elephant's head joint moves from the rump (z −0.93) to the trunk (z +0.72); a fox and a horse keep their heads where they were.
+
+---
+
+## #326: Generated rigs and animations aren't symmetrical (dolphin front fins)
+- **Found:** by the maintainer, with a screen recording of a dolphin's Swim seen from the front.
+- **Cause:** in Swim, a dolphin's front fins get a mirrored stroke plus an extra up-and-down sway; the sway was added to both fins with the same sign instead of mirrored, so one fin swung 9° and the other 1°. Separately, fitted joints were never made symmetrical: each side was fitted on its own, and only joints moved by hand were mirrored.
+- **Fix (v9.38):** the whole fin stroke is mirrored. With Mirror left and right on, fitted joints are made exact mirror images across the model's middle, joints down the middle are put on it, and a part found on one side only gets its twin.
+- **Verified:** the dolphin's fin tips through a Swim: up to 1.6% of its size apart in v9.37, identical in v9.38. Fitted joints, worst left–right mismatch: dolphin, shark, elephant, Spider-Gwen 0.1–0.2% before, 0 after; secretary bird 26.5% before, 0 after.
 
 ---
 
