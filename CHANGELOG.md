@@ -2,7 +2,9 @@
 
 Format: newest first. Version rules are in the README.
 
-## v11.06 - 2026-12-17
+## v11.06 - 2026-12-17 (stable release)
+
+Marked stable on 17 Dec 2026 after a full audit (security, hostile files, storage, all 31 test files, every panel at desktop, tablet and phone sizes), a smoke test on a real WebGPU machine, and a live-site check (590 files identical to the repository). No bugs open.
 
 ### Added
 - [#368](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/368) **Drive: a car's wheels turn.** Studio › Animate › Drive (cars: the wheels turn), then Make it. The wheels are found by shape, with no skeleton and no part names needed: round parts standing on the ground (tyres), with the rim, hub and bolts inside each one. Each wheel gets its own pivot at its centre (pieces that share a part with the body are split off), and turns about its own axle: two turns in a two-second loop, kept with the model and exported with it. Tested on a 213,000-triangle concept car: 4 wheels found, each turning in place. A car whose wheels are fused into the body, in one piece with it, isn't recognised yet.
