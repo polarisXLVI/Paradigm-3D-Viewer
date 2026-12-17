@@ -2,6 +2,29 @@
 
 Format: newest first. Version rules are in the README.
 
+## v10.00 - 2026-12-17
+
+**Design update: a tidier panel, controls from the app you already use, and a trunk that swings.**
+
+### Added
+- [#333](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/333) **Settings › Controls › Mouse and keys.** Pick Paradigm, Blender or Maya (also right for 3ds Max and Unity, which use the same Alt + click) and the view and keys work the way you're used to. Blender: middle drag turns, Shift + middle drag pans, number pad 1, 3, 7 (Ctrl for the opposite side), 5 orthographic, . to frame, G, R, S for move, rotate and scale, X to delete, Z for shading. Maya: Alt + left, middle and right drag to turn, pan and zoom, Q, W, E, R for the tools, F and A to frame, 4 and 5 for wireframe and solid, S to key, Alt + V to play. Remembered on this device. Editable single-key bindings are still to come.
+- [#334](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/334) **An elephant's trunk gets joints of its own, and swings.** Four-legged animals with something long hanging low in front of the fore legs get a four-joint trunk chain from the head. In Walk it swings side to side once a stride, each part lagging the one above it, with a smaller fore-and-aft swing as each fore foot lands; it sways in Idle and swings with the gallop in Run.
+
+### Changed
+- [#307](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/307) **The settings panel, redesigned** in the spirit of Blender's properties editor, the same on computers, tablets and phones: every button and list is one height (32 px with a mouse, 44 px with touch), labels sit in a left column and controls in a right one, a row of buttons shares the width equally, labels never wrap (a label that is cut short shows in full on hover), buttons are a lighter shade with a clearer edge, section titles are clearer, and long help text is folded to three lines until you tap it.
+
+### Fixed
+- [#336](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/336) **Opened models are saved to the Library again (WebGPU).** Since v9.35 every picture capture on the WebGPU engine failed (three.js render targets have no `userData`, which the capture step wrote to), so a model's library thumbnail failed and the model was never saved; screenshots on WebGPU failed the same way. Fixed, and a thumbnail that can't be made no longer stops the model being saved.
+- [#335](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/335) **Walk: the knee no longer flicks just before the heel lands.** The leg now starts easing into its stretch earlier (from 84% of its reach instead of 94%), so the knee settles instead of snapping straight. Knee jerk in the test walk: 2.0 to 1.3 (1.0 is perfectly smooth); feet and run unchanged.
+- [#312](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/312) **An upright flying bird's wings start at its shoulders.** A cardinal flying with its body upright and its tail fanned wide had its wing joints pulled down to the rump by the tail feathers. Wings are now measured only in front of the hips, and the root and first joint follow the wing's leading edge.
+
+![The panel in v9.40 and v10.00](docs/screenshots/v10.00-ui.png)
+![Settings › Controls](docs/screenshots/v10.00-controls.png)
+![The elephant's trunk joints](docs/screenshots/v10.00-elephant-trunk.png)
+![Walk: the trunk swings through the stride](docs/screenshots/v10.00-trunk-walk.png)
+![The cardinal's wing joints, v9.40 and v10.00](docs/screenshots/v10.00-cardinal.png)
+![A model opened with WebGPU, saved to the Library with its picture](docs/screenshots/v10.00-library.png)
+
 ## v9.40 - 2026-12-17
 
 ### Added
