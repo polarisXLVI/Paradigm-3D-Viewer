@@ -1,3 +1,18 @@
+## [#336](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/336) Opened models stop being added to the Library (WebGPU)
+- **Reported:** 17 Dec 2026, with a screen recording: the cardinal and the Daimler armoured car opened, but neither appeared in the Library.
+- **Affected:** v9.35 to v9.40, with the WebGPU engine (the default where the browser has it). Screenshots and other captures on WebGPU failed too.
+- **Cause:** the v9.35 freeze fix (#319) marked each capture target with `rt.userData.cap = 1`. three.js render targets have no `userData`, so this threw *Cannot set properties of undefined (setting 'cap')*. The library thumbnail is made before the model is saved, so the save never ran, and nothing said so.
+- **Fix (v10.00):** capture targets are kept in a WeakSet instead. A thumbnail that fails or takes over 12 s no longer stops the model being saved; it is saved without a picture.
+- **Checked:** headless with WebGPU, an opened model now appears in the Library with its thumbnail (before: the Library stayed unchanged and the page error was logged); WebGL unchanged.
+
+## [#335](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/335) Walk: the knee flicks just before the heel lands
+- **Cause:** the soft reach added in v9.32 (#309) only started easing the leg in the last 6% of its reach, so the knee still straightened quickly in the frame or two before the heel landed.
+- **Fix (v10.00):** the soft zone starts at 84% of the reach. Knee jerk in the test walk 2.0 to 1.28 (1 = perfectly smooth), feet .78, run unchanged.
+
+## [#312](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/312) An upright flying bird's wing joints start at its rump
+- **Cause:** each wing station took the middle of everything at that distance from the body; a cardinal flying upright with its tail fanned wide had tail feathers at those distances, which pulled the root down to the rump.
+- **Fix (v10.00):** only what is in front of the hips counts as wing, and the root and first joint follow the front half of the feathers (the leading edge). The parrot's fit is unchanged.
+
 # Bug log
 
 Every bug found during development, with its cause and fix. Newest first. Each bug also has a GitHub issue with the `bug` label.
@@ -13,6 +28,9 @@ When a bug is fixed, older version folders in `versions/` are left unchanged, so
 
 | Issue | Bug | Affected | Fixed in | Status |
 |---|---|---|---|---|
+| [#336](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/336) | Opened models stop being added to the Library (WebGPU) | v9.35 to v9.40 (WebGPU) | v10.00 | Fixed |
+| [#335](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/335) | Walk: the knee flicks just before the heel lands | v9.32 and earlier | v10.00 | Fixed |
+| [#312](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/312) | An upright flying bird's wing joints start at its rump | v9.29 and later | v10.00 | Fixed |
 | [#331](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/331) | "All versions" opens a 404 page | v8.x and later | v9.40 (site) | Fixed |
 | [#328](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/328) | The elephant looks like it is walking backwards | v9.30 and later | v9.38 | Fixed |
 | [#326](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/326) | Generated rigs and animations aren't symmetrical (dolphin front fins) | v9.30 and later | v9.38 | Fixed |

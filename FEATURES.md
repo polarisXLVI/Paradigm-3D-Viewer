@@ -8,6 +8,9 @@
 - Animate › Make it: one-click Idle, Walk, Run, Wave and Jump for a person and Sway for any skeleton, fitted to the skeleton's size, facing and rest pose, as ordinary keys you can change.
 - Animation self-check (v9.28, v9.32): every generated animation is checked joint by joint and along the paths of its hands, feet, head and tail tips, and loops are joined, before it is shown. Learning (v9.32): walks and runs in opened models are measured on this device and steer the Walk and Run Paradigm makes.
 - Rig › Remove skeleton (v9.40): back to ordinary meshes in their rest shape, undoable.
+- Settings › Controls › Mouse and keys (v10.00): Paradigm, Blender or Maya / 3ds Max / Unity (Alt + click) navigation and keys, remembered on the device.
+- Rig: an elephant's trunk gets its own joint chain and swings in Idle, Walk and Run (v10.00).
+- A consistent settings panel on every screen size: one control height, label and control columns, equal-width button rows, folded help text (v10.00).
 - Rig › Fish or sea mammal and Animate › Swim (v9.30): a spine from snout to tail tip and front fins; the head end and whether the tail beats sideways (fish, sharks) or up and down (dolphins, whales) are found from the shape; Swim is a body wave that grows towards the tail, timed from reference videos.
 - Rig › Bird (wings) and Animate › Flap, Glide (v9.29): four joints a wing (shoulder, elbow, wrist, tip), the body found from the bird's symmetry; Flap folds on the upstroke, Glide banks.
 - Animate › self-check (v9.28): every animation Paradigm makes is checked bone by bone for pops (keys far off the smooth path between their neighbours) and smoothed, across the loop seam too; the message says what was fixed.
