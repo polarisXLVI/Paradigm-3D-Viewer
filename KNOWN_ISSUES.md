@@ -9,6 +9,7 @@ Status as of v9.11. Limitations are listed here. Bugs and their fixes are logged
 - Not yet tested with a wide range of real-world FBX, GLB and UDIM texture sets.
 
 ## Limitations
+- Following a path (Animate › path list and Follow it) is switched off from v10.04 (#344). Walks laid along a path earlier, and saved in a file or a project, still play.
 - Controls (v10.00): three presets, Paradigm, Blender and Maya (also 3ds Max and Unity). Single keys can't be rebound one by one yet. With Blender or Maya, a plain left drag in the view doesn't turn it (as in those apps); Alt + drag can be taken by the window manager on some Linux desktops. Touch is unchanged.
 - Panel (v10.00): labels too long for their column are cut short with … and shown in full on hover; on touch screens hovering isn't possible, so a few long labels can't be read in full there.
 - Unity, Unreal and Blender exports (v8.09): from v8.13 their FBX and the Blender scene are opened in Blender 5.3 on every push and must match the model point for point (tools/app_check.py). They haven't been opened in Unity or Unreal themselves: the Unity package's FBX and the Unreal FBX are checked in Blender, and the Unity materials and package layout by reading them. HDRP materials aren't written (URP and Built-in are). Unreal detail levels are separate files to import into the mesh's LOD slots.

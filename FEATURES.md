@@ -24,7 +24,7 @@
 - Animate › Motion paths: the route of the hips, hands and feet (or the bones you pick) through the animation, a dot per frame and a bigger one per key; tap a dot to go to that moment (v9.21).
 - Animate › Motion paths: trace every bone and moving part, any dot size, also for animations that came with the file; drag a dot to change the movement there, easing into the moments around it (v9.22).
 - Message log (Settings, or Help in the Studio desk): every message shown, newest first, kept on the device (v9.20).
-- Animate › Follow it: lays any animation that covers ground along a curve, circle, S-bend or a path drawn on the floor, facing the way it goes, or turns one on the spot; sequences carry each piece's turn into the next (v9.19).
+- (Switched off from v10.04, #344, until it's wanted again; the code is kept.) Animate › Follow it: lays any animation that covers ground along a curve, circle, S-bend or a path drawn on the floor, facing the way it goes, or turns one on the spot; sequences carry each piece's turn into the next (v9.19).
 - Two-legged animals with a tail (v9.18): dinosaurs and birds are recognised and rigged (hips, back, neck, head, tail, toe-standing legs) and get Walk, Run and Idle. A file holding several figures rigs the one you click, every part of it.
 - Four-legged animals (v9.17): Walk in a dog's lateral order, Trot in diagonal pairs, Run as a rotary gallop with the back arching and stretching, and an Idle with a wagging tail; fore paws fold at the wrist and hind paws at the hock.
 - Animate › Sequence: line up animations (each played one or more times) and make them one, each blending into the next over a set time, with the ground covered carried on and the hips’ speed blended at each hand-over (v9.16).
