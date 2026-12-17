@@ -2,6 +2,15 @@
 
 Format: newest first. Version rules are in the README.
 
+## v9.36 - 2026-12-17
+
+**Fins are back.**
+
+### Fixed
+- [#322](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/322) **A guppy's fins and tail were missing with WebGPU.** Their materials say "cut out everything that isn't fully opaque" (a cut-off of 1.0, which Sketchfab writes into some files). The WebGL engine keeps pixels exactly at the cut-off, so it showed them; the WebGPU engine drops them, so it cut the fins away entirely. Such materials now get glTF's usual cut-off of 0.5, which looks the same as before in WebGL and shows them in WebGPU. Checked with WebGPU on the maintainer's computer.
+
+![v9.34 with WebGPU: the guppy's fins and tail are missing; v9.36: they're back](docs/screenshots/v9.36-guppy-fins.png)
+
 ## v9.35 - 2026-12-17
 
 **Opening a model with WebGPU shows it again.**
