@@ -1,3 +1,9 @@
+## [#374](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/374) Unreal Engine packed texture maps are not read correctly
+- **Reported:** 21 Dec 2026, with screenshots of the same model in Paradigm (saturated red, green, blue and pink areas) and in Unreal Engine 5 (gold metal, a glass visor, a wooden base).
+- **Cause:** only _ORM, _ARM and _RMA were read as packed, all as ORM, so RMA's channels were used in the wrong order; MRA, MRAO and RMAO weren't recognised and fell through to base colour; and any unrecognised image became the base colour, replacing a correctly named one if it was read later.
+- **Fix (v11.07):** packed maps in any channel order are rearranged into ORM; an unrecognised image doesn't replace a named base colour. Masks that drive an Unreal material graph (material layers, tints) aren't a PBR channel, so they're left out rather than recreated (see KNOWN_ISSUES).
+- **Status:** open until checked on the reporter's model.
+
 ## [#369](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/369) Auto rig: the torus knot sample is rigged as a person
 - **Found:** 17 Dec 2026, in the smoke test on the maintainer's machine (WebGPU). Headless (WebGL) the same model got a chain.
 - **Cause:** a person is chosen from the pictures when the people finder is at least 60% sure, nothing looks like an animal, the model is taller than long, and its shape is a person's or a chain. A torus knot's pictures crossed 60% on that machine.
