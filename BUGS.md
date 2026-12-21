@@ -1,27 +1,27 @@
 ## [#380](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/380) Textures › Clear fails with an error and leaves the textures on
 - **Found:** 21 Dec 2026, in the iPad audit (every device is affected).
 - **Cause:** since v9.22 two functions are called `restore`; the motion-path editor's, declared inside a block, replaces the texture one, so Clear throws "Cannot read properties of undefined (reading 'get')". Regression of #22.
-- **Status:** open.
+- **Fix (v11.10):** the motion-path editor's function is now `mpRestore`; Clear puts the model's own materials back.
 
 ## [#381](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/381) 4:3 iPads get the foldable-phone layout
 - **Found:** 21 Dec 2026, in the iPad audit. Screens with an aspect of 0.75 to 1.34 are treated as foldables, which takes in every 4:3 iPad (iPad 9th gen and earlier, iPad Air 3, iPad mini 5, iPad Pro 12.9"). The panel is docked at half the screen, and in portrait the Studio tool bar is cut off.
-- **Status:** open.
+- **Fix (v11.10):** an iPad is never treated as a foldable.
 
 ## [#382](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/382) iPad Pro 12.9" portrait: Inspector tab labels cut off
 - **Found:** 21 Dec 2026, in the iPad audit. "Textur…" and "Materi…" at 1024 × 1366; #201 and #169 back at this size.
-- **Status:** open.
+- **Fix (v11.10):** every tablet uses the small tab labels.
 
 ## [#383](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/383) The Animated demo and Torus knot samples keep the previous model's message
 - **Found:** 21 Dec 2026, in the iPad audit. Regression of #192.
-- **Status:** open.
+- **Fix (v11.10):** both built-in samples say they opened.
 
 ## [#384](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/384) Auto rig: the Parrot gets a 6-joint chain on a fresh start
 - **Found:** 21 Dec 2026, in the iPad audit. Chain every time on a fresh start; a full 26-joint bird later in a session. Also: Michelle (static) gets a chain, the flying Stork gets no legs.
-- **Status:** open.
+- **Fix (v11.10):** the model's own animation is held at rest while Auto rig looks at it (same result every time); a flat, wing-spread shape that looks more like a bird than any other animal is a bird; legs trailing straight back are found. Parrot 26 joints, Stork 26.
 
 ## [#385](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/385) Studio › Scene: redo wraps onto its own line
 - **Found:** 21 Dec 2026, in the iPad audit (iPad Pro 11" landscape, 4:3 iPads).
-- **Status:** open.
+- **Fix (v11.10):** Add model, undo and redo share one row.
 
 ## [#376](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/376) An FBX from Unreal opens but nothing shows
 - **Reported:** 21 Dec 2026, with whisper.fbx and screenshots (it shows in Substance Painter; in Paradigm the view is empty, 0 triangles drawn, and 1_albedo.tga and 1_normal.tga are reported missing).

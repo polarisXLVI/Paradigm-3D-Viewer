@@ -2,6 +2,25 @@
 
 Format: newest first. Version rules are in the README.
 
+## v11.10 - 2026-12-21
+
+Fixes for everything the iPad audit found.
+
+### Fixed
+- [#380](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/380) **Textures › Clear works again.** Since v9.22 it failed with an error and left the added textures on, on every device: the motion-path editor's own `restore` function had the same name as the texture one and replaced it. It has its own name now; Clear puts the model's own materials back.
+- [#381](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/381) **4:3 iPads get the tablet layout.** iPad (9th generation and earlier), iPad Air 3, iPad mini 5 and the 12.9" iPad Pro fell in the foldable phones' near-square range, so the panel was docked at half the screen and the Studio tool bar was cut off in portrait. An iPad is never treated as a foldable now (also when Safari's bars make the view squarer).
+- [#382](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/382) The Inspector's Textures and Materials tab labels are no longer cut short on the 12.9" iPad Pro in portrait: every tablet uses the small tab labels.
+- [#383](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/383) Opening the Animated demo or the Torus knot sample says so, instead of keeping the previous model's message.
+- [#384](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/384) **Auto rig and animated birds.**
+  - While Auto rig measures and photographs a model, the model's own animation is held at its rest shape. Before, each picture caught a different moment of a flap (and was framed for the rest shape), so the same file could be rigged differently each time: the Parrot usually came out as a 6-joint chain, and one test horse sometimes as a chain too. Both are now the same every time (the horse a four-legged animal).
+  - A flat shape about as wide as it is long that the pictures think is more a bird than any other animal is a bird in flight, even when the pictures aren't sure. The low-poly Parrot gets wings and legs (26 joints). One more picture is taken, from further off in front, where a stylised bird reads best.
+  - Legs held straight back in flight (a stork's) get leg joints: traced forwards from the farthest point back while they stay thinner and narrower than tail feathers. The Stork gets 26 joints instead of 18.
+  - The other test models rig as before (person, fox, four-legged animals, flamingo, secretary bird, torus knot).
+- [#385](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/385) Studio › Scene: Add model, undo and redo stay on one row.
+
+![A 4:3 iPad in portrait and the 12.9" iPad Pro in landscape, with the tablet layout](docs/screenshots/v11.10-ipad-4x3.png)
+![The Parrot and the Stork after Auto rig (the skeleton fits their rest shape; they play their own flap)](docs/screenshots/v11.10-birds.png)
+
 ## v11.09 - 2026-12-21
 
 ### Added
