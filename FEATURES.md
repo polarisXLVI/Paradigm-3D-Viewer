@@ -258,6 +258,7 @@
 - Turntable video export, up to 4K at 240 fps, rendered frame by frame into a seamless loop: MP4 (H.264, HEVC, AV1), MOV (H.264, HEVC), WebM (VP9, AV1), MKV (H.264, HEVC), or PNG frames in a ZIP with transparency.
 - Still-camera video (v11.11): no turning; the view stays put and the model's animation plays, for 1 to 5 seamless loops of it or 3 to 60 seconds.
 - Bones button (v11.11): the skeleton and its joints drawn over the model in every Studio tab, each joint clickable to pick its bone.
+- Welcome tour (v11.13): a short first-run tour of Open, looking around, the four workspaces, Auto rig/Animate/Bones, Export, the Library and the controls; replay it from the Open menu, Help in Studio or the home screen.
 
 
 ## New in v5.13
