@@ -2,7 +2,7 @@
 
 Format: newest first. Version rules are in the README.
 
-## v11.13 - 2026-12-21
+## v11.13 - 2026-12-21 (stable release)
 
 ### Added
 - [#395](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/395) **Welcome tour.** The first time you close the home screen, a short tour lights up each part of the app in turn, with a card about it: opening a model, looking around, the four workspaces (View, Lighting, Inspect, Studio), Auto rig, Animate and Bones, exporting, the Library (and that nothing leaves your device), and the controls. It fits the desktop, tablet and phone layouts, leaving out steps for parts that aren't on screen (7 to 9 steps). Next, Back and Skip; the arrow keys, Enter and Esc work too. It runs once; take it again from **Welcome tour** in the Open menu, Help › Welcome tour in Studio, or "New here? Take the 1-minute tour" on the home screen.
@@ -14,7 +14,7 @@ Format: newest first. Version rules are in the README.
 ### Fixed
 - [#393](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/393) **Drive: cars moved backwards.** Every wheel turned the way that rolls a car towards the back. Paradigm now takes a car's front to be the side the Front view looks at (where glTF and most exporters put it), and the wheels roll that way. For a car whose front faces the Back view there's a new **Car faces the back** option under Animate (shown when Drive is chosen); ticking it remakes the drive at once, without splitting the wheels again. Checked on the Khronos CarConcept: forward is now a quarter turn about +X every quarter second, towards its headlights.
 
-## v11.11 - 2026-12-21 (stable release)
+## v11.11 - 2026-12-21
 
 ### Added
 - [#389](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/389) **Videos without the turntable.** The export's Video tab (renamed from Turntable video) has a Camera choice: Turntable, as before, or **Still**. A still video keeps the camera where your view is and plays the model's animation. Its length is a whole number of loops of the playing animation (1, 2, 3 or 5 loops, so it loops seamlessly), or 3 to 60 seconds; a model with no animation makes a still shot of that length. Every format works (MP4, WebM, MOV, MKV, PNG frames), and the file is named `…-video-…` instead of `…-turntable-…`. Saved with projects.
