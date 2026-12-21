@@ -9,6 +9,7 @@ Status as of v9.11. Limitations are listed here. Bugs and their fixes are logged
 - Not yet tested with a wide range of real-world FBX, GLB and UDIM texture sets.
 
 ## Limitations
+- Unreal .uasset textures (v11.09, #378): only editor assets that keep their source picture as a PNG are read (checked with Unreal 4.26). Cooked assets, Oodle-compressed sources (Unreal 5) and source formats other than 8-bit (16-bit, HDR) aren't read; export those from Unreal as PNG or TGA. Meshes and materials in .uasset files aren't read.
 - Textures (v11.07, #374): Paradigm reads PBR channels (base colour, normal, roughness, metalness, occlusion, packed ORM/RMA/MRA, opacity, emission, height). A mask that drives an Unreal or Unity material graph (material layers, tint or ID masks) isn't a PBR channel, and the material graph itself isn't in the exported file, so that look (for example a gold tint chosen in the material) isn't recreated. Such a mask is left out when the material has a base colour.
 - Drive (v11.06) needs each wheel to be its own piece (its own part, or a piece not joined to the body); wheels modelled in one piece with the body aren't found. The wheels turn in one direction; which end is the front isn't known.
 - Following a path (Animate › path list and Follow it) is switched off from v10.04 (#344). Walks laid along a path earlier, and saved in a file or a project, still play.

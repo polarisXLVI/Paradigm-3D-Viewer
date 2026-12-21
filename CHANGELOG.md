@@ -2,6 +2,15 @@
 
 Format: newest first. Version rules are in the README.
 
+## v11.09 - 2026-12-21
+
+### Added
+- [#378](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/378) **Textures straight from Unreal .uasset files.** Open a model together with its Unreal Engine texture assets (or add them in Textures), and Paradigm reads the picture each one was imported from: the full-size source PNG kept inside the asset (zlib-compressed in chunks), never the small editor thumbnail. Unreal's BGRA channel order is turned back into RGB, and an Unreal normal map switches the normal format to DirectX. Checked with whisper.fbx's four 4096 × 4096 textures from Unreal 4.26 (albedo, normal, occlusion, metalness and roughness). Cooked assets, which have no source picture, and Oodle-compressed ones are named in a message saying to export them as PNG or TGA.
+- **Metalness and roughness in one image** (no occlusion): metalness in red with roughness (or smoothness) in alpha, as Unity and this Unreal model pack it, or roughness green and metalness blue, as glTF does. "Rougness" is read as roughness.
+- When a model is opened with images it doesn't link to by name, the "Missing textures" message says those images are being applied instead of asking for the missing ones.
+
+![whisper.fbx opened with its four .uasset textures](docs/screenshots/v11.09-uasset.png)
+
 ## v11.08 - 2026-12-21
 
 ### Fixed
