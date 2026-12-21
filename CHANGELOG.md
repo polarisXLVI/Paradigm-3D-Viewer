@@ -2,6 +2,15 @@
 
 Format: newest first. Version rules are in the README.
 
+## v11.07 - 2026-12-21
+
+### Fixed
+- [#374](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/374) **Unreal Engine packed maps are read in their own channel order.** Packed maps are now recognised by the last part of the name in any order: ORM and ARM (R occlusion, G roughness, B metalness), RMA, MRA, RMAO, MRAO, and long names such as OcclusionRoughnessMetallic or RoughnessMetallicAO. Each is rearranged into three.js's order before it's used. Before, RMA was read as if it were ORM (roughness used as occlusion, and so on), and MRA, MRAO and RMAO weren't recognised at all, so they were shown as the colour. The Channel list also has Packed RMA and Packed MRA for names that don't say.
+- **An image whose name doesn't say its channel no longer replaces the base colour.** If the material already has an image named as its base colour (_BaseColor, _BC, _D, _Albedo…), an unrecognised image (a mask, an ID map) is left out and named in a message, so it can be given a channel by hand. Alone, it's still used as the colour, with a message saying so.
+- "Arm" in a name (Robot_Arm_BaseColor) is no longer read as a packed ARM map, and _MT (metallic) and _O (occlusion) suffixes are recognised.
+
+![Before and after: base colour, a packed MRA map and an RGB mask on the same ball, in v11.06 and v11.07](docs/screenshots/v11.07-packed-maps.png)
+
 ## v11.06 - 2026-12-17 (stable release)
 
 Marked stable on 17 Dec 2026 after a full audit (security, hostile files, storage, all 31 test files, every panel at desktop, tablet and phone sizes), a smoke test on a real WebGPU machine, and a live-site check (590 files identical to the repository). No bugs open.
