@@ -2,6 +2,14 @@
 
 Format: newest first. Version rules are in the README.
 
+## v11.11 - 2026-12-21
+
+### Added
+- [#389](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/389) **Videos without the turntable.** The export's Video tab (renamed from Turntable video) has a Camera choice: Turntable, as before, or **Still**. A still video keeps the camera where your view is and plays the model's animation. Its length is a whole number of loops of the playing animation (1, 2, 3 or 5 loops, so it loops seamlessly), or 3 to 60 seconds; a model with no animation makes a still shot of that length. Every format works (MP4, WebM, MOV, MKV, PNG frames), and the file is named `…-video-…` instead of `…-turntable-…`. Saved with projects.
+- [#390](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/390) **Bones button.** The skeleton was only drawn, and its joints could only be picked, in Studio › Rig; in Animate and the other tabs the model hid the bones, and clicking where a joint is selected the model. The new **Bones** button (next to Snap and World, shown once a model has a skeleton) draws the skeleton and a dot at every joint over the model in every Studio tab, and a click near a dot picks that bone, to turn it or key it in Animate. The picked bone's dot is larger and in the accent colour. Dots follow the bones while an animation plays and keep the Rig tab's Joint size. The setting is remembered.
+
+![Bones on in Animate: on a desktop (Studio layout) and an iPad](docs/screenshots/v11.11-bones.png)
+
 ## v11.10 - 2026-12-21 (stable release)
 
 Fixes for everything the iPad audit found.

@@ -1,3 +1,8 @@
+## [#390](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/390) Bones can't be seen or clicked outside the Rig tab
+- **Reported:** 21 Dec 2026: the viewport hides the bones, so there's no way to click one.
+- **Confirmed:** the skeleton showed, and joints could be picked, only in Studio › Rig. Elsewhere the model covered the bones and a click on a joint selected the model.
+- **Fix (v11.11):** a Bones button shows the skeleton with joint dots over the model in every Studio tab and lets a click pick the bone.
+
 ## [#380](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/380) Textures › Clear fails with an error and leaves the textures on
 - **Found:** 21 Dec 2026, in the iPad audit (every device is affected).
 - **Cause:** since v9.22 two functions are called `restore`; the motion-path editor's, declared inside a block, replaces the texture one, so Clear throws "Cannot read properties of undefined (reading 'get')". Regression of #22.

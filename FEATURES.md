@@ -245,7 +245,7 @@
 - Environment reflection strength and turn, and Studio background colours.
 - Tone mapping (Neutral, AgX, ACES filmic) and exposure.
 - Present: composition guides, a frame that exports capture exactly, and a clean view for presenting.
-- Studio dock: turntable on and off, Shot, Turntable video.
+- Studio dock: turntable on and off, Shot, Video.
 - New look: geodesic sphere mark, violet accent, deeper dark theme, Inter type from Paradigm's own files.
 
 
@@ -256,6 +256,8 @@
 ## New in v5.14
 - Turntable: spin the model or orbit the camera, anticlockwise or clockwise, at a constant speed (2 to 120 s per turn), with smooth start and stop and a pause while you drag.
 - Turntable video export, up to 4K at 240 fps, rendered frame by frame into a seamless loop: MP4 (H.264, HEVC, AV1), MOV (H.264, HEVC), WebM (VP9, AV1), MKV (H.264, HEVC), or PNG frames in a ZIP with transparency.
+- Still-camera video (v11.11): no turning; the view stays put and the model's animation plays, for 1 to 5 seamless loops of it or 3 to 60 seconds.
+- Bones button (v11.11): the skeleton and its joints drawn over the model in every Studio tab, each joint clickable to pick its bone.
 
 
 ## New in v5.13
