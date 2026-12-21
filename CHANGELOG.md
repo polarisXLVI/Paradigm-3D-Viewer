@@ -2,7 +2,7 @@
 
 Format: newest first. Version rules are in the README.
 
-## v11.11 - 2026-12-21
+## v11.11 - 2026-12-21 (stable release)
 
 ### Added
 - [#389](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/389) **Videos without the turntable.** The export's Video tab (renamed from Turntable video) has a Camera choice: Turntable, as before, or **Still**. A still video keeps the camera where your view is and plays the model's animation. Its length is a whole number of loops of the playing animation (1, 2, 3 or 5 loops, so it loops seamlessly), or 3 to 60 seconds; a model with no animation makes a still shot of that length. Every format works (MP4, WebM, MOV, MKV, PNG frames), and the file is named `…-video-…` instead of `…-turntable-…`. Saved with projects.
@@ -10,7 +10,7 @@ Format: newest first. Version rules are in the README.
 
 ![Bones on in Animate: on a desktop (Studio layout) and an iPad](docs/screenshots/v11.11-bones.png)
 
-## v11.10 - 2026-12-21 (stable release)
+## v11.10 - 2026-12-21
 
 Fixes for everything the iPad audit found.
 
