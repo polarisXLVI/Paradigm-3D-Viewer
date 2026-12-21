@@ -2,7 +2,7 @@
 
 Format: newest first. Version rules are in the README.
 
-## v11.10 - 2026-12-21
+## v11.10 - 2026-12-21 (stable release)
 
 Fixes for everything the iPad audit found.
 
