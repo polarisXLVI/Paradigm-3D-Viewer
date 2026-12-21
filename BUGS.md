@@ -1,3 +1,8 @@
+## [#376](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/376) An FBX from Unreal opens but nothing shows
+- **Reported:** 21 Dec 2026, with whisper.fbx and screenshots (it shows in Substance Painter; in Paradigm the view is empty, 0 triangles drawn, and 1_albedo.tga and 1_normal.tga are reported missing).
+- **Cause:** three together. The skinned mesh's bounds were measured where the file places it (about 150 m from the origin, its spot in the Unreal level), before Paradigm centred the model, and were kept, so the mesh was culled. Its vertex colours are black everywhere and were used for shading. The two missing textures stayed on the material as empty images, which draw black.
+- **Fix (v11.08):** skinned bounds are dropped after centring and measured again; vertex colours that are black everywhere aren't used for shading; a missing texture is taken off its material until it's added.
+
 ## [#374](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/374) Unreal Engine packed texture maps are not read correctly
 - **Reported:** 21 Dec 2026, with screenshots of the same model in Paradigm (saturated red, green, blue and pink areas) and in Unreal Engine 5 (gold metal, a glass visor, a wooden base).
 - **Cause:** only _ORM, _ARM and _RMA were read as packed, all as ORM, so RMA's channels were used in the wrong order; MRA, MRAO and RMAO weren't recognised and fell through to base colour; and any unrecognised image became the base colour, replacing a correctly named one if it was read later.
