@@ -2,6 +2,11 @@
 
 Format: newest first. Version rules are in the README.
 
+## v11.12 - 2026-12-21
+
+### Fixed
+- [#393](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/393) **Drive: cars moved backwards.** Every wheel turned the way that rolls a car towards the back. Paradigm now takes a car's front to be the side the Front view looks at (where glTF and most exporters put it), and the wheels roll that way. For a car whose front faces the Back view there's a new **Car faces the back** option under Animate (shown when Drive is chosen); ticking it remakes the drive at once, without splitting the wheels again. Checked on the Khronos CarConcept: forward is now a quarter turn about +X every quarter second, towards its headlights.
+
 ## v11.11 - 2026-12-21 (stable release)
 
 ### Added

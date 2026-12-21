@@ -1,3 +1,8 @@
+## [#393](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/393) Drive: cars move backwards
+- **Reported:** 21 Dec 2026, with a screen recording of an armoured car.
+- **Cause:** the wheels were turned the way that rolls a car towards −Z; a car facing +Z (the Front view) drove backwards.
+- **Fix (v11.12):** forward is the Front view's side; a "Car faces the back" option reverses it.
+
 ## [#390](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/390) Bones can't be seen or clicked outside the Rig tab
 - **Reported:** 21 Dec 2026: the viewport hides the bones, so there's no way to click one.
 - **Confirmed:** the skeleton showed, and joints could be picked, only in Studio › Rig. Elsewhere the model covered the bones and a click on a joint selected the model.
