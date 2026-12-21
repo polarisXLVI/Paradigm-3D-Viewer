@@ -2,6 +2,13 @@
 
 Format: newest first. Version rules are in the README.
 
+## v11.08 - 2026-12-21
+
+### Fixed
+- [#376](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/376) **An FBX exported from Unreal opened with nothing showing.** whisper.fbx showed in Substance Painter, but Paradigm's view was empty (0 triangles drawn). Three things together: the skinned mesh's bounds were measured where the file puts it (about 150 m from the origin, where it stood in the Unreal level) and kept after Paradigm centred it, so it was culled as out of view; its vertex colours are black everywhere and were used for shading; and the two textures it links to but that weren't opened with it stayed on the material as empty images, which also draw black. Now the bounds are measured after centring, vertex colours that are black everywhere aren't used for shading (they stay in the file), and a missing texture is taken off its material until it's dropped in. The other 31 test files open as before.
+
+![whisper.fbx in v11.07 (nothing shows) and v11.08](docs/screenshots/v11.08-whisper.png)
+
 ## v11.07 - 2026-12-21
 
 ### Fixed
