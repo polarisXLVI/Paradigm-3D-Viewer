@@ -2,6 +2,13 @@
 
 Format: newest first. Version rules are in the README.
 
+## v11.15 - 2026-12-22
+
+### Fixed
+- [#398](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/398) **Ray-traced stills on tablets and phones, again.** After v11.14 a Samsung tablet (Snapdragon 8 Gen 2) no longer stopped, but its still finished at once and came out black: the WebGPU ray tracer doesn't run on that chip. Tablets and phones now ray trace with the WebGL ray tracer, in a canvas of its own over the view, which works on those chips. On computers, a black WebGPU result is now caught and redone with WebGL.
+
+![A ray-traced still made through the new WebGL canvas](docs/screenshots/v11.15-raytrace-webgl-canvas.png)
+
 ## v11.14 - 2026-12-22
 
 ### Fixed
