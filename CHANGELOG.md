@@ -2,6 +2,13 @@
 
 Format: newest first. Version rules are in the README.
 
+## v11.14 - 2026-12-22
+
+### Fixed
+- [#398](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/398) **Ray-traced stills on tablets and phones.** On a Samsung tablet a ray-traced still stopped the graphics chip ("WebGPU device lost") before the first sample. The ray tracer now gives tablets and phones small steps, one at a time, sized from how long the last ones took, so it never queues more work than the chip can finish. If a chip still stops, the message says why, and the next still on that device starts lighter.
+
+![The report](docs/screenshots/v11.13-samsung-device-lost.jpg)
+
 ## v11.13 - 2026-12-21 (stable release)
 
 ### Added

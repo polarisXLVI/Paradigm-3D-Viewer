@@ -1,3 +1,9 @@
+## [#398](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/398) Ray-traced still stops the graphics chip on a Samsung tablet
+- **Reported:** 22 Dec 2026, with photos: a 256-sample Full HD still on a Samsung Galaxy tablet (WebGPU) stopped at 0 samples with "WebGPU device lost: VK_ERROR_DEVICE_LOST", then "The 3D view could not be restored". A 64-sample still finished but looked dark.
+- **Cause:** the WebGPU ray tracer does 250,000 path steps per call and only scales that down on devices with the "timestamp-query" feature, which Android tablets usually lack. Paradigm also called it on every screen refresh without waiting for the last call, so the tablet's graphics chip got a growing queue of long jobs until its driver reset it.
+- **Fix (v11.14):** on tablets and phones (and any device that can't time its graphics work) the ray tracer starts at 32,768 steps per call, waits for each call to finish before sending the next, and resizes the next calls from how long the last ones took (aiming at about 40 ms). If the chip still stops during ray tracing, Paradigm says so plainly and the next ray-traced still on that device starts with a quarter of the work per call.
+- **Not verifiable here:** the test machine's WebGPU (SwiftShader) stops at startup, so the WebGPU ray tracer can't run in the tests; the WebGL ray tracer was checked. Left open until it's checked on the reporter's tablet.
+
 ## [#393](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/393) Drive: cars move backwards
 - **Reported:** 21 Dec 2026, with a screen recording of an armoured car.
 - **Cause:** the wheels were turned the way that rolls a car towards −Z; a car facing +Z (the Front view) drove backwards.
