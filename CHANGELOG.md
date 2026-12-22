@@ -2,7 +2,7 @@
 
 Format: newest first. Version rules are in the README.
 
-## v11.15 - 2026-12-22
+## v11.15 - 2026-12-22 (stable release)
 
 ### Fixed
 - [#398](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/398) **Ray-traced stills on tablets and phones, again.** After v11.14 a Samsung tablet (Snapdragon 8 Gen 2) no longer stopped, but its still finished at once and came out black: the WebGPU ray tracer doesn't run on that chip. Tablets and phones now ray trace with the WebGL ray tracer, in a canvas of its own over the view, which works on those chips. On computers, a black WebGPU result is now caught and redone with WebGL.
@@ -16,7 +16,7 @@ Format: newest first. Version rules are in the README.
 
 ![The report](docs/screenshots/v11.13-samsung-device-lost.jpg)
 
-## v11.13 - 2026-12-21 (stable release)
+## v11.13 - 2026-12-21
 
 ### Added
 - [#395](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/395) **Welcome tour.** The first time you close the home screen, a short tour lights up each part of the app in turn, with a card about it: opening a model, looking around, the four workspaces (View, Lighting, Inspect, Studio), Auto rig, Animate and Bones, exporting, the Library (and that nothing leaves your device), and the controls. It fits the desktop, tablet and phone layouts, leaving out steps for parts that aren't on screen (7 to 9 steps). Next, Back and Skip; the arrow keys, Enter and Esc work too. It runs once; take it again from **Welcome tour** in the Open menu, Help › Welcome tour in Studio, or "New here? Take the 1-minute tour" on the home screen.
