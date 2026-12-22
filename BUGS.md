@@ -4,7 +4,7 @@
 - **Fix (v11.14):** on tablets and phones (and any device that can't time its graphics work) the ray tracer starts at 32,768 steps per call, waits for each call to finish before sending the next, and resizes the next calls from how long the last ones took (aiming at about 40 ms). If the chip still stops during ray tracing, Paradigm says so plainly and the next ray-traced still on that device starts with a quarter of the work per call.
 - **Still broken on v11.14 (22 Dec):** no more device loss, but the still jumped straight to Finished with a black picture. The tablet is a Snapdragon 8 Gen 2 (Adreno 740): its WebGPU driver doesn't run the ray tracer's compute kernels properly.
 - **Fix (v11.15):** on tablets and phones, ray-traced stills use the WebGL ray tracer (the one Paradigm used before WebGPU, which works on Adreno chips) in a WebGL canvas of its own laid over the view, in 3 × 3 tiles so each pass is short. On computers the WebGPU ray tracer stays, but a finished picture that is black all over is now noticed: Paradigm switches to WebGL for it, and stays with WebGL on that device.
-- **Not verifiable here:** WebGPU can't run on the test machine (SwiftShader). The WebGL-over-WebGPU path was tested by forcing it on, at screen size and at Full HD, and saving the PNG. Left open until it's checked on the reporter's tablet.
+- **Not verifiable here:** WebGPU can't run on the test machine (SwiftShader). The WebGL-over-WebGPU path was tested by forcing it on, at screen size and at Full HD, and saving the PNG. Confirmed working on the reporter's tablet on 22 Dec 2026.
 
 ## [#393](https://github.com/polarisXLVI/Paradigm-3D-Viewer/issues/393) Drive: cars move backwards
 - **Reported:** 21 Dec 2026, with a screen recording of an armoured car.
